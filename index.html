@@ -124,35 +124,6 @@
       color: var(--primary);
     }
 
-    .category-bar {
-      display: flex;
-      gap: 6px;
-      padding: 10px 16px;
-      overflow-x: auto;
-      border-bottom: 1px solid var(--border);
-      background: var(--surface-low);
-      scrollbar-width: none;
-    }
-    .category-bar::-webkit-scrollbar { display: none; }
-
-    .cat-btn {
-      padding: 4px 12px;
-      border-radius: 999px;
-      border: 1px solid #c4b29e;
-      background: var(--surface-card);
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-      color: var(--ink-muted);
-    }
-    .cat-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-
     .lesson-list {
       flex: 1;
       overflow-y: auto;
@@ -161,7 +132,7 @@
 
     .lesson-item {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       gap: 10px;
       padding: 10px 12px;
       border-radius: 10px;
@@ -190,7 +161,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-top: 1px;
+      flex-shrink: 0;
     }
     .lesson-item.active .lesson-num {
       background: var(--primary);
@@ -207,12 +178,6 @@
     }
     .lesson-item.active .lesson-title {
       color: #7d2e12;
-    }
-    .lesson-meta {
-      font-size: 11px;
-      color: var(--secondary);
-      font-weight: 600;
-      margin-top: 2px;
     }
 
     /* Main Content Area */
@@ -356,7 +321,6 @@
         <button type="button" class="sync-btn" onclick="syncLessonsFromGitHub(true)" title="নতুন আপলোড করা ফাইল খুঁজুন">↻ রিফ্রেশ</button>
       </div>
     </div>
-    <div class="category-bar" id="categoryBar"></div>
     <div class="lesson-list" id="lessonList"></div>
   </aside>
 
@@ -391,19 +355,16 @@
       {
         id: "arabic-words",
         title: "তিন ধরনের আরবি শব্দ: ইসম, ফি'ল ও হরফ",
-        category: "স্টাডি গাইড",
         file: "lessons/arabic-words.html"
       }
     ];
 
-    let activeCategory = "সব";
     let searchQuery = "";
     let currentIndex = 0;
 
     const sidebarEl = document.getElementById("sidebar");
     const overlayEl = document.getElementById("overlay");
     const lessonListEl = document.getElementById("lessonList");
-    const categoryBarEl = document.getElementById("categoryBar");
     const searchInputEl = document.getElementById("searchInput");
     const viewerEl = document.getElementById("studyViewer");
     const loaderEl = document.getElementById("loader");
@@ -462,23 +423,19 @@
         let rawTitle = (doc.querySelector("title")?.textContent || doc.querySelector("h1")?.textContent || "").trim();
         rawTitle = rawTitle.replace(/\s*[—|-]\s*স্ব-শিক্ষণ সহায়িকা.*$/i, "").trim();
 
-        // অধ্যায় বা ব্যাজ খোঁজা (যদি পেজে থাকে)
-        const badgeText = (doc.querySelector(".kicker, .badge, [data-category]")?.textContent || "").trim();
-        const chapterMatch = badgeText.match(/অধ্যায়\s*[০-৯0-9]+/);
-        const category = chapterMatch ? chapterMatch[0] : "স্টাডি গাইড";
+        const safeId = cleanSlug.toLowerCase().replace(/[^\p{L}\p{N}_-]+/gu, "-").replace(/^-+|-+$/g, "") || `lesson-${encodeURIComponent(cleanSlug)}`;
 
         return {
-          id: cleanSlug.toLowerCase().replace(/[^a-z0-9-]+/g, "-"),
+          id: safeId,
           title: rawTitle || fallbackTitle,
-          category: category,
-          file: `${LESSONS_FOLDER}/${fileName}`
+          file: `${LESSONS_FOLDER}/${encodeURIComponent(fileName)}`
         };
       } catch (e) {
+        const safeId = cleanSlug.toLowerCase().replace(/[^\p{L}\p{N}_-]+/gu, "-").replace(/^-+|-+$/g, "") || `lesson-${encodeURIComponent(cleanSlug)}`;
         return {
-          id: cleanSlug.toLowerCase().replace(/[^a-z0-9-]+/g, "-"),
+          id: safeId,
           title: fallbackTitle,
-          category: "স্টাডি গাইড",
-          file: `${LESSONS_FOLDER}/${fileName}`
+          file: `${LESSONS_FOLDER}/${encodeURIComponent(fileName)}`
         };
       }
     }
@@ -509,8 +466,7 @@
           LESSONS = discoveredLessons;
           localStorage.setItem(CACHE_KEY, JSON.stringify(LESSONS));
 
-          document.getElementById("lessonCount").textContent = `মোট স্টাডি গাইড: ${toBanglaDigits(LESSONS.length)}টি`;
-          renderCategories();
+          document.getElementById("lessonCount").textContent = `মোট পাঠ: ${toBanglaDigits(LESSONS.length)}টি`;
           renderList();
 
           const hashId = window.location.hash.replace("#", "");
@@ -550,7 +506,7 @@
       } catch (e) {}
 
       document.getElementById("lessonCount").textContent = `মোট স্টাডি গাইড: ${toBanglaDigits(LESSONS.length)}টি`;
-      renderCategories();
+      document.getElementById("lessonCount").textContent = `মোট পাঠ: ${toBanglaDigits(LESSONS.length)}টি`;
       renderList();
 
       const hashId = window.location.hash.replace("#", "");
@@ -573,30 +529,9 @@
       syncLessonsFromGitHub(false);
     }
 
-    function renderCategories() {
-      const categories = ["সব", ...new Set(LESSONS.map(l => l.category))];
-      if (!categories.includes(activeCategory)) activeCategory = "সব";
-      categoryBarEl.innerHTML = categories.map(cat => `
-        <button type="button" class="cat-btn ${cat === activeCategory ? 'active' : ''}" onclick="setCategory('${escapeHTML(cat)}')">
-          ${escapeHTML(cat)}
-        </button>
-      `).join("");
-    }
-
-    function setCategory(cat) {
-      activeCategory = cat;
-      renderCategories();
-      renderList();
-    }
-
     function renderList() {
       const filtered = LESSONS.map((item, index) => ({ ...item, originalIndex: index }))
-        .filter(item => {
-          const matchCat = activeCategory === "সব" || item.category === activeCategory;
-          const matchSearch = item.title.toLowerCase().includes(searchQuery) ||
-                              item.category.toLowerCase().includes(searchQuery);
-          return matchCat && matchSearch;
-        });
+        .filter(item => item.title.toLowerCase().includes(searchQuery));
 
       if (filtered.length === 0) {
         lessonListEl.innerHTML = `<div style="padding:20px;text-align:center;color:#57483f;font-size:13px;">কোনো পাঠ পাওয়া যায়নি</div>`;
@@ -608,7 +543,6 @@
           <div class="lesson-num">${toBanglaDigits(item.originalIndex + 1)}</div>
           <div class="lesson-info">
             <div class="lesson-title">${escapeHTML(item.title)}</div>
-            <div class="lesson-meta">${escapeHTML(item.category)}</div>
           </div>
         </div>
       `).join("");
