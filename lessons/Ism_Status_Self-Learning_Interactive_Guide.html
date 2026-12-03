@@ -1,0 +1,2345 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="terracotta">
+  <title>আরবি ব্যাকরণে শব্দের অবস্থা (হাল / Status) নির্ণয় — স্ব-অধ্যয়ন সহায়িকা</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Terracotta style tokens */
+      --background: #f9f3eb;
+      --surface-container-low: #f3e9dc;
+      --surface-container: #ede0d0;
+      --surface-container-high: #e4d4c0;
+
+      /* Ink */
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+
+      /* Borders */
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+      --featured-border: #c98a6b;
+      --emerald-border: #b5d6c9;
+      --brass-border: #d9c39a;
+      --secondary-btn-border: #c4b29e;
+
+      /* Accents */
+      --primary: #b84a24;
+      --on-primary: #ffffff;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+      --secondary: #8f6524;
+      --secondary-container: #f6ecd7;
+      --on-secondary-container: #634412;
+      --tertiary: #1d6356;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+      --error: #b82929;
+      --on-error: #ffffff;
+      --error-container: #fae6e6;
+      --on-error-container: #7a1818;
+
+      /* Data series */
+      --data-1: #b84a24;
+      --data-2: #1d6356;
+      --data-3: #b5893e;
+      --data-4: #8c3838;
+      --data-context: #a39384;
+
+      /* Fonts (Non-Latin script listed first per Design Foundation) */
+      --font-headline: 'Noto Sans Bengali', 'Cormorant Garamond', serif;
+      --font-body: 'Noto Sans Bengali', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Noto Sans Bengali', 'Plus Jakarta Sans', sans-serif;
+      --font-arabic: 'Noto Naskh Arabic', serif;
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-arch: 28px 28px 6px 6px;
+      --rounded-full: 9999px;
+
+      /* Effects */
+      --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.04);
+      --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.07);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-gradient: linear-gradient(90deg, #d8c3b0, #b5893e, #d8c3b0);
+
+      /* 3. Shared tokens */
+      --positive: #1d6356;
+      --warning: #8f6524;
+      --focus: #b84a24;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.15rem, 1.4rem + 2.6vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.05rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1.02rem, 0.98rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.78rem, 0.75rem + 0.12vw, 0.875rem);
+      --arabic-lg: clamp(1.65rem, 1.35rem + 1.2vw, 2.35rem);
+      --arabic-md: clamp(1.3rem, 1.15rem + 0.6vw, 1.65rem);
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg);
+      max-width: 1060px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography helpers */
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0;
+      text-transform: none;
+      margin: 0 0 var(--space-sm) 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .kicker-meta {
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    h1.title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      letter-spacing: 0;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+    }
+
+    h1.title em {
+      font-style: normal;
+      color: var(--primary);
+      border-bottom: 2px solid var(--featured-border);
+      padding-bottom: 2px;
+    }
+
+    .standfirst {
+      font-size: var(--subhead-size);
+      line-height: 1.55;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: 0 0 var(--space-lg) 0;
+    }
+
+    h2.section-heading {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      letter-spacing: 0;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    h2.section-heading em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    h3.sub-heading {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.35;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 68ch;
+    }
+
+    .section-lead {
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+      margin-bottom: var(--space-lg);
+      max-width: 65ch;
+    }
+
+    /* Arabic Typography & BiDi isolation */
+    .ar-text, .ar-inline {
+      font-family: var(--font-arabic);
+      direction: rtl;
+      unicode-bidi: isolate;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .ar-inline {
+      font-size: 1.22em;
+      font-weight: 600;
+      padding-inline: var(--space-xs);
+      color: var(--on-surface);
+    }
+
+    .ar-display {
+      font-family: var(--font-arabic);
+      font-size: var(--arabic-lg);
+      line-height: 1.9;
+      font-weight: 700;
+      direction: rtl;
+      unicode-bidi: isolate;
+      color: var(--on-surface);
+    }
+
+    /* Brass diamond ornamental divider (Terracotta Treatment #3) */
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-block: var(--space-md);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    /* Riad Arch Cards (Terracotta Treatment #1) */
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-block: var(--space-md) var(--space-lg);
+    }
+
+    .arch-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+
+    .arch-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--soft-shadow-raised);
+    }
+
+    .arch-card.is-featured {
+      background: var(--primary-container);
+      border-color: var(--featured-border);
+    }
+
+    .arch-card.is-emerald {
+      background: var(--tertiary-container);
+      border-color: var(--emerald-border);
+    }
+
+    .arch-card.is-brass {
+      background: var(--secondary-container);
+      border-color: var(--brass-border);
+    }
+
+    .arch-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .arch-value {
+      font-family: var(--font-headline);
+      font-size: 1.75rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+
+    .arch-pronoun {
+      font-weight: 700;
+      font-size: 1.05rem;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      margin-top: var(--space-xs);
+    }
+
+    .arch-caption {
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+      line-height: 1.5;
+    }
+
+    /* Status Badges & Pills (Terracotta Treatment #4) */
+    .badge-rafa {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--featured-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .badge-nasb,
+    .badge-emerald {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--emerald-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .badge-jarr {
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+      border: 1px solid var(--brass-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    /* Progress & Navigation Bar */
+    .study-status-bar {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .progress-meta {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .progress-title {
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+
+    .progress-track {
+      width: 240px;
+      max-width: 100%;
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    .toc-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .toc-chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--background);
+      border: var(--warm-hairline);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: var(--label-size);
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .toc-chip:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    /* Tonal Plaster Bands & Panels (wide panels use --rounded-lg, never --rounded-arch) */
+    .plaster-band {
+      background: var(--surface-container);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+    }
+
+    .panel-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .panel-card--inset {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    /* Buttons (Terracotta pill buttons) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+      text-align: center;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--on-surface);
+      border-color: var(--secondary-btn-border);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+
+    .btn-toggle {
+      background: var(--background);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+
+    .btn-toggle:hover:not(:disabled) {
+      border-color: var(--outline);
+      background: var(--surface-container-low);
+    }
+
+    .btn-toggle.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Interactive 1: Pronoun Story Inspector */
+    .story-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .sentence-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .story-sentence {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .story-num {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+    }
+
+    .story-line {
+      font-size: 1.12rem;
+      line-height: 1.85;
+      color: var(--on-surface);
+    }
+
+    .token-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 2px 12px;
+      min-height: 36px;
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--featured-border);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      vertical-align: baseline;
+      transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .token-btn.is-jarr {
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+      border-color: var(--brass-border);
+    }
+
+    .token-btn.is-nasb {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-color: var(--emerald-border);
+    }
+
+    .token-btn.is-selected {
+      box-shadow: 0 0 0 3px var(--focus);
+    }
+
+    .inspector-box {
+      background: var(--background);
+      border: 1px solid var(--featured-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .formula-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+
+    .formula-cell {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container-low);
+      box-shadow: var(--soft-shadow);
+    }
+
+    table.grammar-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.97rem;
+    }
+
+    table.grammar-table th {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      padding: var(--space-md);
+      border-bottom: var(--warm-hairline);
+    }
+
+    table.grammar-table td {
+      padding: var(--space-md);
+      border-bottom: var(--warm-hairline);
+      vertical-align: top;
+      line-height: 1.6;
+    }
+
+    table.grammar-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Interactive 2: Cross-Language Lab */
+    .lab-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .lab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .role-pair {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    .role-slot {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .role-slot.is-doer {
+      border-color: var(--featured-border);
+      background: var(--primary-container);
+    }
+
+    .role-slot.is-receiver {
+      border-color: var(--emerald-border);
+      background: var(--tertiary-container);
+    }
+
+    .arabic-stage {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .arabic-word-row {
+      display: flex;
+      flex-direction: row-reverse;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-md);
+      padding-block: var(--space-sm);
+    }
+
+    .arabic-word-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      text-align: center;
+      min-width: 150px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+
+    .arabic-word-card.is-rafa {
+      background: var(--primary-container);
+      border-color: var(--featured-border);
+    }
+
+    .arabic-word-card.is-nasb {
+      background: var(--tertiary-container);
+      border-color: var(--emerald-border);
+    }
+
+    .ending-highlight {
+      color: var(--primary);
+      text-decoration: underline;
+      text-underline-offset: 6px;
+    }
+
+    .arabic-word-card.is-nasb .ending-highlight {
+      color: var(--tertiary);
+    }
+
+    /* Interactive 3: Step-by-Step Diagnostic Flowchart */
+    .flowchart-container {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .flow-diagram {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: var(--space-sm);
+    }
+
+    .flow-step {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+      transition: border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+
+    .flow-step.is-active {
+      border: 2px solid var(--primary);
+      background: var(--primary-container);
+    }
+
+    .flow-step.is-resolved-rafa {
+      border: 2px solid var(--primary);
+      background: var(--primary-container);
+    }
+
+    .flow-step.is-resolved-nasb {
+      border: 2px solid var(--tertiary);
+      background: var(--tertiary-container);
+    }
+
+    .flow-step.is-resolved-jarr {
+      border: 2px solid var(--secondary);
+      background: var(--secondary-container);
+    }
+
+    .step-num-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+    }
+
+    .flow-connector {
+      display: flex;
+      justify-content: center;
+      color: var(--outline);
+      height: 22px;
+    }
+
+    .stepper-panel {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+
+    select.styled-select {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 1rem;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-xl) var(--space-sm) var(--space-md);
+      cursor: pointer;
+    }
+
+    select.styled-select:focus-visible {
+      border-color: var(--primary);
+    }
+
+    /* Interactive 4: Drill Lab */
+    .drill-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .drill-dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+
+    .drill-dot {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: var(--rounded);
+      border: var(--warm-hairline);
+      background: var(--background);
+      color: var(--on-surface);
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .drill-dot.is-current {
+      border: 2px solid var(--primary);
+    }
+
+    .drill-dot.is-correct {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-color: var(--emerald-border);
+    }
+
+    .drill-dot.is-wrong {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      border-color: var(--error);
+    }
+
+    .drill-card {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .drill-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .option-btn {
+      min-height: 52px;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 1rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    .option-btn.is-correct-choice {
+      background: var(--tertiary-container);
+      border: 2px solid var(--tertiary);
+      color: var(--on-tertiary-container);
+    }
+
+    .option-btn.is-wrong-choice {
+      background: var(--error-container);
+      border: 2px solid var(--error);
+      color: var(--on-error-container);
+    }
+
+    .feedback-panel {
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border-left: 4px solid var(--tertiary);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      display: none;
+    }
+
+    .feedback-panel.is-visible {
+      display: block;
+    }
+
+    .feedback-panel.is-error {
+      border-left-color: var(--error);
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+
+    /* Summary & Footer */
+    .takeaway-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .takeaway-item {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+    }
+
+    .footer-note {
+      border-top: var(--warm-hairline);
+      padding-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    /* Container queries for internal components */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 560px) {
+      .story-layout,
+      .flowchart-container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Responsive mobile breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm);
+        gap: var(--space-lg);
+      }
+      .plaster-band,
+      .panel-card,
+      .drill-card {
+        padding: var(--space-md);
+      }
+      .story-layout,
+      .flowchart-container {
+        grid-template-columns: 1fr;
+      }
+      .arabic-word-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- HERO SECTION -->
+    <header>
+      <div class="kicker">
+        <span>বাইয়্যিনাহ ড্রিম বাংলা প্রথম পর্ব • ক্লাসিক্যাল আরবির মৌলিক বিশ্লেষণ</span>
+        <span class="kicker-meta">অধ্যায় ৩.১.১.২ • স্ব-অধ্যয়ন পাঠ</span>
+      </div>
+      <h1 class="title">আরবিতে শব্দের <em>অবস্থা (হাল / Status)</em> কীভাবে বুঝবেন</h1>
+      <p class="standfirst">
+        আরবি বাক্যে কোনো শব্দ শুরুতে বসুক বা শেষে—তার অবস্থানের ওপর কর্তা-কর্ম নির্ভর করে না। শব্দের <strong>শেষাংশের পরিবর্তনই</strong> বলে দেয় কে কাজটি করছে, কার ওপর কাজ হচ্ছে এবং কার সাথে সম্বন্ধ বোঝাচ্ছে। শিক্ষকের সাহায্য ছাড়াই ধাপে ধাপে পুরো নিয়মটি আয়ত্ত করুন।
+      </p>
+
+      <!-- Three Riad Arch Cards -->
+      <section aria-label="ইসমের তিন অবস্থা" class="arch-grid">
+        <article class="arch-card is-featured">
+          <span class="arch-label">অবস্থা ০১ • কর্তা</span>
+          <div class="arch-value">রফা (Rafa)</div>
+          <span class="arch-pronoun badge-rafa">বাংলা সূত্র: «আমি»</span>
+          <p class="arch-caption">কাজটি যে করে। বাক্যের যে অবস্থানেই থাকুক না কেন, কর্তা সবসময় রফা হয়।</p>
+        </article>
+
+        <article class="arch-card is-emerald">
+          <span class="arch-label">অবস্থা ০২ • কর্ম / বিস্তারিত</span>
+          <div class="arch-value">নছব (Nasb)</div>
+          <span class="arch-pronoun badge-nasb">বাংলা সূত্র: «আমাকে»</span>
+          <p class="arch-caption">যার ওপর কাজ করা হয়। বাংলা বিশেষ্যে «-কে» বিভক্তি দিয়ে কর্ম নির্দেশ করা হয়।</p>
+        </article>
+
+        <article class="arch-card is-brass">
+          <span class="arch-label">অবস্থা ০৩ • সম্বন্ধ / মালিকানা</span>
+          <div class="arch-value">জার (Jarr)</div>
+          <span class="arch-pronoun badge-jarr">বাংলা সূত্র: «আমার»</span>
+          <p class="arch-caption">সম্বন্ধ বা মালিকানা বোঝাতে। বাংলা বিশেষ্যে «-এর» (যেমন: নাবীল-এর বাড়ী) যুক্ত হয়।</p>
+        </article>
+      </section>
+
+      <!-- Self-Study Navigation & Progress Strip -->
+      <nav class="study-status-bar" aria-label="পাঠ ও অগ্রগতি">
+        <div class="progress-meta">
+          <span class="progress-title" id="progress-label">অনুশীলন অগ্রগতি: ০ / ১০ সম্পন্ন (সঠিক: ০)</span>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+        <div class="toc-links">
+          <a class="toc-chip" href="#sec-intuition">১. আমি-আমাকে-আমার</a>
+          <a class="toc-chip" href="#sec-comparison">২. তিন ভাষার তুলনা</a>
+          <a class="toc-chip" href="#sec-deepdive">৩. তিন অবস্থার রূপ</a>
+          <a class="toc-chip" href="#sec-flowchart">৪. নির্ণয় ফ্লোচার্ট</a>
+          <a class="toc-chip" href="#sec-drills">৫. অনুশীলন কেন্দ্র</a>
+        </div>
+      </nav>
+    </header>
+
+    <div class="ornament-rule" aria-hidden="true">◆ মূল ধারণা ◆</div>
+
+    <!-- SECTION 1: PICTURE TO WORDS (BANGALI PRONOUNS) -->
+    <section id="sec-intuition" class="plaster-band card-wrapper">
+      <h2 class="section-heading">১. ছবি থেকে শব্দ: বাংলায় কেন <em>«আমি, আমাকে, আমার»</em> ব্যবহার হয়?</h2>
+      <p class="section-lead">
+        ইসম (নামবাচক শব্দ)-এর তিনটি অবস্থা বোঝার সবচেয়ে সহজ উপায় হলো বাংলা সর্বনামের ব্যবহার লক্ষ্য করা। নিচের তিনটি বাক্যে একই ব্যক্তিকে বোঝাতে কীভাবে তিনটি ভিন্ন শব্দ বসেছে তা ক্লিক করে পরীক্ষা করুন।
+      </p>
+
+      <div class="btn-row" style="margin-bottom: var(--space-md);">
+        <button type="button" class="btn btn-toggle is-active" id="btn-mode-words" onclick="setStoryMode('words')">শব্দ বসিয়ে দেখুন (আমি / আমাকে / আমার)</button>
+        <button type="button" class="btn btn-toggle" id="btn-mode-picture" onclick="setStoryMode('picture')">ছবি/ব্যক্তি বসিয়ে দেখুন (একই ব্যক্তি)</button>
+      </div>
+
+      <div class="story-layout">
+        <div class="sentence-list">
+          <div class="story-sentence">
+            <span class="story-num">বাক্য ১</span>
+            <div class="story-line" id="story-line-1">
+              <button type="button" class="token-btn is-selected" data-token="ami" onclick="inspectStoryToken('ami', this)">আমি</button> খুব বেশী মাত্রায় চকলেট মিল্ক খাচ্ছিলাম।
+            </div>
+          </div>
+
+          <div class="story-sentence">
+            <span class="story-num">বাক্য ২</span>
+            <div class="story-line" id="story-line-2">
+              <button type="button" class="token-btn is-jarr" data-token="amar-teeth" onclick="inspectStoryToken('amar-teeth', this)">আমার</button> দাঁতগুলো ব্যথা করছিল।
+            </div>
+          </div>
+
+          <div class="story-sentence">
+            <span class="story-num">বাক্য ৩</span>
+            <div class="story-line" id="story-line-3">
+              <button type="button" class="token-btn is-jarr" data-token="amar-doc" onclick="inspectStoryToken('amar-doc', this)">আমার</button> দাঁতের ডাক্তার <button type="button" class="token-btn is-nasb" data-token="amake" onclick="inspectStoryToken('amake', this)">আমাকে</button> রুট ক্যানেল চিকিৎসা দিলেন।
+            </div>
+          </div>
+        </div>
+
+        <aside class="inspector-box" id="story-inspector" aria-live="polite">
+          <span class="badge-rafa" id="inspector-badge">রফা (Rafa) — কর্তা</span>
+          <h3 class="sub-heading" id="inspector-title">শব্দ: «আমি» (কাজটি যে করছে)</h3>
+          <p id="inspector-desc">
+            উপরের তিন বাক্যে আমার ছবি বসালে অর্থ বুঝতে অসুবিধা হতো না। কিন্তু ছবির বদলে শব্দ বসানোর সময় চকলেট মিল্ক খাওয়ার কাজটি আমি নিজেই করছি (কর্তা), তাই এখানে «আমি» ব্যবহৃত হয়েছে।
+          </p>
+          <div class="panel-card--inset" id="inspector-rule">
+            <strong>মনে রাখার সূত্র:</strong> সর্বনামে কর্তা হলে «আমি», কর্ম হলে «আমাকে» এবং সম্বন্ধ হলে «আমার» শব্দটি ব্যবহৃত হয়।
+          </div>
+        </aside>
+      </div>
+
+      <div class="formula-strip">
+        <div class="formula-cell">
+          <span class="badge-rafa">রফা (Rafa)</span>
+          <strong>আমি</strong>
+          <span style="color: var(--on-surface-variant); font-size: 0.92rem;">কর্তার ভূমিকা — কোনো বিভক্তি যোগ হয় না।</span>
+        </div>
+        <div class="formula-cell">
+          <span class="badge-nasb">নছব (Nasb)</span>
+          <strong>আমাকে</strong> <span style="color: var(--on-surface-variant); font-size: 0.88rem;">(গঠন: আমি + কে)</span>
+          <span style="color: var(--on-surface-variant); font-size: 0.92rem;">কর্মের ভূমিকা — বিশেষ্যের সাথে «-কে» যুক্ত হয়।</span>
+        </div>
+        <div class="formula-cell">
+          <span class="badge-jarr">জার (Jarr)</span>
+          <strong>আমার</strong> <span style="color: var(--on-surface-variant); font-size: 0.88rem;">(গঠন: আমি + এর)</span>
+          <span style="color: var(--on-surface-variant); font-size: 0.92rem;">সম্বন্ধের ভূমিকা — বিশেষ্যের সাথে «-এর» যুক্ত হয়।</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: THREE-LANGUAGE COMPARISON & INTERACTIVE LAB -->
+    <section id="sec-comparison" class="card-wrapper">
+      <h2 class="section-heading">২. অবস্থান নয়, শেষাংশই মূল: ইংরেজি, বাংলা ও আরবির <em>তুলনা</em></h2>
+      <p class="section-lead">
+        কোনো বাক্যে কে কাজ করছে আর কার ওপর কাজ হচ্ছে তা বোঝাতে তিনটি ভাষা তিনভাবে কাজ করে। ইংরেজি নির্ভর করে <strong>শব্দের অবস্থানের (Word Order)</strong> ওপর; বাংলা নির্ভর করে <strong>বিভক্তি (-কে / -এর) ও সর্বনাম পরিবর্তনের</strong> ওপর; আর আরবি নির্ভর করে <strong>শব্দের শেষাংশের পরিবর্তনের</strong> ওপর।
+      </p>
+
+      <div class="table-wrap" style="margin-bottom: var(--space-lg);">
+        <table class="grammar-table">
+          <thead>
+            <tr>
+              <th>ভাষা</th>
+              <th>কীভাবে অবস্থা (Status) নির্ধারিত হয়?</th>
+              <th>বাক্যে শব্দের অবস্থান বদলালে কী হয়?</th>
+              <th>উৎস থেকে নমুনা</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>ইংরেজি</strong></td>
+              <td>বাক্যে শব্দের অবস্থান (ক্রিয়ার আগে বনাম পরে) এর স্ট্যাটাস নির্ধারণ করে।</td>
+              <td>শব্দের ক্রম বদলালে কর্তা ও কর্ম উল্টে যায়; অর্থ বদলে যায়।</td>
+              <td><bdi dir="ltr" lang="en">Nazeeb pushed Nabeel</bdi> বনাম <bdi dir="ltr" lang="en">Nabeel pushed Nazeeb</bdi></td>
+            </tr>
+            <tr>
+              <td><strong>বাংলা</strong></td>
+              <td>সর্বনাম পরিবর্তন (আমি/আমাকে/আমার) এবং বিশেষ্যের সাথে «-কে» ও «-এর» বিভক্তি যোগ করে।</td>
+              <td>শব্দের অবস্থান বদলালেও অর্থ বদলায় না, কারণ «-কে» বিভক্তি কর্মের সাথেই থাকে।</td>
+              <td>«নাবীল নাজীবকে সাহায্য করেছিল» বনাম «নাজীবকে নাবীল সাহায্য করেছিল»</td>
+            </tr>
+            <tr>
+              <td><strong>আরবি</strong></td>
+              <td>শব্দের <strong>শেষাংশের পরিবর্তনের</strong> ওপর স্ট্যাটাস নির্ভর করে; অবস্থান কর্তা-কর্ম নির্দেশ করে না।</td>
+              <td>বাক্যে শব্দের অবস্থান বদলালে স্ট্যাটাস বদলায় না। শুধু শেষাংশ বদলালে অর্থ উল্টে যায়।</td>
+              <td><bdi dir="rtl" lang="ar">سَاعَدَ الْمُدَرِّسُونَ الطَّالِبَ</bdi> বনাম <bdi dir="rtl" lang="ar">سَاعَدَ الْمُدَرِّسِينَ الطَّالِبُ</bdi></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Interactive Comparison Lab -->
+      <div class="panel-card">
+        <div class="lab-tabs" role="tablist" aria-label="তুলনামূলক ভাষা ল্যাব">
+          <button type="button" class="btn btn-toggle is-active" id="tab-btn-enbn" role="tab" aria-selected="true" onclick="switchLabTab('enbn')">দৃশ্য ১: ইংরেজি ক্রম বনাম বাংলা বিভক্তি</button>
+          <button type="button" class="btn btn-toggle" id="tab-btn-ar" role="tab" aria-selected="false" onclick="switchLabTab('ar')">দৃশ্য ২: আরবি শেষাংশ পরীক্ষা (মূল উদাহরণ)</button>
+        </div>
+
+        <!-- TAB 1: English vs Bengali -->
+        <div id="lab-panel-enbn" class="lab-grid">
+          <div class="panel-card--inset">
+            <span class="badge-rafa" style="margin-bottom: var(--space-sm);">ইংরেজি: অবস্থানের খেলা</span>
+            <h3 class="sub-heading">শব্দের ক্রম পরিবর্তন করে দেখুন</h3>
+            <p style="font-size: 0.95rem; color: var(--on-surface-variant);">
+              ক্রিয়ার আগে ও পরে নামগুলোর ক্রম বদলালে কে কাকে ধাক্কা দিল বা সাহায্য করল তা সম্পূর্ণ উল্টে যায়:
+            </p>
+            <div class="btn-row" style="margin-bottom: var(--space-md);">
+              <button type="button" class="btn btn-toggle is-active" id="en-opt-0" onclick="selectEnglishSentence(0)">Nazeeb pushed Nabeel</button>
+              <button type="button" class="btn btn-toggle" id="en-opt-1" onclick="selectEnglishSentence(1)">Nabeel pushed Nazeeb</button>
+              <button type="button" class="btn btn-toggle" id="en-opt-2" onclick="selectEnglishSentence(2)">Nabeel Helped Nazeeb</button>
+              <button type="button" class="btn btn-toggle" id="en-opt-3" onclick="selectEnglishSentence(3)">Nazeeb Helped Nabeel</button>
+            </div>
+            <div class="panel-card" style="padding: var(--space-md);">
+              <strong id="en-meaning-out">অর্থ: নাজীব নাবীলকে ধাক্কা দিয়েছিল।</strong>
+              <div class="role-pair">
+                <div class="role-slot is-doer">
+                  <span style="font-size: var(--label-size); font-weight: 700;">কর্তা (রফা — ক্রিয়ার আগে)</span>
+                  <strong id="en-doer-out">নাজীব (Nazeeb)</strong>
+                </div>
+                <div class="role-slot is-receiver">
+                  <span style="font-size: var(--label-size); font-weight: 700;">কর্ম (নছব — ক্রিয়ার পরে)</span>
+                  <strong id="en-receiver-out">নাবীলকে (Nabeel)</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-card--inset">
+            <span class="badge-nasb" style="margin-bottom: var(--space-sm);">বাংলা: «-কে» বিভক্তির শক্তি</span>
+            <h3 class="sub-heading">অবস্থান বদলালেও অর্থ একই থাকে</h3>
+            <p style="font-size: 0.95rem; color: var(--on-surface-variant);">
+              নিচের তিনটি বাক্যে শব্দের ক্রম পরিবর্তন করা হয়েছে, কিন্তু কর্মের সাথে «-কে» যুক্ত থাকায় অর্থ অপরিবর্তিত রয়েছে:
+            </p>
+            <div class="btn-row" style="margin-bottom: var(--space-md);">
+              <button type="button" class="btn btn-toggle is-active" id="bn-opt-0" onclick="selectBengaliSentence(0)">নাবীল নাজীবকে সাহায্য করেছিল</button>
+              <button type="button" class="btn btn-toggle" id="bn-opt-1" onclick="selectBengaliSentence(1)">নাজীবকে নাবীল সাহায্য করেছিল</button>
+              <button type="button" class="btn btn-toggle" id="bn-opt-2" onclick="selectBengaliSentence(2)">নাবীল সাহায্য করেছিল নাজীবকে</button>
+            </div>
+            <div class="panel-card" style="padding: var(--space-md);">
+              <strong id="bn-meaning-out">প্রকৃত অর্থ: সবক্ষেত্রেই নাবীল সাহায্যকারী এবং নাজীব সাহায্যপ্রাপ্ত।</strong>
+              <div class="role-pair">
+                <div class="role-slot is-doer">
+                  <span style="font-size: var(--label-size); font-weight: 700;">কর্তা (রফা — «-কে» ছাড়া)</span>
+                  <strong id="bn-doer-out">নাবীল</strong>
+                </div>
+                <div class="role-slot is-receiver">
+                  <span style="font-size: var(--label-size); font-weight: 700;">কর্ম (নছব — «-কে» যুক্ত)</span>
+                  <strong id="bn-receiver-out">নাজীবকে</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: Arabic Endings Lab -->
+        <div id="lab-panel-ar" style="display: none;">
+          <div class="arabic-stage">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md);">
+              <div>
+                <h3 class="sub-heading" style="margin-bottom: var(--space-xs);">আরবি শব্দের শেষাংশ ও অবস্থান পরীক্ষা</h3>
+                <p style="margin: 0; font-size: 0.95rem; color: var(--on-surface-variant);">
+                  লক্ষ্য করুন: একই অবস্থানে থেকেও শুধু শেষাংশ (<span class="ar-inline" lang="ar" dir="rtl">ونَ</span> বনাম <span class="ar-inline" lang="ar" dir="rtl">ينَ</span> এবং <span class="ar-inline" lang="ar" dir="rtl">ـَ</span> বনাম <span class="ar-inline" lang="ar" dir="rtl">ـُ</span>) বদলে যাওয়ায় কর্তা ও কর্ম বদলে যায়।
+                </p>
+              </div>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn btn-toggle is-active" id="ar-case-0" onclick="selectArabicCase(0)">শেষাংশ রূপ ১: শিক্ষকেরা ছাত্রকে সাহায্য করেছিল</button>
+              <button type="button" class="btn btn-toggle" id="ar-case-1" onclick="selectArabicCase(1)">শেষাংশ রূপ ২: ছাত্র শিক্ষকদেরকে সাহায্য করেছিল</button>
+              <button type="button" class="btn btn-secondary" id="ar-order-btn" onclick="toggleArabicOrder()">বাক্যে শব্দের অবস্থান উল্টে দেখুন</button>
+            </div>
+
+            <!-- Arabic 3-word visual breakdown (RTL order: verb on right, then nouns) -->
+            <div style="text-align: right; font-size: var(--label-size); font-weight: 700; color: var(--secondary);">ডান থেকে বামে পড়ুন ←</div>
+            <div class="arabic-word-row" id="ar-word-row">
+              <!-- Populated dynamically -->
+            </div>
+
+            <div class="panel-card" id="ar-analysis-box">
+              <strong id="ar-translation-out" style="font-size: 1.1rem; display: block; margin-bottom: var(--space-xs);"></strong>
+              <span id="ar-explanation-out" style="color: var(--on-surface-variant);"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: DEEP DIVE INTO RAFA, NASB, JARR -->
+    <section id="sec-deepdive" class="plaster-band">
+      <h2 class="section-heading">৩. তিনটি অবস্থা আলাদাভাবে চিনুন: <em>রফা, নছব ও জার</em></h2>
+      <p class="section-lead">
+        আরবিতে প্রতিটি ইসম (বিশেষ্য, সর্বনাম, বিশেষণ) এই তিনটি অবস্থার কোনো একটিতে থাকে। নিচের প্রতিটি কার্ডে বাংলা সর্বনাম সূত্র, বিশেষ্যের বিভক্তি এবং আরবি উদাহরণ একসাথে দেওয়া হলো।
+      </p>
+
+      <div class="lab-grid">
+        <article class="panel-card">
+          <span class="badge-rafa" style="margin-bottom: var(--space-sm);">১. রফা (Rafa) — কর্তা</span>
+          <h3 class="sub-heading">যিনি কাজটি করেন («আমি»)</h3>
+          <p style="font-size: 0.96rem;">
+            বাক্যের যে কাজটি সম্পন্ন করে, সে-ই কর্তা এবং তার আরবি অবস্থা হবে <strong>রফা</strong>—সে বাক্যের শুরুতে, মাঝে বা শেষে যেখানেই থাকুক না কেন।
+          </p>
+          <ul style="padding-left: var(--space-lg); margin: 0; font-size: 0.95rem; color: var(--on-surface-variant); display: grid; gap: var(--space-xs);">
+            <li><strong>বাংলা সর্বনাম:</strong> «আমি» (যেমন: <strong>আমি</strong> চকলেট মিল্ক খাচ্ছিলাম)।</li>
+            <li><strong>বাংলা বিশেষ্য:</strong> কোনো বিভক্তি থাকে না (যেমন: <strong>নাজীব</strong> ধাক্কা দিয়েছিল; <strong>নাবীল</strong> সাহায্য করেছিল)।</li>
+            <li><strong>আরবি শেষাংশের নমুনা:</strong> একবচনে পেশ (<span class="ar-inline" lang="ar" dir="rtl">الطَّالِبُ</span>), বহুবচনে ওউ-নূন (<span class="ar-inline" lang="ar" dir="rtl">الْمُدَرِّسُونَ</span>)।</li>
+          </ul>
+        </article>
+
+        <article class="panel-card">
+          <span class="badge-nasb" style="margin-bottom: var(--space-sm);">২. নছব (Nasb) — কর্ম / বিস্তারিত</span>
+          <h3 class="sub-heading">যার ওপর কাজটি হয় («আমাকে»)</h3>
+          <p style="font-size: 0.96rem;">
+            ক্রিয়ার কাজটি যার ওপর পতিত হয় বা কর্ম/বিস্তারিত বোঝায়, তার আরবি অবস্থা হবে <strong>নছব</strong>।
+          </p>
+          <ul style="padding-left: var(--space-lg); margin: 0; font-size: 0.95rem; color: var(--on-surface-variant); display: grid; gap: var(--space-xs);">
+            <li><strong>বাংলা সর্বনাম:</strong> «আমাকে» (যেমন: ডাক্তার <strong>আমাকে</strong> চিকিৎসা দিলেন)।</li>
+            <li><strong>বাংলা বিশেষ্য:</strong> শব্দের শেষে «-কে» যুক্ত হয় (যেমন: <strong>নাবীলকে</strong>, <strong>নাজীবকে</strong>, <strong>শিক্ষকদেরকে</strong>)।</li>
+            <li><strong>আরবি শেষাংশের নমুনা:</strong> একবচনে যবর (<span class="ar-inline" lang="ar" dir="rtl">الطَّالِبَ</span>), বহুবচনে ইয়া-নূন (<span class="ar-inline" lang="ar" dir="rtl">الْمُدَرِّسِينَ</span>)।</li>
+          </ul>
+        </article>
+
+        <article class="panel-card">
+          <span class="badge-jarr" style="margin-bottom: var(--space-sm);">৩. জার (Jarr) — সম্বন্ধ / মালিকানা</span>
+          <h3 class="sub-heading">সম্পর্ক বা মালিকানা («আমার»)</h3>
+          <p style="font-size: 0.96rem;">
+            একটি নামের সাথে আরেকটি বস্তু বা ব্যক্তির সম্বন্ধ বা মালিকানা নির্দেশ করলে সেই অবস্থা হয় <strong>জার</strong>।
+          </p>
+          <ul style="padding-left: var(--space-lg); margin: 0; font-size: 0.95rem; color: var(--on-surface-variant); display: grid; gap: var(--space-xs);">
+            <li><strong>বাংলা সর্বনাম:</strong> «আমার» — অর্থাৎ «আমি + এর» (যেমন: <strong>আমার</strong> দাঁতগুলো; <strong>আমার</strong> দাঁতের ডাক্তার)।</li>
+            <li><strong>বাংলা বিশেষ্য:</strong> শব্দের শেষে «-এর» যুক্ত হয় (যেমন: <strong>নাবীল-এর</strong> বাড়ী, <strong>নাজীব-এর</strong> গাড়ী)।</li>
+            <li><strong>মূল সূত্র:</strong> রফা: আমি · নছব: আমাকে · জার: আমার।</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <div class="ornament-rule" aria-hidden="true">◆ স্ব-নির্ণয় পদ্ধতি ◆</div>
+
+    <!-- SECTION 4: DIAGNOSTIC FLOWCHART -->
+    <section id="sec-flowchart" class="card-wrapper">
+      <h2 class="section-heading">৪. শিক্ষকের সাহায্য ছাড়াই অবস্থা নির্ণয়ের <em>ধাপে ধাপে ফ্লোচার্ট</em></h2>
+      <p class="section-lead">
+        বাম দিকে পুরো নির্ণয়-প্রবাহটি দেখুন এবং ডান দিকের ইন্টারেক্টিভ পরীক্ষকে একটি বাক্য বেছে নিয়ে «হ্যাঁ» বা «না» ক্লিক করে নিজেই স্ট্যাটাস নির্ণয় করুন।
+      </p>
+
+      <div class="flowchart-container">
+        <!-- Visual Flowchart -->
+        <div class="flow-diagram" aria-label="ধাপে ধাপে অবস্থা নির্ণয় ফ্লোচার্ট">
+          <div class="flow-step" id="flow-node-0">
+            <span class="step-num-badge">০</span>
+            <div>
+              <strong>শুরু: বাক্যের অবস্থান ভুলে যান</strong>
+              <div style="font-size: 0.92rem; color: var(--on-surface-variant);">
+                আরবিতে শব্দ শুরুতে না শেষে বসেছে তা দিয়ে স্ট্যাটাস মাপা যাবে না। লক্ষ্য করুন অর্থ (বাংলায়) অথবা শেষাংশ (আরবিতে)।
+              </div>
+            </div>
+            <span class="arch-label">প্রস্তুতি</span>
+          </div>
+
+          <div class="flow-connector" aria-hidden="true">
+            <svg width="20" height="22" viewBox="0 0 20 22" fill="none">
+              <path d="M10 0V19M10 19L4 13M10 19L16 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <div class="flow-step" id="flow-node-1">
+            <span class="step-num-badge">১</span>
+            <div>
+              <strong>প্রশ্ন ১ (কর্তা যাচাই): শব্দটি কি কাজটি করছে?</strong>
+              <div style="font-size: 0.92rem; color: var(--on-surface-variant);">
+                বাংলায় শব্দটির স্থানে «আমি» বসলে বাক্য মেলে? অথবা আরবিতে শেষে পেশ (<span class="ar-inline" lang="ar" dir="rtl">ـُ</span>) বা <span class="ar-inline" lang="ar" dir="rtl">ونَ</span> আছে?
+              </div>
+            </div>
+            <span class="badge-rafa">হ্যাঁ → রফা</span>
+          </div>
+
+          <div class="flow-connector" aria-hidden="true">
+            <svg width="20" height="22" viewBox="0 0 20 22" fill="none">
+              <path d="M10 0V19M10 19L4 13M10 19L16 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <div class="flow-step" id="flow-node-2">
+            <span class="step-num-badge">২</span>
+            <div>
+              <strong>প্রশ্ন ২ (কর্ম যাচাই): কাজটি কি এর ওপর পড়ছে?</strong>
+              <div style="font-size: 0.92rem; color: var(--on-surface-variant);">
+                বাংলায় «আমাকে» বা «-কে» বসলে মেলে? অথবা আরবিতে শেষে যবর (<span class="ar-inline" lang="ar" dir="rtl">ـَ</span>) বা <span class="ar-inline" lang="ar" dir="rtl">ينَ</span> (কর্ম হিসেবে) আছে?
+              </div>
+            </div>
+            <span class="badge-nasb">হ্যাঁ → নছব</span>
+          </div>
+
+          <div class="flow-connector" aria-hidden="true">
+            <svg width="20" height="22" viewBox="0 0 20 22" fill="none">
+              <path d="M10 0V19M10 19L4 13M10 19L16 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <div class="flow-step" id="flow-node-3">
+            <span class="step-num-badge">৩</span>
+            <div>
+              <strong>প্রশ্ন ৩ (সম্বন্ধ যাচাই): মালিকানা বা সম্পর্ক বোঝাচ্ছে?</strong>
+              <div style="font-size: 0.92rem; color: var(--on-surface-variant);">
+                বাংলায় «আমার» বা «-এর» (যেমন: নাবীল-এর বাড়ী) বসলে অর্থ সম্পূর্ণ হয়?
+              </div>
+            </div>
+            <span class="badge-jarr">হ্যাঁ → জার</span>
+          </div>
+        </div>
+
+        <!-- Interactive Diagnostic Stepper -->
+        <div class="stepper-panel">
+          <h3 class="sub-heading" style="margin: 0;">হাতে-কলমে নির্ণয় পরীক্ষক</h3>
+          <div class="form-field">
+            <label class="field-label" for="flow-case-select">একটি উদাহরণ নির্বাচন করুন</label>
+            <select id="flow-case-select" class="styled-select" onchange="loadFlowCase(this.value)">
+              <option value="0">১. «আমার» দাঁতগুলো ব্যথা করছিল। (লক্ষ্য: আমার)</option>
+              <option value="1">২. «আমি» চকলেট মিল্ক খাচ্ছিলাম। (লক্ষ্য: আমি)</option>
+              <option value="2">৩. ডাক্তার «আমাকে» চিকিৎসা দিলেন। (লক্ষ্য: আমাকে)</option>
+              <option value="3">৪. «নাজীব-এর» গাড়ী। (লক্ষ্য: নাজীব-এর)</option>
+              <option value="4">৫. سَاعَدَ الْمُدَرِّسِينَ الطَّالِبُ (লক্ষ্য: الْمُدَرِّسِينَ)</option>
+            </select>
+          </div>
+
+          <div class="panel-card--inset" id="flow-question-box">
+            <div style="font-size: var(--label-size); font-weight: 700; color: var(--secondary); margin-bottom: var(--space-xs);" id="flow-step-label">ধাপ ১ / ৩</div>
+            <p id="flow-prompt-text" style="margin-bottom: var(--space-md); font-weight: 600;"></p>
+            <div class="btn-row" id="flow-action-row">
+              <button type="button" class="btn btn-primary" onclick="answerFlowStep(true)">হ্যাঁ, এটিই সঠিক</button>
+              <button type="button" class="btn btn-secondary" onclick="answerFlowStep(false)">না, পরের ধাপে যান</button>
+            </div>
+            <div id="flow-result-box" style="display: none; margin-top: var(--space-sm);">
+              <span id="flow-result-badge"></span>
+              <p id="flow-result-explain" style="margin-top: var(--space-sm); margin-bottom: var(--space-sm);"></p>
+              <button type="button" class="btn btn-secondary" onclick="resetCurrentFlowCase()">পুনরায় ধাপগুলো দেখুন</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: INTERACTIVE DRILL LAB -->
+    <section id="sec-drills" class="plaster-band">
+      <div class="drill-header">
+        <div>
+          <h2 class="section-heading">৫. স্ব-মূল্যায়ন ও তাৎক্ষণিক <em>অনুশীলন কেন্দ্র</em></h2>
+          <p class="section-lead" style="margin-bottom: 0;">
+            ১০টি প্রশ্নের মাধ্যমে যাচাই করুন আপনি বাংলা বিভক্তি, ইংরেজি অবস্থান এবং আরবি শেষাংশ দেখে স্ট্যাটাস চিনতে পারছেন কিনা। প্রতিটি উত্তরে তাৎক্ষণিক ব্যাখ্যা পাবেন।
+          </p>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-secondary" id="btn-reset-drills" onclick="handleResetDrills(this)">অনুশীলন রিসেট করুন</button>
+        </div>
+      </div>
+
+      <!-- Category filter -->
+      <div class="btn-row" style="margin-bottom: var(--space-md);" role="group" aria-label="অনুশীলন ফিল্টার">
+        <button type="button" class="btn btn-toggle is-active" id="filter-all" onclick="setDrillFilter('all')">সব প্রশ্ন (১০)</button>
+        <button type="button" class="btn btn-toggle" id="filter-bengali" onclick="setDrillFilter('bengali')">বাংলা সর্বনাম ও বিভক্তি (৪)</button>
+        <button type="button" class="btn btn-toggle" id="filter-comparison" onclick="setDrillFilter('comparison')">ইংরেজি বনাম আরবি নিয়ম (৩)</button>
+        <button type="button" class="btn btn-toggle" id="filter-arabic" onclick="setDrillFilter('arabic')">আরবি বাক্য বিশ্লেষণ (৩)</button>
+      </div>
+
+      <!-- Question Number Dots -->
+      <div class="drill-dots" id="drill-dots" aria-label="প্রশ্ন নম্বর তালিকা"></div>
+
+      <!-- Active Drill Card -->
+      <div class="drill-card" id="drill-card">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+          <span class="badge-emerald" id="drill-cat-badge">বিভাগ</span>
+          <span style="font-size: var(--label-size); font-weight: 700; color: var(--on-surface-variant);" id="drill-counter">প্রশ্ন ১ / ১০</span>
+        </div>
+
+        <h3 class="sub-heading" id="drill-question" style="margin-bottom: var(--space-xs);"></h3>
+        <div id="drill-stimulus" class="panel-card--inset" style="display: none;"></div>
+
+        <div class="drill-options" id="drill-options"></div>
+
+        <div class="feedback-panel" id="drill-feedback" aria-live="polite">
+          <strong id="drill-feedback-title" style="display: block; margin-bottom: var(--space-xs);"></strong>
+          <p id="drill-feedback-text" style="margin: 0;"></p>
+        </div>
+
+        <div class="btn-row" style="justify-content: space-between; margin-top: var(--space-xs);">
+          <button type="button" class="btn btn-secondary" id="btn-prev-drill" onclick="moveDrill(-1)">পূর্ববর্তী প্রশ্ন</button>
+          <button type="button" class="btn btn-primary" id="btn-next-drill" onclick="moveDrill(1)">পরবর্তী প্রশ্ন</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: SUMMARY & SOURCE ATTRIBUTION -->
+    <section aria-label="সারসংক্ষেপ ও তথ্যসূত্র">
+      <h2 class="section-heading">এক নজরে ৫টি মূল শিক্ষা</h2>
+      <ul class="takeaway-list" style="margin-bottom: var(--space-xl);">
+        <li class="takeaway-item">
+          <span class="badge-rafa">০১</span>
+          <span>বাংলায় একই ব্যক্তিকে বোঝাতে কর্তা হলে <strong>আমি</strong> (রফা), কর্ম হলে <strong>আমাকে</strong> (নছব) এবং সম্বন্ধ হলে <strong>আমার</strong> (জার) ব্যবহার করা হয়।</span>
+        </li>
+        <li class="takeaway-item">
+          <span class="badge-nasb">০২</span>
+          <span>বাংলা বিশেষ্যে কর্ম বোঝাতে <strong>«-কে»</strong> এবং সম্বন্ধ বোঝাতে <strong>«-এর»</strong> (যেমন: নাবীল-এর বাড়ী, নাজীব-এর গাড়ী) যুক্ত হয়; ফলে শব্দের ক্রম বদলালেও অর্থ বদলায় না।</span>
+        </li>
+        <li class="takeaway-item">
+          <span class="badge-jarr">০৩</span>
+          <span>ইংরেজিতে শব্দের <strong>অবস্থানের (Word Order)</strong> ওপর স্ট্যাটাস নির্ভর করে; তাই নামগুলোর ক্রম বদলালে কর্তা-কর্ম উল্টে যায়।</span>
+        </li>
+        <li class="takeaway-item">
+          <span class="badge-rafa">০৪</span>
+          <span>আরবিতে বাক্যে শব্দের অবস্থান নয়, বরং <strong>শব্দের শেষাংশের পরিবর্তনই</strong> (যেমন <span class="ar-inline" lang="ar" dir="rtl">ونَ</span> বনাম <span class="ar-inline" lang="ar" dir="rtl">ينَ</span> বা পেশ বনাম যবর) এর স্ট্যাটাস নির্ধারণ করে।</span>
+        </li>
+        <li class="takeaway-item">
+          <span class="badge-nasb">০৫</span>
+          <span>তাই আরবি শব্দ পড়ার সময় শুরু বা শেষ নয়—সর্বদা <strong>শেষাংশের দিকে</strong> নজর দিন; শেষাংশ দেখেই শব্দের বৈশিষ্ট্য ও ভূমিকা বোঝা যায়।</span>
+        </li>
+      </ul>
+
+      <footer class="footer-note">
+        <strong>তথ্যসূত্র:</strong> বাইয়্যিনাহ ড্রিম বাংলা প্রথম পর্ব — ক্লাসিক্যাল আরবির মৌলিক বিশ্লেষণ, অধ্যায় ৩.১.১.২ («কিভাবে অবস্থা/হাল/Status বলতে হবে?») • মূল: বাইয়্যিনাহ ইনস্টিটিউট, যুক্তরাষ্ট্র • বাংলা প্রকাশনা: আল বালাগুল মুবিন, ঢাকা (albalaghulmubin.org)। এই স্ব-অধ্যয়ন সহায়িকাটি সম্পূর্ণরূপে উক্ত মূল পাঠ্যের ওপর ভিত্তি করে প্রস্তুত।
+      </footer>
+    </section>
+
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    /* --- DATA DEFINITIONS (All strings in backtick template literals) --- */
+    const STORY_DATA = {
+      'ami': {
+        badgeClass: `badge-rafa`,
+        badgeText: `রফা (Rafa) — কর্তা`,
+        title: `শব্দ: «আমি» (কাজটি যে করছে)`,
+        desc: `উপরের তিন বাক্যে আমার ছবি বসালে অর্থ বুঝতে অসুবিধা হতো না। কিন্তু ছবির পরিবর্তে শব্দ বসানোর সময় চকলেট মিল্ক খাওয়ার কাজটি আমি নিজেই করছি (কর্তা), তাই এখানে «আমি» ব্যবহৃত হয়েছে।`,
+        rule: `মনে রাখার সূত্র: কর্তা হলে «আমি» — আরবি ব্যাকরণে এর অবস্থা হবে রফা (Rafa)।`
+      },
+      'amar-teeth': {
+        badgeClass: `badge-jarr`,
+        badgeText: `জার (Jarr) — সম্বন্ধ / মালিকানা`,
+        title: `শব্দ: «আমার» (আমি + এর)`,
+        desc: `এখানে «দাঁতগুলো» কার? আমার। মালিকানা বা সম্বন্ধ নির্দেশ করায় «আমি» না বসে «আমার» (অর্থাৎ আমি-এর) ব্যবহৃত হয়েছে।`,
+        rule: `মনে রাখার সূত্র: সম্বন্ধ হলে «আমার» — আরবি ব্যাকরণে এর অবস্থা হবে জার (Jarr)।`
+      },
+      'amar-doc': {
+        badgeClass: `badge-jarr`,
+        badgeText: `জার (Jarr) — সম্বন্ধ / মালিকানা`,
+        title: `শব্দ: «আমার» (দাঁতের ডাক্তার)`,
+        desc: `«দাঁতের ডাক্তার» কার সাথে সম্পর্কিত? আমার সাথে। তাই একই বাক্যে সম্বন্ধ বোঝাতে «আমার» (জার) ব্যবহৃত হয়েছে।`,
+        rule: `মনে রাখার সূত্র: «আমার» সর্বদা সম্বন্ধ বা জার (Jarr) অবস্থা নির্দেশ করে।`
+      },
+      'amake': {
+        badgeClass: `badge-nasb`,
+        badgeText: `নছব (Nasb) — কর্ম`,
+        title: `শব্দ: «আমাকে» (আমি + কে)`,
+        desc: `এখানে ডাক্তার রুট ক্যানেল চিকিৎসা কাকে দিলেন? «আমাকে»। অর্থাৎ কাজের ফল আমার ওপর পড়েছে (কর্ম), তাই «আমাকে» ব্যবহৃত হয়েছে।`,
+        rule: `মনে রাখার সূত্র: কর্ম হলে «আমাকে» (বা বিশেষ্যে «-কে») — আরবি ব্যাকরণে এর অবস্থা হবে নছব (Nasb)।`
+      }
+    };
+
+    const EN_SENTENCES = [
+      {
+        meaning: `অর্থ: নাজীব নাবীলকে ধাক্কা দিয়েছিল।`,
+        doer: `নাজীব (Nazeeb)`,
+        receiver: `নাবীলকে (Nabeel)`
+      },
+      {
+        meaning: `অর্থ: নাবীল নাজীবকে ধাক্কা দিয়েছিল (অবস্থান বদলানোয় অর্থ উল্টে গেছে!)।`,
+        doer: `নাবীল (Nabeel)`,
+        receiver: `নাজীবকে (Nazeeb)`
+      },
+      {
+        meaning: `অর্থ: নাবীল নাজীবকে সাহায্য করেছিল।`,
+        doer: `নাবীল (Nabeel)`,
+        receiver: `নাজীবকে (Nazeeb)`
+      },
+      {
+        meaning: `অর্থ: নাজীব নাবীলকে সাহায্য করেছিল (অবস্থান বদলানোয় অর্থ উল্টে গেছে!)।`,
+        doer: `নাজীব (Nazeeb)`,
+        receiver: `নাবীলকে (Nabeel)`
+      }
+    ];
+
+    const BN_SENTENCES = [
+      {
+        meaning: `প্রকৃত অর্থ: নাবীল নাজীবকে সাহায্য করেছিল। (স্বাভাবিক ক্রম)`
+      },
+      {
+        meaning: `প্রকৃত অর্থ: নাবীল নাজীবকে সাহায্য করেছিল। («নাজীবকে» শুরুতে এনেও অর্থ বদলায়নি!)`
+      },
+      {
+        meaning: `প্রকৃত অর্থ: নাবীল নাজীবকে সাহায্য করেছিল। («নাজীবকে» শেষে নিলেও অর্থ একই আছে!)`
+      }
+    ];
+
+    const AR_CASES = [
+      {
+        translation: `বাংলা অর্থ: শিক্ষকেরা ছাত্রকে সাহায্য করেছিল।`,
+        explanation: `এখানে «الْمُدَرِّسُونَ» শব্দের শেষে «ونَ» (রফা) থাকায় শিক্ষকেরাই কর্তা, আর «الطَّالِبَ» শব্দের শেষে যবর «ـَ» (নছব) থাকায় ছাত্র কর্ম। বাক্যে তাদের অবস্থান বদলালেও অর্থ একদমই বদলায় না।`,
+        wordsNormal: [
+          { ar: `سَاعَدَ`, ending: ``, label: `ক্রিয়া (ফেল)`, role: `সাহায্য করেছিল`, status: `verb` },
+          { ar: `الْمُدَرِّسُونَ`, ending: `ونَ`, label: `রফা (কর্তা)`, role: `শিক্ষকেরা`, status: `rafa` },
+          { ar: `الطَّالِبَ`, ending: `ـَ`, label: `নছব (কর্ম)`, role: `ছাত্রকে`, status: `nasb` }
+        ],
+        wordsSwapped: [
+          { ar: `سَاعَدَ`, ending: ``, label: `ক্রিয়া (ফেল)`, role: `সাহায্য করেছিল`, status: `verb` },
+          { ar: `الطَّالِبَ`, ending: `ـَ`, label: `নছব (কর্ম)`, role: `ছাত্রকে`, status: `nasb` },
+          { ar: `الْمُدَرِّسُونَ`, ending: `ونَ`, label: `রফা (কর্তা)`, role: `শিক্ষকেরা`, status: `rafa` }
+        ]
+      },
+      {
+        translation: `বাংলা অর্থ: ছাত্র শিক্ষকদেরকে সাহায্য করেছিল।`,
+        explanation: `লক্ষ্য করুন! ক্রিয়ার ঠিক পরে বসা সত্ত্বেও «الْمُدَرِّسِينَ» শব্দের শেষে «ينَ» (নছব) থাকায় শিক্ষকেরা এখন কর্ম হয়ে গেছে; আর «الطَّالِبُ» শব্দের শেষে পেশ «ـُ» (রফা) থাকায় ছাত্রই এখন কর্তা।`,
+        wordsNormal: [
+          { ar: `سَاعَدَ`, ending: ``, label: `ক্রিয়া (ফেল)`, role: `সাহায্য করেছিল`, status: `verb` },
+          { ar: `الْمُدَرِّسِينَ`, ending: `ينَ`, label: `নছব (কর্ম)`, role: `শিক্ষকদেরকে`, status: `nasb` },
+          { ar: `الطَّالِبُ`, ending: `ـُ`, label: `রফা (কর্তা)`, role: `ছাত্র`, status: `rafa` }
+        ],
+        wordsSwapped: [
+          { ar: `سَاعَدَ`, ending: ``, label: `ক্রিয়া (ফেল)`, role: `সাহায্য করেছিল`, status: `verb` },
+          { ar: `الطَّالِبُ`, ending: `ـُ`, label: `রফা (কর্তা)`, role: `ছাত্র`, status: `rafa` },
+          { ar: `الْمُدَرِّسِينَ`, ending: `ينَ`, label: `নছব (কর্ম)`, role: `শিক্ষকদেরকে`, status: `nasb` }
+        ]
+      }
+    ];
+
+    const FLOW_CASES = [
+      {
+        target: `«আমার» (বাক্য: আমার দাঁতগুলো ব্যথা করছিল।)`,
+        prompts: [
+          `ধাপ ১: «আমার» শব্দটি কি এখানে ব্যথা করার কাজটি করছে (কর্তা / «আমি» বসে)?`,
+          `ধাপ ২: কাজটি কি «আমার» ওপর পতিত হচ্ছে (কর্ম / «আমাকে» বা «-কে» বসে)?`,
+          `ধাপ ৩: «আমার» কি দাঁতগুলোর মালিকানা বা সম্বন্ধ নির্দেশ করছে («আমি-এর» অর্থে)?`
+        ],
+        correctStep: 2,
+        statusBadgeClass: `badge-jarr`,
+        statusLabel: `চূড়ান্ত অবস্থা: জার (Jarr)`,
+        explain: `কারণ «আমার» শব্দটি এখানে দাঁতগুলোর সাথে সম্বন্ধ/মালিকানা নির্দেশ করছে। সম্বন্ধ বোঝালে অবস্থা হয় জার।`
+      },
+      {
+        target: `«আমি» (বাক্য: আমি চকলেট মিল্ক খাচ্ছিলাম।)`,
+        prompts: [
+          `ধাপ ১: «আমি» শব্দটি কি খাওয়ার কাজটি করছে (কর্তা)?`,
+          `ধাপ ২: ...`,
+          `ধাপ ৩: ...`
+        ],
+        correctStep: 0,
+        statusBadgeClass: `badge-rafa`,
+        statusLabel: `চূড়ান্ত অবস্থা: রফা (Rafa)`,
+        explain: `প্রথম ধাপেই উত্তর মিলে গেছে! খাওয়ার কাজটি যে করছে সে-ই কর্তা, তাই «আমি» শব্দের অবস্থা রফা।`
+      },
+      {
+        target: `«আমাকে» (বাক্য: ডাক্তার আমাকে চিকিৎসা দিলেন।)`,
+        prompts: [
+          `ধাপ ১: «আমাকে» শব্দটি কি চিকিৎসা দেওয়ার কাজটি করছে (কর্তা / «আমি» বসে)?`,
+          `ধাপ ২: চিকিৎসা দেওয়ার কাজটি কি «আমাকে» লক্ষ্য করে হয়েছে (কর্ম / «-কে» যুক্ত)?`,
+          `ধাপ ৩: ...`
+        ],
+        correctStep: 1,
+        statusBadgeClass: `badge-nasb`,
+        statusLabel: `চূড়ান্ত অবস্থা: নছব (Nasb)`,
+        explain: `চিকিৎসা দেওয়ার কাজটি আমার ওপর পতিত হয়েছে (কর্ম) এবং শেষে «-কে» চিহ্ন রয়েছে; তাই এর অবস্থা নছব।`
+      },
+      {
+        target: `«নাজীব-এর» (উদাহরণ: নাজীব-এর গাড়ী)`,
+        prompts: [
+          `ধাপ ১: «নাজীব-এর» কি কোনো ক্রিয়ার কর্তা হিসেবে কাজ করছে?`,
+          `ধাপ ২: এটি কি কোনো ক্রিয়ার কর্ম («-কে» যুক্ত)?`,
+          `ধাপ ৩: «নাজীব-এর» কি গাড়ীর সাথে মালিকানা/সম্বন্ধ («-এর» বিভক্তি) বোঝাচ্ছে?`
+        ],
+        correctStep: 2,
+        statusBadgeClass: `badge-jarr`,
+        statusLabel: `চূড়ান্ত অবস্থা: জার (Jarr)`,
+        explain: `বাংলায় বিশেষ্যের সাথে «-এর» যুক্ত হয়ে সম্বন্ধ বোঝালে («নাজীব-এর গাড়ী», «নাবীল-এর বাড়ী») তার আরবি অবস্থা হয় জার।`
+      },
+      {
+        target: `«الْمُدَرِّسِينَ» (বাক্য: سَاعَدَ الْمُدَرِّسِينَ الطَّالِبُ)`,
+        prompts: [
+          `ধাপ ১: এই শব্দটির শেষাংশে কি রফা-র চিহ্ন (যেমন পেশ বা «ونَ») রয়েছে?`,
+          `ধাপ ২: এর শেষাংশে কি নছব-এর চিহ্ন «ينَ» রয়েছে এবং অন্য শব্দ «الطَّالِبُ»-এর শেষে পেশ (রফা) আছে?`,
+          `ধাপ ৩: ...`
+        ],
+        correctStep: 1,
+        statusBadgeClass: `badge-nasb`,
+        statusLabel: `চূড়ান্ত অবস্থা: নছব (Nasb) — কর্ম`,
+        explain: `আরবিতে অবস্থান নয়, শেষাংশই মূল! «الْمُدَرِّسِينَ» ক্রিয়ার ঠিক পরে বসলেও এর শেষাংশে «ينَ» থাকায় এটি কর্ম (নছব), আর «الطَّالِبُ» (পেশ) হলো কর্তা (রফা)।`
+      }
+    ];
+
+    const DRILLS = [
+      {
+        id: 0,
+        cat: `bengali`,
+        catLabel: `বাংলা সর্বনাম ও বিভক্তি`,
+        question: `«আমি খুব বেশী মাত্রায় চকলেট মিল্ক খাচ্ছিলাম।» — এই বাক্যে «আমি» কোন অবস্থায় (Status) আছে?`,
+        stimulus: `বাক্যটি লক্ষ্য করুন: «আমি» খাওয়ার কাজটি করছে।`,
+        options: [`রফা (Rafa) — কর্তা`, `নছব (Nasb) — কর্ম`, `জার (Jarr) — সম্বন্ধ`],
+        correct: 0,
+        explain: `কর্তা হলে বাংলা সর্বনামে «আমি» বসে এবং এর আরবি অবস্থা হয় রফা (Rafa)।`
+      },
+      {
+        id: 1,
+        cat: `bengali`,
+        catLabel: `বাংলা সর্বনাম ও বিভক্তি`,
+        question: `«আমার দাঁতের ডাক্তার আমাকে রুট ক্যানেল চিকিৎসা দিলেন।» — এখানে «আমাকে» শব্দটির অবস্থা কী?`,
+        stimulus: `লক্ষ্য করুন: চিকিৎসা দেওয়ার কাজটি কার ওপর হয়েছে?`,
+        options: [`রফা (Rafa) — কর্তা`, `নছব (Nasb) — কর্ম`, `জার (Jarr) — সম্বন্ধ`],
+        correct: 1,
+        explain: `কর্ম হলে «আমাকে» (আমি + কে) ব্যবহৃত হয় এবং এর আরবি অবস্থা হয় নছব (Nasb)।`
+      },
+      {
+        id: 2,
+        cat: `bengali`,
+        catLabel: `বাংলা সর্বনাম ও বিভক্তি`,
+        question: `«আমার দাঁতগুলো ব্যথা করছিল।» — এই বাক্যে «আমার» কোন অবস্থা নির্দেশ করে?`,
+        stimulus: `«আমার» শব্দটি দাঁতগুলোর সাথে সম্পর্ক বোঝাচ্ছে।`,
+        options: [`রফা (Rafa) — কর্তা`, `নছব (Nasb) — কর্ম`, `জার (Jarr) — সম্বন্ধ`],
+        correct: 2,
+        explain: `সম্বন্ধ বা মালিকানা বোঝালে «আমার» (আমি + এর) ব্যবহৃত হয় এবং এর অবস্থা হয় জার (Jarr)।`
+      },
+      {
+        id: 3,
+        cat: `bengali`,
+        catLabel: `বাংলা সর্বনাম ও বিভক্তি`,
+        question: `«নাবীল-এর বাড়ী» এবং «নাজীব-এর গাড়ী» — এই উদাহরণগুলোতে «নাবীল-এর» ও «নাজীব-এর» কোন অবস্থা?`,
+        stimulus: `বিশেষ্যের সাথে «-এর» যুক্ত হয়ে মালিকানা বোঝাচ্ছে।`,
+        options: [`রফা (Rafa)`, `নছব (Nasb)`, `জার (Jarr)`],
+        correct: 2,
+        explain: `বিশেষ্যের সাথে «-এর» যুক্ত হয়ে সম্বন্ধ বোঝালে তা জার (Jarr) অবস্থা হয়।`
+      },
+      {
+        id: 4,
+        cat: `comparison`,
+        catLabel: `ইংরেজি বনাম আরবি নিয়ম`,
+        question: `«নাজীবকে নাবীল সাহায্য করেছিল।» — এই বাংলা বাক্যে কে কর্তা (রফা) এবং কীভাবে চিনলেন?`,
+        stimulus: `লক্ষ্য করুন: «নাজীবকে» শব্দটি বাক্যের একদম শুরুতে বসেছে!`,
+        options: [
+          `নাজীব কর্তা, কারণ সে বাক্যের শুরুতে আছে`,
+          `নাবীল কর্তা, কারণ নাজীবের সাথে «-কে» (কর্ম বিভক্তি) যুক্ত আছে`,
+          `দুজনেই নছব অবস্থায় আছে`
+        ],
+        correct: 1,
+        explain: `বাংলায় কর্ম শব্দের সাথে «-কে» যুক্ত হয়। তাই «নাজীবকে» শুরুতে বসলেও সে-ই কর্ম (নছব), আর বিভক্তিহীন «নাবীল» হলো কর্তা (রফা)।`
+      },
+      {
+        id: 5,
+        cat: `comparison`,
+        catLabel: `ইংরেজি বনাম আরবি নিয়ম`,
+        question: `ইংরেজিতে «Nazeeb pushed Nabeel» পরিবর্তন করে «Nabeel pushed Nazeeb» লিখলে কেন অর্থ উল্টে যায়?`,
+        stimulus: `তুলনা করুন: Nazeeb pushed Nabeel ↔ Nabeel pushed Nazeeb`,
+        options: [
+          `কারণ ইংরেজিতে শব্দের শেষাংশে -কে বা -এর যোগ হয়`,
+          `কারণ ইংরেজি বাক্যে শব্দের অবস্থানের (Word Order) ওপর স্ট্যাটাস নির্ভর করে`,
+          `কারণ ইংরেজিতে সব নামই সবসময় রফা হয়`
+        ],
+        correct: 1,
+        explain: `ইংরেজি বাক্যে শব্দের অবস্থানের ওপর এর স্ট্যাটাস নির্ভর করে। ক্রিয়ার আগে ও পরে শব্দের ক্রম বদলালে কর্তা ও কর্ম বদলে যায়।`
+      },
+      {
+        id: 6,
+        cat: `comparison`,
+        catLabel: `ইংরেজি বনাম আরবি নিয়ম`,
+        question: `আরবি ব্যাকরণের মূল সূত্র অনুসারে, একটি ইসম-এর স্ট্যাটাস (রফা, নছব, জার) কিসের দ্বারা নির্ধারিত হয়?`,
+        stimulus: `স্ব-অধ্যয়নের সবচেয়ে গুরুত্বপূর্ণ নিয়মটি মনে করুন।`,
+        options: [
+          `বাক্যে শব্দটি কত নম্বরে (শুরুতে না শেষে) বসেছে তার দ্বারা`,
+          `শব্দের শেষাংশের (Word Ending) পরিবর্তনের দ্বারা`,
+          `কেবল ক্রিয়ার কাল (অতীত বা বর্তমান) দেখে`
+        ],
+        correct: 1,
+        explain: `আরবিতে বাক্যে শব্দের অবস্থান কর্তা-কর্ম নির্দেশ করে না। শব্দের শেষাংশের পরিবর্তনে এর স্ট্যাটাস পরিবর্তন হয়; শেষাংশ দেখেই শব্দের বৈশিষ্ট্য বোঝা যায়।`
+      },
+      {
+        id: 7,
+        cat: `arabic`,
+        catLabel: `আরবি বাক্য বিশ্লেষণ`,
+        question: `নিচের আরবি বাক্যটিতে সাহায্য করার কাজটি কে করেছে (কর্তা / রফা কে)?`,
+        stimulus: `<span class="ar-display" lang="ar" dir="rtl">سَاعَدَ الْمُدَرِّسُونَ الطَّالِبَ</span>`,
+        options: [
+          `الْمُدَرِّسُونَ (শিক্ষকেরা — শেষে «ونَ» থাকায় রফা)`,
+          `الطَّالِبَ (ছাত্র — শেষে «ـَ» থাকায় রফা)`,
+          `দুটোই নছব অবস্থায় আছে`
+        ],
+        correct: 0,
+        explain: `এখানে «الْمُدَرِّسُونَ» শব্দের শেষাংশে «ونَ» রয়েছে, যা রফা (কর্তা) নির্দেশ করে; আর «الطَّالِبَ»-এর শেষে যবর «ـَ» থাকায় ছাত্র কর্ম (নছব)। অর্থ: শিক্ষকেরা ছাত্রকে সাহায্য করেছিল।`
+      },
+      {
+        id: 8,
+        cat: `arabic`,
+        catLabel: `আরবি বাক্য বিশ্লেষণ`,
+        question: `নিচের বাক্যে শব্দের অবস্থান একই থাকা সত্ত্বেও কার ওপর সাহায্য করার কাজটি হয়েছে (কর্ম / নছব কে)?`,
+        stimulus: `<span class="ar-display" lang="ar" dir="rtl">سَاعَدَ الْمُدَرِّسِينَ الطَّالِبُ</span>`,
+        options: [
+          `الطَّالِبُ (ছাত্রকে — কারণ সে বাক্যের শেষে আছে)`,
+          `الْمُدَرِّسِينَ (শিক্ষকদেরকে — কারণ এর শেষাংশে «ينَ» রয়েছে)`,
+          `কেউ কর্ম নয়`
+        ],
+        correct: 1,
+        explain: `ক্রিয়ার ঠিক পরে থাকলেও «الْمُدَرِّسِينَ»-এর শেষাংশে «ينَ» থাকায় এর অবস্থা নছব (কর্ম)। আর শেষে থাকা «الطَّالِبُ»-এর শেষে পেশ «ـُ» থাকায় ছাত্রই কর্তা (রফা)। অর্থ: ছাত্র শিক্ষকদেরকে সাহায্য করেছিল।`
+      },
+      {
+        id: 9,
+        cat: `arabic`,
+        catLabel: `আরবি বাক্য বিশ্লেষণ`,
+        question: `যদি কোনো আরবি বাক্যে আপনি শব্দের অবস্থান উল্টে «سَاعَدَ الطَّالِبَ الْمُدَرِّسُونَ» লিখেন, তবে অর্থ কী হবে?`,
+        stimulus: `লক্ষ্য করুন: «الطَّالِبَ» শুরুতে ও «الْمُدَرِّسُونَ» শেষে চলে গেছে।`,
+        options: [
+          `অর্থ উল্টে যাবে: ছাত্র শিক্ষকদেরকে সাহায্য করেছিল`,
+          `অর্থ একই থাকবে: শিক্ষকেরা ছাত্রকে সাহায্য করেছিল`,
+          `বাক্যটি সম্পূর্ণ ভুল হয়ে যাবে`
+        ],
+        correct: 1,
+        explain: `অবস্থান বদলালেও শেষাংশ বদলায়নি! «الْمُدَرِّسُونَ» এখনো রফা (শিক্ষকেরা = কর্তা) এবং «الطَّالِبَ» এখনো নছব (ছাত্রকে = কর্ম)। তাই অর্থ একই থাকবে।`
+      }
+    ];
+
+    /* --- APPLICATION STATE --- */
+    let appState = {
+      storyMode: 'words',
+      selectedToken: 'ami',
+      labTab: 'enbn',
+      enIdx: 0,
+      bnIdx: 0,
+      arCaseIdx: 0,
+      arSwapped: false,
+      flowCaseIdx: 0,
+      flowCurrentStep: 0,
+      flowResolved: false,
+      drillFilter: 'all',
+      currentDrillId: 0,
+      drillAnswers: {} // { [drillId]: chosenOptionIndex }
+    };
+
+    /* --- STATE PERSISTENCE HELPERS --- */
+    async function saveAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Safe fallback if host API is unavailable
+      }
+    }
+
+    function applyStateToUI() {
+      setStoryMode(appState.storyMode, true);
+      const tokenBtn = document.querySelector(`[data-token="${appState.selectedToken}"]`);
+      if (tokenBtn) inspectStoryToken(appState.selectedToken, tokenBtn, true);
+
+      switchLabTab(appState.labTab, true);
+      selectEnglishSentence(appState.enIdx, true);
+      selectBengaliSentence(appState.bnIdx, true);
+      renderArabicLab();
+
+      const flowSelect = document.getElementById('flow-case-select');
+      if (flowSelect) flowSelect.value = String(appState.flowCaseIdx);
+      renderFlowStep();
+
+      setDrillFilter(appState.drillFilter, true);
+      updateProgressBar();
+    }
+
+    /* --- SECTION 1: STORY PRONOUN INSPECTOR --- */
+    function setStoryMode(mode, skipSave) {
+      appState.storyMode = mode;
+      const btnWords = document.getElementById('btn-mode-words');
+      const btnPic = document.getElementById('btn-mode-picture');
+      if (btnWords) btnWords.classList.toggle('is-active', mode === 'words');
+      if (btnPic) btnPic.classList.toggle('is-active', mode === 'picture');
+
+      const tokens = document.querySelectorAll('.token-btn');
+      tokens.forEach(function (btn) {
+        const key = btn.getAttribute('data-token');
+        if (mode === 'picture') {
+          btn.textContent = `[একই ব্যক্তির ছবি]`;
+        } else {
+          if (key === 'ami') btn.textContent = `আমি`;
+          else if (key === 'amake') btn.textContent = `আমাকে`;
+          else btn.textContent = `আমার`;
+        }
+      });
+      if (!skipSave) saveAppState();
+    }
+
+    function inspectStoryToken(tokenKey, btnEl, skipSave) {
+      const info = STORY_DATA[tokenKey];
+      if (!info) return;
+      appState.selectedToken = tokenKey;
+
+      document.querySelectorAll('.token-btn').forEach(function (el) {
+        el.classList.remove('is-selected');
+      });
+      if (btnEl) btnEl.classList.add('is-selected');
+
+      const badge = document.getElementById('inspector-badge');
+      const title = document.getElementById('inspector-title');
+      const desc = document.getElementById('inspector-desc');
+      const rule = document.getElementById('inspector-rule');
+
+      if (badge) {
+        badge.className = info.badgeClass;
+        badge.textContent = info.badgeText;
+      }
+      if (title) title.textContent = info.title;
+      if (desc) desc.textContent = info.desc;
+      if (rule) rule.innerHTML = `<strong>${info.rule}</strong>`;
+
+      if (!skipSave) saveAppState();
+    }
+
+    /* --- SECTION 2: CROSS-LANGUAGE LAB --- */
+    function switchLabTab(tab, skipSave) {
+      appState.labTab = tab;
+      const btnEnBn = document.getElementById('tab-btn-enbn');
+      const btnAr = document.getElementById('tab-btn-ar');
+      const panelEnBn = document.getElementById('lab-panel-enbn');
+      const panelAr = document.getElementById('lab-panel-ar');
+
+      if (btnEnBn) {
+        btnEnBn.classList.toggle('is-active', tab === 'enbn');
+        btnEnBn.setAttribute('aria-selected', tab === 'enbn' ? 'true' : 'false');
+      }
+      if (btnAr) {
+        btnAr.classList.toggle('is-active', tab === 'ar');
+        btnAr.setAttribute('aria-selected', tab === 'ar' ? 'true' : 'false');
+      }
+      if (panelEnBn) panelEnBn.style.display = tab === 'enbn' ? 'grid' : 'none';
+      if (panelAr) panelAr.style.display = tab === 'ar' ? 'block' : 'none';
+
+      if (!skipSave) saveAppState();
+    }
+
+    function selectEnglishSentence(idx, skipSave) {
+      const data = EN_SENTENCES[idx];
+      if (!data) return;
+      appState.enIdx = idx;
+
+      for (let i = 0; i < EN_SENTENCES.length; i++) {
+        const b = document.getElementById(`en-opt-${i}`);
+        if (b) b.classList.toggle('is-active', i === idx);
+      }
+
+      const m = document.getElementById('en-meaning-out');
+      const d = document.getElementById('en-doer-out');
+      const r = document.getElementById('en-receiver-out');
+      if (m) m.textContent = data.meaning;
+      if (d) d.textContent = data.doer;
+      if (r) r.textContent = data.receiver;
+
+      if (!skipSave) saveAppState();
+    }
+
+    function selectBengaliSentence(idx, skipSave) {
+      const data = BN_SENTENCES[idx];
+      if (!data) return;
+      appState.bnIdx = idx;
+
+      for (let i = 0; i < BN_SENTENCES.length; i++) {
+        const b = document.getElementById(`bn-opt-${i}`);
+        if (b) b.classList.toggle('is-active', i === idx);
+      }
+
+      const m = document.getElementById('bn-meaning-out');
+      if (m) m.textContent = data.meaning;
+
+      if (!skipSave) saveAppState();
+    }
+
+    function selectArabicCase(idx) {
+      appState.arCaseIdx = idx;
+      renderArabicLab();
+      saveAppState();
+    }
+
+    function toggleArabicOrder() {
+      appState.arSwapped = !appState.arSwapped;
+      renderArabicLab();
+      saveAppState();
+    }
+
+    function renderArabicLab() {
+      const c0 = document.getElementById('ar-case-0');
+      const c1 = document.getElementById('ar-case-1');
+      const orderBtn = document.getElementById('ar-order-btn');
+      if (c0) c0.classList.toggle('is-active', appState.arCaseIdx === 0);
+      if (c1) c1.classList.toggle('is-active', appState.arCaseIdx === 1);
+      if (orderBtn) {
+        orderBtn.textContent = appState.arSwapped
+          ? `স্বাভাবিক ক্রমে ফিরে যান`
+          : `বাক্যে শব্দের অবস্থান উল্টে দেখুন`;
+      }
+
+      const caseData = AR_CASES[appState.arCaseIdx] || AR_CASES[0];
+      const words = appState.arSwapped ? caseData.wordsSwapped : caseData.wordsNormal;
+      const row = document.getElementById('ar-word-row');
+      if (row) {
+        row.innerHTML = words.map(function (w) {
+          let cardClass = `arabic-word-card`;
+          let badgeHtml = `<span style="font-size: var(--label-size); font-weight: 700; color: var(--on-surface-variant);">${w.label}</span>`;
+          if (w.status === 'rafa') {
+            cardClass += ` is-rafa`;
+            badgeHtml = `<span class="badge-rafa">${w.label}</span>`;
+          } else if (w.status === 'nasb') {
+            cardClass += ` is-nasb`;
+            badgeHtml = `<span class="badge-nasb">${w.label}</span>`;
+          }
+
+          let wordDisplay = ``;
+          if (w.ending) {
+            wordDisplay = `<span class="ar-display" lang="ar" dir="rtl">${w.ar}</span><span style="font-size: 0.9rem; color: var(--on-surface-variant);">শেষাংশ: <span class="ar-inline ending-highlight" lang="ar" dir="rtl">${w.ending}</span></span>`;
+          } else {
+            wordDisplay = `<span class="ar-display" lang="ar" dir="rtl">${w.ar}</span><span style="font-size: 0.9rem; color: var(--on-surface-variant);">ক্রিয়াপদ</span>`;
+          }
+
+          return `
+            <div class="${cardClass}">
+              ${badgeHtml}
+              ${wordDisplay}
+              <strong>${w.role}</strong>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const trans = document.getElementById('ar-translation-out');
+      const exp = document.getElementById('ar-explanation-out');
+      if (trans) trans.textContent = caseData.translation;
+      if (exp) exp.textContent = appState.arSwapped
+        ? `অবস্থান বদলানো হয়েছে! তবুও অর্থ একদম একই রয়েছে—${caseData.explanation}`
+        : caseData.explanation;
+    }
+
+    /* --- SECTION 4: DIAGNOSTIC FLOWCHART --- */
+    function loadFlowCase(val) {
+      appState.flowCaseIdx = parseInt(val, 10) || 0;
+      appState.flowCurrentStep = 0;
+      appState.flowResolved = false;
+      renderFlowStep();
+      saveAppState();
+    }
+
+    function resetCurrentFlowCase() {
+      appState.flowCurrentStep = 0;
+      appState.flowResolved = false;
+      renderFlowStep();
+      saveAppState();
+    }
+
+    function answerFlowStep(isYes) {
+      const currentCase = FLOW_CASES[appState.flowCaseIdx] || FLOW_CASES[0];
+      if (appState.flowResolved) return;
+
+      if (isYes) {
+        if (appState.flowCurrentStep === currentCase.correctStep) {
+          appState.flowResolved = true;
+          renderFlowStep();
+          saveAppState();
+          return;
+        } else {
+          // Gentle guidance if user clicked Yes on the wrong step
+          const promptEl = document.getElementById('flow-prompt-text');
+          if (promptEl) {
+            promptEl.innerHTML = `${currentCase.prompts[appState.flowCurrentStep]}<br><span style="color: var(--error); font-size: 0.92rem;">আবার একটু ভেবে দেখুন—এই ধাপের শর্তটি কি আসলেই এখানে মিলছে? না মিললে «না, পরের ধাপে যান» চাপুন।</span>`;
+          }
+          return;
+        }
+      } else {
+        if (appState.flowCurrentStep === currentCase.correctStep) {
+          const promptEl = document.getElementById('flow-prompt-text');
+          if (promptEl) {
+            promptEl.innerHTML = `${currentCase.prompts[appState.flowCurrentStep]}<br><span style="color: var(--error); font-size: 0.92rem;">সতর্কতা: এই ধাপেই আসল উত্তরটি লুকিয়ে আছে! লক্ষ্য শব্দটি ভালোভাবে মিলিয়ে «হ্যাঁ, এটিই সঠিক» চাপুন।</span>`;
+          }
+          return;
+        }
+        if (appState.flowCurrentStep < 2) {
+          appState.flowCurrentStep += 1;
+          renderFlowStep();
+          saveAppState();
+        }
+      }
+    }
+
+    function renderFlowStep() {
+      const currentCase = FLOW_CASES[appState.flowCaseIdx] || FLOW_CASES[0];
+      const stepNum = appState.flowCurrentStep + 1;
+
+      for (let i = 0; i <= 3; i++) {
+        const node = document.getElementById(`flow-node-${i}`);
+        if (!node) continue;
+        node.classList.remove('is-active', 'is-resolved-rafa', 'is-resolved-nasb', 'is-resolved-jarr');
+        if (!appState.flowResolved && i === stepNum) {
+          node.classList.add('is-active');
+        } else if (appState.flowResolved && i === currentCase.correctStep + 1) {
+          if (currentCase.correctStep === 0) node.classList.add('is-resolved-rafa');
+          else if (currentCase.correctStep === 1) node.classList.add('is-resolved-nasb');
+          else node.classList.add('is-resolved-jarr');
+        }
+      }
+
+      const stepLabel = document.getElementById('flow-step-label');
+      const promptEl = document.getElementById('flow-prompt-text');
+      const actionRow = document.getElementById('flow-action-row');
+      const resBox = document.getElementById('flow-result-box');
+      const resBadge = document.getElementById('flow-result-badge');
+      const resExplain = document.getElementById('flow-result-explain');
+
+      if (stepLabel) {
+        stepLabel.textContent = appState.flowResolved
+          ? `নির্ণয় সম্পন্ন • লক্ষ্য: ${currentCase.target}`
+          : `ধাপ ${stepNum} / ৩ • লক্ষ্য: ${currentCase.target}`;
+      }
+
+      if (appState.flowResolved) {
+        if (promptEl) promptEl.style.display = 'none';
+        if (actionRow) actionRow.style.display = 'none';
+        if (resBox) resBox.style.display = 'block';
+        if (resBadge) {
+          resBadge.className = currentCase.statusBadgeClass;
+          resBadge.textContent = currentCase.statusLabel;
+        }
+        if (resExplain) resExplain.textContent = currentCase.explain;
+      } else {
+        if (promptEl) {
+          promptEl.style.display = 'block';
+          promptEl.textContent = currentCase.prompts[appState.flowCurrentStep];
+        }
+        if (actionRow) actionRow.style.display = 'flex';
+        if (resBox) resBox.style.display = 'none';
+      }
+    }
+
+    /* --- SECTION 5: INTERACTIVE DRILL LAB --- */
+    function getFilteredDrills() {
+      if (appState.drillFilter === 'all') return DRILLS;
+      return DRILLS.filter(function (d) { return d.cat === appState.drillFilter; });
+    }
+
+    function setDrillFilter(filter, skipSave) {
+      appState.drillFilter = filter;
+      ['all', 'bengali', 'comparison', 'arabic'].forEach(function (f) {
+        const b = document.getElementById(`filter-${f}`);
+        if (b) b.classList.toggle('is-active', f === filter);
+      });
+
+      const list = getFilteredDrills();
+      const existsInFilter = list.some(function (d) { return d.id === appState.currentDrillId; });
+      if (!existsInFilter && list.length > 0) {
+        appState.currentDrillId = list[0].id;
+      }
+      renderDrills();
+      if (!skipSave) saveAppState();
+    }
+
+    function jumpToDrill(drillId) {
+      appState.currentDrillId = drillId;
+      renderDrills();
+      saveAppState();
+    }
+
+    function moveDrill(delta) {
+      const list = getFilteredDrills();
+      const idx = list.findIndex(function (d) { return d.id === appState.currentDrillId; });
+      if (idx === -1) return;
+      const nextIdx = idx + delta;
+      if (nextIdx >= 0 && nextIdx < list.length) {
+        appState.currentDrillId = list[nextIdx].id;
+        renderDrills();
+        saveAppState();
+      }
+    }
+
+    function answerDrill(drillId, optIdx) {
+      appState.drillAnswers[drillId] = optIdx;
+      renderDrills();
+      updateProgressBar();
+      saveAppState();
+    }
+
+    function handleResetDrills(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `নিশ্চিত করতে পুনরায় ক্লিক করুন`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `অনুশীলন রিসেট করুন`;
+      appState.drillAnswers = {};
+      const list = getFilteredDrills();
+      if (list.length > 0) appState.currentDrillId = list[0].id;
+      renderDrills();
+      updateProgressBar();
+      saveAppState();
+    }
+
+    function updateProgressBar() {
+      const total = DRILLS.length;
+      let answered = 0;
+      let correct = 0;
+      DRILLS.forEach(function (d) {
+        if (Object.prototype.hasOwnProperty.call(appState.drillAnswers, d.id)) {
+          answered += 1;
+          if (appState.drillAnswers[d.id] === d.correct) correct += 1;
+        }
+      });
+
+      const label = document.getElementById('progress-label');
+      const fill = document.getElementById('progress-fill');
+      if (label) label.textContent = `অনুশীলন অগ্রগতি: ${answered} / ${total} সম্পন্ন (সঠিক: ${correct})`;
+      if (fill) fill.style.width = `${Math.round((answered / total) * 100)}%`;
+    }
+
+    function renderDrills() {
+      const list = getFilteredDrills();
+      if (list.length === 0) return;
+
+      let curIdx = list.findIndex(function (d) { return d.id === appState.currentDrillId; });
+      if (curIdx === -1) {
+        curIdx = 0;
+        appState.currentDrillId = list[0].id;
+      }
+      const drill = list[curIdx];
+
+      const dotsWrap = document.getElementById('drill-dots');
+      if (dotsWrap) {
+        dotsWrap.innerHTML = list.map(function (d, i) {
+          let cls = `drill-dot`;
+          if (d.id === drill.id) cls += ` is-current`;
+          if (Object.prototype.hasOwnProperty.call(appState.drillAnswers, d.id)) {
+            cls += appState.drillAnswers[d.id] === d.correct ? ` is-correct` : ` is-wrong`;
+          }
+          return `<button type="button" class="${cls}" onclick="jumpToDrill(${d.id})" aria-label="প্রশ্ন ${i + 1}">${i + 1}</button>`;
+        }).join('');
+      }
+
+      const catBadge = document.getElementById('drill-cat-badge');
+      const counter = document.getElementById('drill-counter');
+      const qEl = document.getElementById('drill-question');
+      const stimEl = document.getElementById('drill-stimulus');
+      const optsEl = document.getElementById('drill-options');
+      const fbEl = document.getElementById('drill-feedback');
+      const fbTitle = document.getElementById('drill-feedback-title');
+      const fbText = document.getElementById('drill-feedback-text');
+      const prevBtn = document.getElementById('btn-prev-drill');
+      const nextBtn = document.getElementById('btn-next-drill');
+
+      if (catBadge) catBadge.textContent = drill.catLabel;
+      if (counter) counter.textContent = `প্রশ্ন ${curIdx + 1} / ${list.length}`;
+      if (qEl) qEl.textContent = drill.question;
+
+      if (stimEl) {
+        if (drill.stimulus) {
+          stimEl.style.display = 'block';
+          stimEl.innerHTML = drill.stimulus;
+        } else {
+          stimEl.style.display = 'none';
+        }
+      }
+
+      const hasAnswered = Object.prototype.hasOwnProperty.call(appState.drillAnswers, drill.id);
+      const chosen = appState.drillAnswers[drill.id];
+
+      if (optsEl) {
+        optsEl.innerHTML = drill.options.map(function (optText, optIdx) {
+          let cls = `option-btn`;
+          let mark = ``;
+          if (hasAnswered) {
+            if (optIdx === drill.correct) {
+              cls += ` is-correct-choice`;
+              mark = `<span>সঠিক</span>`;
+            } else if (optIdx === chosen && chosen !== drill.correct) {
+              cls += ` is-wrong-choice`;
+              mark = `<span>ভুল</span>`;
+            }
+          }
+          return `<button type="button" class="${cls}" onclick="answerDrill(${drill.id}, ${optIdx})"><span>${optText}</span>${mark}</button>`;
+        }).join('');
+      }
+
+      if (fbEl && fbTitle && fbText) {
+        if (hasAnswered) {
+          const isRight = chosen === drill.correct;
+          fbEl.className = isRight ? `feedback-panel is-visible` : `feedback-panel is-visible is-error`;
+          fbTitle.textContent = isRight
+            ? `চমৎকার! উত্তরটি সঠিক হয়েছে।`
+            : `আবার লক্ষ্য করুন — সঠিক উত্তরটি সবুজে চিহ্নিত হয়েছে।`;
+          fbText.textContent = drill.explain;
+        } else {
+          fbEl.className = `feedback-panel`;
+        }
+      }
+
+      if (prevBtn) prevBtn.disabled = curIdx <= 0;
+      if (nextBtn) nextBtn.disabled = curIdx >= list.length - 1;
+    }
+
+    /* --- INITIALIZATION --- */
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = Object.assign({}, appState, saved);
+          }
+        }
+      } catch (err) {
+        // Ignore if host state is empty
+      }
+
+      applyStateToUI();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
