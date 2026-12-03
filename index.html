@@ -448,21 +448,46 @@
       if (syncTextEl) syncTextEl.textContent = "নতুন পাঠ খোঁজা হচ্ছে...";
 
       try {
-        const apiUrl = `https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/${LESSONS_FOLDER}${forceRefresh ? `?t=${Date.now()}` : ""}`;
-        const response = await fetch(apiUrl, { cache: "no-store" });
-        if (!response.ok) throw new Error("GitHub API limit or network error");
+        // সর্বশেষ কমিট থেকে সরাসরি ফাইল তালিকা নেওয়া (যাতে কোনো পুরনো ক্যাশ না থাকে)
+        let htmlFileNames = [];
+        const branchRes = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/branches/main?t=${Date.now()}`, { cache: "no-store" });
+        
+        if (branchRes.ok) {
+          const branchData = await branchRes.json();
+          const treeSha = branchData?.commit?.commit?.tree?.sha || branchData?.commit?.sha;
+          if (treeSha) {
+            const treeRes = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/git/trees/${treeSha}?recursive=1`, { cache: "no-store" });
+            if (treeRes.ok) {
+              const treeData = await treeRes.json();
+              if (Array.isArray(treeData.tree)) {
+                htmlFileNames = treeData.tree
+                  .filter(item => item.type === "blob" && item.path.startsWith(`${LESSONS_FOLDER}/`) && /\.html$/i.test(item.path))
+                  .map(item => item.path.slice(LESSONS_FOLDER.length + 1))
+                  .filter(name => !name.includes("/"));
+              }
+            }
+          }
+        }
 
-        const items = await response.json();
-        if (!Array.isArray(items)) throw new Error("Invalid folder response");
+        // ব্যাকআপ হিসেবে contents API চেক করা
+        if (htmlFileNames.length === 0) {
+          const apiUrl = `https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/${LESSONS_FOLDER}?t=${Date.now()}`;
+          const response = await fetch(apiUrl, { cache: "no-store" });
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          const items = await response.json();
+          if (Array.isArray(items)) {
+            htmlFileNames = items
+              .filter(item => item.type === "file" && /\.html$/i.test(item.name))
+              .map(item => item.name);
+          }
+        }
 
-        // শুধুমাত্র .html ফাইলগুলো নেওয়া এবং ১, ২, ৩... ৭৫ স্বাভাবিক সিরিয়ালে সাজানো
-        const htmlFiles = items
-          .filter(item => item.type === "file" && /\.html$/i.test(item.name))
-          .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: "base" }));
+        // ১, ২, ৩... ৭৫ স্বাভাবিক সিরিয়ালে সাজানো
+        htmlFileNames.sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" }));
 
-        if (htmlFiles.length > 0) {
+        if (htmlFileNames.length > 0) {
           const discoveredLessons = await Promise.all(
-            htmlFiles.map(file => extractLessonMetadata(file.name))
+            htmlFileNames.map(name => extractLessonMetadata(name))
           );
 
           const activeLessonFile = LESSONS[currentIndex]?.file;
@@ -492,7 +517,7 @@
 
         if (syncTextEl) syncTextEl.textContent = `আপডেটেড (${toBanglaDigits(LESSONS.length)}টি পাঠ)`;
       } catch (err) {
-        if (syncTextEl) syncTextEl.textContent = "ক্যাশ থেকে লোড হয়েছে";
+        if (syncTextEl) syncTextEl.textContent = "পুনরায় রিফ্রেশ দিন";
       }
     }
 
