@@ -442,11 +442,14 @@
 
     // GitHub-এর lessons ফোল্ডার স্ক্যান করে সব ফাইল অটো-লোড করা
     async function syncLessonsFromGitHub(forceRefresh = false) {
+      if (forceRefresh) {
+        localStorage.removeItem(CACHE_KEY);
+      }
       if (syncTextEl) syncTextEl.textContent = "নতুন পাঠ খোঁজা হচ্ছে...";
 
       try {
         const apiUrl = `https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/${LESSONS_FOLDER}${forceRefresh ? `?t=${Date.now()}` : ""}`;
-        const response = await fetch(apiUrl);
+        const response = await fetch(apiUrl, { cache: "no-store" });
         if (!response.ok) throw new Error("GitHub API limit or network error");
 
         const items = await response.json();
