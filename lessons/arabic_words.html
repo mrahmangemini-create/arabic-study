@@ -1,0 +1,2211 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="terracotta">
+  <title>তিন ধরনের আরবি শব্দ: ইসম, ফি'ল ও হরফ — স্ব-শিক্ষণ সহায়িকা</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Terracotta) */
+      --background: #f9f3eb;
+      --surface-container-low: #f3e9dc;
+      --surface-container: #ede0d0;
+      --surface-container-high: #e4d4c0;
+      --surface-card: #fcf8f3;
+
+      /* Ink */
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+
+      /* Borders */
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+      --primary-border: #c98a6b;
+      --tertiary-border: #b5d6c9;
+      --secondary-border: #c4b29e;
+      --secondary-wash: #f4ebd9;
+      --secondary-ink: #634312;
+      --error-wash: #fae7e7;
+      --error-border: #dfa3a3;
+      --error-ink: #8a1d1d;
+
+      /* Accents */
+      --primary: #b84a24;
+      --on-primary: #ffffff;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+      --secondary: #8f6524;
+      --tertiary: #1d6356;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+      --error: #b82929;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #b84a24;
+      --data-2: #1d6356;
+      --data-3: #b5893e;
+      --data-4: #8c3838;
+      --data-context: #a39384;
+
+      /* Semantic & Focus */
+      --positive: #1d6356;
+      --warning: #8f6524;
+      --focus: #b84a24;
+
+      /* Fonts (Non-Latin first per foundation) */
+      --font-headline: 'Noto Serif Bengali', 'Cormorant Garamond', serif;
+      --font-body: 'Noto Sans Bengali', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Noto Sans Bengali', 'Plus Jakarta Sans', sans-serif;
+      --font-arabic: 'Amiri', serif;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.15rem, 1.4rem + 3vw, 3.35rem);
+      --headline-size: clamp(1.5rem, 1.18rem + 1.4vw, 2.2rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.38rem);
+      --body-size: clamp(1rem, 0.96rem + 0.22vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.14vw, 0.84rem);
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-arch: 28px 28px 6px 6px;
+      --rounded-full: 9999px;
+
+      /* Effects */
+      --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.04);
+      --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.07);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-gradient: linear-gradient(90deg, #d8c3b0, #b5893e, #d8c3b0);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      letter-spacing: 0;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: 0;
+    }
+    a { color: var(--primary); }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1160px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Arabic inline & display typography */
+    .ar {
+      font-family: var(--font-arabic);
+      direction: rtl;
+      unicode-bidi: isolate;
+      line-height: 1.55;
+      font-weight: 700;
+      display: inline-block;
+    }
+    .ar-lg {
+      font-family: var(--font-arabic);
+      direction: rtl;
+      unicode-bidi: isolate;
+      font-size: clamp(1.75rem, 1.4rem + 1.5vw, 2.4rem);
+      line-height: 1.45;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* Hero / Masthead */
+    .hero {
+      padding-block: var(--space-lg) var(--space-md);
+      border-bottom: var(--warm-hairline);
+    }
+    .hero-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-container);
+      border: 1px solid var(--primary-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+    }
+    .progress-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .stat-pill strong {
+      color: var(--tertiary);
+      font-weight: 700;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+    .title em {
+      font-style: normal;
+      color: var(--primary);
+      border-bottom: 3px solid var(--primary-border);
+      padding-bottom: 2px;
+    }
+    .lede {
+      max-width: 66ch;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-lg) 0;
+      font-size: clamp(1.02rem, 0.98rem + 0.3vw, 1.18rem);
+    }
+
+    /* Quick Jump Navigation inside flow */
+    .chapter-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--secondary-border);
+      border-radius: var(--rounded-full);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .nav-pill:hover {
+      background: var(--surface-container);
+      transform: translateY(-1px);
+    }
+
+    /* Brass diamond ornamental divider */
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      margin-block: var(--space-md);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    /* Riad arch overview cards */
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .arch-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-lg) var(--space-md);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+      cursor: pointer;
+      transition: box-shadow var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .arch-card:hover {
+      box-shadow: var(--soft-shadow-raised);
+      transform: translateY(-3px);
+    }
+    .arch-card.is-featured {
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+    }
+    .arch-card-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .arch-card-desc {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--on-surface-variant);
+      max-width: 32ch;
+    }
+    .badge-emerald {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--tertiary-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .badge-terracotta {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--primary-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .badge-brass {
+      background: var(--secondary-wash);
+      color: var(--secondary-ink);
+      border: 1px solid var(--secondary-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    /* Section structure */
+    .study-section {
+      display: grid;
+      gap: var(--space-lg);
+      padding-block: var(--space-md);
+    }
+    .section-band {
+      background: var(--surface-container);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+    }
+    .section-panel {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+    .section-header {
+      display: grid;
+      gap: var(--space-xs);
+      border-left: 4px solid var(--primary);
+      padding-left: var(--space-md);
+    }
+    .section-kicker {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.25;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-subtitle {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+    }
+
+    /* Two-column narrative split */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .prose p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 65ch;
+    }
+    .prose p:last-child { margin-bottom: 0; }
+
+    /* Language Chain & Quran Card */
+    .chain-box {
+      background: var(--surface-card);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .chain-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(115px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .chain-node {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      text-align: center;
+    }
+    .chain-node strong {
+      display: block;
+      color: var(--primary);
+      font-family: var(--font-headline);
+      font-size: 1.08rem;
+    }
+    .chain-node span {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .quran-callout {
+      background: var(--primary-container);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      text-align: center;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quran-callout .ar-lg {
+      font-size: clamp(1.8rem, 1.5rem + 1.4vw, 2.5rem);
+      color: var(--on-primary-container);
+    }
+    .quran-ref {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-card);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--soft-shadow);
+    }
+    table.compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      min-width: 560px;
+    }
+    .compare-table th {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-md);
+      border-bottom: 2px solid var(--outline-variant);
+    }
+    .compare-table td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      font-size: 0.97rem;
+    }
+    .compare-table tr:last-child td { border-bottom: none; }
+    .compare-table .highlight-col {
+      background: var(--primary-container);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+
+    /* Mapping Bar */
+    .mapping-visual {
+      background: var(--surface-card);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .map-row {
+      display: grid;
+      grid-template-columns: minmax(0, 140px) minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: center;
+    }
+    .map-label {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--on-surface-variant);
+    }
+    .map-segments {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+    .map-segments.arabic-seg {
+      grid-template-columns: 3fr 1fr 1fr;
+    }
+    .seg-box {
+      padding: var(--space-sm) var(--space-xs);
+      border-radius: var(--rounded);
+      text-align: center;
+      font-size: var(--label-size);
+      font-weight: 700;
+      border: 1px solid var(--outline-variant);
+    }
+    .seg-ism {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary-border);
+    }
+    .seg-fil {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-color: var(--tertiary-border);
+    }
+    .seg-harf {
+      background: var(--secondary-wash);
+      color: var(--secondary-ink);
+      border-color: var(--secondary-border);
+    }
+
+    /* Deep-dive Cards & Interactive Labs */
+    .concept-block {
+      background: var(--surface-card);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .concept-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      border-bottom: var(--warm-hairline);
+      padding-bottom: var(--space-md);
+    }
+    .concept-head h3 {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      margin: 0;
+    }
+
+    /* Interactive 7-category Ism explorer */
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .choice-pill {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--secondary-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .choice-pill:hover { background: var(--surface-container); }
+    .choice-pill.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .choice-pill.is-active-emerald {
+      background: var(--tertiary);
+      color: var(--on-primary);
+      border-color: var(--tertiary);
+    }
+    .choice-pill.is-active-brass {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    .explorer-stage {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .example-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .example-chip {
+      background: var(--surface-card);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    /* Fi'l Litmus Test Lab */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .test-result-box {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .test-result-box.is-pass {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary-border);
+    }
+    .test-result-box.is-fail {
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+    }
+    .combo-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .combo-card {
+      background: var(--surface-card);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      text-align: center;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    /* Harf Position & Completion Interactive */
+    .harf-compare {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .harf-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .sentence-slot {
+      display: inline-block;
+      min-width: 96px;
+      text-align: center;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 2px dashed var(--secondary);
+      background: var(--surface-card);
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .sentence-slot.is-filled {
+      border-style: solid;
+      border-color: var(--tertiary);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover { background: var(--on-primary-container); }
+    .btn-secondary {
+      background: transparent;
+      border-color: var(--secondary-border);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover { background: var(--surface-container-low); }
+    .btn-emerald {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .btn-emerald:hover { background: var(--on-tertiary-container); }
+    .btn-brass {
+      background: var(--secondary);
+      color: var(--on-primary);
+    }
+
+    /* Exercise 2.1: 35-word grid + Inspector */
+    .ex21-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .word-matrix {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .word-tile {
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-xs);
+      background: var(--surface-card);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      text-align: center;
+      transition: box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .word-tile:hover {
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .word-tile.is-selected {
+      outline: 2px solid var(--primary);
+      outline-offset: 1px;
+      background: var(--primary-container);
+    }
+    .word-tile.is-correct-ism {
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+      color: var(--on-primary-container);
+    }
+    .word-tile.is-correct-fil {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary-border);
+      color: var(--on-tertiary-container);
+    }
+    .word-tile.is-correct-harf {
+      background: var(--secondary-wash);
+      border-color: var(--secondary-border);
+      color: var(--secondary-ink);
+    }
+    .word-tile.is-wrong {
+      background: var(--error-wash);
+      border-color: var(--error-border);
+      color: var(--error-ink);
+    }
+    .tile-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      opacity: 0.9;
+    }
+
+    .inspector-card {
+      background: var(--surface-card);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .classify-actions {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .feedback-banner {
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-size: 0.94rem;
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+    }
+    .feedback-banner.is-correct {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary-border);
+      color: var(--on-tertiary-container);
+    }
+    .feedback-banner.is-wrong {
+      background: var(--error-wash);
+      border-color: var(--error-border);
+      color: var(--error-ink);
+    }
+
+    /* Exercise 2.2: Paragraph Tagger */
+    .paragraph-box {
+      background: var(--surface-card);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      line-height: 2.25;
+      font-size: 1.08rem;
+    }
+    .p-token {
+      display: inline-block;
+      padding: 2px 8px;
+      margin: 2px 2px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      cursor: pointer;
+      font-weight: 500;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .p-token:hover { background: var(--surface-container-high); }
+    .p-token.is-active-token {
+      outline: 2px solid var(--primary);
+      outline-offset: 1px;
+    }
+    .p-token.tag-ism {
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+      color: var(--on-primary-container);
+      font-weight: 700;
+    }
+    .p-token.tag-fil {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary-border);
+      color: var(--on-tertiary-container);
+      font-weight: 700;
+    }
+    .p-token.tag-harf {
+      background: var(--secondary-wash);
+      border-color: var(--secondary-border);
+      color: var(--secondary-ink);
+      font-weight: 700;
+    }
+    .p-token.tag-wrong {
+      background: var(--error-wash);
+      border-color: var(--error-border);
+      color: var(--error-ink);
+    }
+
+    /* Quiz section */
+    .quiz-grid {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quiz-card {
+      background: var(--surface-card);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quiz-q-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      gap: var(--space-md);
+    }
+    .quiz-num {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+      background: var(--secondary-wash);
+      border: 1px solid var(--secondary-border);
+      padding: 2px 10px;
+      border-radius: var(--rounded-full);
+      white-space: nowrap;
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .quiz-opt {
+      min-height: 46px;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt:hover { background: var(--surface-container); }
+    .quiz-opt.is-right {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary-border);
+      color: var(--on-tertiary-container);
+    }
+    .quiz-opt.is-wrong-pick {
+      background: var(--error-wash);
+      border-color: var(--error-border);
+      color: var(--error-ink);
+    }
+
+    .summary-card {
+      background: var(--primary-container);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .progress-bar-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--tertiary);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--warm-hairline);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .split-grid,
+      .lab-grid,
+      .ex21-layout {
+        grid-template-columns: 1fr;
+      }
+      .word-matrix {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .word-matrix {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .map-row {
+        grid-template-columns: 1fr;
+        gap: var(--space-xs);
+      }
+      .combo-row {
+        grid-template-columns: 1fr;
+      }
+      .classify-actions {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Hero / Masthead -->
+    <header class="hero">
+      <div class="hero-top-row">
+        <span class="kicker">বাইয়্যানা ড্রিম বাঙলা · অধ্যায় ২ — স্ব-শিক্ষণ সহায়িকা</span>
+        <div class="progress-strip">
+          <span class="stat-pill">অনুশীলন ২.১: <strong id="hdr-ex21-score">০ / ৩৫</strong></span>
+          <span class="stat-pill">অনুচ্ছেদ: <strong id="hdr-ex22-score">০ / ৪৭</strong></span>
+          <span class="stat-pill">কুইজ: <strong id="hdr-quiz-score">০ / ১০</strong></span>
+          <button type="button" class="btn btn-secondary" id="reset-all-btn" onclick="handleResetAll(this)">অগ্রগতি রিসেট</button>
+        </div>
+      </div>
+
+      <h1 class="title">তিন ধরনের <em>আরবি শব্দ</em>: ইসম, ফি'ল ও হরফ</h1>
+      <p class="lede">
+        কোনো শিক্ষকের সাহায্য ছাড়াই ধাপে ধাপে ক্লাসিক্যাল আরবি ব্যাকরণের মূল ভিত্তি আয়ত্ত করুন।
+        বাংলা ও ইংরেজির সাথে তুলনা, সহজ শনাক্তকরণ পরীক্ষা এবং ৫-ধাপের অনুশীলনীর মাধ্যমে
+        বাক্যের প্রতিটি শব্দকে নির্ভুলভাবে চিনে নিতে শিখুন।
+      </p>
+
+      <nav class="chapter-nav" aria-label="অধ্যায়ের অংশসমূহ">
+        <button type="button" class="nav-pill" onclick="jumpToSection('sec-origin')">১. ভাষা ও কুরআন</button>
+        <button type="button" class="nav-pill" onclick="jumpToSection('sec-compare')">২. বাংলা ও ইংরেজির তুলনা</button>
+        <button type="button" class="nav-pill" onclick="jumpToSection('sec-concepts')">৩. সংজ্ঞা ও শনাক্তকরণ</button>
+        <button type="button" class="nav-pill" onclick="jumpToSection('sec-ex21')">৪. অনুশীলন ২.১ (৩৫ শব্দ)</button>
+        <button type="button" class="nav-pill" onclick="jumpToSection('sec-ex22')">৫. অনুশীলন ২.২ (অনুচ্ছেদ)</button>
+        <button type="button" class="nav-pill" onclick="jumpToSection('sec-quiz')">৬. স্ব-মূল্যায়ন কুইজ</button>
+      </nav>
+    </header>
+
+    <div class="ornament-rule" aria-hidden="true">◆ আরবি ব্যাকরণের তিনটি মূল স্তম্ভ ◆</div>
+
+    <!-- 3 Riad Arch Overview Cards -->
+    <section class="arch-grid" aria-label="তিন ধরনের আরবি শব্দের সারসংক্ষেপ">
+      <div class="arch-card is-featured" role="button" tabindex="0" onclick="jumpToSection('card-ism')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();jumpToSection('card-ism');}">
+        <span class="badge-terracotta">প্রকার ১</span>
+        <div class="ar-lg" lang="ar" dir="rtl">اسْمٌ</div>
+        <h2 class="arch-card-title">ইসম (Ism)</h2>
+        <p class="arch-card-desc">ব্যক্তি, স্থান, বস্তু বা ধারণার নাম, বিশেষণ, ক্রিয়া-বিশেষণ এবং সর্বনাম।</p>
+      </div>
+
+      <div class="arch-card" role="button" tabindex="0" onclick="jumpToSection('card-fil')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();jumpToSection('card-fil');}">
+        <span class="badge-emerald">প্রকার ২</span>
+        <div class="ar-lg" lang="ar" dir="rtl">فِعْلٌ</div>
+        <h2 class="arch-card-title">ফি'ল (Fi'l)</h2>
+        <p class="arch-card-desc">সময়ের সাথে সম্পর্কিত শব্দ — যার অতীত, বর্তমান বা ভবিষ্যৎ কাল আছে।</p>
+      </div>
+
+      <div class="arch-card" role="button" tabindex="0" onclick="jumpToSection('card-harf')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();jumpToSection('card-harf');}">
+        <span class="badge-brass">প্রকার ৩</span>
+        <div class="ar-lg" lang="ar" dir="rtl">حَرْفٌ</div>
+        <h2 class="arch-card-title">হরফ (Harf)</h2>
+        <p class="arch-card-desc">অন্য শব্দের (ইসম বা ফি'ল) সাথে যুক্ত না হলে যা কোনো সম্পূর্ণ অর্থ দেয় না।</p>
+      </div>
+    </section>
+
+    <!-- Section 1: Origin & Quran -->
+    <section id="sec-origin" class="study-section">
+      <div class="section-header">
+        <span class="section-kicker">অধ্যায় পরিচিতি</span>
+        <h2 class="section-title">ভাষার যাত্রা বর্ণ দিয়ে নয়, বরং অর্থবহ শব্দ দিয়ে শুরু হয়</h2>
+        <p class="section-subtitle">আমরা সব ভাষাতেই বাক্যের মাধ্যমে যোগাযোগ করি। কীভাবে শব্দ থেকে অর্থবহ বাক্য তৈরি হয়, তা বোঝাই ব্যাকরণ শেখার প্রথম ধাপ।</p>
+      </div>
+
+      <div class="split-grid">
+        <div class="section-panel prose">
+          <p>
+            ভাষার ক্ষুদ্রতম একক হলো <strong>বর্ণ</strong>। বর্ণ দিয়ে <strong>শব্দ</strong> তৈরি হয়, শব্দে শব্দে <strong>বাক্যাংশ</strong> তৈরি হতে পারে এবং শব্দ ও শব্দাংশ মিলে একটি অর্থবহ <strong>বাক্য</strong> গঠিত হয়, যার মাধ্যমে ভাব প্রকাশ সম্পন্ন হয়।
+          </p>
+          <p>
+            যদিও লেখার যাত্রা বর্ণ দিয়ে, কিন্তু ভাষা বোঝা হয় <strong>শব্দ গঠনের মাধ্যমে</strong>। কথ্য ভাষায় বর্ণের কোনো বিষয় থাকে না — মানুষ শব্দ দিয়েই কথা বলা শুরু করে এবং পরবর্তীতে লিখে রাখার জন্য বর্ণের ব্যবহার হয়।
+          </p>
+          <p>
+            এ কারণেই একজন নিরক্ষর ব্যক্তিও সাবলীলভাবে শব্দ, বাক্যাংশ ও বাক্য গঠন করতে পারেন। কুরআনের প্রাথমিক সঞ্চালনে বোধগম্য শব্দের মাধ্যমে প্রাথমিক শ্রোতাদের মাতৃভাষায় তা নাযিল হয়েছিল; ফলে নিরক্ষর নাবী মুহাম্মাদ (সা.) এবং তাঁর সাহাবীরা তা সহজেই ধারণ করতে পেরেছিলেন।
+          </p>
+        </div>
+
+        <div class="chain-box">
+          <div class="chain-steps" aria-label="ভাষা গঠনের ক্রম">
+            <div class="chain-node">
+              <strong>১. বর্ণ</strong>
+              <span>ক্ষুদ্রতম একক</span>
+            </div>
+            <div class="chain-node">
+              <strong>২. শব্দ</strong>
+              <span>বোধের মূল ভিত্তি</span>
+            </div>
+            <div class="chain-node">
+              <strong>৩. বাক্যাংশ</strong>
+              <span>শব্দের সমষ্টি</span>
+            </div>
+            <div class="chain-node">
+              <strong>৪. বাক্য</strong>
+              <span>পূর্ণ ভাব প্রকাশ</span>
+            </div>
+          </div>
+
+          <div class="quran-callout">
+            <span class="quran-ref">কুরআনিক ভিত্তি · সূরা আর-রহমান (৫৫:৪)</span>
+            <div class="ar-lg" lang="ar" dir="rtl">عَلَّمَهُ الْبَيَانَ</div>
+            <div>“তিনি তাকে শিখিয়েছেন সুস্পষ্ট ভাষা।”</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Bengali, English & Arabic Comparison -->
+    <section id="sec-compare" class="study-section section-band">
+      <div class="section-header">
+        <span class="section-kicker">তুলনামূলক ব্যাকরণ</span>
+        <h2 class="section-title">বাংলা ও ইংরেজির তুলনায় আরবি শব্দের শ্রেণিবিন্যাস, বচন ও লিঙ্গ</h2>
+        <p class="section-subtitle">
+          তিন ধরনের আরবি শব্দ সুনির্দিষ্টভাবে চিনতে পারলে এদের মধ্যে মানানসই সম্পর্ক তৈরির ব্যাকরণিক নিয়মগুলো সহজেই শেখা যায়।
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>ব্যাকরণগত দিক</th>
+              <th>বাংলা ভাষা</th>
+              <th>ইংরেজি ভাষা</th>
+              <th class="highlight-col">আরবি ভাষা (ক্লাসিক্যাল)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>শব্দের প্রকরণ</strong><br>(Parts of Speech)</td>
+              <td><strong>৫ প্রকার:</strong> বিশেষ্য, বিশেষণ, সর্বনাম, অব্যয়, ক্রিয়া।</td>
+              <td><strong>৮ প্রকার:</strong> Noun, Pronoun, Verb, Adjective, Adverb, Preposition, Conjunction, Interjection।</td>
+              <td class="highlight-col"><strong>৩ প্রকার:</strong> ইসম (<span class="ar" lang="ar" dir="rtl">اسْمٌ</span>), ফি'ল (<span class="ar" lang="ar" dir="rtl">فِعْلٌ</span>) এবং হরফ (<span class="ar" lang="ar" dir="rtl">حَرْفٌ</span>)।</td>
+            </tr>
+            <tr>
+              <td><strong>বচন</strong><br>(Number)</td>
+              <td><strong>২ রকম:</strong> একবচন ও বহুবচন।</td>
+              <td><strong>২ রকম:</strong> Singular ও Plural।</td>
+              <td class="highlight-col"><strong>৩ রকম:</strong> একবচন, <em>দ্বিবচন (দুইটি)</em> এবং বহুবচন।</td>
+            </tr>
+            <tr>
+              <td><strong>লিঙ্গ</strong><br>(Gender)</td>
+              <td><strong>৩ রকম:</strong> পুংলিঙ্গ, স্ত্রীলিঙ্গ ও ক্লীবলিঙ্গ।</td>
+              <td><strong>৩ রকম:</strong> Masculine, Feminine ও Neuter/Common।</td>
+              <td class="highlight-col"><strong>২ রকম:</strong> পুংলিঙ্গ এবং স্ত্রীলিঙ্গ। <em>আরবিতে কোনো ক্লীবলিঙ্গ নেই</em> — প্রতিটি শব্দ হয় পুংলিঙ্গ, নয়তো স্ত্রীলিঙ্গ।</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="mapping-visual">
+        <strong style="font-size: 0.98rem;">বাংলা ৫ প্রকারের সাথে আরবি ৩ প্রকারের কাছাকাছি সম্পর্ক (হুবহু এক নয়, তবে সমতুল্য):</strong>
+        <div class="map-row">
+          <div class="map-label">বাংলা (৫ প্রকার)</div>
+          <div class="map-segments">
+            <div class="seg-box seg-ism">বিশেষ্য</div>
+            <div class="seg-box seg-ism">বিশেষণ</div>
+            <div class="seg-box seg-ism">সর্বনাম</div>
+            <div class="seg-box seg-fil">ক্রিয়া</div>
+            <div class="seg-box seg-harf">অব্যয়</div>
+          </div>
+        </div>
+        <div class="map-row">
+          <div class="map-label">আরবি (৩ প্রকার)</div>
+          <div class="map-segments arabic-seg">
+            <div class="seg-box seg-ism">ইসম (<span class="ar" lang="ar" dir="rtl">اسْمٌ</span>) — বিশেষ্য, বিশেষণ, সর্বনাম ও ক্রিয়া-বিশেষণ</div>
+            <div class="seg-box seg-fil">ফি'ল (<span class="ar" lang="ar" dir="rtl">فِعْلٌ</span>)</div>
+            <div class="seg-box seg-harf">হরফ (<span class="ar" lang="ar" dir="rtl">حَرْفٌ</span>)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Detailed Explainers & Interactive Recognition Tests -->
+    <section id="sec-concepts" class="study-section">
+      <div class="section-header">
+        <span class="section-kicker">বিস্তারিত পাঠ ও শনাক্তকরণ পরীক্ষা</span>
+        <h2 class="section-title">প্রতিটি শব্দ চেনার সুনির্দিষ্ট সংজ্ঞা, শ্রেণি ও হাতে-কলমে পরীক্ষা</h2>
+        <p class="section-subtitle">নিচের প্রতিটি অংশের ইন্টারেক্টিভ উদাহরণ ও পরীক্ষাগুলো ব্যবহার করে নিজের বোঝাপড়া যাচাই করুন।</p>
+      </div>
+
+      <!-- 3.1 Ism -->
+      <article id="card-ism" class="concept-block">
+        <div class="concept-head">
+          <div>
+            <span class="badge-terracotta">১. ইসম <span class="ar" lang="ar" dir="rtl">اسْمٌ</span></span>
+            <h3 style="margin-top: var(--space-xs);">কোনো ব্যক্তি, স্থান, বস্তু বা ধারণার নাম, বিশেষণ, ক্রিয়া-বিশেষণ ও সর্বনাম</h3>
+          </div>
+          <span class="stat-pill">৭টি উপশ্রেণি</span>
+        </div>
+
+        <p style="margin: 0; color: var(--on-surface-variant);">
+          ইসম-এর পরিধি বাংলা বিশেষ্যের চেয়ে অনেক বিস্তৃত। নিচের ৭টি শ্রেণির যেকোনো একটিতে ক্লিক করে তার উদাহরণ ও বৈশিষ্ট্য দেখুন:
+        </p>
+
+        <div class="pill-group" id="ism-cat-pills" role="tablist" aria-label="ইসমের ৭টি শ্রেণি">
+          <button type="button" class="choice-pill is-active" onclick="selectIsmCategory(0)">১. ব্যক্তির নাম</button>
+          <button type="button" class="choice-pill" onclick="selectIsmCategory(1)">২. জায়গার নাম</button>
+          <button type="button" class="choice-pill" onclick="selectIsmCategory(2)">৩. বস্তুর নাম</button>
+          <button type="button" class="choice-pill" onclick="selectIsmCategory(3)">৪. আইডিয়া বা ধারণা</button>
+          <button type="button" class="choice-pill" onclick="selectIsmCategory(4)">৫. বিশেষণ (Adjective)</button>
+          <button type="button" class="choice-pill" onclick="selectIsmCategory(5)">৬. ক্রিয়া-বিশেষণ (Adverb)</button>
+          <button type="button" class="choice-pill" onclick="selectIsmCategory(6)">৭. সর্বনামসমূহ</button>
+        </div>
+
+        <div class="explorer-stage" id="ism-explorer-stage">
+          <!-- Populated dynamically -->
+        </div>
+      </article>
+
+      <!-- 3.2 Fi'l -->
+      <article id="card-fil" class="concept-block">
+        <div class="concept-head">
+          <div>
+            <span class="badge-emerald">২. ফি'ল <span class="ar" lang="ar" dir="rtl">فِعْلٌ</span></span>
+            <h3 style="margin-top: var(--space-xs);">সময়ের সাথে সম্পর্কিত শব্দ — যার অতীত, বর্তমান বা ভবিষ্যৎ কাল আছে</h3>
+          </div>
+          <span class="stat-pill">৩টি কাল</span>
+        </div>
+
+        <div class="arch-grid">
+          <div class="section-panel">
+            <span class="badge-emerald">অতীতকাল</span>
+            <p style="margin: var(--space-sm) 0 0 0;">কাজ অতীতকালে সম্পন্ন হয়েছে।<br><strong>উদাহরণ:</strong> সে থেমেছিল, সে দান করেছিল।</p>
+          </div>
+          <div class="section-panel">
+            <span class="badge-emerald">বর্তমানকাল</span>
+            <p style="margin: var(--space-sm) 0 0 0;">কাজ বর্তমানে চলমান, এখনও শেষ হয়নি।<br><strong>উদাহরণ:</strong> সে খুঁজছে, সে পড়ছে।</p>
+          </div>
+          <div class="section-panel">
+            <span class="badge-emerald">ভবিষ্যৎকাল</span>
+            <p style="margin: var(--space-sm) 0 0 0;">কাজ এখনও হয়নি, ভবিষ্যতে হবে।<br><strong>উদাহরণ:</strong> সে সফলতা লাভ করবে, সে এটি ছেড়ে দেবে।</p>
+          </div>
+        </div>
+
+        <div class="lab-grid">
+          <div>
+            <h4 style="margin: 0 0 var(--space-sm) 0; font-family: var(--font-headline);">ফি'ল শনাক্তকরণের সহজ লিটমাস টেস্ট</h4>
+            <p style="margin: 0 0 var(--space-md) 0; color: var(--on-surface-variant);">
+              কোনো শব্দ ফি'ল কি না তা পরীক্ষা করার জন্য শব্দটির আগে <strong>“আমি”</strong>, <strong>“তুমি”</strong> অথবা <strong>“সে”</strong> বসিয়ে দেখুন। অর্থবহ কিছু বোঝালে সেটি ফি'ল, নাহলে নয়। নিচের যেকোনো শব্দে ক্লিক করে পরীক্ষাটি চালান:
+            </p>
+            <div class="pill-group" id="fil-test-pills">
+              <button type="button" class="choice-pill is-active-emerald" onclick="runFilTest(0)">লিখেছিল</button>
+              <button type="button" class="choice-pill" onclick="runFilTest(1)">শিক্ষা</button>
+              <button type="button" class="choice-pill" onclick="runFilTest(2)">পড়ছে</button>
+              <button type="button" class="choice-pill" onclick="runFilTest(3)">স্বাধীনতা</button>
+              <button type="button" class="choice-pill" onclick="runFilTest(4)">দান করেছিল</button>
+              <button type="button" class="choice-pill" onclick="runFilTest(5)">দ্রুত</button>
+            </div>
+          </div>
+
+          <div class="test-result-box is-pass" id="fil-test-output">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </article>
+
+      <!-- 3.3 Harf -->
+      <article id="card-harf" class="concept-block">
+        <div class="concept-head">
+          <div>
+            <span class="badge-brass">৩. হরফ <span class="ar" lang="ar" dir="rtl">حَرْفٌ</span></span>
+            <h3 style="margin-top: var(--space-xs);">যে শব্দ অন্য শব্দের সাহায্য ছাড়া কোনো সম্পূর্ণ অর্থ বহন করে না</h3>
+          </div>
+          <span class="stat-pill">বাংলায় পরে · আরবিতে আগে</span>
+        </div>
+
+        <div class="harf-compare">
+          <div class="harf-card">
+            <span class="section-kicker">বাংলা ভাষায় অবস্থান (পরে বসে)</span>
+            <p style="margin: 0;">“মসজিদের <strong>দিকে</strong>” — এখানে <strong>“দিকে”</strong> হলো হরফ, যা মূল শব্দের <strong>পরে</strong> বসেছে।</p>
+            <div class="example-chips" style="margin-top: var(--space-xs);">
+              <span class="example-chip">প্রতি</span>
+              <span class="example-chip">হতে</span>
+              <span class="example-chip">মধ্যে</span>
+              <span class="example-chip">সাথে</span>
+              <span class="example-chip">যতক্ষণ</span>
+              <span class="example-chip">যদি</span>
+            </div>
+          </div>
+
+          <div class="harf-card">
+            <span class="section-kicker">আরবি ভাষায় অবস্থান (আগে বসে)</span>
+            <div class="ar-lg" lang="ar" dir="rtl" style="font-size: 1.75rem;">إِلَى الْمَسْجِدِ</div>
+            <p style="margin: 0;">এখানে <span class="ar" lang="ar" dir="rtl">إِلَى</span> (দিকে) হলো হরফ, যা <span class="ar" lang="ar" dir="rtl">الْمَسْجِدِ</span> শব্দের <strong>আগে</strong> বসেছে।</p>
+          </div>
+        </div>
+
+        <div class="explorer-stage">
+          <strong style="font-size: 1rem;">হরফের অসম্পূর্ণতা পরীক্ষা (হাতে-কলমে যাচাই করুন):</strong>
+          <p style="margin: 0; font-size: 1.05rem;">
+            “আমি <span class="sentence-slot" id="harf-slot">______</span> <strong>হতে</strong> এসেছি।”
+          </p>
+          <p style="margin: 0; color: var(--on-surface-variant); font-size: 0.94rem;" id="harf-slot-note">
+            একটি ইসম (নাম) যোগ না করলে “আমি হতে এসেছি” অসম্পূর্ণ থাকে। নিচের যেকোনো একটি শব্দে ক্লিক করে বাক্যটি সম্পূর্ণ করুন:
+          </p>
+          <div class="pill-group" id="harf-fill-pills">
+            <button type="button" class="choice-pill" onclick="fillHarfSlot('মসজিদ', this)">মসজিদ</button>
+            <button type="button" class="choice-pill" onclick="fillHarfSlot('বিদ্যালয়', this)">বিদ্যালয়</button>
+            <button type="button" class="choice-pill" onclick="fillHarfSlot('ঢাকা', this)">ঢাকা</button>
+            <button type="button" class="choice-pill" onclick="fillHarfSlot('', this)">শূন্যস্থান খালি রাখুন</button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Section 4: Exercise 2.1 (35 Words Table) -->
+    <section id="sec-ex21" class="study-section section-band">
+      <div class="section-header">
+        <span class="section-kicker">অনুশীলন ২.১ · সরাসরি বইয়ের টেবিল থেকে</span>
+        <h2 class="section-title">৩৫টি শব্দ শ্রেণিবিন্যাস করুন: কোনটি ইসম, ফি'ল বা হরফ?</h2>
+        <p class="section-subtitle">
+          তালিকা থেকে যেকোনো শব্দে ক্লিক করুন এবং ডানপাশের বিশ্লেষণ প্যানেল থেকে তার সঠিক ধরন নির্বাচন করুন। প্রতিটি উত্তরে তাৎক্ষণিক ব্যাখ্যা পাবেন।
+        </p>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md);">
+        <div class="pill-group" id="ex21-filter-pills">
+          <button type="button" class="choice-pill is-active" onclick="setEx21Filter('all', this)">সবগুলো (৩৫)</button>
+          <button type="button" class="choice-pill" onclick="setEx21Filter('unsolved', this)">বাকি আছে</button>
+          <button type="button" class="choice-pill" onclick="setEx21Filter('ism', this)">ইসম</button>
+          <button type="button" class="choice-pill" onclick="setEx21Filter('fil', this)">ফি'ল</button>
+          <button type="button" class="choice-pill" onclick="setEx21Filter('harf', this)">হরফ</button>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+          <button type="button" class="btn btn-secondary" onclick="revealAllEx21()">সব উত্তর দেখুন</button>
+          <button type="button" class="btn btn-secondary" onclick="resetEx21()">টেবিল রিসেট</button>
+        </div>
+      </div>
+
+      <div class="progress-bar-track" aria-label="অনুশীলন ২.১ অগ্রগতি">
+        <div class="progress-bar-fill" id="ex21-progress-bar"></div>
+      </div>
+
+      <div class="ex21-layout">
+        <div class="word-matrix" id="ex21-word-grid" role="group" aria-label="অনুশীলন ২.১ শব্দের তালিকা">
+          <!-- 35 word buttons injected by JS -->
+        </div>
+
+        <aside class="inspector-card" id="ex21-inspector" aria-live="polite">
+          <div>
+            <span class="section-kicker" id="insp-index">শব্দ ১ / ৩৫</span>
+            <h3 style="font-family: var(--font-headline); font-size: 1.6rem; margin: var(--space-xs) 0;" id="insp-word">টেবিল</h3>
+            <p style="margin: 0; color: var(--on-surface-variant); font-size: 0.94rem;">
+              শব্দটি কি কোনো নাম/গুণ/ধারণা (ইসম), নাকি এতে কাল আছে (ফি'ল), নাকি অন্য শব্দ ছাড়া অর্থ অসম্পূর্ণ (হরফ)?
+            </p>
+          </div>
+
+          <div class="classify-actions">
+            <button type="button" class="btn btn-primary" onclick="classifySelectedWord('ism')">ইসম</button>
+            <button type="button" class="btn btn-emerald" onclick="classifySelectedWord('fil')">ফি'ল</button>
+            <button type="button" class="btn btn-brass" onclick="classifySelectedWord('harf')">হরফ</button>
+          </div>
+
+          <div class="feedback-banner" id="insp-feedback">
+            উপরের তিনটি বাটনের যেকোনো একটিতে ক্লিক করে পরীক্ষা করুন।
+          </div>
+
+          <div style="display: flex; justify-content: space-between; gap: var(--space-sm);">
+            <button type="button" class="btn btn-secondary" onclick="stepEx21(-1)">পূর্ববর্তী</button>
+            <button type="button" class="btn btn-secondary" onclick="stepEx21(1)">পরবর্তী শব্দ</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Section 5: Exercise 2.2 (Paragraph Analysis) -->
+    <section id="sec-ex22" class="study-section">
+      <div class="section-header">
+        <span class="section-kicker">অনুশীলন ২.২ · অনুচ্ছেদ বিশ্লেষণ</span>
+        <h2 class="section-title">বাস্তব বাক্যের ভেতর থেকে ইসম, ফি'ল ও হরফ শনাক্ত করুন</h2>
+        <p class="section-subtitle">
+          নিচের একটি চিহ্নিতকরণ ব্রাশ নির্বাচন করে অনুচ্ছেদের শব্দগুলোতে ক্লিক করুন। প্রতিটি শব্দে ক্লিক করলেই তার ব্যাকরণগত কারণ দেখতে পাবেন।
+        </p>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md);">
+        <div class="pill-group" role="group" aria-label="শব্দ চিহ্নিত করার ধরন">
+          <button type="button" class="choice-pill is-active" id="brush-ism" onclick="setParagraphBrush('ism')">ব্রাশ: ইসম (টেরাকোটা)</button>
+          <button type="button" class="choice-pill" id="brush-fil" onclick="setParagraphBrush('fil')">ব্রাশ: ফি'ল (পান্না সবুজ)</button>
+          <button type="button" class="choice-pill" id="brush-harf" onclick="setParagraphBrush('harf')">ব্রাশ: হরফ (পিতল)</button>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+          <button type="button" class="btn btn-secondary" onclick="revealParagraphAnswers()">সব উত্তর দেখুন</button>
+          <button type="button" class="btn btn-secondary" onclick="resetParagraph()">অনুচ্ছেদ রিসেট</button>
+        </div>
+      </div>
+
+      <div class="paragraph-box" id="paragraph-container" aria-label="অনুশীলন ২.২ অনুচ্ছেদ">
+        <!-- Tokens injected by JS -->
+      </div>
+
+      <div class="feedback-banner" id="ex22-feedback" aria-live="polite">
+        উপরের অনুচ্ছেদের যেকোনো শব্দে ক্লিক করে সেটিকে আপনার নির্বাচিত ব্রাশ অনুযায়ী চিহ্নিত করুন।
+      </div>
+    </section>
+
+    <!-- Section 6: Self-Assessment Quiz -->
+    <section id="sec-quiz" class="study-section section-band">
+      <div class="section-header">
+        <span class="section-kicker">স্ব-মূল্যায়ন কুইজ · ১০টি প্রশ্ন</span>
+        <h2 class="section-title">অধ্যায় ২ কতটুকু আয়ত্ত হলো? নিজেকে যাচাই করুন</h2>
+        <p class="section-subtitle">প্রতিটি প্রশ্নের উত্তর দেওয়ার সাথে সাথেই সঠিক ফলাফল ও বিস্তারিত ব্যাখ্যা দেখতে পাবেন।</p>
+      </div>
+
+      <div class="progress-bar-track" aria-label="কুইজ অগ্রগতি">
+        <div class="progress-bar-fill" id="quiz-progress-bar"></div>
+      </div>
+
+      <div class="quiz-grid" id="quiz-container">
+        <!-- 10 quiz questions injected by JS -->
+      </div>
+
+      <div class="summary-card" id="quiz-summary" aria-live="polite">
+        <strong style="font-family: var(--font-headline); font-size: var(--subhead-size);">আপনার স্ব-মূল্যায়ন ফলাফল</strong>
+        <p style="margin: 0;" id="quiz-summary-text">এখনো কোনো প্রশ্নের উত্তর দেওয়া হয়নি। উপরের প্রশ্নগুলোর উত্তর দিয়ে আপনার প্রস্তুতি যাচাই করুন।</p>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div>
+        <strong>উৎস:</strong> বাইয়্যানা ড্রিম বাঙলা প্রথম পর্ব — ক্লাসিক্যাল আরবির মৌলিক বিশ্লেষণ (অধ্যায় ২: তিন ধরনের আরবি শব্দ)
+      </div>
+      <div>
+        মূল: বাইয়্যানা ইনস্টিটিউট, যুক্তরাষ্ট্র · বাংলা সংস্করণ: আল বালাগুল মুবিন, ঢাকা
+      </div>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* =========================================================================
+       DATA GROUNDED IN CHAPTER 2 SOURCE MATERIAL
+       ========================================================================= */
+    const ismCategories = [
+      {
+        title: `১. ব্যক্তির নাম`,
+        desc: `ব্যক্তির নামগুলো ইসম। এটি নির্দিষ্ট কোনো ব্যক্তির নাম (Proper Name) অথবা পেশা/পরিচয়বাচক সাধারণ নাম (Common Name) হতে পারে।`,
+        examples: [
+          `প্রপার নেম: মুহাম্মাদ`,
+          `প্রপার নেম: আব্বাস`,
+          `প্রপার নেম: মারিয়াম`,
+          `কমন নেম: শিক্ষক`,
+          `কমন নেম: লেখক`,
+          `কমন নেম: চালক`,
+          `কমন নেম: যাত্রী`,
+          `কমন নেম: চিকিৎসক`
+        ]
+      },
+      {
+        title: `২. জায়গার নাম`,
+        desc: `যেকোনো স্থান বা জায়গার নাম ইসম। এখানেও প্রপার নেম (নির্দিষ্ট স্থানের নাম) ও কমন নেম (সাধারণ স্থান) উভয়ই অন্তর্ভুক্ত।`,
+        examples: [
+          `প্রপার নেম: বাংলাদেশ`,
+          `প্রপার নেম: ঢাকা`,
+          `প্রপার নেম: মক্কা`,
+          `প্রপার নেম: মদিনা`,
+          `প্রপার নেম: মিশর`,
+          `কমন নেম: বিদ্যালয়`,
+          `কমন নেম: হাসপাতাল`,
+          `কমন নেম: দোকান`,
+          `কমন নেম: সুপার শপ`
+        ]
+      },
+      {
+        title: `৩. বস্তুর নাম`,
+        desc: `বস্তু হলো এমন কিছু যা স্পর্শ করা যায় বা ইন্দ্রিয়গ্রাহ্য। সকল বস্তুর নামই ইসম।`,
+        examples: [`বই`, `কলম`, `ক্যামেরা`, `টেবিল`]
+      },
+      {
+        title: `৪. আইডিয়া বা ধারণা`,
+        desc: `যে বিষয়গুলোকে হাত দিয়ে স্পর্শ করা যায় না, কিন্তু মন দিয়ে বোঝা ও উপলব্ধি করা যায় — সেগুলোও ইসম।`,
+        examples: [`শিক্ষা`, `ন্যায়বিচার`, `কর্তৃপক্ষ`, `স্বাধীনতা`, `আনন্দ`, `খুশি`]
+      },
+      {
+        title: `৫. বিশেষণ (Adjective)`,
+        desc: `বাংলা ও ইংরেজিতে বিশেষণ আলাদা পদ হলেও আরবিতে বিশেষণকে ইসম হিসেবে বিবেচনা করা হয়। এটি বিশেষ্যের গুণ বর্ণনা করে।`,
+        examples: [`লম্বা`, `খাটো`, `আনন্দদায়ক`, `হতাশাময়`, `জ্ঞানী`, `মূর্খ`]
+      },
+      {
+        title: `৬. ক্রিয়া-বিশেষণ (Adverb)`,
+        desc: `এই শব্দগুলো ক্রিয়া কীভাবে সম্পাদিত হয়েছে বা হচ্ছে তা বর্ণনা করে। আরবিতে এগুলোও ইসমের অন্তর্ভুক্ত।`,
+        examples: [`আস্তে আস্তে`, `দ্রুত`, `আলতোভাবে`]
+      },
+      {
+        title: `৭. সর্বনাম ও অন্যান্য শব্দ`,
+        desc: `এর বাইরেও কিছু শব্দকে ইসম হিসেবে বিবেচনা করা হয়, যেমন সব ধরনের সর্বনামসমূহ (আমি, তুমি, সে, তারা)। এগুলো পরবর্তী অধ্যায়ে বিস্তারিত আলোচিত হয়।`,
+        examples: [`আমি`, `তুমি`, `সে`, `তারা`, `আমরা`]
+      }
+    ];
+
+    const filTestItems = [
+      {
+        word: `লিখেছিল`,
+        isFil: true,
+        tense: `অতীতকাল`,
+        reason: `“সে লিখেছিল” একটি সম্পূর্ণ ও অর্থবহ গঠন এবং এতে অতীতকাল নির্দেশিত হয়েছে — তাই এটি একটি ফি'ল।`
+      },
+      {
+        word: `শিক্ষা`,
+        isFil: false,
+        tense: `কাল নেই (ধারণা)`,
+        reason: `“আমি শিক্ষা”, “তুমি শিক্ষা” বা “সে শিক্ষা” অর্থবহ কোনো ক্রিয়া নির্দেশ করে না। “শিক্ষা” একটি ধারণা — তাই এটি ফি'ল নয়, বরং ইসম।`
+      },
+      {
+        word: `পড়ছে`,
+        isFil: true,
+        tense: `বর্তমানকাল`,
+        reason: `“সে পড়ছে” বা “আমি পড়ছি” অর্থবহ এবং এটি বর্তমানে চলমান একটি কাজ বোঝাচ্ছে — তাই এটি বর্তমানকালের ফি'ল।`
+      },
+      {
+        word: `স্বাধীনতা`,
+        isFil: false,
+        tense: `কাল নেই (ধারণা)`,
+        reason: `“আমি স্বাধীনতা” বা “সে স্বাধীনতা” বললে কোনো অর্থবহ ক্রিয়া হয় না। এটি উপলব্ধিযোগ্য একটি ধারণা — অর্থাৎ ইসম।`
+      },
+      {
+        word: `দান করেছিল`,
+        isFil: true,
+        tense: `অতীতকাল`,
+        reason: `“সে দান করেছিল” সম্পূর্ণ অর্থবহ এবং কাজটি অতীতকালে সম্পন্ন হয়েছে — তাই এটি অতীতকালের ফি'ল।`
+      },
+      {
+        word: `দ্রুত`,
+        isFil: false,
+        tense: `কাল নেই (ক্রিয়া-বিশেষণ)`,
+        reason: `“সে দ্রুত” কোনো সম্পূর্ণ ক্রিয়ার কাল প্রকাশ করে না; বরং কাজ কীভাবে হচ্ছে তার গুণ বোঝায়। ক্রিয়া-বিশেষণ হওয়ায় এটি ইসম।`
+      }
+    ];
+
+    /* Exercise 2.1: Exact 35 words from Chapter 2 table (7 rows × 5 columns) */
+    const ex21Data = [
+      { id: 0, word: `টেবিল`, type: `ism`, reason: `বস্তুর নাম (যা স্পর্শ করা যায়) — তাই এটি ইসম।` },
+      { id: 1, word: `আবৃত্তি`, type: `ism`, reason: `একটি কাজের নাম/ধারণা; এর কোনো কাল নেই (“সে আবৃত্তি” অর্থবহ ক্রিয়া নয়) — তাই ইসম।` },
+      { id: 2, word: `বিড়াল`, type: `ism`, reason: `প্রাণী বা জীবন্ত বস্তুর নাম — তাই ইসম।` },
+      { id: 3, word: `উত্তরে`, type: `ism`, reason: `দিক বা স্থানের নাম (“উত্তর” দিক) — তাই এটি ইসম।` },
+      { id: 4, word: `কেক`, type: `ism`, reason: `খাদ্যবস্তুর নাম (স্পর্শ করা যায়) — তাই ইসম।` },
+
+      { id: 5, word: `চট্টগ্রাম`, type: `ism`, reason: `নির্দিষ্ট জায়গার নাম (Proper Name) — তাই ইসম।` },
+      { id: 6, word: `শিক্ষিত`, type: `ism`, reason: `ব্যক্তির গুণবাচক বিশেষণ (Adjective) — আরবিতে বিশেষণ ইসমের অন্তর্ভুক্ত।` },
+      { id: 7, word: `শান্তি`, type: `ism`, reason: `উপলব্ধিযোগ্য ধারণা বা আইডিয়া — তাই ইসম।` },
+      { id: 8, word: `লম্বা`, type: `ism`, reason: `বিশেষণ (Adjective), যা বিশেষ্যের গুণ/আকার বর্ণনা করে — তাই ইসম।` },
+      { id: 9, word: `দেশ`, type: `ism`, reason: `স্থানের সাধারণ নাম (Common Name) — তাই ইসম।` },
+
+      { id: 10, word: `লাফ দেয়া`, type: `ism`, reason: `এখানে কোনো কাল (অতীত/বর্তমান/ভবিষ্যৎ) যুক্ত নেই (“সে লাফ দেয়া” অর্থবহ নয়); এটি কাজের নাম — তাই ইসম।` },
+      { id: 11, word: `প্রচার`, type: `ism`, reason: `ধারণা বা কাজের নাম; কাল যুক্ত নেই (“সে প্রচার” অর্থবহ ক্রিয়া নয়) — তাই ইসম।` },
+      { id: 12, word: `ঘুমিয়েছিল`, type: `fil`, reason: `অতীতকাল রয়েছে এবং “সে ঘুমিয়েছিল” সম্পূর্ণ অর্থবহ — তাই এটি নিঃসন্দেহে ফি'ল।` },
+      { id: 13, word: `ভালোভাবে`, type: `ism`, reason: `ক্রিয়া-বিশেষণ (Adverb) — কাজ কীভাবে হয়েছে তা বর্ণনা করে, তাই ইসম।` },
+      { id: 14, word: `দ্রুত`, type: `ism`, reason: `ক্রিয়া-বিশেষণ বা বিশেষণ — আরবিতে এগুলো ইসম হিসেবে গণ্য হয়।` },
+
+      { id: 15, word: `হতে`, type: `harf`, reason: `একা কোনো পূর্ণ অর্থ দেয় না (“আমি হতে এসেছি” অসম্পূর্ণ) — তাই এটি হরফ।` },
+      { id: 16, word: `দয়ালু`, type: `ism`, reason: `গুণবাচক বিশেষণ (Adjective) — আরবিতে বিশেষণ হলো ইসম।` },
+      { id: 17, word: `স্বাধীনতা`, type: `ism`, reason: `স্পর্শ করা যায় না কিন্তু উপলব্ধি করা যায় এমন ধারণা — তাই ইসম।` },
+      { id: 18, word: `লাল`, type: `ism`, reason: `রঙের নাম / বিশেষণ (Adjective) — তাই ইসম।` },
+      { id: 19, word: `গ্রাম`, type: `ism`, reason: `জায়গার সাধারণ নাম (Common Name) — তাই ইসম।` },
+
+      { id: 20, word: `উপর`, type: `harf`, reason: `অব্যয়/অবস্থানসূচক শব্দ — অন্য শব্দের সাথে না বসলে (“টেবিলের উপর”) পূর্ণ অর্থ দেয় না, তাই এই অধ্যায়ের নিয়ম অনুযায়ী হরফ।` },
+      { id: 21, word: `শিক্ষা`, type: `ism`, reason: `ধারণা বা আইডিয়া; “আমি/তুমি/সে শিক্ষা” অর্থবহ ক্রিয়া নয় — তাই ইসম।` },
+      { id: 22, word: `মক্কা`, type: `ism`, reason: `নির্দিষ্ট শহরের নাম (Proper Name) — তাই ইসম।` },
+      { id: 23, word: `মা`, type: `ism`, reason: `ব্যক্তির সম্পর্কবাচক নাম — তাই ইসম।` },
+      { id: 24, word: `মালয়েশিয়া`, type: `ism`, reason: `নির্দিষ্ট দেশের নাম (Proper Name) — তাই ইসম।` },
+
+      { id: 25, word: `এক`, type: `ism`, reason: `সংখ্যাবাচক বিশেষণ/নাম — তাই ইসম।` },
+      { id: 26, word: `ইসলাম`, type: `ism`, reason: `একটি জীবনব্যবস্থা বা ধারণার নাম — তাই ইসম।` },
+      { id: 27, word: `ছাত্র`, type: `ism`, reason: `ব্যক্তির পরিচয়বাচক সাধারণ নাম (Common Name) — তাই ইসম।` },
+      { id: 28, word: `বাড়ী`, type: `ism`, reason: `জায়গা বা বস্তুর নাম — তাই ইসম।` },
+      { id: 29, word: `ভিতরে`, type: `harf`, reason: `অন্য শব্দের (“ঘরের ভিতরে”) সাহায্য ছাড়া পূর্ণ অর্থ প্রকাশ করে না — তাই এই অধ্যায়ের নিয়ম অনুযায়ী হরফ।` },
+
+      { id: 30, word: `এখানে`, type: `ism`, reason: `স্থান নির্দেশক ক্রিয়া-বিশেষণ বা নির্দেশক শব্দ — আরবিতে ইসমের অন্তর্ভুক্ত।` },
+      { id: 31, word: `অত্যাচারী`, type: `ism`, reason: `ব্যক্তির গুণ/স্বভাববাচক বিশেষণ বা নাম — তাই ইসম।` },
+      { id: 32, word: `টাইপিং`, type: `ism`, reason: `কাজের নাম (কাল নেই; “সে টাইপিং” পূর্ণ ক্রিয়া নয়) — তাই ইসম।` },
+      { id: 33, word: `হাসি`, type: `ism`, reason: `একটি অনুভূতি/কাজের নাম (বিশেষ্য হিসেবে ইসম; তবে বাংলায় “আমি হাসি” বললে বর্তমান ক্রিয়ারূপেও ব্যবহৃত হতে পারে)।` },
+      { id: 34, word: `রিকশা`, type: `ism`, reason: `বস্তু বা যানবাহনের নাম — তাই ইসম।` }
+    ];
+
+    /* Exercise 2.2: Exact Paragraph Tokens */
+    const ex22Tokens = [
+      { id: 0, text: `আমরা`, type: `ism`, reason: `সর্বনাম (Pronoun) — আরবিতে সব সর্বনাম ইসম।` },
+      { id: 1, text: `অতিথিকে`, type: `ism`, reason: `ব্যক্তির নাম (কমন নেম) — তাই ইসম।` },
+      { id: 2, text: `রাতের`, type: `ism`, reason: `সময়ের নাম — তাই ইসম।` },
+      { id: 3, text: `খাবারের`, type: `ism`, reason: `বস্তুর নাম — তাই ইসম।` },
+      { id: 4, text: `জন্য`, type: `harf`, reason: `অব্যয়/অনুসর্গ — একা পূর্ণ অর্থ দেয় না (“খাবারের জন্য”), তাই হরফ।` },
+      { id: 5, text: `আমন্ত্রণ`, type: `ism`, reason: `ধারণা বা কাজের নাম — তাই ইসম।` },
+      { id: 6, text: `জানিয়েছিলাম।`, type: `fil`, reason: `অতীতকাল (“আমরা জানিয়েছিলাম”) — তাই ফি'ল।` },
+
+      { id: 7, text: `তারা`, type: `ism`, reason: `সর্বনাম (Pronoun) — তাই ইসম।` },
+      { id: 8, text: `তাড়াতাড়ি`, type: `ism`, reason: `ক্রিয়া-বিশেষণ (Adverb) — কাজ কীভাবে হয়েছে তা বোঝায়, তাই ইসম।` },
+      { id: 9, text: `পৌঁছেছে।`, type: `fil`, reason: `কালযুক্ত ক্রিয়া (“তারা পৌঁছেছে”) — তাই ফি'ল।` },
+
+      { id: 10, text: `আমি`, type: `ism`, reason: `সর্বনাম (Pronoun) — তাই ইসম।` },
+      { id: 11, text: `আমার`, type: `ism`, reason: `সর্বনাম (Possessive Pronoun) — তাই ইসম।` },
+      { id: 12, text: `ছেলেকে`, type: `ism`, reason: `ব্যক্তির নাম — তাই ইসম।` },
+      { id: 13, text: `তাদের`, type: `ism`, reason: `সর্বনাম — তাই ইসম।` },
+      { id: 14, text: `ফল`, type: `ism`, reason: `বস্তুর নাম — তাই ইসম।` },
+      { id: 15, text: `এবং`, type: `harf`, reason: `সংযোজক অব্যয় — দুটি শব্দ ছাড়া একা অর্থ দেয় না, তাই হরফ।` },
+      { id: 16, text: `পানীয়`, type: `ism`, reason: `বস্তুর নাম — তাই ইসম।` },
+      { id: 17, text: `দেওয়ার`, type: `ism`, reason: `কাজের নাম (কালহীন অসমাপিকা/ক্রিয়াবিশেষ্য) — তাই ইসম।` },
+      { id: 18, text: `জন্য`, type: `harf`, reason: `অব্যয় (“দেওয়ার জন্য”) — একা পূর্ণ অর্থ দেয় না, তাই হরফ।` },
+      { id: 19, text: `বলেছিলাম`, type: `fil`, reason: `অতীতকাল (“আমি বলেছিলাম”) — তাই ফি'ল।` },
+      { id: 20, text: `এবং`, type: `harf`, reason: `সংযোজক অব্যয় — হরফ।` },
+      { id: 21, text: `আমি`, type: `ism`, reason: `সর্বনাম — ইসম।` },
+      { id: 22, text: `তাড়াতাড়ি`, type: `ism`, reason: `ক্রিয়া-বিশেষণ — ইসম।` },
+      { id: 23, text: `চুলায়`, type: `ism`, reason: `বস্তু বা স্থানের নাম — ইসম।` },
+      { id: 24, text: `মুরগি`, type: `ism`, reason: `প্রাণী/খাদ্যবস্তুর নাম — ইসম।` },
+      { id: 25, text: `রান্না`, type: `ism`, reason: `কাজের নাম (কাল নেই) — ইসম।` },
+      { id: 26, text: `বসিয়েছিলাম।`, type: `fil`, reason: `অতীতকাল (“আমি বসিয়েছিলাম”) — তাই ফি'ল।` },
+
+      { id: 27, text: `সে`, type: `ism`, reason: `সর্বনাম — ইসম।` },
+      { id: 28, text: `সাদা`, type: `ism`, reason: `রঙবাচক বিশেষণ (Adjective) — ইসম।` },
+      { id: 29, text: `কার্পেটের`, type: `ism`, reason: `বস্তুর নাম — ইসম।` },
+      { id: 30, text: `উপর`, type: `harf`, reason: `অবস্থানসূচক অব্যয় (“কার্পেটের উপর”) — একা পূর্ণ অর্থ দেয় না, তাই হরফ।` },
+      { id: 31, text: `ফেলে দিয়েছিলেন`, type: `fil`, reason: `অতীতকাল (“সে ফেলে দিয়েছিলেন”) — তাই ফি'ল।` },
+      { id: 32, text: `এবং`, type: `harf`, reason: `সংযোজক অব্যয় — হরফ।` },
+      { id: 33, text: `পানীয়গুলি`, type: `ism`, reason: `বস্তুর বহুবচন নাম — ইসম।` },
+      { id: 34, text: `ছড়িয়ে পড়েছিল।`, type: `fil`, reason: `অতীতকাল (কাজ অতীতে ঘটেছিল) — তাই ফি'ল।` },
+
+      { id: 35, text: `অতিথিরা`, type: `ism`, reason: `ব্যক্তির বহুবচন নাম — ইসম।` },
+      { id: 36, text: `আজ`, type: `ism`, reason: `সময় নির্দেশক শব্দ (ক্রিয়া-বিশেষণ) — ইসম।` },
+      { id: 37, text: `আবার`, type: `ism`, reason: `ক্রিয়া-বিশেষণ (Adverb) — ইসম।` },
+      { id: 38, text: `আসছেন।`, type: `fil`, reason: `বর্তমানকাল (কাজ চলমান) — তাই ফি'ল।` },
+
+      { id: 39, text: `আমি`, type: `ism`, reason: `সর্বনাম — ইসম।` },
+      { id: 40, text: `এবার`, type: `ism`, reason: `সময়বাচক ক্রিয়া-বিশেষণ — ইসম।` },
+      { id: 41, text: `তাকে`, type: `ism`, reason: `সর্বনাম — ইসম।` },
+      { id: 42, text: `সাবধানে`, type: `ism`, reason: `ক্রিয়া-বিশেষণ (কাজ কীভাবে করতে হবে তা বোঝায়) — ইসম।` },
+      { id: 43, text: `বহন`, type: `ism`, reason: `কাজের নাম (কাল নেই) — ইসম।` },
+      { id: 44, text: `করার`, type: `ism`, reason: `কাজের নাম — ইসম।` },
+      { id: 45, text: `জন্য`, type: `harf`, reason: `অব্যয় (“বহন করার জন্য”) — হরফ।` },
+      { id: 46, text: `মনে করিয়ে দেব।`, type: `fil`, reason: `ভবিষ্যৎকাল (“আমি মনে করিয়ে দেব”) — তাই ফি'ল।` }
+    ];
+
+    /* Self-Assessment Quiz (10 Questions) */
+    const quizQuestions = [
+      {
+        q: `আরবি ভাষায় সমস্ত শব্দকে মোট কয়টি প্রধান ভাগে ভাগ করা হয়?`,
+        options: [`৩ ভাগে (ইসম, ফি'ল, হরফ)`, `৫ ভাগে (বাংলার মতো)`, `৮ ভাগে (ইংরেজির মতো)`, `২ ভাগে (নাম ও ক্রিয়া)`],
+        answer: 0,
+        explain: `বাংলায় ৫ প্রকার এবং ইংরেজিতে ৮ প্রকার হলেও আরবিতে সব শব্দকে ৩ ভাগে ভাগ করা হয়: ইসম, ফি'ল ও হরফ।`
+      },
+      {
+        q: `বাংলা ও ইংরেজির তুলনায় আরবি বচন (Number)-এর বিশেষত্ব কী?`,
+        options: [`আরবিতে শুধু একবচন আছে`, `আরবিতে একবচন, দ্বিবচন ও বহুবচন — এই ৩ রকম বচন আছে`, `আরবিতে বহুবচন নেই`, `বাংলার মতো ২ রকম বচন`],
+        answer: 1,
+        explain: `বাংলা ও ইংরেজিতে বচন ২ রকম (একবচন ও বহুবচন), কিন্তু আরবিতে বচন ৩ রকম — একবচন, দ্বিবচন (২টি) ও বহুবচন।`
+      },
+      {
+        q: `আরবি ভাষায় লিঙ্গ (Gender) সম্পর্কে নিচের কোন তথ্যটি সঠিক?`,
+        options: [`আরবিতে ক্লীবলিঙ্গ (Neuter) আছে`, `আরবিতে ৪ রকম লিঙ্গ আছে`, `আরবিতে ক্লীবলিঙ্গ নেই — প্রতিটি শব্দ হয় পুংলিঙ্গ নয়তো স্ত্রীলিঙ্গ`, `বস্তুর কোনো লিঙ্গ হয় না`],
+        answer: 2,
+        explain: `আরবিতে ক্লীবলিঙ্গ নেই। তাই বাংলা বা ইংরেজিতে যা জড়বস্তু, আরবিতে সেটিও হয় পুংলিঙ্গ অথবা স্ত্রীলিঙ্গ হিসেবে গণ্য হয়।`
+      },
+      {
+        q: `ইংরেজির Adjective (বিশেষণ) ও Adverb (ক্রিয়া-বিশেষণ) আরবি ব্যাকরণে কোন শ্রেণির অন্তর্ভুক্ত?`,
+        options: [`ফি'ল (فِعْلٌ)`, `হরফ (حَرْفٌ)`, `ইসম (اسْمٌ)`, `কোনোটিই নয়`],
+        answer: 2,
+        explain: `আরবিতে বিশেষ্য, বিশেষণ (Adjective), ক্রিয়া-বিশেষণ (Adverb) এবং সর্বনাম সবগুলোকেই ইসম হিসেবে বিবেচনা করা হয়।`
+      },
+      {
+        q: `“শিক্ষা” শব্দটি কেন ফি'ল নয়?`,
+        options: [`কারণ “আমি শিক্ষা” বা “সে শিক্ষা” কোনো অর্থবহ ক্রিয়া নয় এবং এর কাল নেই`, `কারণ এটি একটি হরফ`, `কারণ এটি শব্দের শেষে বসে`, `কারণ এটি বস্তুর নাম`],
+        answer: 0,
+        explain: `কোনো শব্দের আগে “আমি/তুমি/সে” বসিয়ে অর্থবহ হলে সেটি ফি'ল হয়। “শিক্ষা” একটি ধারণা (ইসম), এর কোনো কাল নেই।`
+      },
+      {
+        q: `“সে সফলতা লাভ করবে” — এটি কোন কালের ফি'ল?`,
+        options: [`অতীতকাল`, `বর্তমানকাল`, `ভবিষ্যৎকাল`, `এটি ফি'ল নয়`],
+        answer: 2,
+        explain: `কাজটি এখনও হয়নি, ভবিষ্যতে ঘটবে — তাই এটি ভবিষ্যৎকালের ফি'ল।`
+      },
+      {
+        q: `“إِلَى الْمَسْجِدِ” (মসজিদের দিকে) — এখানে হরফের অবস্থানগত পার্থক্য কী?`,
+        options: [`বাংলা ও আরবি উভয় ভাষায়ই হরফ শব্দের পরে বসে`, `বাংলায় হরফ শব্দের পরে বসে, আর আরবিতে হরফ শব্দের আগে বসে`, `আরবিতে হরফ সবসময় বাক্যের শেষে বসে`, `এখানে কোনো হরফ নেই`],
+        answer: 1,
+        explain: `বাংলায় “দিকে” বসে “মসজিদের” পরে, কিন্তু আরবিতে إِلَى (দিকে) বসে الْمَسْجِدِ শব্দের আগে।`
+      },
+      {
+        q: `নিচের কোনটি হরফ নয়?`,
+        options: [`হতে`, `সাথে`, `দ্রুত`, `যদি`],
+        answer: 2,
+        explain: `“হতে”, “সাথে” ও “যদি” হলো হরফ। কিন্তু “দ্রুত” একটি ক্রিয়া-বিশেষণ (Adverb), তাই এটি ইসম।`
+      },
+      {
+        q: `কুরআনের সূরা আর-রহমানের (৫৫:৪) “عَلَّمَهُ الْبَيَانَ” আয়াতটির অর্থ কী?`,
+        options: [`তিনি তাকে সৃষ্টি করেছেন`, `তিনি তাকে শিখিয়েছেন সুস্পষ্ট ভাষা`, `তিনি আকাশমণ্ডলী নির্মাণ করেছেন`, `তিনি মানুষকে নির্দেশ দিয়েছেন`],
+        answer: 1,
+        explain: `“আল্লামাহুল বায়ান” অর্থ “তিনি তাকে শিখিয়েছেন সুস্পষ্ট ভাষা” — যা মানুষের ভাষা শেখার সহজাত ক্ষমতার প্রমাণ।`
+      },
+      {
+        q: `“আমি হতে এসেছি” — বাক্যটি অসম্পূর্ণ কেন?`,
+        options: [`কারণ “এসেছি” কোনো কাল বোঝায় না`, `কারণ “হতে” একটি হরফ, যা অন্য শব্দ (যেমন: মসজিদ) ছাড়া সম্পূর্ণ অর্থ দেয় না`, `কারণ “আমি” একটি হরফ`, `বাক্যটি সম্পূর্ণই আছে`],
+        answer: 1,
+        explain: `হরফ একা পূর্ণ অর্থ বহন করতে পারে না। “হতে”-র আগে একটি ইসম বসালে (“আমি মসজিদ হতে এসেছি”) অভিব্যক্তি সম্পূর্ণ হয়।`
+      }
+    ];
+
+    /* =========================================================================
+       APPLICATION STATE (PERSISTED VIA notebookAppApi)
+       ========================================================================= */
+    let appState = {
+      ismCatIndex: 0,
+      filTestIndex: 0,
+      harfSlotWord: ``,
+      ex21SelectedId: 0,
+      ex21Filter: `all`,
+      ex21Answers: {},   // { [wordId]: { pick: 'ism'|'fil'|'harf', correct: boolean } }
+      ex22Brush: `ism`,
+      ex22Answers: {},   // { [tokenId]: { pick: 'ism'|'fil'|'harf', correct: boolean } }
+      quizAnswers: {}    // { [qIdx]: chosenOptionIdx }
+    };
+
+    const typeLabels = {
+      ism: `ইসম`,
+      fil: `ফি'ল`,
+      harf: `হরফ`
+    };
+
+    function toBanglaDigits(n) {
+      const digits = [`০`, `১`, `২`, `৩`, `৪`, `৫`, `৬`, `৭`, `৮`, `৯`];
+      return String(n).replace(/\d/g, function(d) { return digits[Number(d)]; });
+    }
+
+    async function saveState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Safe fallback if shim is absent outside host
+      }
+    }
+
+    function jumpToSection(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: `smooth`, block: `start` });
+    }
+
+    /* =========================================================================
+       SECTION 3: INTERACTIVE CONCEPT LABS
+       ========================================================================= */
+    function selectIsmCategory(idx) {
+      appState.ismCatIndex = idx;
+      const pills = document.querySelectorAll(`#ism-cat-pills .choice-pill`);
+      pills.forEach(function(btn, i) {
+        btn.classList.toggle(`is-active`, i === idx);
+      });
+      renderIsmStage();
+      saveState();
+    }
+
+    function renderIsmStage() {
+      const stage = document.getElementById(`ism-explorer-stage`);
+      if (!stage) return;
+      const item = ismCategories[appState.ismCatIndex] || ismCategories[0];
+      const chipsHtml = item.examples.map(function(ex) {
+        return `<span class="example-chip">${ex}</span>`;
+      }).join(``);
+      stage.innerHTML = `
+        <strong style="font-size: 1.05rem; color: var(--primary);">${item.title}</strong>
+        <p style="margin: 0;">${item.desc}</p>
+        <div class="example-chips">${chipsHtml}</div>
+      `;
+    }
+
+    function runFilTest(idx) {
+      appState.filTestIndex = idx;
+      const pills = document.querySelectorAll(`#fil-test-pills .choice-pill`);
+      pills.forEach(function(btn, i) {
+        btn.classList.toggle(`is-active-emerald`, i === idx);
+      });
+      renderFilOutput();
+      saveState();
+    }
+
+    function renderFilOutput() {
+      const box = document.getElementById(`fil-test-output`);
+      if (!box) return;
+      const item = filTestItems[appState.filTestIndex] || filTestItems[0];
+      box.classList.toggle(`is-pass`, item.isFil);
+      box.classList.toggle(`is-fail`, !item.isFil);
+      const badgeText = item.isFil ? `ফলাফল: এটি ফি'ল (${item.tense})` : `ফলাফল: এটি ফি'ল নয় — ইসম (${item.tense})`;
+      const badgeClass = item.isFil ? `badge-emerald` : `badge-terracotta`;
+      box.innerHTML = `
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+          <strong style="font-size: 1.1rem;">পরীক্ষিত শব্দ: “${item.word}”</strong>
+          <span class="${badgeClass}">${badgeText}</span>
+        </div>
+        <div class="combo-row">
+          <div class="combo-card">আমি + ${item.word}</div>
+          <div class="combo-card">তুমি + ${item.word}</div>
+          <div class="combo-card">সে + ${item.word}</div>
+        </div>
+        <p style="margin: 0; font-size: 0.95rem;">${item.reason}</p>
+      `;
+    }
+
+    function fillHarfSlot(word, btnEl) {
+      appState.harfSlotWord = word;
+      const pills = document.querySelectorAll(`#harf-fill-pills .choice-pill`);
+      pills.forEach(function(p) {
+        p.classList.remove(`is-active-brass`);
+      });
+      if (btnEl) btnEl.classList.add(`is-active-brass`);
+      renderHarfSlot();
+      saveState();
+    }
+
+    function renderHarfSlot() {
+      const slot = document.getElementById(`harf-slot`);
+      const note = document.getElementById(`harf-slot-note`);
+      if (!slot || !note) return;
+      if (appState.harfSlotWord) {
+        slot.textContent = appState.harfSlotWord;
+        slot.classList.add(`is-filled`);
+        note.innerHTML = `অভিব্যক্তি সম্পূর্ণ হয়েছে! “<strong>${appState.harfSlotWord}</strong>” (ইসম) যুক্ত হওয়ায় “হতে” (হরফ) এখন স্পষ্ট অর্থ দিচ্ছে।`;
+      } else {
+        slot.textContent = `______`;
+        slot.classList.remove(`is-filled`);
+        note.textContent = `একটি ইসম (নাম) যোগ না করলে “আমি হতে এসেছি” অসম্পূর্ণ থাকে। নিচের যেকোনো একটি শব্দে ক্লিক করে বাক্যটি সম্পূর্ণ করুন:`;
+      }
+    }
+
+    /* =========================================================================
+       SECTION 4: EXERCISE 2.1 (35 WORDS SORTING)
+       ========================================================================= */
+    function setEx21Filter(filter, btnEl) {
+      appState.ex21Filter = filter;
+      const pills = document.querySelectorAll(`#ex21-filter-pills .choice-pill`);
+      pills.forEach(function(p) { p.classList.remove(`is-active`); });
+      if (btnEl) btnEl.classList.add(`is-active`);
+      renderEx21Grid();
+      saveState();
+    }
+
+    function selectEx21Word(id) {
+      appState.ex21SelectedId = id;
+      renderEx21Grid();
+      renderEx21Inspector();
+      saveState();
+    }
+
+    function stepEx21(delta) {
+      let nextId = (appState.ex21SelectedId + delta + ex21Data.length) % ex21Data.length;
+      appState.ex21SelectedId = nextId;
+      renderEx21Grid();
+      renderEx21Inspector();
+      saveState();
+    }
+
+    function classifySelectedWord(choice) {
+      const item = ex21Data[appState.ex21SelectedId];
+      if (!item) return;
+      appState.ex21Answers[item.id] = {
+        pick: choice,
+        correct: choice === item.type
+      };
+      renderEx21Grid();
+      renderEx21Inspector();
+      updateHeaderProgress();
+      saveState();
+    }
+
+    function revealAllEx21() {
+      ex21Data.forEach(function(item) {
+        appState.ex21Answers[item.id] = {
+          pick: item.type,
+          correct: true
+        };
+      });
+      renderEx21Grid();
+      renderEx21Inspector();
+      updateHeaderProgress();
+      saveState();
+    }
+
+    function resetEx21() {
+      appState.ex21Answers = {};
+      appState.ex21SelectedId = 0;
+      renderEx21Grid();
+      renderEx21Inspector();
+      updateHeaderProgress();
+      saveState();
+    }
+
+    function renderEx21Grid() {
+      const grid = document.getElementById(`ex21-word-grid`);
+      if (!grid) return;
+
+      const filtered = ex21Data.filter(function(item) {
+        const ans = appState.ex21Answers[item.id];
+        if (appState.ex21Filter === `unsolved`) return !ans || !ans.correct;
+        if (appState.ex21Filter === `ism`) return item.type === `ism`;
+        if (appState.ex21Filter === `fil`) return item.type === `fil`;
+        if (appState.ex21Filter === `harf`) return item.type === `harf`;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div style="grid-column: 1 / -1; padding: var(--space-lg); text-align: center; background: var(--surface-card); border-radius: var(--rounded); border: var(--warm-hairline);">এই ফিল্টারে কোনো শব্দ বাকি নেই!</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(function(item) {
+        const ans = appState.ex21Answers[item.id];
+        let cls = `word-tile`;
+        let tagHtml = ``;
+        if (item.id === appState.ex21SelectedId) cls += ` is-selected`;
+        if (ans) {
+          if (ans.correct) {
+            cls += ` is-correct-${item.type}`;
+            tagHtml = `<span class="tile-tag">${typeLabels[item.type]}</span>`;
+          } else {
+            cls += ` is-wrong`;
+            tagHtml = `<span class="tile-tag">পুনরায় চেষ্টা করুন</span>`;
+          }
+        }
+        return `<button type="button" class="${cls}" onclick="selectEx21Word(${item.id})"><span>${item.word}</span>${tagHtml}</button>`;
+      }).join(``);
+    }
+
+    function renderEx21Inspector() {
+      const idxEl = document.getElementById(`insp-index`);
+      const wordEl = document.getElementById(`insp-word`);
+      const fbEl = document.getElementById(`insp-feedback`);
+      const item = ex21Data[appState.ex21SelectedId] || ex21Data[0];
+      if (!idxEl || !wordEl || !fbEl) return;
+
+      idxEl.textContent = `শব্দ ${toBanglaDigits(item.id + 1)} / ৩৫`;
+      wordEl.textContent = item.word;
+
+      const ans = appState.ex21Answers[item.id];
+      fbEl.classList.remove(`is-correct`, `is-wrong`);
+      if (!ans) {
+        fbEl.textContent = `উপরের তিনটি বাটনের যেকোনো একটিতে ক্লিক করে “${item.word}” শব্দটি পরীক্ষা করুন।`;
+      } else if (ans.correct) {
+        fbEl.classList.add(`is-correct`);
+        fbEl.innerHTML = `<strong>সঠিক! (${typeLabels[item.type]})</strong><br>${item.reason}`;
+      } else {
+        fbEl.classList.add(`is-wrong`);
+        fbEl.innerHTML = `<strong>“${typeLabels[ans.pick]}” সঠিক নয়।</strong><br>সংজ্ঞা ও পরীক্ষা অনুযায়ী আবার ভেবে দেখুন: এটি কি নাম/গুণ/ধারণা, নাকি কালযুক্ত ক্রিয়া, নাকি একা অর্থহীন অব্যয়?`;
+      }
+    }
+
+    /* =========================================================================
+       SECTION 5: EXERCISE 2.2 (PARAGRAPH TAGGER)
+       ========================================================================= */
+    function setParagraphBrush(brush) {
+      appState.ex22Brush = brush;
+      const bIsm = document.getElementById(`brush-ism`);
+      const bFil = document.getElementById(`brush-fil`);
+      const bHarf = document.getElementById(`brush-harf`);
+      if (bIsm) bIsm.className = `choice-pill` + (brush === `ism` ? ` is-active` : ``);
+      if (bFil) bFil.className = `choice-pill` + (brush === `fil` ? ` is-active-emerald` : ``);
+      if (bHarf) bHarf.className = `choice-pill` + (brush === `harf` ? ` is-active-brass` : ``);
+      saveState();
+    }
+
+    function tagParagraphToken(tokenId) {
+      const token = ex22Tokens[tokenId];
+      if (!token) return;
+      const brush = appState.ex22Brush || `ism`;
+      const isCorrect = brush === token.type;
+      appState.ex22Answers[tokenId] = {
+        pick: brush,
+        correct: isCorrect
+      };
+      renderParagraph(tokenId);
+      updateHeaderProgress();
+      saveState();
+    }
+
+    function revealParagraphAnswers() {
+      ex22Tokens.forEach(function(tok) {
+        appState.ex22Answers[tok.id] = {
+          pick: tok.type,
+          correct: true
+        };
+      });
+      renderParagraph(null);
+      updateHeaderProgress();
+      saveState();
+    }
+
+    function resetParagraph() {
+      appState.ex22Answers = {};
+      renderParagraph(null);
+      const fb = document.getElementById(`ex22-feedback`);
+      if (fb) {
+        fb.classList.remove(`is-correct`, `is-wrong`);
+        fb.textContent = `উপরের অনুচ্ছেদের যেকোনো শব্দে ক্লিক করে সেটিকে আপনার নির্বাচিত ব্রাশ অনুযায়ী চিহ্নিত করুন।`;
+      }
+      updateHeaderProgress();
+      saveState();
+    }
+
+    function renderParagraph(activeTokenId) {
+      const box = document.getElementById(`paragraph-container`);
+      const fb = document.getElementById(`ex22-feedback`);
+      if (!box) return;
+
+      box.innerHTML = ex22Tokens.map(function(tok) {
+        const ans = appState.ex22Answers[tok.id];
+        let cls = `p-token`;
+        if (tok.id === activeTokenId) cls += ` is-active-token`;
+        if (ans) {
+          if (ans.correct) cls += ` tag-${tok.type}`;
+          else cls += ` tag-wrong`;
+        }
+        return `<button type="button" class="${cls}" onclick="tagParagraphToken(${tok.id})">${tok.text}</button>`;
+      }).join(` `);
+
+      if (fb && activeTokenId !== null && activeTokenId !== undefined) {
+        const tok = ex22Tokens[activeTokenId];
+        const ans = appState.ex22Answers[activeTokenId];
+        fb.classList.remove(`is-correct`, `is-wrong`);
+        if (tok && ans) {
+          if (ans.correct) {
+            fb.classList.add(`is-correct`);
+            fb.innerHTML = `<strong>“${tok.text}” — সঠিক! (${typeLabels[tok.type]})</strong> · ${tok.reason}`;
+          } else {
+            fb.classList.add(`is-wrong`);
+            fb.innerHTML = `<strong>“${tok.text}”</strong> — আপনি “${typeLabels[ans.pick]}” নির্বাচন করেছেন, যা সঠিক নয়। ব্রাশ পরিবর্তন করে পুনরায় চেষ্টা করুন!`;
+          }
+        }
+      }
+    }
+
+    /* =========================================================================
+       SECTION 6: SELF-ASSESSMENT QUIZ
+       ========================================================================= */
+    function answerQuiz(qIdx, optIdx) {
+      appState.quizAnswers[qIdx] = optIdx;
+      renderQuiz();
+      updateHeaderProgress();
+      saveState();
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      const summaryText = document.getElementById(`quiz-summary-text`);
+      if (!container) return;
+
+      container.innerHTML = quizQuestions.map(function(item, qIdx) {
+        const userPick = appState.quizAnswers[qIdx];
+        const hasAnswered = userPick !== undefined;
+        const isCorrect = hasAnswered && userPick === item.answer;
+
+        const optsHtml = item.options.map(function(opt, optIdx) {
+          let cls = `quiz-opt`;
+          if (hasAnswered) {
+            if (optIdx === item.answer) cls += ` is-right`;
+            else if (optIdx === userPick) cls += ` is-wrong-pick`;
+          }
+          return `<button type="button" class="${cls}" onclick="answerQuiz(${qIdx}, ${optIdx})">${opt}</button>`;
+        }).join(``);
+
+        let fbHtml = ``;
+        if (hasAnswered) {
+          fbHtml = `<div class="feedback-banner ${isCorrect ? `is-correct` : `is-wrong`}">
+            <strong>${isCorrect ? `সঠিক উত্তর!` : `সঠিক নয়।`}</strong> ${item.explain}
+          </div>`;
+        }
+
+        return `
+          <div class="quiz-card">
+            <div class="quiz-q-head">
+              <strong style="font-size: 1.04rem;">${item.q}</strong>
+              <span class="quiz-num">প্রশ্ন ${toBanglaDigits(qIdx + 1)} / ১০</span>
+            </div>
+            <div class="quiz-options">${optsHtml}</div>
+            ${fbHtml}
+          </div>
+        `;
+      }).join(``);
+
+      if (summaryText) {
+        const answeredCount = Object.keys(appState.quizAnswers).length;
+        let correctCount = 0;
+        Object.keys(appState.quizAnswers).forEach(function(k) {
+          if (appState.quizAnswers[k] === quizQuestions[Number(k)].answer) correctCount += 1;
+        });
+
+        if (answeredCount === 0) {
+          summaryText.textContent = `এখনো কোনো প্রশ্নের উত্তর দেওয়া হয়নি। উপরের প্রশ্নগুলোর উত্তর দিয়ে আপনার প্রস্তুতি যাচাই করুন।`;
+        } else if (answeredCount < quizQuestions.length) {
+          summaryText.textContent = `আপনি ${toBanglaDigits(answeredCount)}টি প্রশ্নের উত্তর দিয়েছেন; এর মধ্যে ${toBanglaDigits(correctCount)}টি সঠিক হয়েছে। বাকি প্রশ্নগুলো সম্পন্ন করুন।`;
+        } else {
+          const gradeNote = correctCount >= 8
+            ? `অভিনন্দন! ইসম, ফি'ল ও হরফ শনাক্তকরণে আপনার ভিত্তি অত্যন্ত দৃঢ় হয়েছে।`
+            : `ভালো চেষ্টা! যে প্রশ্নগুলো ভুল হয়েছে তার ব্যাখ্যাগুলো এবং অনুচ্ছেদ বিশ্লেষণটি আরেকবার দেখে নিন।`;
+          summaryText.textContent = `সম্পূর্ণ ফলাফল: ১০টি প্রশ্নের মধ্যে ${toBanglaDigits(correctCount)}টি সঠিক হয়েছে। ${gradeNote}`;
+        }
+      }
+    }
+
+    /* =========================================================================
+       PROGRESS & TWO-STEP RESET
+       ========================================================================= */
+    function updateHeaderProgress() {
+      const ex21Correct = ex21Data.filter(function(item) {
+        return appState.ex21Answers[item.id] && appState.ex21Answers[item.id].correct;
+      }).length;
+      const ex22Correct = ex22Tokens.filter(function(tok) {
+        return appState.ex22Answers[tok.id] && appState.ex22Answers[tok.id].correct;
+      }).length;
+      let quizCorrect = 0;
+      const quizAnswered = Object.keys(appState.quizAnswers).length;
+      Object.keys(appState.quizAnswers).forEach(function(k) {
+        if (appState.quizAnswers[k] === quizQuestions[Number(k)].answer) quizCorrect += 1;
+      });
+
+      const h21 = document.getElementById(`hdr-ex21-score`);
+      const h22 = document.getElementById(`hdr-ex22-score`);
+      const hq = document.getElementById(`hdr-quiz-score`);
+      const bar21 = document.getElementById(`ex21-progress-bar`);
+      const barQ = document.getElementById(`quiz-progress-bar`);
+
+      if (h21) h21.textContent = `${toBanglaDigits(ex21Correct)} / ৩৫`;
+      if (h22) h22.textContent = `${toBanglaDigits(ex22Correct)} / ৪৭`;
+      if (hq) hq.textContent = `${toBanglaDigits(quizCorrect)} / ১০`;
+      if (bar21) bar21.style.width = `${Math.round((ex21Correct / ex21Data.length) * 100)}%`;
+      if (barQ) barQ.style.width = `${Math.round((quizAnswered / quizQuestions.length) * 100)}%`;
+    }
+
+    function handleResetAll(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `নিশ্চিত করতে আবার ক্লিক করুন`;
+        setTimeout(function() {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `অগ্রগতি রিসেট`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `অগ্রগতি রিসেট`;
+      appState = {
+        ismCatIndex: 0,
+        filTestIndex: 0,
+        harfSlotWord: ``,
+        ex21SelectedId: 0,
+        ex21Filter: `all`,
+        ex21Answers: {},
+        ex22Brush: `ism`,
+        ex22Answers: {},
+        quizAnswers: {}
+      };
+      renderAll();
+      saveState();
+    }
+
+    function renderAll() {
+      selectIsmCategory(appState.ismCatIndex || 0);
+      runFilTest(appState.filTestIndex || 0);
+      renderHarfSlot();
+      setParagraphBrush(appState.ex22Brush || `ism`);
+      renderEx21Grid();
+      renderEx21Inspector();
+      renderParagraph(null);
+      renderQuiz();
+      updateHeaderProgress();
+    }
+
+    /* =========================================================================
+       INITIALIZATION & STATE RESTORE
+       ========================================================================= */
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, appState, saved);
+          }
+        }
+      } catch (err) {
+        // Fallback to default state
+      }
+
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
