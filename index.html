@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>বাইয়্যানা ড্রিম বাঙলা — ইন্টারঅ্যাকটিভ স্টাডি পোর্টাল</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f9f3eb;
+      --surface-low: #f3e9dc;
+      --surface-mid: #ede0d0;
+      --surface-card: #fcf8f3;
+      --ink: #261b15;
+      --ink-muted: #57483f;
+      --border: #dfd0be;
+      --primary: #b84a24;
+      --primary-container: #f7ebe0;
+      --primary-border: #c98a6b;
+      --secondary: #8f6524;
+      --tertiary: #1d6356;
+      --sidebar-width: 300px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Noto Sans Bengali', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      height: 100vh;
+      display: flex;
+      overflow: hidden;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: var(--sidebar-width);
+      background: var(--surface-low);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      flex-shrink: 0;
+      z-index: 30;
+      transition: margin-left 0.25s ease, transform 0.25s ease;
+    }
+    .sidebar.collapsed {
+      margin-left: calc(var(--sidebar-width) * -1);
+    }
+
+    .sidebar-header {
+      padding: 18px 16px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-card);
+    }
+
+    .portal-kicker {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-container);
+      border: 1px solid var(--primary-border);
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .portal-title {
+      font-family: 'Noto Serif Bengali', serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .lesson-count {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin: 4px 0 12px;
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    .search-box:focus {
+      border-color: var(--primary);
+      background: #fff;
+    }
+
+    .category-bar {
+      display: flex;
+      gap: 6px;
+      padding: 10px 16px;
+      overflow-x: auto;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-low);
+      scrollbar-width: none;
+    }
+    .category-bar::-webkit-scrollbar { display: none; }
+
+    .cat-btn {
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid #c4b29e;
+      background: var(--surface-card);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      color: var(--ink-muted);
+    }
+    .cat-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .lesson-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px;
+    }
+
+    .lesson-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-bottom: 6px;
+      transition: background 0.15s, border-color 0.15s;
+      border: 1px solid transparent;
+    }
+    .lesson-item:hover {
+      background: var(--surface-mid);
+    }
+    .lesson-item.active {
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+    }
+
+    .lesson-num {
+      font-size: 12px;
+      font-weight: 700;
+      min-width: 28px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--surface-card);
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+    .lesson-item.active .lesson-num {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .lesson-info { flex: 1; }
+    .lesson-title {
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+    .lesson-item.active .lesson-title {
+      color: #7d2e12;
+    }
+    .lesson-meta {
+      font-size: 11px;
+      color: var(--secondary);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    /* Main Content Area */
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      min-width: 0;
+    }
+
+    .topbar {
+      height: 52px;
+      background: var(--surface-card);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      gap: 12px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .icon-btn {
+      background: var(--surface-low);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 15px;
+      cursor: pointer;
+      color: var(--ink);
+    }
+    .icon-btn:hover { background: var(--surface-mid); }
+
+    .current-title {
+      font-family: 'Noto Serif Bengali', serif;
+      font-size: 15px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: var(--ink);
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .nav-btn {
+      padding: 6px 14px;
+      border: 1px solid #c4b29e;
+      background: var(--surface-low);
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .nav-btn:hover:not(:disabled) {
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+    .nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .viewer-wrapper {
+      flex: 1;
+      position: relative;
+      background: var(--bg);
+    }
+
+    iframe#studyViewer {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    .loader {
+      position: absolute;
+      inset: 0;
+      background: rgba(249, 243, 235, 0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(38, 27, 21, 0.45);
+      z-index: 20;
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        margin-left: 0 !important;
+        transform: translateX(-100%);
+      }
+      .sidebar.open { transform: translateX(0); }
+      .overlay.open { display: block; }
+      .hide-mobile { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="overlay" id="overlay" onclick="toggleSidebar(false)"></div>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <span class="portal-kicker">স্ব-শিক্ষণ সহায়িকা</span>
+      <div class="portal-title">আরবি ব্যাকরণ ও ভাষা শিক্ষা</div>
+      <div class="lesson-count" id="lessonCount">মোট পাঠ: ০টি</div>
+      <input type="text" class="search-box" id="searchInput" placeholder="অধ্যায় বা টপিক খুঁজুন..." />
+    </div>
+    <div class="category-bar" id="categoryBar"></div>
+    <div class="lesson-list" id="lessonList"></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="icon-btn" onclick="toggleSidebar()" title="মেনু চালু/বন্ধ করুন">☰</button>
+        <div class="current-title" id="currentTitle">লোড হচ্ছে...</div>
+      </div>
+      <div class="nav-controls">
+        <button class="nav-btn" id="prevBtn" onclick="navigateLesson(-1)">← আগেরটি</button>
+        <button class="nav-btn" id="nextBtn" onclick="navigateLesson(1)">পরবর্তী →</button>
+        <a class="nav-btn hide-mobile" id="newTabBtn" href="#" target="_blank" title="নতুন ট্যাবে খুলুন">↗</a>
+      </div>
+    </header>
+
+    <div class="viewer-wrapper">
+      <div class="loader" id="loader">স্টাডি গাইড লোড হচ্ছে...</div>
+      <iframe id="studyViewer" title="Interactive Study Content"></iframe>
+    </div>
+  </main>
+
+  <script>
+    // ==========================================
+    // আপনার ৫০-৭০টি স্টাডি পেজের তালিকা এখানে যোগ করুন
+    // (ফাইলের নামের মাঝে স্পেস না রেখে ছোট নাম দেওয়া ভালো)
+    // ==========================================
+    const LESSONS = [
+      {
+        id: "arabic-words",
+        title: "তিন ধরনের আরবি শব্দ: ইসম, ফি'ল ও হরফ",
+        category: "অধ্যায় ২",
+        file: "lessons/arabic-words.html"
+      }
+      // নতুন লেসন যোগ করতে নিচে কমা দিয়ে নতুন অবজেক্ট বসান:
+      // ,{ id: "ism-status", title: "ইসমের অবস্থা (রফা, নসব, জর)", category: "অধ্যায় ৩", file: "lessons/ism-status.html" }
+    ];
+
+    let activeCategory = "সব";
+    let searchQuery = "";
+    let currentIndex = 0;
+
+    const sidebarEl = document.getElementById("sidebar");
+    const overlayEl = document.getElementById("overlay");
+    const lessonListEl = document.getElementById("lessonList");
+    const categoryBarEl = document.getElementById("categoryBar");
+    const searchInputEl = document.getElementById("searchInput");
+    const viewerEl = document.getElementById("studyViewer");
+    const loaderEl = document.getElementById("loader");
+    const currentTitleEl = document.getElementById("currentTitle");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const newTabBtn = document.getElementById("newTabBtn");
+
+    function toBanglaDigits(n) {
+      const digits = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
+      return String(n).replace(/\d/g, d => digits[Number(d)]);
+    }
+
+    // লেসনের ভেতরের কুইজ ও অনুশীলনের স্কোর ব্রাউজারে সেভ রাখার ব্রিজ
+    function attachProgressBridge(lessonId) {
+      try {
+        const win = viewerEl.contentWindow;
+        if (!win) return;
+        const storageKey = `study_progress_${lessonId}`;
+        win.notebookAppApi = {
+          getAppState: async () => {
+            const raw = localStorage.getItem(storageKey);
+            return raw ? JSON.parse(raw) : null;
+          },
+          setAppState: async (state) => {
+            localStorage.setItem(storageKey, JSON.stringify(state));
+          },
+          notifyAppReady: () => {}
+        };
+      } catch (e) {}
+    }
+
+    function init() {
+      document.getElementById("lessonCount").textContent = `মোট স্টাডি গাইড: ${toBanglaDigits(LESSONS.length)}টি`;
+      renderCategories();
+      renderList();
+
+      const hashId = window.location.hash.replace("#", "");
+      const foundIdx = LESSONS.findIndex(item => item.id === hashId);
+      loadLesson(foundIdx >= 0 ? foundIdx : 0, false);
+
+      searchInputEl.addEventListener("input", (e) => {
+        searchQuery = e.target.value.toLowerCase().trim();
+        renderList();
+      });
+
+      viewerEl.addEventListener("load", () => {
+        loaderEl.style.display = "none";
+        attachProgressBridge(LESSONS[currentIndex].id);
+      });
+    }
+
+    function renderCategories() {
+      const categories = ["সব", ...new Set(LESSONS.map(l => l.category))];
+      categoryBarEl.innerHTML = categories.map(cat => `
+        <button class="cat-btn ${cat === activeCategory ? 'active' : ''}" onclick="setCategory('${cat}')">
+          ${cat}
+        </button>
+      `).join("");
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      renderCategories();
+      renderList();
+    }
+
+    function renderList() {
+      const filtered = LESSONS.map((item, index) => ({ ...item, originalIndex: index }))
+        .filter(item => {
+          const matchCat = activeCategory === "সব" || item.category === activeCategory;
+          const matchSearch = item.title.toLowerCase().includes(searchQuery) ||
+                              item.category.toLowerCase().includes(searchQuery);
+          return matchCat && matchSearch;
+        });
+
+      if (filtered.length === 0) {
+        lessonListEl.innerHTML = `<div style="padding:20px;text-align:center;color:#57483f;font-size:13px;">কোনো পাঠ পাওয়া যায়নি</div>`;
+        return;
+      }
+
+      lessonListEl.innerHTML = filtered.map(item => `
+        <div class="lesson-item ${item.originalIndex === currentIndex ? 'active' : ''}" onclick="loadLesson(${item.originalIndex})">
+          <div class="lesson-num">${toBanglaDigits(item.originalIndex + 1)}</div>
+          <div class="lesson-info">
+            <div class="lesson-title">${item.title}</div>
+            <div class="lesson-meta">${item.category}</div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function loadLesson(index, closeMobileMenu = true) {
+      if (index < 0 || index >= LESSONS.length) return;
+      currentIndex = index;
+      const lesson = LESSONS[index];
+
+      loaderEl.style.display = "flex";
+      viewerEl.src = lesson.file;
+      newTabBtn.href = lesson.file;
+      currentTitleEl.textContent = `${toBanglaDigits(index + 1)}. ${lesson.title}`;
+      window.history.replaceState(null, "", `#${lesson.id}`);
+
+      prevBtn.disabled = index === 0;
+      nextBtn.disabled = index === LESSONS.length - 1;
+
+      renderList();
+      if (closeMobileMenu && window.innerWidth <= 768) {
+        toggleSidebar(false);
+      }
+    }
+
+    function navigateLesson(step) {
+      loadLesson(currentIndex + step);
+    }
+
+    function toggleSidebar(forceState) {
+      if (window.innerWidth <= 768) {
+        const shouldOpen = typeof forceState === "boolean" ? forceState : !sidebarEl.classList.contains("open");
+        sidebarEl.classList.toggle("open", shouldOpen);
+        overlayEl.classList.toggle("open", shouldOpen);
+      } else {
+        sidebarEl.classList.toggle("collapsed");
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
