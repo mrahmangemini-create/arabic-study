@@ -21,7 +21,8 @@
       --primary-border: #c98a6b;
       --secondary: #8f6524;
       --tertiary: #1d6356;
-      --sidebar-width: 300px;
+      --tertiary-light: #e6f2ef;
+      --sidebar-width: 310px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -51,7 +52,7 @@
     }
 
     .sidebar-header {
-      padding: 18px 16px 14px;
+      padding: 16px 16px 14px;
       border-bottom: 1px solid var(--border);
       background: var(--surface-card);
     }
@@ -79,7 +80,7 @@
     .lesson-count {
       font-size: 12px;
       color: var(--ink-muted);
-      margin: 4px 0 12px;
+      margin: 4px 0 10px;
     }
 
     .search-box {
@@ -96,6 +97,31 @@
     .search-box:focus {
       border-color: var(--primary);
       background: #fff;
+    }
+
+    .sync-status {
+      margin-top: 8px;
+      font-size: 11px;
+      color: var(--tertiary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .sync-btn {
+      background: var(--surface-card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      cursor: pointer;
+    }
+    .sync-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
     }
 
     .category-bar {
@@ -172,7 +198,7 @@
       color: #fff;
     }
 
-    .lesson-info { flex: 1; }
+    .lesson-info { flex: 1; min-width: 0; }
     .lesson-title {
       font-size: 14px;
       font-weight: 600;
@@ -199,7 +225,7 @@
     }
 
     .topbar {
-      height: 52px;
+      height: 54px;
       background: var(--surface-card);
       border-bottom: 1px solid var(--border);
       display: flex;
@@ -282,13 +308,14 @@
     .loader {
       position: absolute;
       inset: 0;
-      background: rgba(249, 243, 235, 0.9);
+      background: rgba(249, 243, 235, 0.92);
       display: none;
       align-items: center;
       justify-content: center;
       font-size: 15px;
       color: var(--primary);
       font-weight: 600;
+      z-index: 5;
     }
 
     .overlay {
@@ -322,8 +349,12 @@
     <div class="sidebar-header">
       <span class="portal-kicker">স্ব-শিক্ষণ সহায়িকা</span>
       <div class="portal-title">আরবি ব্যাকরণ ও ভাষা শিক্ষা</div>
-      <div class="lesson-count" id="lessonCount">মোট পাঠ: ০টি</div>
+      <div class="lesson-count" id="lessonCount">মোট পাঠ: ১টি</div>
       <input type="text" class="search-box" id="searchInput" placeholder="অধ্যায় বা টপিক খুঁজুন..." />
+      <div class="sync-status">
+        <span id="syncText">অটো-সিঙ্ক চালু আছে</span>
+        <button type="button" class="sync-btn" onclick="syncLessonsFromGitHub(true)" title="নতুন আপলোড করা ফাইল খুঁজুন">↻ রিফ্রেশ</button>
+      </div>
     </div>
     <div class="category-bar" id="categoryBar"></div>
     <div class="lesson-list" id="lessonList"></div>
@@ -332,12 +363,12 @@
   <main class="main">
     <header class="topbar">
       <div class="topbar-left">
-        <button class="icon-btn" onclick="toggleSidebar()" title="মেনু চালু/বন্ধ করুন">☰</button>
+        <button type="button" class="icon-btn" onclick="toggleSidebar()" title="মেনু চালু/বন্ধ করুন">☰</button>
         <div class="current-title" id="currentTitle">লোড হচ্ছে...</div>
       </div>
       <div class="nav-controls">
-        <button class="nav-btn" id="prevBtn" onclick="navigateLesson(-1)">← আগেরটি</button>
-        <button class="nav-btn" id="nextBtn" onclick="navigateLesson(1)">পরবর্তী →</button>
+        <button type="button" class="nav-btn" id="prevBtn" onclick="navigateLesson(-1)">← আগেরটি</button>
+        <button type="button" class="nav-btn" id="nextBtn" onclick="navigateLesson(1)">পরবর্তী →</button>
         <a class="nav-btn hide-mobile" id="newTabBtn" href="#" target="_blank" title="নতুন ট্যাবে খুলুন">↗</a>
       </div>
     </header>
@@ -349,19 +380,20 @@
   </main>
 
   <script>
-    // ==========================================
-    // আপনার ৫০-৭০টি স্টাডি পেজের তালিকা এখানে যোগ করুন
-    // (ফাইলের নামের মাঝে স্পেস না রেখে ছোট নাম দেওয়া ভালো)
-    // ==========================================
-    const LESSONS = [
+    // আপনার GitHub রিপোজিটরির তথ্য (স্বয়ংক্রিয়ভাবে lessons ফোল্ডার স্ক্যান করার জন্য)
+    const GITHUB_USER = "mrahmangemini-create";
+    const GITHUB_REPO = "arabic-study";
+    const LESSONS_FOLDER = "lessons";
+    const CACHE_KEY = "auto_lessons_cache_v1";
+
+    // ডিফল্ট ব্যাকআপ লেসন (ইন্টারনেট বা ক্যাশ লোড হওয়ার আগ মুহূর্তের জন্য)
+    let LESSONS = [
       {
         id: "arabic-words",
         title: "তিন ধরনের আরবি শব্দ: ইসম, ফি'ল ও হরফ",
-        category: "অধ্যায় ২",
+        category: "স্টাডি গাইড",
         file: "lessons/arabic-words.html"
       }
-      // নতুন লেসন যোগ করতে নিচে কমা দিয়ে নতুন অবজেক্ট বসান:
-      // ,{ id: "ism-status", title: "ইসমের অবস্থা (রফা, নসব, জর)", category: "অধ্যায় ৩", file: "lessons/ism-status.html" }
     ];
 
     let activeCategory = "সব";
@@ -379,13 +411,21 @@
     const prevBtn = document.getElementById("prevBtn");
     const nextBtn = document.getElementById("nextBtn");
     const newTabBtn = document.getElementById("newTabBtn");
+    const syncTextEl = document.getElementById("syncText");
 
     function toBanglaDigits(n) {
       const digits = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
       return String(n).replace(/\d/g, d => digits[Number(d)]);
     }
 
-    // লেসনের ভেতরের কুইজ ও অনুশীলনের স্কোর ব্রাউজারে সেভ রাখার ব্রিজ
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
     function attachProgressBridge(lessonId) {
       try {
         const win = viewerEl.contentWindow;
@@ -404,7 +444,111 @@
       } catch (e) {}
     }
 
+    // HTML ফাইলের ভেতর থেকে স্বয়ংক্রিয়ভাবে শিরোনাম ও অধ্যায় বের করা
+    async function extractLessonMetadata(fileName) {
+      const cleanSlug = fileName.replace(/\.html$/i, "");
+      const fallbackTitle = cleanSlug
+        .replace(/^\d+[-_.\s]*/, "")
+        .replace(/[-_]+/g, " ")
+        .trim() || cleanSlug;
+
+      try {
+        const res = await fetch(`${LESSONS_FOLDER}/${encodeURIComponent(fileName)}`);
+        if (!res.ok) throw new Error("File fetch failed");
+        const htmlText = await res.text();
+        const doc = new DOMParser().parseFromString(htmlText, "text/html");
+
+        // <title> অথবা প্রথম <h1> থেকে শিরোনাম নেওয়া
+        let rawTitle = (doc.querySelector("title")?.textContent || doc.querySelector("h1")?.textContent || "").trim();
+        rawTitle = rawTitle.replace(/\s*[—|-]\s*স্ব-শিক্ষণ সহায়িকা.*$/i, "").trim();
+
+        // অধ্যায় বা ব্যাজ খোঁজা (যদি পেজে থাকে)
+        const badgeText = (doc.querySelector(".kicker, .badge, [data-category]")?.textContent || "").trim();
+        const chapterMatch = badgeText.match(/অধ্যায়\s*[০-৯0-9]+/);
+        const category = chapterMatch ? chapterMatch[0] : "স্টাডি গাইড";
+
+        return {
+          id: cleanSlug.toLowerCase().replace(/[^a-z0-9-]+/g, "-"),
+          title: rawTitle || fallbackTitle,
+          category: category,
+          file: `${LESSONS_FOLDER}/${fileName}`
+        };
+      } catch (e) {
+        return {
+          id: cleanSlug.toLowerCase().replace(/[^a-z0-9-]+/g, "-"),
+          title: fallbackTitle,
+          category: "স্টাডি গাইড",
+          file: `${LESSONS_FOLDER}/${fileName}`
+        };
+      }
+    }
+
+    // GitHub-এর lessons ফোল্ডার স্ক্যান করে সব ফাইল অটো-লোড করা
+    async function syncLessonsFromGitHub(forceRefresh = false) {
+      if (syncTextEl) syncTextEl.textContent = "নতুন পাঠ খোঁজা হচ্ছে...";
+
+      try {
+        const apiUrl = `https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/${LESSONS_FOLDER}${forceRefresh ? `?t=${Date.now()}` : ""}`;
+        const response = await fetch(apiUrl);
+        if (!response.ok) throw new Error("GitHub API limit or network error");
+
+        const items = await response.json();
+        if (!Array.isArray(items)) throw new Error("Invalid folder response");
+
+        // শুধুমাত্র .html ফাইলগুলো নেওয়া এবং ১, ২, ৩... ৭৫ স্বাভাবিক সিরিয়ালে সাজানো
+        const htmlFiles = items
+          .filter(item => item.type === "file" && /\.html$/i.test(item.name))
+          .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: "base" }));
+
+        if (htmlFiles.length > 0) {
+          const discoveredLessons = await Promise.all(
+            htmlFiles.map(file => extractLessonMetadata(file.name))
+          );
+
+          const activeLessonFile = LESSONS[currentIndex]?.file;
+          LESSONS = discoveredLessons;
+          localStorage.setItem(CACHE_KEY, JSON.stringify(LESSONS));
+
+          document.getElementById("lessonCount").textContent = `মোট স্টাডি গাইড: ${toBanglaDigits(LESSONS.length)}টি`;
+          renderCategories();
+          renderList();
+
+          const hashId = window.location.hash.replace("#", "");
+          let targetIdx = LESSONS.findIndex(l => l.id === hashId);
+          if (targetIdx < 0 && activeLessonFile) {
+            targetIdx = LESSONS.findIndex(l => l.file === activeLessonFile);
+          }
+          if (targetIdx < 0) targetIdx = 0;
+
+          if (LESSONS[targetIdx].file !== activeLessonFile || forceRefresh) {
+            loadLesson(targetIdx, false);
+          } else {
+            currentIndex = targetIdx;
+            currentTitleEl.textContent = `${toBanglaDigits(targetIdx + 1)}. ${LESSONS[targetIdx].title}`;
+            prevBtn.disabled = targetIdx === 0;
+            nextBtn.disabled = targetIdx === LESSONS.length - 1;
+            renderList();
+          }
+        }
+
+        if (syncTextEl) syncTextEl.textContent = `আপডেটেড (${toBanglaDigits(LESSONS.length)}টি পাঠ)`;
+      } catch (err) {
+        if (syncTextEl) syncTextEl.textContent = "ক্যাশ থেকে লোড হয়েছে";
+      }
+    }
+
     function init() {
+      // আগে সেভ থাকা ক্যাশ থাকলে দ্রুত দেখানো
+      try {
+        const cached = localStorage.getItem(CACHE_KEY);
+        if (cached) {
+          const parsed = JSON.parse(cached);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            LESSONS = parsed;
+          }
+        }
+      } catch (e) {}
+
       document.getElementById("lessonCount").textContent = `মোট স্টাডি গাইড: ${toBanglaDigits(LESSONS.length)}টি`;
       renderCategories();
       renderList();
@@ -420,15 +564,21 @@
 
       viewerEl.addEventListener("load", () => {
         loaderEl.style.display = "none";
-        attachProgressBridge(LESSONS[currentIndex].id);
+        if (LESSONS[currentIndex]) {
+          attachProgressBridge(LESSONS[currentIndex].id);
+        }
       });
+
+      // ব্যাকগ্রাউন্ডে GitHub ফোল্ডার চেক করা
+      syncLessonsFromGitHub(false);
     }
 
     function renderCategories() {
       const categories = ["সব", ...new Set(LESSONS.map(l => l.category))];
+      if (!categories.includes(activeCategory)) activeCategory = "সব";
       categoryBarEl.innerHTML = categories.map(cat => `
-        <button class="cat-btn ${cat === activeCategory ? 'active' : ''}" onclick="setCategory('${cat}')">
-          ${cat}
+        <button type="button" class="cat-btn ${cat === activeCategory ? 'active' : ''}" onclick="setCategory('${escapeHTML(cat)}')">
+          ${escapeHTML(cat)}
         </button>
       `).join("");
     }
@@ -457,8 +607,8 @@
         <div class="lesson-item ${item.originalIndex === currentIndex ? 'active' : ''}" onclick="loadLesson(${item.originalIndex})">
           <div class="lesson-num">${toBanglaDigits(item.originalIndex + 1)}</div>
           <div class="lesson-info">
-            <div class="lesson-title">${item.title}</div>
-            <div class="lesson-meta">${item.category}</div>
+            <div class="lesson-title">${escapeHTML(item.title)}</div>
+            <div class="lesson-meta">${escapeHTML(item.category)}</div>
           </div>
         </div>
       `).join("");
@@ -473,7 +623,9 @@
       viewerEl.src = lesson.file;
       newTabBtn.href = lesson.file;
       currentTitleEl.textContent = `${toBanglaDigits(index + 1)}. ${lesson.title}`;
-      window.history.replaceState(null, "", `#${lesson.id}`);
+      try {
+        window.history.replaceState(null, "", `#${lesson.id}`);
+      } catch (e) {}
 
       prevBtn.disabled = index === 0;
       nextBtn.disabled = index === LESSONS.length - 1;
