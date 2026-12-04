@@ -318,7 +318,7 @@
     <div class="sidebar-header">
       <span class="portal-kicker">স্ব-শিক্ষণ সহায়িকা</span>
       <div class="portal-title">আরবি ব্যাকরণ ও ভাষা শিক্ষা</div>
-      <div class="lesson-count" id="lessonCount">মোট পাঠ: ১টি</div>
+      <div class="lesson-count" id="lessonCount">মোট পাঠ: ২টি</div>
       <input type="text" class="search-box" id="searchInput" placeholder="অধ্যায় বা টপিক খুঁজুন..." />
       <div class="sync-status">
         <span id="syncText">প্রস্তুত</span>
@@ -351,13 +351,18 @@
     const GITHUB_USER = "mrahmangemini-create";
     const GITHUB_REPO = "arabic-study";
     const LESSONS_FOLDER = "lessons";
-    const CACHE_KEY = "auto_lessons_cache_v4";
+    const CACHE_KEY = "auto_lessons_cache_v5";
 
-    // জরুরি ব্যাকআপ লিস্ট
+    // জরুরি ব্যাকআপ লিস্ট (API লিমিট হলেও যেন বর্তমান পাঠগুলো দেখায়)
     const DEFAULT_LESSONS = [
       {
+        id: "arabic-words",
+        title: "তিন ধরনের আরবি শব্দ: ইসম, ফি'ল ও হরফ",
+        file: "lessons/arabic-words.html"
+      },
+      {
         id: "2-isam-word",
-        title: "ইসমের বৈশিষ্ট্যসমূহ এবং অবস্থা (রফা, নছব, জার)",
+        title: "ইসম অধ্যয়ন — পর্ব ১: বৈশিষ্ট্য ও অবস্থা (রফা, নছব, জার)",
         file: "lessons/2-isam-word.html"
       }
     ];
@@ -365,7 +370,6 @@
     let LESSONS = [...DEFAULT_LESSONS];
     let searchQuery = "";
     let currentIndex = 0;
-    let initialHashConsumed = false;
 
     const sidebarEl = document.getElementById("sidebar");
     const overlayEl = document.getElementById("overlay");
@@ -392,7 +396,6 @@
         .replace(/"/g, "&quot;");
     }
 
-    // ফেইসবুকের ?fbclid=... বা যেকোনো বাড়তি প্যারামিটার বাদ দিয়ে আসল লেসন ID বের করা
     function getCleanHashId() {
       const rawHash = window.location.hash.replace(/^#/, "").split("?")[0].trim();
       if (!rawHash) return "";
@@ -454,7 +457,7 @@
       }
     }
 
-    // ১ম চেষ্টা: সরাসরি নিজের সাইটের lessons.json থেকে লোড করা (কোনো API লিমিট নেই)
+    // ১ম চেষ্টা: lessons.json ম্যানিফেস্ট থাকলে সেখান থেকে লোড করা
     async function loadFromManifest() {
       const res = await fetch(`lessons.json?t=${Date.now()}`, { cache: "no-store" });
       if (!res.ok) return null;
@@ -474,22 +477,61 @@
       });
     }
 
-    // ২য় চেষ্টা: lessons.json না থাকলে GitHub API থেকে স্ক্যান করা
-    async function loadFromGitHubAPI() {
+    // ২য় ও ৩য় চেষ্টা: GitHub Contents API এবং বিকল্প হিসেবে Git Trees API ব্যবহার করা
+    async function loadFromGitHubAPI(forceRefresh = false) {
       let htmlFileNames = [];
-      const apiUrl = `https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/${LESSONS_FOLDER}?t=${Date.now()}`;
-      const response = await fetch(apiUrl, { cache: "no-store" });
-      if (!response.ok) return { error: response.status };
+      let lastErrorStatus = null;
 
-      const items = await response.json();
-      if (Array.isArray(items)) {
-        htmlFileNames = items
-          .filter(item => item.type === "file" && /\.html$/i.test(item.name))
-          .map(item => item.name);
+      // চেষ্টা A: GitHub Contents API (প্রয়োজন ছাড়া ?t= যোগ না করে CDN ক্যাশ ব্যবহার করা)
+      try {
+        const apiUrl = forceRefresh
+          ? `https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/${LESSONS_FOLDER}?ref=main`
+          : `https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/${LESSONS_FOLDER}`;
+
+        const response = await fetch(apiUrl, forceRefresh ? { cache: "reload" } : {});
+        if (response.ok) {
+          const items = await response.json();
+          if (Array.isArray(items)) {
+            htmlFileNames = items
+              .filter(item => item.type === "file" && /\.html$/i.test(item.name))
+              .map(item => item.name);
+          }
+        } else {
+          lastErrorStatus = response.status;
+        }
+      } catch (e) {}
+
+      // চেষ্টা B: প্রথম API কাজ না করলে Git Trees API দিয়ে পুরো ফোল্ডার স্ক্যান করা
+      if (htmlFileNames.length === 0) {
+        try {
+          const treeUrl = `https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/git/trees/main?recursive=1`;
+          const treeRes = await fetch(treeUrl);
+          if (treeRes.ok) {
+            const treeData = await treeRes.json();
+            if (Array.isArray(treeData.tree)) {
+              const prefix = `${LESSONS_FOLDER}/`;
+              htmlFileNames = treeData.tree
+                .filter(item => item.type === "blob" && item.path.startsWith(prefix) && /\.html$/i.test(item.path))
+                .map(item => item.path.slice(prefix.length))
+                .filter(name => !name.includes("/"));
+            }
+          } else {
+            lastErrorStatus = treeRes.status;
+          }
+        } catch (e) {}
       }
 
-      if (htmlFileNames.length === 0) return null;
-      htmlFileNames.sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" }));
+      if (htmlFileNames.length === 0) {
+        return lastErrorStatus ? { error: lastErrorStatus } : null;
+      }
+
+      // নম্বর অনুযায়ী সিরিয়াল ঠিক রাখা (নম্বরবিহীন প্রথম ফাইল আগে থাকলে তা বজায় রাখা)
+      htmlFileNames.sort((a, b) => {
+        if (a === "arabic-words.html") return -1;
+        if (b === "arabic-words.html") return 1;
+        return a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" });
+      });
+
       const list = await Promise.all(htmlFileNames.map(name => extractLessonMetadata(name)));
       return { list };
     }
@@ -509,7 +551,7 @@
 
       if (!discoveredLessons) {
         try {
-          const apiRes = await loadFromGitHubAPI();
+          const apiRes = await loadFromGitHubAPI(forceRefresh);
           if (apiRes?.list) {
             discoveredLessons = apiRes.list;
           } else if (apiRes?.error === 403) {
@@ -528,12 +570,10 @@
 
         const hashId = getCleanHashId();
         let targetIdx = LESSONS.findIndex(l => l.id === hashId);
-        if (targetIdx < 0 && activeLessonFile && initialHashConsumed) {
+        if (targetIdx < 0 && activeLessonFile) {
           targetIdx = LESSONS.findIndex(l => l.file === activeLessonFile);
         }
         if (targetIdx < 0) targetIdx = 0;
-
-        initialHashConsumed = true;
 
         if (LESSONS[targetIdx].file !== activeLessonFile || forceRefresh) {
           loadLesson(targetIdx, false);
@@ -549,12 +589,17 @@
         }
       } else if (syncTextEl) {
         syncTextEl.textContent = apiRateLimited
-          ? "১ মিনিট পর রিফ্রেশ দিন"
+          ? `মোট ${toBanglaDigits(LESSONS.length)}টি পাঠ (ক্যাশ থেকে)`
           : `মোট ${toBanglaDigits(LESSONS.length)}টি পাঠ প্রস্তুত`;
       }
     }
 
     function init() {
+      // পুরনো ভার্সনের ক্যাশ মুছে ফেলা
+      ["auto_lessons_cache_v1", "auto_lessons_cache_v2", "auto_lessons_cache_v3", "auto_lessons_cache_v4"].forEach(k => {
+        try { localStorage.removeItem(k); } catch (e) {}
+      });
+
       try {
         const cached = localStorage.getItem(CACHE_KEY);
         if (cached) {
@@ -570,20 +615,7 @@
 
       const hashId = getCleanHashId();
       const foundIdx = LESSONS.findIndex(item => item.id === hashId);
-      if (foundIdx >= 0) {
-        initialHashConsumed = true;
-        loadLesson(foundIdx, false);
-      } else if (!hashId) {
-        loadLesson(0, false);
-      }
-
-      window.addEventListener("hashchange", () => {
-        const newHash = getCleanHashId();
-        const idx = LESSONS.findIndex(item => item.id === newHash);
-        if (idx >= 0 && idx !== currentIndex) {
-          loadLesson(idx, false);
-        }
-      });
+      loadLesson(foundIdx >= 0 ? foundIdx : 0, false);
 
       searchInputEl.addEventListener("input", (e) => {
         searchQuery = e.target.value.toLowerCase().trim();
@@ -629,7 +661,6 @@
       newTabBtn.href = lesson.file;
       currentTitleEl.textContent = `${toBanglaDigits(index + 1)}. ${lesson.title}`;
 
-      // অ্যাড্রেস বার থেকে ?fbclid=... সরিয়ে পরিষ্কার URL সেট করা
       try {
         window.history.replaceState(null, "", `${window.location.pathname}#${lesson.id}`);
       } catch (e) {}
