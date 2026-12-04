@@ -287,18 +287,6 @@
       text-align: center;
     }
 
-    .retry-btn {
-      padding: 8px 18px;
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
     .overlay {
       display: none;
       position: fixed;
@@ -330,11 +318,11 @@
     <div class="sidebar-header">
       <span class="portal-kicker">স্ব-শিক্ষণ সহায়িকা</span>
       <div class="portal-title">আরবি ব্যাকরণ ও ভাষা শিক্ষা</div>
-      <div class="lesson-count" id="lessonCount">পাঠ লোড হচ্ছে...</div>
+      <div class="lesson-count" id="lessonCount">মোট পাঠ: ১টি</div>
       <input type="text" class="search-box" id="searchInput" placeholder="অধ্যায় বা টপিক খুঁজুন..." />
       <div class="sync-status">
-        <span id="syncText">অটো-সিঙ্ক চালু আছে</span>
-        <button type="button" class="sync-btn" onclick="syncLessonsFromGitHub(true)" title="নতুন আপলোড করা ফাইল খুঁজুন">↻ রিফ্রেশ</button>
+        <span id="syncText">প্রস্তুত</span>
+        <button type="button" class="sync-btn" onclick="syncLessons(true)" title="নতুন আপলোড করা ফাইল খুঁজুন">↻ রিফ্রেশ</button>
       </div>
     </div>
     <div class="lesson-list" id="lessonList"></div>
@@ -360,13 +348,21 @@
   </main>
 
   <script>
-    // আপনার GitHub রিপোজিটরির তথ্য
     const GITHUB_USER = "mrahmangemini-create";
     const GITHUB_REPO = "arabic-study";
     const LESSONS_FOLDER = "lessons";
-    const CACHE_KEY = "auto_lessons_cache_v2";
+    const CACHE_KEY = "auto_lessons_cache_v3";
 
-    let LESSONS = [];
+    // জরুরি ব্যাকআপ লিস্ট (API লিমিট বা অফলাইনের জন্য)
+    const DEFAULT_LESSONS = [
+      {
+        id: "2-isam-word",
+        title: "তিন ধরনের আরবি শব্দ: ইসম, ফি'ল ও হরফ",
+        file: "lessons/2-isam-word.html"
+      }
+    ];
+
+    let LESSONS = [...DEFAULT_LESSONS];
     let searchQuery = "";
     let currentIndex = 0;
 
@@ -406,11 +402,6 @@
       }
     }
 
-    function showLoaderMessage(htmlContent) {
-      loaderEl.innerHTML = htmlContent;
-      loaderEl.style.display = "flex";
-    }
-
     function attachProgressBridge(lessonId) {
       try {
         const win = viewerEl.contentWindow;
@@ -429,7 +420,6 @@
       } catch (e) {}
     }
 
-    // HTML ফাইলের ভেতর থেকে স্বয়ংক্রিয়ভাবে শিরোনাম বের করা
     async function extractLessonMetadata(fileName) {
       const cleanSlug = fileName.replace(/\.html$/i, "");
       const fallbackTitle = cleanSlug
@@ -463,94 +453,110 @@
       }
     }
 
-    // GitHub-এর lessons ফোল্ডার স্ক্যান করে সব ফাইল অটো-লোড করা
-    async function syncLessonsFromGitHub(forceRefresh = false) {
+    // ১ম চেষ্টা: সরাসরি নিজের সাইটের lessons.json থেকে লোড করা (কোনো API লিমিট নেই)
+    async function loadFromManifest() {
+      const res = await fetch(`lessons.json?t=${Date.now()}`, { cache: "no-store" });
+      if (!res.ok) return null;
+      const data = await res.json();
+      if (!Array.isArray(data) || data.length === 0) return null;
+
+      return data.map(item => {
+        if (typeof item === "string") {
+          const cleanSlug = item.replace(/\.html$/i, "");
+          return {
+            id: cleanSlug.toLowerCase().replace(/[^\p{L}\p{N}_-]+/gu, "-"),
+            title: cleanSlug.replace(/^\d+[-_.\s]*/, "").replace(/[-_]+/g, " "),
+            file: `${LESSONS_FOLDER}/${encodeURIComponent(item)}`
+          };
+        }
+        return item;
+      });
+    }
+
+    // ২য় চেষ্টা: lessons.json না থাকলে GitHub API থেকে স্ক্যান করা
+    async function loadFromGitHubAPI() {
+      let htmlFileNames = [];
+      const apiUrl = `https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/${LESSONS_FOLDER}?t=${Date.now()}`;
+      const response = await fetch(apiUrl, { cache: "no-store" });
+      if (!response.ok) return null;
+
+      const items = await response.json();
+      if (Array.isArray(items)) {
+        htmlFileNames = items
+          .filter(item => item.type === "file" && /\.html$/i.test(item.name))
+          .map(item => item.name);
+      }
+
+      if (htmlFileNames.length === 0) return null;
+      htmlFileNames.sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" }));
+      return await Promise.all(htmlFileNames.map(name => extractLessonMetadata(name)));
+    }
+
+    async function syncLessons(forceRefresh = false) {
       if (forceRefresh) {
         localStorage.removeItem(CACHE_KEY);
       }
       if (syncTextEl) syncTextEl.textContent = "পাঠ খোঁজা হচ্ছে...";
 
+      let discoveredLessons = null;
       try {
-        let htmlFileNames = [];
-        const branchRes = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/branches/main?t=${Date.now()}`, { cache: "no-store" });
-        
-        if (branchRes.ok) {
-          const branchData = await branchRes.json();
-          const treeSha = branchData?.commit?.commit?.tree?.sha || branchData?.commit?.sha;
-          if (treeSha) {
-            const treeRes = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/git/trees/${treeSha}?recursive=1`, { cache: "no-store" });
-            if (treeRes.ok) {
-              const treeData = await treeRes.json();
-              if (Array.isArray(treeData.tree)) {
-                htmlFileNames = treeData.tree
-                  .filter(item => item.type === "blob" && item.path.startsWith(`${LESSONS_FOLDER}/`) && /\.html$/i.test(item.path))
-                  .map(item => item.path.slice(LESSONS_FOLDER.length + 1))
-                  .filter(name => !name.includes("/"));
-              }
-            }
-          }
+        discoveredLessons = await loadFromManifest();
+      } catch (e) {}
+
+      if (!discoveredLessons) {
+        try {
+          discoveredLessons = await loadFromGitHubAPI();
+        } catch (e) {}
+      }
+
+      if (discoveredLessons && discoveredLessons.length > 0) {
+        const activeLessonFile = LESSONS[currentIndex]?.file;
+        LESSONS = discoveredLessons;
+        localStorage.setItem(CACHE_KEY, JSON.stringify(LESSONS));
+
+        document.getElementById("lessonCount").textContent = `মোট পাঠ: ${toBanglaDigits(LESSONS.length)}টি`;
+        renderList();
+
+        const hashId = getCleanHashId();
+        let targetIdx = LESSONS.findIndex(l => l.id === hashId);
+        if (targetIdx < 0 && activeLessonFile) {
+          targetIdx = LESSONS.findIndex(l => l.file === activeLessonFile);
         }
+        if (targetIdx < 0) targetIdx = 0;
 
-        // ব্যাকআপ হিসেবে contents API চেক করা
-        if (htmlFileNames.length === 0) {
-          const apiUrl = `https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/${LESSONS_FOLDER}?t=${Date.now()}`;
-          const response = await fetch(apiUrl, { cache: "no-store" });
-          if (!response.ok) throw new Error(`HTTP ${response.status}`);
-          const items = await response.json();
-          if (Array.isArray(items)) {
-            htmlFileNames = items
-              .filter(item => item.type === "file" && /\.html$/i.test(item.name))
-              .map(item => item.name);
-          }
-        }
-
-        htmlFileNames.sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" }));
-
-        if (htmlFileNames.length > 0) {
-          const discoveredLessons = await Promise.all(
-            htmlFileNames.map(name => extractLessonMetadata(name))
-          );
-
-          const activeLessonFile = LESSONS[currentIndex]?.file;
-          LESSONS = discoveredLessons;
-          localStorage.setItem(CACHE_KEY, JSON.stringify(LESSONS));
-
-          document.getElementById("lessonCount").textContent = `মোট পাঠ: ${toBanglaDigits(LESSONS.length)}টি`;
+        if (LESSONS[targetIdx].file !== activeLessonFile || forceRefresh) {
+          loadLesson(targetIdx, false);
+        } else {
+          currentIndex = targetIdx;
+          currentTitleEl.textContent = `${toBanglaDigits(targetIdx + 1)}. ${LESSONS[targetIdx].title}`;
+          prevBtn.disabled = targetIdx === 0;
+          nextBtn.disabled = targetIdx === LESSONS.length - 1;
           renderList();
-
-          const hashId = getCleanHashId();
-          let targetIdx = LESSONS.findIndex(l => l.id === hashId);
-          if (targetIdx < 0 && activeLessonFile) {
-            targetIdx = LESSONS.findIndex(l => l.file === activeLessonFile);
-          }
-          if (targetIdx < 0) targetIdx = 0;
-
-          if (!activeLessonFile || LESSONS[targetIdx].file !== activeLessonFile || forceRefresh) {
-            loadLesson(targetIdx, false);
-          } else {
-            currentIndex = targetIdx;
-            currentTitleEl.textContent = `${toBanglaDigits(targetIdx + 1)}. ${LESSONS[targetIdx].title}`;
-            prevBtn.disabled = targetIdx === 0;
-            nextBtn.disabled = targetIdx === LESSONS.length - 1;
-            renderList();
-          }
         }
+      }
 
-        if (syncTextEl) syncTextEl.textContent = `আপডেটেড (${toBanglaDigits(LESSONS.length)}টি পাঠ)`;
-      } catch (err) {
-        if (syncTextEl) syncTextEl.textContent = "পুনরায় রিফ্রেশ দিন";
-        if (LESSONS.length === 0) {
-          currentTitleEl.textContent = "পাঠ লোড করা যায়নি";
-          showLoaderMessage(`
-            <div>ইন্টারনেট বা সার্ভার সংযোগে সাময়িক সমস্যা হয়েছে।</div>
-            <button type="button" class="retry-btn" onclick="syncLessonsFromGitHub(true)">আবার চেষ্টা করুন</button>
-          `);
-        }
+      if (syncTextEl) {
+        syncTextEl.textContent = `মোট ${toBanglaDigits(LESSONS.length)}টি পাঠ প্রস্তুত`;
       }
     }
 
-    async function init() {
-      showLoaderMessage("স্টাডি গাইড লোড হচ্ছে...");
+    function init() {
+      try {
+        const cached = localStorage.getItem(CACHE_KEY);
+        if (cached) {
+          const parsed = JSON.parse(cached);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            LESSONS = parsed;
+          }
+        }
+      } catch (e) {}
+
+      document.getElementById("lessonCount").textContent = `মোট পাঠ: ${toBanglaDigits(LESSONS.length)}টি`;
+      renderList();
+
+      const hashId = getCleanHashId();
+      const foundIdx = LESSONS.findIndex(item => item.id === hashId);
+      loadLesson(foundIdx >= 0 ? foundIdx : 0, false);
 
       searchInputEl.addEventListener("input", (e) => {
         searchQuery = e.target.value.toLowerCase().trim();
@@ -564,31 +570,7 @@
         }
       });
 
-      // আগে সেভ থাকা ক্যাশ থাকলে দ্রুত দেখানো
-      let hasValidCache = false;
-      try {
-        const cached = localStorage.getItem(CACHE_KEY);
-        if (cached) {
-          const parsed = JSON.parse(cached);
-          if (Array.isArray(parsed) && parsed.length > 0) {
-            LESSONS = parsed;
-            hasValidCache = true;
-          }
-        }
-      } catch (e) {}
-
-      if (hasValidCache) {
-        document.getElementById("lessonCount").textContent = `মোট পাঠ: ${toBanglaDigits(LESSONS.length)}টি`;
-        renderList();
-        const hashId = getCleanHashId();
-        const foundIdx = LESSONS.findIndex(item => item.id === hashId);
-        loadLesson(foundIdx >= 0 ? foundIdx : 0, false);
-        // ব্যাকগ্রাউন্ডে নতুন ফাইল চেক করা
-        syncLessonsFromGitHub(false);
-      } else {
-        // প্রথমবার বা ফেইসবুক থেকে নতুন সেশনে ঢুকলে সরাসরি GitHub থেকে সঠিক তালিকা এনে লোড করা
-        await syncLessonsFromGitHub(false);
-      }
+      syncLessons(false);
     }
 
     function renderList() {
@@ -615,7 +597,7 @@
       currentIndex = index;
       const lesson = LESSONS[index];
 
-      showLoaderMessage("স্টাডি গাইড লোড হচ্ছে...");
+      loaderEl.style.display = "flex";
       viewerEl.src = lesson.file;
       newTabBtn.href = lesson.file;
       currentTitleEl.textContent = `${toBanglaDigits(index + 1)}. ${lesson.title}`;
