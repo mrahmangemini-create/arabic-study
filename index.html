@@ -351,13 +351,13 @@
     const GITHUB_USER = "mrahmangemini-create";
     const GITHUB_REPO = "arabic-study";
     const LESSONS_FOLDER = "lessons";
-    const CACHE_KEY = "auto_lessons_cache_v3";
+    const CACHE_KEY = "auto_lessons_cache_v4";
 
-    // জরুরি ব্যাকআপ লিস্ট (API লিমিট বা অফলাইনের জন্য)
+    // জরুরি ব্যাকআপ লিস্ট
     const DEFAULT_LESSONS = [
       {
         id: "2-isam-word",
-        title: "তিন ধরনের আরবি শব্দ: ইসম, ফি'ল ও হরফ",
+        title: "ইসমের বৈশিষ্ট্যসমূহ এবং অবস্থা (রফা, নছব, জার)",
         file: "lessons/2-isam-word.html"
       }
     ];
@@ -478,7 +478,7 @@
       let htmlFileNames = [];
       const apiUrl = `https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/${LESSONS_FOLDER}?t=${Date.now()}`;
       const response = await fetch(apiUrl, { cache: "no-store" });
-      if (!response.ok) return null;
+      if (!response.ok) return { error: response.status };
 
       const items = await response.json();
       if (Array.isArray(items)) {
@@ -489,7 +489,8 @@
 
       if (htmlFileNames.length === 0) return null;
       htmlFileNames.sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" }));
-      return await Promise.all(htmlFileNames.map(name => extractLessonMetadata(name)));
+      const list = await Promise.all(htmlFileNames.map(name => extractLessonMetadata(name)));
+      return { list };
     }
 
     async function syncLessons(forceRefresh = false) {
@@ -499,13 +500,20 @@
       if (syncTextEl) syncTextEl.textContent = "পাঠ খোঁজা হচ্ছে...";
 
       let discoveredLessons = null;
+      let apiRateLimited = false;
+
       try {
         discoveredLessons = await loadFromManifest();
       } catch (e) {}
 
       if (!discoveredLessons) {
         try {
-          discoveredLessons = await loadFromGitHubAPI();
+          const apiRes = await loadFromGitHubAPI();
+          if (apiRes?.list) {
+            discoveredLessons = apiRes.list;
+          } else if (apiRes?.error === 403) {
+            apiRateLimited = true;
+          }
         } catch (e) {}
       }
 
@@ -533,10 +541,13 @@
           nextBtn.disabled = targetIdx === LESSONS.length - 1;
           renderList();
         }
-      }
-
-      if (syncTextEl) {
-        syncTextEl.textContent = `মোট ${toBanglaDigits(LESSONS.length)}টি পাঠ প্রস্তুত`;
+        if (syncTextEl) {
+          syncTextEl.textContent = `মোট ${toBanglaDigits(LESSONS.length)}টি পাঠ প্রস্তুত`;
+        }
+      } else if (syncTextEl) {
+        syncTextEl.textContent = apiRateLimited
+          ? "১ মিনিট পর রিফ্রেশ দিন"
+          : `মোট ${toBanglaDigits(LESSONS.length)}টি পাঠ প্রস্তুত`;
       }
     }
 
