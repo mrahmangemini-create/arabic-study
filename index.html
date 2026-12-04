@@ -365,6 +365,7 @@
     let LESSONS = [...DEFAULT_LESSONS];
     let searchQuery = "";
     let currentIndex = 0;
+    let initialHashConsumed = false;
 
     const sidebarEl = document.getElementById("sidebar");
     const overlayEl = document.getElementById("overlay");
@@ -527,10 +528,12 @@
 
         const hashId = getCleanHashId();
         let targetIdx = LESSONS.findIndex(l => l.id === hashId);
-        if (targetIdx < 0 && activeLessonFile) {
+        if (targetIdx < 0 && activeLessonFile && initialHashConsumed) {
           targetIdx = LESSONS.findIndex(l => l.file === activeLessonFile);
         }
         if (targetIdx < 0) targetIdx = 0;
+
+        initialHashConsumed = true;
 
         if (LESSONS[targetIdx].file !== activeLessonFile || forceRefresh) {
           loadLesson(targetIdx, false);
@@ -567,7 +570,20 @@
 
       const hashId = getCleanHashId();
       const foundIdx = LESSONS.findIndex(item => item.id === hashId);
-      loadLesson(foundIdx >= 0 ? foundIdx : 0, false);
+      if (foundIdx >= 0) {
+        initialHashConsumed = true;
+        loadLesson(foundIdx, false);
+      } else if (!hashId) {
+        loadLesson(0, false);
+      }
+
+      window.addEventListener("hashchange", () => {
+        const newHash = getCleanHashId();
+        const idx = LESSONS.findIndex(item => item.id === newHash);
+        if (idx >= 0 && idx !== currentIndex) {
+          loadLesson(idx, false);
+        }
+      });
 
       searchInputEl.addEventListener("input", (e) => {
         searchQuery = e.target.value.toLowerCase().trim();
