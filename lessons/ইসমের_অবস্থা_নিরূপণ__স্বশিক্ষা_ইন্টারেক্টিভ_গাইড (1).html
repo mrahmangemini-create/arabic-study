@@ -1,0 +1,2103 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="narrative">
+<meta name="design-style" content="handbook">
+<title>ইসমের অবস্থা বা স্ট্যাটাস নিরূপণের প্রাথমিক পদ্ধতি — স্ব-শিক্ষণ নির্দেশিকা</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+
+  /* 1. Handbook style tokens */
+  --background: #ffffff;
+  --surface-container-low: #f3f2f1;
+  --surface-container: #e8e7e5;
+  --surface-container-high: #dbdad9;
+
+  --on-surface: #0b0c0c;
+  --on-surface-variant: #505a5f;
+
+  --outline: #0b0c0c;
+  --outline-variant: #b1b4b6;
+
+  --primary: #162e51;
+  --on-primary: #ffffff;
+  --primary-container: #d2e2f1;
+  --on-primary-container: #0c2d4a;
+  --secondary: #4c2c92;
+  --tertiary: #1a569e;
+  --error: #d4351c;
+  --on-error: #ffffff;
+
+  --data-1: #1a569e;
+  --data-2: #c75a0a;
+  --data-3: #28a197;
+  --data-4: #4c2c92;
+  --data-context: #b1b4b6;
+
+  /* 2. Script-appropriate typography */
+  --font-headline: 'Noto Sans Bengali', 'Public Sans', sans-serif;
+  --font-body: 'Noto Sans Bengali', 'Public Sans', sans-serif;
+  --font-label: 'Noto Sans Bengali', 'Public Sans', sans-serif;
+  --font-arabic: 'Noto Naskh Arabic', serif;
+
+  /* Shape (Handbook square corners) */
+  --rounded: 0;
+  --rounded-lg: 0;
+  --rounded-full: 0;
+
+  /* Style effects */
+  --top-index-rule: 6px solid var(--primary);
+  --inset-rule: 5px solid var(--tertiary);
+  --inset-rule-navy: 5px solid var(--primary);
+  --inset-rule-positive: 5px solid var(--positive);
+  --inset-rule-error: 5px solid var(--error);
+  --inset-rule-warning: 5px solid var(--warning);
+  --button-ground: 0 2px 0 #091526;
+  --button-ground-secondary: 0 2px 0 #858686;
+  --focus-yellow: #ffdd00;
+  --focus-ring: 3px solid var(--focus-yellow);
+  --focus-bar: inset 0 0 0 2px var(--on-surface);
+  --focus-underline: 0 -2px var(--focus-yellow), 0 4px var(--on-surface);
+
+  /* 3. Shared semantic & scale tokens */
+  --positive: #005a30;
+  --on-positive: #ffffff;
+  --positive-container: #e3f2eb;
+  --on-positive-container: #004223;
+  --warning: #944b00;
+  --warning-container: #fff4e5;
+  --on-warning-container: #663300;
+  --error-container: #fbeae7;
+  --on-error-container: #8f1d0b;
+
+  --focus: var(--primary);
+
+  /* Type scale for Narrative */
+  --display-size: clamp(2rem, 1.35rem + 2.5vw, 3rem);
+  --headline-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+  --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.375rem);
+  --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.15rem);
+  --label-size: 0.875rem;
+
+  /* Spacing scale (4pt base) */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.6;
+}
+header { position: static !important; }
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+.page-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-xl);
+  padding: var(--space-lg);
+  max-width: 1080px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.page-grid * { min-width: 0; }
+
+/* Focus handling (Handbook yellow focus) */
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+[tabindex]:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 0;
+  box-shadow: var(--focus-bar);
+}
+
+/* Arabic inline & display text */
+.ar {
+  font-family: var(--font-arabic);
+  direction: rtl;
+  unicode-bidi: isolate;
+  font-weight: 600;
+  line-height: 1.75;
+}
+.ar-lg {
+  font-family: var(--font-arabic);
+  direction: rtl;
+  unicode-bidi: isolate;
+  font-size: 1.85rem;
+  font-weight: 700;
+  line-height: 1.65;
+  color: var(--on-surface);
+}
+.ar-xl {
+  font-family: var(--font-arabic);
+  direction: rtl;
+  unicode-bidi: isolate;
+  font-size: 2.35rem;
+  font-weight: 700;
+  line-height: 1.55;
+  color: var(--on-surface);
+}
+.ar-highlight {
+  color: var(--tertiary);
+  background: var(--primary-container);
+  padding: 0 var(--space-xs);
+}
+
+/* Header & Index bar */
+.index-header {
+  border-top: var(--top-index-rule);
+  border-bottom: 1px solid var(--on-surface);
+  padding: var(--space-sm) 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--on-surface);
+}
+.index-meta {
+  color: var(--on-surface-variant);
+  font-weight: 600;
+}
+
+.hero-block {
+  padding-top: var(--space-md);
+  max-width: 72ch;
+}
+h1 {
+  font-family: var(--font-headline);
+  font-weight: 800;
+  font-size: var(--display-size);
+  line-height: 1.18;
+  margin: 0 0 var(--space-md) 0;
+  color: var(--on-surface);
+}
+.lede {
+  font-size: var(--subhead-size);
+  line-height: 1.55;
+  color: var(--on-surface);
+  margin: 0 0 var(--space-lg) 0;
+  max-width: 65ch;
+}
+
+/* Section headings */
+.section-block {
+  border-top: 1px solid var(--outline-variant);
+  padding-top: var(--space-xl);
+}
+.section-heading-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+.step-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 var(--space-sm);
+  background: var(--primary);
+  color: var(--on-primary);
+  font-weight: 800;
+  font-size: var(--label-size);
+  flex-shrink: 0;
+  margin-top: var(--space-xs);
+}
+h2 {
+  font-family: var(--font-headline);
+  font-weight: 800;
+  font-size: var(--headline-size);
+  line-height: 1.25;
+  margin: 0;
+  color: var(--on-surface);
+}
+h3 {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--subhead-size);
+  line-height: 1.3;
+  margin: 0 0 var(--space-sm) 0;
+  color: var(--on-surface);
+}
+p {
+  margin: 0 0 var(--space-md) 0;
+  max-width: 68ch;
+}
+ul, ol {
+  margin: 0 0 var(--space-md) 0;
+  padding-left: var(--space-lg);
+  max-width: 68ch;
+}
+li {
+  margin-bottom: var(--space-sm);
+}
+
+/* Summary key figures row */
+.key-figures-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+}
+.inset-figure {
+  border-left: var(--inset-rule);
+  background: var(--surface-container-low);
+  padding: var(--space-md) var(--space-lg);
+}
+.inset-figure-label {
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  font-weight: 600;
+  margin-bottom: var(--space-xs);
+}
+.inset-figure-val {
+  font-size: var(--headline-size);
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--on-surface);
+  margin-bottom: var(--space-xs);
+}
+.inset-figure-desc {
+  font-size: var(--label-size);
+  color: var(--on-surface);
+  margin: 0;
+}
+
+/* Inset callout */
+.inset {
+  border-left: var(--inset-rule);
+  background: var(--surface-container-low);
+  padding: var(--space-md) var(--space-lg);
+  margin: var(--space-md) 0;
+  max-width: 68ch;
+}
+.inset--navy {
+  border-left: var(--inset-rule-navy);
+}
+.inset--positive {
+  border-left: var(--inset-rule-positive);
+  background: var(--positive-container);
+  color: var(--on-positive-container);
+}
+.inset--warning {
+  border-left: var(--inset-rule-warning);
+  background: var(--warning-container);
+  color: var(--on-warning-container);
+}
+.inset--error {
+  border-left: var(--inset-rule-error);
+  background: var(--error-container);
+  color: var(--on-error-container);
+}
+
+/* Tags */
+.tag {
+  display: inline-block;
+  padding: var(--space-xs) var(--space-sm);
+  font-size: var(--label-size);
+  font-weight: 700;
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  border-radius: var(--rounded);
+}
+.tag--positive {
+  background: var(--positive-container);
+  color: var(--on-positive-container);
+}
+.tag--warning {
+  background: var(--warning-container);
+  color: var(--on-warning-container);
+}
+.tag--error {
+  background: var(--error-container);
+  color: var(--on-error-container);
+}
+.tag--neutral {
+  background: var(--surface-container);
+  color: var(--on-surface);
+}
+
+/* Buttons (Handbook grounded ledge) */
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+}
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  font-weight: 700;
+  font-size: var(--label-size);
+  line-height: 1.25;
+  background: var(--primary);
+  color: var(--on-primary);
+  border: 0;
+  border-radius: var(--rounded);
+  box-shadow: var(--button-ground);
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+.button:hover:not(:disabled) {
+  background: var(--on-primary-container);
+}
+.button:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+.button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.button--secondary {
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  box-shadow: var(--button-ground-secondary);
+  border: 1px solid var(--outline-variant);
+}
+.button--secondary:hover:not(:disabled) {
+  background: var(--surface-container);
+}
+.button--secondary.is-active {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  border-color: var(--tertiary);
+  box-shadow: 0 2px 0 var(--tertiary);
+}
+
+/* Problem comparison cards */
+.compare-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-lg);
+  margin: var(--space-md) 0;
+}
+.rule-panel {
+  border-top: 4px solid var(--outline-variant);
+  background: var(--surface-container-low);
+  padding: var(--space-md) var(--space-lg);
+}
+.rule-panel--primary {
+  border-top-color: var(--primary);
+}
+.rule-panel--tertiary {
+  border-top-color: var(--tertiary);
+}
+
+.example-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin: var(--space-sm) 0 var(--space-md) 0;
+}
+.example-chip {
+  background: var(--background);
+  border: 1px solid var(--outline-variant);
+  padding: var(--space-xs) var(--space-sm);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+/* Summary Matrix Table */
+.controls-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-md);
+  margin: var(--space-md) 0;
+}
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.control-label {
+  font-size: var(--label-size);
+  font-weight: 700;
+  color: var(--on-surface);
+}
+.table-scroll {
+  overflow-x: auto;
+  border-top: 2px solid var(--on-surface);
+  border-bottom: 2px solid var(--on-surface);
+  margin-bottom: var(--space-md);
+}
+table.matrix-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 720px;
+  font-size: 0.95rem;
+}
+table.matrix-table th,
+table.matrix-table td {
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: 1px solid var(--outline-variant);
+  text-align: left;
+  vertical-align: top;
+}
+table.matrix-table thead th {
+  background: var(--surface-container-low);
+  font-weight: 700;
+  color: var(--on-surface);
+  border-bottom: 2px solid var(--on-surface);
+}
+table.matrix-table thead tr.subhead-row th {
+  background: var(--background);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  border-bottom: 1px solid var(--on-surface);
+}
+.matrix-cell-btn {
+  width: 100%;
+  min-height: 44px;
+  text-align: left;
+  background: transparent;
+  border: 2px solid transparent;
+  padding: var(--space-xs) var(--space-sm);
+  cursor: pointer;
+  color: var(--on-surface);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.matrix-cell-btn:hover {
+  background: var(--surface-container-low);
+}
+.matrix-cell-btn.is-selected {
+  background: var(--primary-container);
+  border-color: var(--tertiary);
+}
+.cell-ar-pair {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: baseline;
+}
+.cell-pron {
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+}
+.cell-weight-tag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--tertiary);
+}
+
+.matrix-inspector {
+  border-left: var(--inset-rule);
+  background: var(--surface-container-low);
+  padding: var(--space-md) var(--space-lg);
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: center;
+}
+
+/* Interactive Flowchart / Decision Tree */
+.flowchart-shell {
+  border: 2px solid var(--on-surface);
+  background: var(--background);
+  padding: var(--space-lg);
+  margin: var(--space-md) 0;
+}
+.flowchart-selector {
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--outline-variant);
+  margin-bottom: var(--space-lg);
+}
+.word-pill-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+}
+.word-select-btn {
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  background: var(--surface-container-low);
+  border: 1px solid var(--outline-variant);
+  color: var(--on-surface);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-weight: 600;
+}
+.word-select-btn:hover {
+  background: var(--surface-container);
+}
+.word-select-btn.is-selected {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+.word-select-btn.is-selected .ar {
+  color: var(--on-primary);
+}
+
+.flowchart-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+  gap: var(--space-xl);
+  align-items: start;
+}
+.target-word-panel {
+  border-left: var(--inset-rule-navy);
+  background: var(--surface-container-low);
+  padding: var(--space-md) var(--space-lg);
+}
+.tree-nodes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+.tree-node {
+  border: 2px solid var(--outline-variant);
+  background: var(--background);
+  padding: var(--space-md);
+  transition: border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+}
+.tree-node.is-active {
+  border-color: var(--primary);
+  background: var(--surface-container-low);
+}
+.tree-node.is-done {
+  border-color: var(--positive);
+  background: var(--positive-container);
+}
+.tree-node.is-locked {
+  opacity: 0.55;
+}
+.tree-node-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-sm);
+}
+.tree-connector {
+  padding-left: var(--space-md);
+  border-left: 3px solid var(--tertiary);
+  margin-left: var(--space-md);
+  font-size: var(--label-size);
+  font-weight: 700;
+  color: var(--tertiary);
+}
+.tree-feedback {
+  margin-top: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  font-size: 0.95rem;
+}
+
+/* Quick Drill Section */
+.drill-card {
+  border: 2px solid var(--on-surface);
+  background: var(--background);
+  padding: var(--space-lg);
+  margin: var(--space-md) 0;
+}
+.drill-top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--outline-variant);
+  margin-bottom: var(--space-lg);
+}
+.progress-track {
+  width: 100%;
+  height: 10px;
+  background: var(--surface-container);
+  margin-top: var(--space-xs);
+}
+.progress-fill {
+  height: 100%;
+  background: var(--primary);
+  transition: width var(--dur-short) var(--ease-out);
+}
+.drill-body {
+  display: grid;
+  grid-template-columns: minmax(0, 240px) minmax(0, 1fr);
+  gap: var(--space-xl);
+  align-items: start;
+}
+.drill-prompt-box {
+  background: var(--surface-container-low);
+  border-left: var(--inset-rule);
+  padding: var(--space-lg);
+}
+.drill-question-group {
+  margin-bottom: var(--space-md);
+}
+.option-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-xs);
+}
+
+/* Exercise 3.5 Worksheet */
+.ex35-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  background: var(--surface-container-low);
+  border-left: var(--inset-rule-navy);
+  margin: var(--space-md) 0;
+}
+.ex35-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr));
+  gap: var(--space-md);
+  margin: var(--space-md) 0;
+}
+.ex35-card {
+  border: 1px solid var(--outline-variant);
+  border-top: 3px solid var(--outline-variant);
+  background: var(--background);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.ex35-card.is-correct {
+  border-top-color: var(--positive);
+  background: var(--positive-container);
+}
+.ex35-card.is-wrong {
+  border-top-color: var(--error);
+}
+.ex35-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  border-bottom: 1px solid var(--outline-variant);
+  padding-bottom: var(--space-sm);
+}
+.ex35-num {
+  font-weight: 800;
+  font-size: var(--label-size);
+  background: var(--surface-container);
+  color: var(--on-surface);
+  padding: var(--space-xs) var(--space-sm);
+}
+.ex35-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-sm);
+  align-items: end;
+}
+.field-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.field-label {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--on-surface);
+}
+select.hb-select {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-lg) var(--space-xs) var(--space-sm);
+  border: 2px solid var(--outline);
+  border-radius: var(--rounded);
+  background: var(--background);
+  color: var(--on-surface);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+.ex35-feedback {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  padding: var(--space-sm);
+  border-left: 4px solid var(--outline-variant);
+  background: var(--background);
+}
+.ex35-feedback--ok {
+  border-left-color: var(--positive);
+  color: var(--on-positive-container);
+}
+.ex35-feedback--err {
+  border-left-color: var(--error);
+  color: var(--on-error-container);
+}
+
+/* Footer */
+.source-footer {
+  border-top: 2px solid var(--on-surface);
+  padding-top: var(--space-lg);
+  padding-bottom: var(--space-xl);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+}
+
+/* Responsive */
+@media (max-width: 780px) {
+  .key-figures-grid,
+  .compare-grid,
+  .matrix-inspector,
+  .flowchart-stage,
+  .drill-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .page-grid {
+    padding: var(--space-md);
+    gap: var(--space-lg);
+  }
+  .ex35-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div class="page-grid">
+
+  <!-- Top Index Header & Hero -->
+  <header>
+    <div class="index-header">
+      <span>অধ্যায় ৩.১.১.৫ • স্ব-শিক্ষণ নির্দেশিকা</span>
+      <span class="index-meta">ক্লাসিক্যাল আরবির মৌলিক বিশ্লেষণ</span>
+    </div>
+    <div class="hero-block">
+      <h1>ইসমের অবস্থা বা স্ট্যাটাস নিরূপণের প্রাথমিক পদ্ধতি</h1>
+      <p class="lede">
+        একজন শিক্ষকের সাহায্য ছাড়াই নিজে নিজে যেকোনো আরবি ইসমের অবস্থা (রফা, নছব বা জার) নির্ণয় করার ধাপে ধাপে পদ্ধতি। শিখুন কেন শুধু শেষের পেশ, যবর বা যের দেখাই যথেষ্ট নয়—এবং কীভাবে <strong>শেষাংশের সমাহার (Ending Combination)</strong> ও <strong>শেষাংশের আওয়াজ (Ending Sound)</strong> মিলিয়ে সঠিক সিদ্ধান্তে পৌঁছাবেন।
+      </p>
+
+      <div class="key-figures-grid">
+        <div class="inset-figure">
+          <div class="inset-figure-label">১ম যাচাই: শেষাংশের সমাহার</div>
+          <div class="inset-figure-val">৮টি রূপ</div>
+          <p class="inset-figure-desc">দ্বি-বচন ও সাধারণ বহুবচনের জন্য; ভারী ও হালকা উভয় ভার্সনেই ৩টি বৈশিষ্ট্য দেয়।</p>
+        </div>
+        <div class="inset-figure">
+          <div class="inset-figure-label">২য় যাচাই: শেষাংশের আওয়াজ</div>
+          <div class="inset-figure-val">৩টি স্বর</div>
+          <p class="inset-figure-desc">সমাহার না পেলে একবচন ও ভগ্ন বহুবচনের শেষে পেশ, যবর বা যের দেখুন।</p>
+        </div>
+        <div class="inset-figure">
+          <div class="inset-figure-label">অনুশীলনী ৩.৫</div>
+          <div class="inset-figure-val">১৬টি শব্দ</div>
+          <p class="inset-figure-desc">পাঠ্যবইয়ের অনুশীলন থেকে নেওয়া শব্দে তাৎক্ষণিক ব্যাখ্যাসহ স্ব-যাচাই।</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Section 1: Problem & Core Rule -->
+  <section class="section-block" id="sec-problem">
+    <div class="section-heading-row">
+      <span class="step-badge">১</span>
+      <h2>কেন সাধারণ নিয়ম সব শব্দে কাজ করে না?</h2>
+    </div>
+    <p>
+      ইসমের অবস্থা বা স্ট্যাটাস (রফা, নছব ও জার) চিহ্নিত করার একটি প্রচলিত সাধারণ নিয়ম রয়েছে: ইসমের শেষে <strong>দাম্মাহ বা পেশ</strong> (<bdi dir="rtl" lang="ar" class="ar">ـُ / ـٌ</bdi>) থাকলে তা <strong>রফা</strong>, <strong>ফাতহা বা যবর</strong> (<bdi dir="rtl" lang="ar" class="ar">ـَ / ـً</bdi>) থাকলে তা <strong>নছব</strong>, এবং <strong>কাসরা বা যের</strong> (<bdi dir="rtl" lang="ar" class="ar">ـِ / ـٍ</bdi>) থাকলে তা <strong>জার</strong>।
+    </p>
+    <p>
+      কিন্তু মুসলিমুন চার্টে এই নিয়মটি কেবল <strong>একবচন</strong> এবং <strong>ভগ্ন বহুবচন</strong> শব্দের ক্ষেত্রেই সরাসরি কাজ করে। <strong>দ্বি-বচন</strong> বা <strong>সাধারণ বহুবচন</strong> শব্দের ক্ষেত্রে শেষের একটিমাত্র হরকত দেখে স্ট্যাটাস বলা যায় না:
+    </p>
+
+    <div class="compare-grid">
+      <div class="rule-panel rule-panel--primary">
+        <h3>ভারী চার্টে বিভ্রান্তি</h3>
+        <ul>
+          <li>দ্বি-বচন শব্দগুলোর শেষে সব সময় কাসরা বা যের (<bdi dir="rtl" lang="ar" class="ar">نِ</bdi>) থাকে—অথচ এর মধ্যে রফা, নছব এবং জার সবই রয়েছে। যেমন: <bdi dir="rtl" lang="ar" class="ar">مُسْلِمَانِ</bdi> (রফা) এবং <bdi dir="rtl" lang="ar" class="ar">مُسْلِمَيْنِ</bdi> (নছব/জার)।</li>
+          <li>পুরুষবাচক সাধারণ বহুবচনের শেষে সব সময় ফাতহা বা যবর (<bdi dir="rtl" lang="ar" class="ar">نَ</bdi>) থাকে। যেমন: <bdi dir="rtl" lang="ar" class="ar">مُسْلِمُوْنَ</bdi> (রফা) এবং <bdi dir="rtl" lang="ar" class="ar">مُسْلِمِيْنَ</bdi> (নছব/জার)।</li>
+        </ul>
+      </div>
+      <div class="rule-panel rule-panel--tertiary">
+        <h3>হালকা চার্টে বিভ্রান্তি</h3>
+        <ul>
+          <li>মুসলিমুন চার্টের হালকা (Light) ভার্সনে দ্বি-বচন ও বহুবচন শব্দগুলোর শেষ অক্ষরে <strong>সুকুন বা যজম</strong> (<bdi dir="rtl" lang="ar" class="ar">ـْ</bdi>) কিংবা <strong>আলিফ মাদ</strong> (<bdi dir="rtl" lang="ar" class="ar">ـَا</bdi>) থাকে—যেমন <bdi dir="rtl" lang="ar" class="ar">مُسْلِمَا</bdi>, <bdi dir="rtl" lang="ar" class="ar">مُسْلِمَيْ</bdi>, <bdi dir="rtl" lang="ar" class="ar">مُسْلِمُوْ</bdi>, <bdi dir="rtl" lang="ar" class="ar">مُسْلِمِيْ</bdi>।</li>
+          <li>তাই শেষের একটি হরকত নয়, বরং শেষের কয়েকটি বর্ণ মিলে যে ধ্বনি বা <strong>সমাহার</strong> তৈরি হয়, সেটাই মূল সংকেত।</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="inset inset--navy">
+      <strong>স্বর্ণসূত্র (একসাথে প্রয়োগের নিয়ম):</strong>
+      প্রথমে যেকোনো ইসমের শেষাংশে <strong>এন্ডিং কম্বিনেশন (Ending Combination)</strong> আছে কিনা তা খুঁজতে হবে। যদি এন্ডিং কম্বিনেশন না পাওয়া যায়, কেবল তখনই ইসমটিকে <strong>এন্ডিং সাউন্ড (Ending Sound)</strong> হিসেবে বিবেচনা করে এর শেষের আওয়াজ (পেশ, যবর বা যের) দেখে স্ট্যাটাস নির্ণয় করতে হবে।
+    </div>
+  </section>
+
+  <!-- Section 2: Interactive Matrix + Deduced Properties -->
+  <section class="section-block" id="sec-matrix">
+    <div class="section-heading-row">
+      <span class="step-badge">২</span>
+      <h2>শেষাংশের সমাহার ও আওয়াজের পূর্ণাঙ্গ তুলনামূলক ছক</h2>
+    </div>
+    <p>
+      নিচের ছকে মুসলিমুন চার্ট অনুযায়ী <strong>৩টি এন্ডিং সাউন্ড</strong> এবং <strong>৮টি এন্ডিং কম্বিনেশন</strong> একসাথে সাজানো আছে। ছকের যেকোনো ঘরে ক্লিক করে তার উচ্চারণ, ভারী-হালকা রূপ ও উদাহরণ দেখুন।
+    </p>
+
+    <div class="controls-toolbar">
+      <div class="control-group">
+        <span class="control-label">প্রদর্শনের রূপ বেছে নিন:</span>
+        <div class="btn-row" role="group" aria-label="ভারী ও হালকা রূপ ফিল্টার">
+          <button type="button" class="button button--secondary is-active" id="btn-mode-both" onclick="setMatrixMode('both')">ভারী ও হালকা উভয়ই</button>
+          <button type="button" class="button button--secondary" id="btn-mode-heavy" onclick="setMatrixMode('heavy')">শুধু ভারী (Heavy)</button>
+          <button type="button" class="button button--secondary" id="btn-mode-light" onclick="setMatrixMode('light')">শুধু হালকা (Light)</button>
+        </div>
+      </div>
+      <span class="tag">ছকের যেকোনো ঘরে ক্লিক করে বিস্তারিত দেখুন</span>
+    </div>
+
+    <div class="table-scroll">
+      <table class="matrix-table">
+        <thead>
+          <tr>
+            <th rowspan="2">অবস্থা / কারক</th>
+            <th>এন্ডিং সাউন্ড (Ending Sound)</th>
+            <th colspan="2">এন্ডিং কম্বিনেশন — পুরুষবাচক (Masculine)</th>
+            <th colspan="2">এন্ডিং কম্বিনেশন — স্ত্রীবাচক (Feminine)</th>
+          </tr>
+          <tr class="subhead-row">
+            <th>একবচন বা ভগ্ন বহুবচন (পুরুষ/স্ত্রী)</th>
+            <th>বহুবচন</th>
+            <th>দ্বি-বচন</th>
+            <th>বহুবচন</th>
+            <th>দ্বি-বচন</th>
+          </tr>
+        </thead>
+        <tbody id="matrix-tbody">
+          <!-- Populated dynamically by script -->
+        </tbody>
+      </table>
+    </div>
+
+    <div class="matrix-inspector" id="matrix-inspector" aria-live="polite">
+      <!-- Populated dynamically when a cell is clicked -->
+    </div>
+
+    <div class="compare-grid" style="margin-top: var(--space-lg);">
+      <div class="inset inset--positive" style="margin: 0;">
+        <h3>এন্ডিং কম্বিনেশন হলে কী জানা যায়?</h3>
+        <p style="margin-bottom: var(--space-sm);">
+          ইসমের শেষাংশে ৮টি কম্বিনেশনের কোনো একটি মিলে গেলে মুসলিমুন চার্ট অনুসারে নিশ্চিতভাবে <strong>৪টি বৈশিষ্ট্যের মধ্যে ৩টি বৈশিষ্ট্য</strong> বলে দেওয়া যায়:
+        </p>
+        <ol style="margin-bottom: 0;">
+          <li><strong>অবস্থা / স্ট্যাটাস</strong> (রফা নাকি নছব/জার)</li>
+          <li><strong>বচন</strong> (দ্বি-বচন নাকি বহুবচন)</li>
+          <li><strong>লিঙ্গ</strong> (পুরুষবাচক নাকি স্ত্রীবাচক)</li>
+        </ol>
+      </div>
+      <div class="inset inset--navy" style="margin: 0;">
+        <h3>এন্ডিং সাউন্ড হলে কী জানা যায়?</h3>
+        <p style="margin-bottom: var(--space-sm);">
+          এন্ডিং কম্বিনেশন না থাকলে ইসমটি এন্ডিং সাউন্ড হয়। এক্ষেত্রে নিশ্চিতভাবে <strong>শুধুমাত্র ১টি বৈশিষ্ট্য—“অবস্থা বা স্ট্যাটাস”</strong> বলে দেওয়া যায়।
+        </p>
+        <p style="margin-bottom: 0;">
+          একবচন নাকি ভগ্ন বহুবচন এবং পুরুষ নাকি স্ত্রী—এসব বৈশিষ্ট্য নিশ্চিত করে বলতে হলে আরও কিছু নিয়ম লক্ষ্য করা প্রয়োজন (যা পরবর্তী অধ্যায়ে আলোচিত হবে)।
+        </p>
+      </div>
+    </div>
+
+    <div class="inset inset--warning">
+      <strong>সহজ শনাক্তকরণ সংকেত (হালকা বনাম ভারী):</strong>
+      <ul style="margin-top: var(--space-xs); margin-bottom: 0;">
+        <li><strong>এন্ডিং কম্বিনেশন:</strong> ভারী হলে শেষে সাধারণত নুন (<bdi dir="rtl" lang="ar" class="ar">ن</bdi>) অথবা খোলা “তা” (<bdi dir="rtl" lang="ar" class="ar">ت</bdi>) থাকে। হালকা হলে শেষে ইয়া-যজম (<bdi dir="rtl" lang="ar" class="ar">يْ</bdi>), ওয়াও-যজম (<bdi dir="rtl" lang="ar" class="ar">وْ</bdi>), আলিফ মাদ (<bdi dir="rtl" lang="ar" class="ar">ا</bdi>) বা খোলা “তা” (<bdi dir="rtl" lang="ar" class="ar">ت</bdi>) থাকে।</li>
+        <li><strong>এন্ডিং সাউন্ড:</strong> শব্দের শেষে মূল অক্ষর হিসেবে নুন (<bdi dir="rtl" lang="ar" class="ar">ن</bdi>) থাকলেও তা কম্বিনেশন বা ভারী নাও হতে পারে। এন্ডিং সাউন্ডের ক্ষেত্রে <strong>দুই পেশ (<bdi dir="rtl" lang="ar" class="ar">ـٌ</bdi>), দুই যবর (<bdi dir="rtl" lang="ar" class="ar">ـً</bdi>) অথবা দুই যের (<bdi dir="rtl" lang="ar" class="ar">ـٍ</bdi>)</strong> থাকলেই তা ভারী।</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Section 3: Interactive Step-by-Step Decision Flowchart -->
+  <section class="section-block" id="sec-flowchart">
+    <div class="section-heading-row">
+      <span class="step-badge">৩</span>
+      <h2>ধাপে ধাপে নির্ণয় পদ্ধতি: ইন্টারঅ্যাক্টিভ ডিসিশন ফ্লোচার্ট</h2>
+    </div>
+    <p>
+      যেকোনো একটি শব্দ বেছে নিন এবং নিচের দুই ধাপের সিদ্ধান্ত-প্রক্রিয়ায় নিজে ক্লিক করে এগিয়ে যান। ভুল পথে গেলে ফ্লোচার্ট আপনাকে তাৎক্ষণিকভাবে কারণ বুঝিয়ে সঠিক পথে নিয়ে যাবে।
+    </p>
+
+    <div class="flowchart-shell">
+      <div class="flowchart-selector">
+        <span class="control-label">পরীক্ষা করার জন্য একটি শব্দ নির্বাচন করুন:</span>
+        <div class="word-pill-grid" id="fc-word-list">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <div class="flowchart-stage">
+        <div class="target-word-panel">
+          <div class="inset-figure-label">নির্বাচিত ইসম</div>
+          <div class="ar-xl" id="fc-target-ar"></div>
+          <div id="fc-target-note" style="font-size: var(--label-size); color: var(--on-surface-variant); margin-top: var(--space-xs);"></div>
+          <div style="margin-top: var(--space-md);">
+            <button type="button" class="button button--secondary" onclick="resetFlowchartForWord()">ধাপ পুনরায় শুরু করুন</button>
+          </div>
+        </div>
+
+        <div class="tree-nodes" id="fc-tree-nodes">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4A: Interactive Status Drill (Heavy & Light Mixed) -->
+  <section class="section-block" id="sec-drill">
+    <div class="section-heading-row">
+      <span class="step-badge">৪</span>
+      <h2>দ্রুত স্ব-মূল্যায়ন ড্রিল (ভারী ও হালকা মিশ্রিত)</h2>
+    </div>
+    <p>
+      এখানে মুসলিমুন চার্টের ভারী ও হালকা রূপ এবং কিছু সাধারণ শব্দের মিশ্রণ দেওয়া হয়েছে। প্রতিটি শব্দের জন্য সঠিক <strong>পদ্ধতি</strong> ও <strong>অবস্থা</strong> নির্বাচন করে নিজের দক্ষতা যাচাই করুন। আপনার অগ্রগতি স্বয়ংক্রিয়ভাবে সংরক্ষিত থাকবে।
+    </p>
+
+    <div class="drill-card">
+      <div class="drill-top-bar">
+        <div style="flex: 1; min-width: 220px;">
+          <div style="display: flex; justify-content: space-between; font-size: var(--label-size); font-weight: 700;">
+            <span id="drill-counter">প্রশ্ন ১ / ১০</span>
+            <span id="drill-score">সঠিক: ০</span>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="drill-progress-fill" style="width: 10%;"></div>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="button button--secondary" id="drill-reset-btn" onclick="handleResetDrill(this)">ড্রিল রিসেট</button>
+        </div>
+      </div>
+
+      <div class="drill-body">
+        <div class="drill-prompt-box">
+          <div class="inset-figure-label">লক্ষ্য শব্দ</div>
+          <div class="ar-xl" id="drill-word-ar"></div>
+          <div id="drill-word-hint" style="font-size: var(--label-size); color: var(--on-surface-variant); margin-top: var(--space-xs);"></div>
+        </div>
+
+        <div>
+          <div class="drill-question-group">
+            <span class="control-label">১. শব্দটির শেষাংশে কী আছে?</span>
+            <div class="option-grid" id="drill-method-opts">
+              <button type="button" class="button button--secondary" onclick="selectDrillMethod('comb')">এন্ডিং কম্বিনেশন</button>
+              <button type="button" class="button button--secondary" onclick="selectDrillMethod('sound')">এন্ডিং সাউন্ড</button>
+            </div>
+          </div>
+
+          <div class="drill-question-group">
+            <span class="control-label">২. ইসমটির অবস্থা (স্ট্যাটাস) কী?</span>
+            <div class="option-grid" id="drill-status-opts">
+              <button type="button" class="button button--secondary" onclick="selectDrillStatus('রফা')">রফা</button>
+              <button type="button" class="button button--secondary" onclick="selectDrillStatus('নছব')">নছব</button>
+              <button type="button" class="button button--secondary" onclick="selectDrillStatus('জার')">জার</button>
+              <button type="button" class="button button--secondary" onclick="selectDrillStatus('নছব / জার')">নছব / জার</button>
+            </div>
+          </div>
+
+          <div class="btn-row" style="margin-top: var(--space-md);">
+            <button type="button" class="button" id="drill-check-btn" onclick="checkDrillAnswer()">উত্তর যাচাই করুন</button>
+            <button type="button" class="button button--secondary" id="drill-next-btn" onclick="nextDrillQuestion()">পরবর্তী প্রশ্ন</button>
+          </div>
+
+          <div id="drill-feedback" style="margin-top: var(--space-md);" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4B: Exercise 3.5 Interactive Worksheet -->
+  <section class="section-block" id="sec-ex35">
+    <div class="section-heading-row">
+      <span class="step-badge">৫</span>
+      <h2>অনুশীলন ৩.৫ — পাঠ্যবইয়ের শব্দের স্ব-যাচাই ওয়ার্কশিট</h2>
+    </div>
+    <p>
+      নিচে মূল পাঠের <strong>অনুশীলন ৩.৫</strong> থেকে নেওয়া ১৬টি ভারী ইসম রয়েছে। প্রতিটি শব্দের জন্য প্রথমে নির্ধারণ করুন এটি <strong>এন্ডিং কম্বিনেশন</strong> নাকি <strong>এন্ডিং সাউন্ড</strong> দ্বারা নির্ধারিত হয়েছে, এবং তারপর এর সঠিক <strong>অবস্থা</strong> (রফা, নছব, জার অথবা নছব / জার) নির্বাচন করুন। কোনো শব্দের শেষে নুন (<bdi dir="rtl" lang="ar" class="ar">ن</bdi>) অথবা খোলা “তা” (<bdi dir="rtl" lang="ar" class="ar">ت</bdi>) থাকলে তা কম্বিনেশন কিনা সতর্কতার সাথে মিলিয়ে নিন।
+    </p>
+
+    <div class="ex35-toolbar">
+      <div class="control-group">
+        <span class="control-label">ফিল্টার করুন:</span>
+        <div class="btn-row" role="group" aria-label="অনুশীলন ৩.৫ ফিল্টার">
+          <button type="button" class="button button--secondary is-active" id="ex-filter-all" onclick="setExFilter('all')">সবগুলো (১৬)</button>
+          <button type="button" class="button button--secondary" id="ex-filter-comb" onclick="setExFilter('comb')">এন্ডিং কম্বিনেশন</button>
+          <button type="button" class="button button--secondary" id="ex-filter-sound" onclick="setExFilter('sound')">এন্ডিং সাউন্ড</button>
+          <button type="button" class="button button--secondary" id="ex-filter-pending" onclick="setExFilter('pending')">অসম্পূর্ণ</button>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md);">
+        <div>
+          <div style="font-size: var(--label-size); font-weight: 700;" id="ex35-summary-text">সঠিক: ০ / ১৬টি</div>
+          <div style="font-size: 0.8125rem; color: var(--on-surface-variant);" id="ex35-attempted-text">চেষ্টা করা হয়েছে: ০টি</div>
+        </div>
+        <button type="button" class="button button--secondary" id="ex35-reset-btn" onclick="handleResetEx35(this)">সব উত্তর মুছুন</button>
+      </div>
+    </div>
+
+    <div class="ex35-grid" id="ex35-grid">
+      <!-- Populated dynamically -->
+    </div>
+  </section>
+
+  <!-- Source attribution footer -->
+  <footer class="source-footer">
+    <strong>তথ্যসূত্র:</strong> বাইয়্যিনাহ ড্রীম বাংলা প্রথম পর্ব — ক্লাসিক্যাল আরবির মৌলিক বিশ্লেষণ, অধ্যায় ৩.১.১.৫ (ইসমের অবস্থা বা স্ট্যাটাস নিরূপণের প্রাথমিক পদ্ধতি) এবং অনুশীলন ৩.৫।
+  </footer>
+
+</div>
+
+<api-shim></api-shim>
+<script>
+// =========================================================================
+// Data Definitions (all strings in backtick literals for defensive safety)
+// =========================================================================
+
+const MATRIX_ROWS = [
+  {
+    statusBn: `রফা (رَفْع)`,
+    roleBn: `কর্তৃকারক`,
+    sound: {
+      id: `sound-raf`,
+      heavyAr: `ـٌ`,
+      lightAr: `ـُ`,
+      heavyPron: `উন`,
+      lightPron: `উ`,
+      exampleHeavy: `مُسْلِمٌ`,
+      exampleLight: `مُسْلِمُ`,
+      title: `এন্ডিং সাউন্ড — রফা`,
+      props: `শুধু অবস্থা: রফা (১টি বৈশিষ্ট্য নিশ্চিত)`,
+      note: `একবচন বা ভগ্ন বহুবচন শব্দের শেষে পেশ বা দাম্মাহ থাকলে তা রফা হয়।`
+    },
+    mascPlural: {
+      id: `comb-mp-raf`,
+      heavyAr: `ـُوْنَ`,
+      lightAr: `ـُوْ`,
+      heavyPron: `উউ-না`,
+      lightPron: `উউ`,
+      exampleHeavy: `مُسْلِمُوْنَ`,
+      exampleLight: `مُسْلِمُوْ`,
+      title: `এন্ডিং কম্বিনেশন (৩) — পুরুষ বহুবচন রফা`,
+      props: `অবস্থা: রফা • বচন: বহুবচন • লিঙ্গ: পুরুষবাচক (৩টি বৈশিষ্ট্য)`,
+      note: `ভারী রূপে শেষে ওয়াও ও নুন (وْنَ) থাকে; হালকা রূপে নুন বাদ গিয়ে ওয়াও-যজম (وْ) থাকে।`
+    },
+    mascDual: {
+      id: `comb-md-raf`,
+      heavyAr: `آنِ`,
+      lightAr: `ـَا`,
+      heavyPron: `আআ-নি`,
+      lightPron: `আআ`,
+      exampleHeavy: `مُسْلِمَانِ`,
+      exampleLight: `مُسْلِمَا`,
+      title: `এন্ডিং কম্বিনেশন (১) — পুরুষ দ্বি-বচন রফা`,
+      props: `অবস্থা: রফা • বচন: দ্বি-বচন • লিঙ্গ: পুরুষবাচক (৩টি বৈশিষ্ট্য)`,
+      note: `ভারী রূপে নুন-যের (انِ) থাকলেও এটি রফা! হালকা রূপে শুধু আলিফ মাদ (ا) থাকে।`
+    },
+    femPlural: {
+      id: `comb-fp-raf`,
+      heavyAr: `آتٌ`,
+      lightAr: `آتُ`,
+      heavyPron: `আ-তুন`,
+      lightPron: `আ-তু`,
+      exampleHeavy: `مُسْلِمَاتٌ`,
+      exampleLight: `مُسْلِمَاتُ`,
+      title: `এন্ডিং কম্বিনেশন (৭) — স্ত্রী বহুবচন রফা`,
+      props: `অবস্থা: রফা • বচন: বহুবচন • লিঙ্গ: স্ত্রীবাচক (৩টি বৈশিষ্ট্য)`,
+      note: `শেষে খোলা তা (ت) সহ আ-তুন / আ-তু সমাহার থাকে।`
+    },
+    femDual: {
+      id: `comb-fd-raf`,
+      heavyAr: `تَانِ`,
+      lightAr: `تَا`,
+      heavyPron: `তাআ-নি`,
+      lightPron: `তাআ`,
+      exampleHeavy: `مُسْلِمَتَانِ`,
+      exampleLight: `مُسْلِمَتَا`,
+      title: `এন্ডিং কম্বিনেশন (৫) — স্ত্রী দ্বি-বচন রফা`,
+      props: `অবস্থা: রফা • বচন: দ্বি-বচন • লিঙ্গ: স্ত্রীবাচক (৩টি বৈশিষ্ট্য)`,
+      note: `পুরুষ দ্বি-বচনের আগে একটি খোলা তা (ت) যুক্ত হয়ে স্ত্রীবাচক দ্বি-বচন রফা হয়।`
+    }
+  },
+  {
+    statusBn: `নছব (نَصْب)`,
+    roleBn: `কর্মকারক`,
+    sound: {
+      id: `sound-nasb`,
+      heavyAr: `ـً`,
+      lightAr: `ـَ`,
+      heavyPron: `আন`,
+      lightPron: `আ`,
+      exampleHeavy: `مُسْلِمًا`,
+      exampleLight: `مُسْلِمَ`,
+      title: `এন্ডিং সাউন্ড — নছব`,
+      props: `শুধু অবস্থা: নছব (১টি বৈশিষ্ট্য নিশ্চিত)`,
+      note: `একবচন বা ভগ্ন বহুবচন শব্দের শেষে যবর বা ফাতহা থাকলে তা নছব হয়।`
+    },
+    mascPlural: {
+      id: `comb-mp-nj`,
+      rowSpan: 2,
+      heavyAr: `ـِيْنَ`,
+      lightAr: `ـِيْ`,
+      heavyPron: `ইই-না`,
+      lightPron: `ইই`,
+      exampleHeavy: `مُسْلِمِيْنَ`,
+      exampleLight: `مُسْلِمِيْ`,
+      title: `এন্ডিং কম্বিনেশন (৪) — পুরুষ বহুবচন নছব / জার`,
+      props: `অবস্থা: নছব বা জার • বচন: বহুবচন • লিঙ্গ: পুরুষবাচক (৩টি বৈশিষ্ট্য)`,
+      note: `নছব ও জার উভয় অবস্থায়ই এই কম্বিনেশন এক থাকে। পার্থক্য বুঝতে বাক্যের ব্যবহার দেখতে হয়।`
+    },
+    mascDual: {
+      id: `comb-md-nj`,
+      rowSpan: 2,
+      heavyAr: `ـَيْنِ`,
+      lightAr: `ـَيْ`,
+      heavyPron: `আই-নি`,
+      lightPron: `আই`,
+      exampleHeavy: `مُسْلِمَيْنِ`,
+      exampleLight: `مُسْلِمَيْ`,
+      title: `এন্ডিং কম্বিনেশন (২) — পুরুষ দ্বি-বচন নছব / জার`,
+      props: `অবস্থা: নছব বা জার • বচন: দ্বি-বচন • লিঙ্গ: পুরুষবাচক (৩টি বৈশিষ্ট্য)`,
+      note: `আগে যবর ও পরে ইয়া-সুকুন (ـَيْنِ / ـَيْ) ধ্বনি থাকলে তা দ্বি-বচন নছব বা জার।`
+    },
+    femPlural: {
+      id: `comb-fp-nj`,
+      rowSpan: 2,
+      heavyAr: `آتٍ`,
+      lightAr: `آتِ`,
+      heavyPron: `আ-তিন`,
+      lightPron: `আ-তি`,
+      exampleHeavy: `مُسْلِمَاتٍ`,
+      exampleLight: `مُسْلِمَاتِ`,
+      title: `এন্ডিং কম্বিনেশন (৮) — স্ত্রী বহুবচন নছব / জার`,
+      props: `অবস্থা: নছব বা জার • বচন: বহুবচন • লিঙ্গ: স্ত্রীবাচক (৩টি বৈশিষ্ট্য)`,
+      note: `লক্ষ্য করুন: স্ত্রীবাচক বহুবচন নছব হলেও শেষে যের (আ-তিন / আ-তি) হয়, যবর হয় না!`
+    },
+    femDual: {
+      id: `comb-fd-nj`,
+      rowSpan: 2,
+      heavyAr: `تَيْنِ`,
+      lightAr: `تَيْ`,
+      heavyPron: `তাই-নি`,
+      lightPron: `তাই`,
+      exampleHeavy: `مُسْلِمَتَيْنِ`,
+      exampleLight: `مُسْلِمَتَيْ`,
+      title: `এন্ডিং কম্বিনেশন (৬) — স্ত্রী দ্বি-বচন নছব / জার`,
+      props: `অবস্থা: নছব বা জার • বচন: দ্বি-বচন • লিঙ্গ: স্ত্রীবাচক (৩টি বৈশিষ্ট্য)`,
+      note: `খোলা তা-যবর ও ইয়া-সুকুন (تَيْنِ / تَيْ) ধ্বনি স্ত্রী দ্বি-বচন নছব বা জার নির্দেশ করে।`
+    }
+  },
+  {
+    statusBn: `জার (جَرّ)`,
+    roleBn: `সম্বন্ধকারক`,
+    sound: {
+      id: `sound-jarr`,
+      heavyAr: `ـٍ`,
+      lightAr: `ـِ`,
+      heavyPron: `ইন`,
+      lightPron: `ই`,
+      exampleHeavy: `مُسْلِمٍ`,
+      exampleLight: `مُسْلِمِ`,
+      title: `এন্ডিং সাউন্ড — জার`,
+      props: `শুধু অবস্থা: জার (১টি বৈশিষ্ট্য নিশ্চিত)`,
+      note: `একবচন বা ভগ্ন বহুবচন শব্দের শেষে যের বা কাসরা থাকলে তা জার হয়।`
+    },
+    mascPlural: null,
+    mascDual: null,
+    femPlural: null,
+    femDual: null
+  }
+];
+
+const FLOWCHART_WORDS = [
+  {
+    id: `fc-1`,
+    ar: `مَاكِثِينَ`,
+    note: `শেষের অংশ: ـِيْنَ (ভারী)`,
+    isComb: true,
+    combName: `ـِيْنَ (ইই-না)`,
+    status: `নছব / জার`,
+    extraProps: `বহুবচন • পুরুষবাচক`,
+    wrongReason: `খেয়াল করুন, শব্দের শেষে নুনসহ ـِيْنَ (ইই-না) সমাহার রয়েছে—যা ৮টি এন্ডিং কম্বিনেশনের একটি। তাই এটি এন্ডিং সাউন্ড নয়।`
+  },
+  {
+    id: `fc-2`,
+    ar: `وَاحِدَةٍ`,
+    note: `শেষে গোল তা (ةٍ) রয়েছে`,
+    isComb: false,
+    soundName: `ـٍ (ইন — দুই যের)`,
+    status: `জার`,
+    extraProps: `শুধু অবস্থা নিশ্চিত (১টি বৈশিষ্ট্য)`,
+    wrongReason: `সতর্কতা! এখানে শেষের বর্ণটি খোলা তা (ت) নয়, বরং গোল তা (ة)। খোলা তা ছাড়া এটি কম্বিনেশন হতে পারে না; তাই ধাপ ২-এ এন্ডিং সাউন্ড দেখতে হবে।`
+  },
+  {
+    id: `fc-3`,
+    ar: `مُسْلِمَا`,
+    note: `হালকা রূপ: শেষের আলিফ মাদ (ـَا)`,
+    isComb: true,
+    combName: `ـَا (আআ) — হালকা রূপ`,
+    status: `রফা`,
+    extraProps: `দ্বি-বচন • পুরুষবাচক`,
+    wrongReason: `শেষের আলিফ মাদ (ـَا) হলো آنِ-এর হালকা এন্ডিং কম্বিনেশন। তাই আগে কম্বিনেশন শাখায় যেতে হবে।`
+  },
+  {
+    id: `fc-4`,
+    ar: `الْبَنُونَ`,
+    note: `শেষে ـُوْنَ (উউ-না)`,
+    isComb: true,
+    combName: `ـُوْنَ (উউ-না)`,
+    status: `রফা`,
+    extraProps: `বহুবচন • পুরুষবাচক`,
+    wrongReason: `শব্দের শেষে ওয়াও ও নুনসহ ـُوْنَ (উউ-না) সমাহার আছে। শেষের যবর দেখে নছব ভাবলে ভুল হবে—এটি এন্ডিং কম্বিনেশন।`
+  },
+  {
+    id: `fc-5`,
+    ar: `صَالِحَاتٍ`,
+    note: `শেষে খোলা তা-সহ ـَاتٍ`,
+    isComb: true,
+    combName: `آتٍ (আ-তিন)`,
+    status: `নছব / জার`,
+    extraProps: `বহুবচন • স্ত্রীবাচক`,
+    wrongReason: `শব্দের শেষে খোলা তা (ت) সহ আ-তিন (آتٍ) সমাহার রয়েছে। এটি স্ত্রীবাচক বহুবচনের কম্বিনেশন।`
+  },
+  {
+    id: `fc-6`,
+    ar: `الْكِتَابَ`,
+    note: `ال থাকার কারণে এক হরকত (হালকা আওয়াজ)`,
+    isComb: false,
+    soundName: `ـَ (আ — ফাতহা/যবর)`,
+    status: `নছব`,
+    extraProps: `শুধু অবস্থা নিশ্চিত (১টি বৈশিষ্ট্য)`,
+    wrongReason: `শব্দের শেষে ৮টি কম্বিনেশনের কোনোটিই নেই (আলিফ-নুন, ওয়াও-নুন, ইয়া-নুন বা আ-তুন/তিন কিছুই নেই)। তাই এটি এন্ডিং সাউন্ড।`
+  }
+];
+
+const DRILL_QUESTIONS = [
+  {
+    ar: `مُسْلِمَتَانِ`,
+    hint: `ভারী রূপ • শেষাংশ লক্ষ্য করুন`,
+    method: `comb`,
+    status: `রফা`,
+    explanation: `শেষে تَانِ (তাআ-নি) এন্ডিং কম্বিনেশন থাকায় এটি নিশ্চিতভাবে রফা, দ্বি-বচন ও স্ত্রীবাচক (৩টি বৈশিষ্ট্য)।`
+  },
+  {
+    ar: `مُسْلِمُوْ`,
+    hint: `হালকা রূপ • শেষে ওয়াও-সুকুন`,
+    method: `comb`,
+    status: `রফা`,
+    explanation: `শেষের ـُوْ (উউ) হলো ـُوْنَ-এর হালকা কম্বিনেশন। তাই এটি রফা, বহুবচন ও পুরুষবাচক।`
+  },
+  {
+    ar: `نَفْسٍ`,
+    hint: `শেষের হরকত লক্ষ্য করুন`,
+    method: `sound`,
+    status: `জার`,
+    explanation: `কোনো এন্ডিং কম্বিনেশন নেই; শেষে দুই যের (ـٍ) থাকায় এন্ডিং সাউন্ড অনুযায়ী এটি জার (ভারী)।`
+  },
+  {
+    ar: `مُسْلِمَيْ`,
+    hint: `হালকা রূপ • শেষের ধ্বনি শুনুন`,
+    method: `comb`,
+    status: `নছব / জার`,
+    explanation: `শেষের ـَيْ (আই) হলো ـَيْنِ-এর হালকা এন্ডিং কম্বিনেশন। তাই এটি নছব / জার, দ্বি-বচন ও পুরুষবাচক।`
+  },
+  {
+    ar: `صَابِرًا`,
+    hint: `শেষের হরকত দেখুন`,
+    method: `sound`,
+    status: `নছব`,
+    explanation: `এখানে কোনো কম্বিনেশন নেই (আলিফ কেবল তানউইন যবরকে ধারণ করেছে)। শেষে দুই যবর (ـً) থাকায় এন্ডিং সাউন্ড অনুযায়ী এটি নছব।`
+  },
+  {
+    ar: `مُسْلِمَاتُ`,
+    hint: `হালকা রূপ • খোলা তা (ت) দেখুন`,
+    method: `comb`,
+    status: `রফা`,
+    explanation: `শেষে খোলা তা-সহ آتُ (আ-তু) রয়েছে, যা آتٌ-এর হালকা এন্ডিং কম্বিনেশন। তাই এটি রফা, বহুবচন ও স্ত্রীবাচক।`
+  },
+  {
+    ar: `النَّاسُ`,
+    hint: `ভগ্ন/সমষ্টিবাচক বহুবচন`,
+    method: `sound`,
+    status: `রফা`,
+    explanation: `কম্বিনেশন নেই; শেষে দাম্মাহ/পেশ (ـُ) থাকায় এন্ডিং সাউন্ড অনুযায়ী এটি রফা।`
+  },
+  {
+    ar: `مُسْلِمَتَيْنِ`,
+    hint: `ভারী রূপ • খোলা তা ও ইয়া-সুকুন`,
+    method: `comb`,
+    status: `নছব / জার`,
+    explanation: `শেষে تَيْنِ (তাই-নি) এন্ডিং কম্বিনেশন থাকায় এটি নছব / জার, দ্বি-বচন ও স্ত্রীবাচক।`
+  },
+  {
+    ar: `مُسْلِمِيْ`,
+    hint: `হালকা রূপ • শেষে ইয়া-সুকুন`,
+    method: `comb`,
+    status: `নছব / জার`,
+    explanation: `শেষে ـِيْ (ইই) হলো ـِيْنَ-এর হালকা কম্বিনেশন। তাই এটি নছব / জার, বহুবচন ও পুরুষবাচক।`
+  },
+  {
+    ar: `وَاحِدَةٍ`,
+    hint: `সতর্কতা: গোল তা (ة) বনাম খোলা তা (ت)`,
+    method: `sound`,
+    status: `জার`,
+    explanation: `শেষে খোলা তা (ت) নয়, গোল তা (ة) আছে। কম্বিনেশন না থাকায় দুই যের (ـٍ) দেখে এন্ডিং সাউন্ড অনুযায়ী এটি জার।`
+  }
+];
+
+const EX35_ITEMS = [
+  {
+    num: `১`,
+    ar: `النَّاسُ`,
+    method: `sound`,
+    status: `রফা`,
+    explain: `কোনো এন্ডিং কম্বিনেশন নেই। শেষে পেশ (ـُ) থাকায় এন্ডিং সাউন্ড অনুযায়ী রফা।`
+  },
+  {
+    num: `২`,
+    ar: `الْكِتَابَ`,
+    method: `sound`,
+    status: `নছব`,
+    explain: `কম্বিনেশন নেই। শেষে যবর (ـَ) থাকায় এন্ডিং সাউন্ড অনুযায়ী নছব।`
+  },
+  {
+    num: `৩`,
+    ar: `نَفْسٍ`,
+    method: `sound`,
+    status: `জার`,
+    explain: `কম্বিনেশন নেই। শেষে দুই যের (ـٍ) থাকায় এন্ডিং সাউন্ড অনুযায়ী জার।`
+  },
+  {
+    num: `৪`,
+    ar: `مَاكِثِينَ`,
+    method: `comb`,
+    status: `নছব / জার`,
+    explain: `শেষে নুনসহ ـِيْنَ (ইই-না) এন্ডিং কম্বিনেশন রয়েছে—তাই এটি পুরুষ বহুবচন নছব / জার।`
+  },
+  {
+    num: `৫`,
+    ar: `وَاحِدَةٍ`,
+    method: `sound`,
+    status: `জার`,
+    explain: `শেষে খোলা তা (ت) নয়, গোল তা (ة) আছে। তাই কম্বিনেশন নয়; দুই যের (ـٍ) দেখে এন্ডিং সাউন্ড অনুযায়ী জার।`
+  },
+  {
+    num: `৬`,
+    ar: `عِوَجًا`,
+    method: `sound`,
+    status: `নছব`,
+    explain: `কম্বিনেশন নেই। শেষে দুই যবর (ـً) থাকায় এন্ডিং সাউন্ড অনুযায়ী নছব।`
+  },
+  {
+    num: `৭`,
+    ar: `اللَّهَ`,
+    method: `sound`,
+    status: `নছব`,
+    explain: `কম্বিনেশন নেই। শেষে যবর (ـَ) থাকায় এন্ডিং সাউন্ড অনুযায়ী নছব।`
+  },
+  {
+    num: `৮`,
+    ar: `الْبَنُونَ`,
+    method: `comb`,
+    status: `রফা`,
+    explain: `শেষে নুনসহ ـُوْنَ (উউ-না) এন্ডিং কম্বিনেশন রয়েছে—তাই শেষের যবর দেখে বিভ্রান্ত না হয়ে এটি পুরুষ বহুবচন রফা।`
+  },
+  {
+    num: `৯`,
+    ar: `صَابِرًا`,
+    method: `sound`,
+    status: `নছব`,
+    explain: `কম্বিনেশন নেই। শেষে দুই যবর (ـً) থাকায় এন্ডিং সাউন্ড অনুযায়ী নছব।`
+  },
+  {
+    num: `১০`,
+    ar: `الْبَحْرِ`,
+    method: `sound`,
+    status: `জার`,
+    explain: `কম্বিনেশন নেই। শেষে যের (ـِ) থাকায় এন্ডিং সাউন্ড অনুযায়ী জার।`
+  },
+  {
+    num: `১১`,
+    ar: `بِالطَّيِّبَاتِ`,
+    method: `comb`,
+    status: `নছব / জার`,
+    explain: `শব্দের শেষে খোলা তা (ت) সহ ـَاتِ (আ-তি) কম্বিনেশন রয়েছে—তাই এটি স্ত্রী বহুবচন নছব / জার (শুরুতে بِ থাকায় এখানে জার)।`
+  },
+  {
+    num: `১২`,
+    ar: `السَّفِينَةِ`,
+    method: `sound`,
+    status: `জার`,
+    explain: `শেষে গোল তা (ة) রয়েছে, খোলা তা নয়। শেষে যের (ـِ) থাকায় এন্ডিং সাউন্ড অনুযায়ী জার।`
+  },
+  {
+    num: `১৩`,
+    ar: `ثَلَاثًا`,
+    method: `sound`,
+    status: `নছব`,
+    explain: `কম্বিনেশন নেই। শেষে দুই যবর (ـً) থাকায় এন্ডিং সাউন্ড অনুযায়ী নছব।`
+  },
+  {
+    num: `১৪`,
+    ar: `الْأَرْضِ`,
+    method: `sound`,
+    status: `জার`,
+    explain: `কম্বিনেশন নেই। শেষে যের (ـِ) থাকায় এন্ডিং সাউন্ড অনুযায়ী জার।`
+  },
+  {
+    num: `১৫`,
+    ar: `نِحْلَةً`,
+    method: `sound`,
+    status: `নছব`,
+    explain: `শেষে গোল তা (ة) ও দুই যবর (ـً) রয়েছে। কম্বিনেশন না থাকায় এন্ডিং সাউন্ড অনুযায়ী নছব।`
+  },
+  {
+    num: `১৬`,
+    ar: `صَالِحَاتٍ`,
+    method: `comb`,
+    status: `নছব / জার`,
+    explain: `শেষে খোলা তা (ت) সহ ـَاتٍ (আ-তিন) ভারী এন্ডিং কম্বিনেশন রয়েছে—তাই এটি স্ত্রী বহুবচন নছব / জার।`
+  }
+];
+
+// =========================================================================
+// Application State
+// =========================================================================
+
+let appState = {
+  matrixMode: `both`,
+  selectedCellId: `comb-md-raf`,
+  fcWordId: `fc-1`,
+  fcStep: 1,
+  fcWrongMsg: ``,
+  drillIndex: 0,
+  drillScore: 0,
+  drillAnswered: {},
+  exFilter: `all`,
+  exAnswers: {}
+};
+
+let currentDrillPick = { method: null, status: null };
+
+async function saveState() {
+  if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+    try {
+      await window.notebookAppApi.setAppState(appState);
+    } catch (e) {
+      // Ignore transient save errors in preview
+    }
+  }
+}
+
+// =========================================================================
+// Section 2: Matrix Rendering & Interaction
+// =========================================================================
+
+function findCellById(cellId) {
+  for (let i = 0; i < MATRIX_ROWS.length; i++) {
+    const r = MATRIX_ROWS[i];
+    const candidates = [r.sound, r.mascPlural, r.mascDual, r.femPlural, r.femDual];
+    for (let j = 0; j < candidates.length; j++) {
+      if (candidates[j] && candidates[j].id === cellId) return candidates[j];
+    }
+  }
+  return MATRIX_ROWS[0].mascDual;
+}
+
+function buildCellHtml(cellObj) {
+  if (!cellObj) return ``;
+  const isSel = appState.selectedCellId === cellObj.id ? ` is-selected` : ``;
+  let formsHtml = ``;
+  let pronHtml = ``;
+
+  if (appState.matrixMode === `both`) {
+    formsHtml = `<span class="ar-lg">${cellObj.heavyAr}</span> <span>বা</span> <span class="ar-lg">${cellObj.lightAr}</span>`;
+    pronHtml = `(${cellObj.heavyPron}) বা (${cellObj.lightPron})`;
+  } else if (appState.matrixMode === `heavy`) {
+    formsHtml = `<span class="ar-lg">${cellObj.heavyAr}</span>`;
+    pronHtml = `ভারী: (${cellObj.heavyPron})`;
+  } else {
+    formsHtml = `<span class="ar-lg">${cellObj.lightAr}</span>`;
+    pronHtml = `হালকা: (${cellObj.lightPron})`;
+  }
+
+  return `<button type="button" class="matrix-cell-btn${isSel}" onclick="selectMatrixCell('${cellObj.id}')">
+    <span class="cell-ar-pair">${formsHtml}</span>
+    <span class="cell-pron">${pronHtml}</span>
+  </button>`;
+}
+
+function renderMatrix() {
+  const tbody = document.getElementById(`matrix-tbody`);
+  if (!tbody) return;
+
+  let html = ``;
+  for (let i = 0; i < MATRIX_ROWS.length; i++) {
+    const row = MATRIX_ROWS[i];
+    html += `<tr>`;
+    html += `<td><strong>${row.statusBn}</strong><br><span class="cell-pron">${row.roleBn}</span></td>`;
+    html += `<td>${buildCellHtml(row.sound)}</td>`;
+
+    const spanCols = [row.mascPlural, row.mascDual, row.femPlural, row.femDual];
+    for (let c = 0; c < spanCols.length; c++) {
+      const cell = spanCols[c];
+      if (cell) {
+        const rsAttr = cell.rowSpan ? ` rowspan="${cell.rowSpan}"` : ``;
+        html += `<td${rsAttr}>${buildCellHtml(cell)}</td>`;
+      }
+    }
+    html += `</tr>`;
+  }
+  tbody.innerHTML = html;
+  renderMatrixInspector();
+}
+
+function renderMatrixInspector() {
+  const inspector = document.getElementById(`matrix-inspector`);
+  if (!inspector) return;
+  const cell = findCellById(appState.selectedCellId);
+
+  inspector.innerHTML = `
+    <div>
+      <span class="tag" style="margin-bottom: var(--space-xs);">${cell.title}</span>
+      <div style="font-weight: 700; margin-top: var(--space-xs);">${cell.props}</div>
+      <p style="margin-top: var(--space-xs); margin-bottom: 0; color: var(--on-surface-variant); font-size: 0.95rem;">${cell.note}</p>
+    </div>
+    <div style="background: var(--background); border: 1px solid var(--outline-variant); padding: var(--space-md);">
+      <div class="inset-figure-label">মুসলিমুন চার্টে উদাহরণ</div>
+      <div style="display: flex; flex-wrap: wrap; gap: var(--space-md); align-items: baseline;">
+        <div><span class="cell-pron">ভারী: </span><bdi dir="rtl" lang="ar" class="ar-lg">${cell.exampleHeavy}</bdi></div>
+        <div><span class="cell-pron">হালকা: </span><bdi dir="rtl" lang="ar" class="ar-lg">${cell.exampleLight}</bdi></div>
+      </div>
+    </div>
+  `;
+}
+
+function setMatrixMode(mode) {
+  appState.matrixMode = mode;
+  const modes = [`both`, `heavy`, `light`];
+  for (let i = 0; i < modes.length; i++) {
+    const btn = document.getElementById(`btn-mode-` + modes[i]);
+    if (btn) {
+      if (modes[i] === mode) btn.classList.add(`is-active`);
+      else btn.classList.remove(`is-active`);
+    }
+  }
+  renderMatrix();
+  saveState();
+}
+
+function selectMatrixCell(cellId) {
+  appState.selectedCellId = cellId;
+  renderMatrix();
+  saveState();
+}
+
+// =========================================================================
+// Section 3: Interactive Flowchart
+// =========================================================================
+
+function getFcWord() {
+  for (let i = 0; i < FLOWCHART_WORDS.length; i++) {
+    if (FLOWCHART_WORDS[i].id === appState.fcWordId) return FLOWCHART_WORDS[i];
+  }
+  return FLOWCHART_WORDS[0];
+}
+
+function renderFlowchart() {
+  const listEl = document.getElementById(`fc-word-list`);
+  const targetArEl = document.getElementById(`fc-target-ar`);
+  const targetNoteEl = document.getElementById(`fc-target-note`);
+  const nodesEl = document.getElementById(`fc-tree-nodes`);
+  if (!listEl || !targetArEl || !targetNoteEl || !nodesEl) return;
+
+  let listHtml = ``;
+  for (let i = 0; i < FLOWCHART_WORDS.length; i++) {
+    const w = FLOWCHART_WORDS[i];
+    const sel = w.id === appState.fcWordId ? ` is-selected` : ``;
+    listHtml += `<button type="button" class="word-select-btn${sel}" onclick="selectFlowchartWord('${w.id}')"><bdi dir="rtl" lang="ar" class="ar" style="font-size: 1.3rem;">${w.ar}</bdi></button>`;
+  }
+  listEl.innerHTML = listHtml;
+
+  const w = getFcWord();
+  targetArEl.textContent = w.ar;
+  targetNoteEl.textContent = w.note;
+
+  let html = ``;
+  const step = appState.fcStep;
+
+  // Step 1 Node
+  const node1Class = step === 1 ? `is-active` : `is-done`;
+  html += `<div class="tree-node ${node1Class}">
+    <div class="tree-node-header">
+      <span class="tag">ধাপ ১</span>
+      <strong>শব্দটির শেষাংশে কি ৮টি এন্ডিং কম্বিনেশনের কোনো একটি আছে?</strong>
+    </div>
+    <p style="font-size: 0.95rem; color: var(--on-surface-variant); margin-bottom: var(--space-sm);">
+      খুঁজে দেখুন: শেষে কি <bdi dir="rtl" lang="ar" class="ar">آنِ/ـَا</bdi>, <bdi dir="rtl" lang="ar" class="ar">ـَيْنِ/ـَيْ</bdi>, <bdi dir="rtl" lang="ar" class="ar">ـُوْنَ/ـُوْ</bdi>, <bdi dir="rtl" lang="ar" class="ar">ـِيْنَ/ـِيْ</bdi>, <bdi dir="rtl" lang="ar" class="ar">تَانِ/تَا</bdi>, <bdi dir="rtl" lang="ar" class="ar">تَيْنِ/تَيْ</bdi>, <bdi dir="rtl" lang="ar" class="ar">آتٌ/آتُ</bdi> বা <bdi dir="rtl" lang="ar" class="ar">آتٍ/آتِ</bdi> আছে?
+    </p>`;
+
+  if (step === 1) {
+    html += `<div class="btn-row">
+      <button type="button" class="button button--secondary" onclick="answerFcStep1(true)">হ্যাঁ, কম্বিনেশন আছে</button>
+      <button type="button" class="button button--secondary" onclick="answerFcStep1(false)">না, কম্বিনেশন নেই</button>
+    </div>`;
+    if (appState.fcWrongMsg) {
+      html += `<div class="tree-feedback inset inset--error" style="margin-bottom: 0;">${appState.fcWrongMsg}</div>`;
+    }
+  } else {
+    const decisionText = w.isComb ? `সঠিক সিদ্ধান্ত: হ্যাঁ, এন্ডিং কম্বিনেশন (${w.combName}) পাওয়া গেছে।` : `সঠিক সিদ্ধান্ত: না, কোনো এন্ডিং কম্বিনেশন নেই। এখন ধাপ ২-এ যান।`;
+    html += `<div class="tag tag--positive">${decisionText}</div>`;
+  }
+  html += `</div>`;
+
+  // Branch after Step 1
+  if (step >= 2) {
+    html += `<div class="tree-connector">${w.isComb ? `কম্বিনেশন পাওয়া গেছে → সরাসরি ফলাফল` : `কম্বিনেশন নেই → ধাপ ২: এন্ডিং সাউন্ড যাচাই`}</div>`;
+
+    if (w.isComb) {
+      html += `<div class="tree-node is-done">
+        <div class="tree-node-header">
+          <span class="tag tag--positive">চূড়ান্ত ফলাফল (৩টি বৈশিষ্ট্য নিশ্চিত)</span>
+        </div>
+        <div style="font-size: 1.1rem; font-weight: 800; margin-bottom: var(--space-xs);">অবস্থা: ${w.status}</div>
+        <div style="font-weight: 600;">অতিরিক্ত নিশ্চিত তথ্য: ${w.extraProps}</div>
+        <p style="margin-top: var(--space-xs); margin-bottom: 0; font-size: 0.95rem;">এন্ডিং কম্বিনেশন (<bdi dir="rtl" lang="ar" class="ar">${w.combName}</bdi>) পাওয়ায় মুসলিমুন চার্ট অনুযায়ী ৪টির মধ্যে ৩টি বৈশিষ্ট্যই বলে দেওয়া গেল।</p>
+      </div>`;
+    } else {
+      const node2Class = step === 2 ? `is-active` : `is-done`;
+      html += `<div class="tree-node ${node2Class}">
+        <div class="tree-node-header">
+          <span class="tag">ধাপ ২</span>
+          <strong>এন্ডিং সাউন্ড: শেষের হরকত/আওয়াজ কোনটি?</strong>
+        </div>`;
+
+      if (step === 2) {
+        html += `<div class="btn-row">
+          <button type="button" class="button button--secondary" onclick="answerFcStep2('রফা')">পেশ (<bdi dir="rtl" lang="ar" class="ar">ـُ / ـٌ</bdi>) → রফা</button>
+          <button type="button" class="button button--secondary" onclick="answerFcStep2('নছব')">যবর (<bdi dir="rtl" lang="ar" class="ar">ـَ / ـً</bdi>) → নছব</button>
+          <button type="button" class="button button--secondary" onclick="answerFcStep2('জার')">যের (<bdi dir="rtl" lang="ar" class="ar">ـِ / ـٍ</bdi>) → জার</button>
+        </div>`;
+        if (appState.fcWrongMsg) {
+          html += `<div class="tree-feedback inset inset--error" style="margin-bottom: 0;">${appState.fcWrongMsg}</div>`;
+        }
+      } else {
+        html += `<div class="tag tag--positive">সনাক্তকৃত আওয়াজ: ${w.soundName}</div>
+        <div style="margin-top: var(--space-sm); font-size: 1.1rem; font-weight: 800;">অবস্থা: ${w.status}</div>
+        <div style="font-weight: 600; margin-top: var(--space-xs);">${w.extraProps}</div>`;
+      }
+      html += `</div>`;
+    }
+  } else {
+    html += `<div class="tree-node is-locked">
+      <div class="tree-node-header">
+        <span class="tag tag--neutral">ধাপ ২ (অপেক্ষমাণ)</span>
+        <span>প্রথমে ধাপ ১-এর প্রশ্নের উত্তর দিন।</span>
+      </div>
+    </div>`;
+  }
+
+  nodesEl.innerHTML = html;
+}
+
+function selectFlowchartWord(id) {
+  appState.fcWordId = id;
+  appState.fcStep = 1;
+  appState.fcWrongMsg = ``;
+  renderFlowchart();
+  saveState();
+}
+
+function resetFlowchartForWord() {
+  appState.fcStep = 1;
+  appState.fcWrongMsg = ``;
+  renderFlowchart();
+  saveState();
+}
+
+function answerFcStep1(userSaidComb) {
+  const w = getFcWord();
+  if (userSaidComb === w.isComb) {
+    appState.fcStep = w.isComb ? 3 : 2;
+    appState.fcWrongMsg = ``;
+  } else {
+    appState.fcWrongMsg = w.wrongReason;
+  }
+  renderFlowchart();
+  saveState();
+}
+
+function answerFcStep2(chosenStatus) {
+  const w = getFcWord();
+  if (chosenStatus === w.status) {
+    appState.fcStep = 3;
+    appState.fcWrongMsg = ``;
+  } else {
+    appState.fcWrongMsg = `শেষের হরকতটি আবার লক্ষ্য করুন: এখানে ${w.soundName} রয়েছে, যা ${w.status} নির্দেশ করে।`;
+  }
+  renderFlowchart();
+  saveState();
+}
+
+// =========================================================================
+// Section 4A: Interactive Drill
+// =========================================================================
+
+function renderDrill() {
+  const idx = appState.drillIndex;
+  const q = DRILL_QUESTIONS[idx];
+  const total = DRILL_QUESTIONS.length;
+
+  const counterEl = document.getElementById(`drill-counter`);
+  const scoreEl = document.getElementById(`drill-score`);
+  const fillEl = document.getElementById(`drill-progress-fill`);
+  const arEl = document.getElementById(`drill-word-ar`);
+  const hintEl = document.getElementById(`drill-word-hint`);
+  const feedbackEl = document.getElementById(`drill-feedback`);
+  const nextBtn = document.getElementById(`drill-next-btn`);
+
+  if (!counterEl || !scoreEl || !fillEl || !arEl || !hintEl || !feedbackEl || !nextBtn) return;
+
+  counterEl.textContent = `প্রশ্ন ` + toBnNum(idx + 1) + ` / ` + toBnNum(total);
+  scoreEl.textContent = `সঠিক: ` + toBnNum(appState.drillScore);
+  fillEl.style.width = (((idx + 1) / total) * 100) + `%`;
+  arEl.textContent = q.ar;
+  hintEl.textContent = q.hint;
+
+  const saved = appState.drillAnswered[idx];
+  if (saved) {
+    currentDrillPick = { method: saved.method, status: saved.status };
+  }
+
+  // Highlight selected buttons
+  const methodBtns = document.querySelectorAll(`#drill-method-opts button`);
+  for (let i = 0; i < methodBtns.length; i++) {
+    const val = i === 0 ? `comb` : `sound`;
+    if (currentDrillPick.method === val) methodBtns[i].classList.add(`is-active`);
+    else methodBtns[i].classList.remove(`is-active`);
+  }
+
+  const statusVals = [`রফা`, `নছব`, `জার`, `নছব / জার`];
+  const statusBtns = document.querySelectorAll(`#drill-status-opts button`);
+  for (let i = 0; i < statusBtns.length; i++) {
+    if (currentDrillPick.status === statusVals[i]) statusBtns[i].classList.add(`is-active`);
+    else statusBtns[i].classList.remove(`is-active`);
+  }
+
+  if (saved) {
+    if (saved.isCorrect) {
+      feedbackEl.innerHTML = `<div class="inset inset--positive" style="margin: 0;"><strong>সঠিক উত্তর!</strong> ${q.explanation}</div>`;
+    } else {
+      feedbackEl.innerHTML = `<div class="inset inset--error" style="margin: 0;"><strong>সঠিক নয়।</strong> সঠিক উত্তর: ${q.method === `comb` ? `এন্ডিং কম্বিনেশন` : `এন্ডিং সাউন্ড`} — ${q.status}। ${q.explanation}</div>`;
+    }
+  } else {
+    feedbackEl.innerHTML = ``;
+  }
+
+  nextBtn.textContent = idx === total - 1 ? `প্রথম প্রশ্নে ফিরুন` : `পরবর্তী প্রশ্ন`;
+}
+
+function selectDrillMethod(m) {
+  currentDrillPick.method = m;
+  renderDrill();
+}
+
+function selectDrillStatus(s) {
+  currentDrillPick.status = s;
+  renderDrill();
+}
+
+function checkDrillAnswer() {
+  const feedbackEl = document.getElementById(`drill-feedback`);
+  if (!currentDrillPick.method || !currentDrillPick.status) {
+    if (feedbackEl) {
+      feedbackEl.innerHTML = `<div class="inset inset--warning" style="margin: 0;">অনুগ্রহ করে ১ ও ২ উভয় অংশ থেকে একটি করে উত্তর নির্বাচন করুন।</div>`;
+    }
+    return;
+  }
+
+  const idx = appState.drillIndex;
+  const q = DRILL_QUESTIONS[idx];
+  const isCorrect = (currentDrillPick.method === q.method && currentDrillPick.status === q.status);
+
+  const wasAlreadyCorrect = appState.drillAnswered[idx] && appState.drillAnswered[idx].isCorrect;
+  if (isCorrect && !wasAlreadyCorrect) {
+    appState.drillScore += 1;
+  }
+
+  appState.drillAnswered[idx] = {
+    method: currentDrillPick.method,
+    status: currentDrillPick.status,
+    isCorrect: isCorrect
+  };
+
+  renderDrill();
+  saveState();
+}
+
+function nextDrillQuestion() {
+  appState.drillIndex = (appState.drillIndex + 1) % DRILL_QUESTIONS.length;
+  const saved = appState.drillAnswered[appState.drillIndex];
+  currentDrillPick = saved ? { method: saved.method, status: saved.status } : { method: null, status: null };
+  renderDrill();
+  saveState();
+}
+
+function handleResetDrill(btn) {
+  if (btn.dataset.armed !== `true`) {
+    btn.dataset.armed = `true`;
+    btn.textContent = `নিশ্চিত করতে আবার ক্লিক করুন`;
+    return;
+  }
+  btn.dataset.armed = `false`;
+  btn.textContent = `ড্রিল রিসেট`;
+  appState.drillIndex = 0;
+  appState.drillScore = 0;
+  appState.drillAnswered = {};
+  currentDrillPick = { method: null, status: null };
+  renderDrill();
+  saveState();
+}
+
+// =========================================================================
+// Section 4B: Exercise 3.5 Worksheet
+// =========================================================================
+
+function toBnNum(n) {
+  const digits = [`০`, `১`, `২`, `৩`, `৪`, `৫`, `৬`, `৭`, `৮`, `৯`];
+  return String(n).replace(/[0-9]/g, function(d) { return digits[Number(d)]; });
+}
+
+function renderEx35() {
+  const grid = document.getElementById(`ex35-grid`);
+  const summaryEl = document.getElementById(`ex35-summary-text`);
+  const attemptedEl = document.getElementById(`ex35-attempted-text`);
+  if (!grid || !summaryEl || !attemptedEl) return;
+
+  let correctCount = 0;
+  let attemptedCount = 0;
+
+  for (let i = 0; i < EX35_ITEMS.length; i++) {
+    const item = EX35_ITEMS[i];
+    const ans = appState.exAnswers[i];
+    if (ans && (ans.method || ans.status)) {
+      if (ans.method && ans.status) attemptedCount++;
+      if (ans.method === item.method && ans.status === item.status) correctCount++;
+    }
+  }
+
+  summaryEl.textContent = `সঠিক: ` + toBnNum(correctCount) + ` / ` + toBnNum(EX35_ITEMS.length) + `টি`;
+  attemptedEl.textContent = `সম্পন্ন করা হয়েছে: ` + toBnNum(attemptedCount) + `টি`;
+
+  let html = ``;
+  let visibleCount = 0;
+
+  for (let i = 0; i < EX35_ITEMS.length; i++) {
+    const item = EX35_ITEMS[i];
+    const ans = appState.exAnswers[i] || { method: ``, status: `` };
+    const bothChosen = Boolean(ans.method && ans.status);
+    const isCorrect = bothChosen && ans.method === item.method && ans.status === item.status;
+    const isWrong = bothChosen && !isCorrect;
+
+    if (appState.exFilter === `comb` && item.method !== `comb`) continue;
+    if (appState.exFilter === `sound` && item.method !== `sound`) continue;
+    if (appState.exFilter === `pending` && isCorrect) continue;
+
+    visibleCount++;
+    const cardStateClass = isCorrect ? ` is-correct` : (isWrong ? ` is-wrong` : ``);
+
+    let statusBadge = `<span class="tag tag--neutral">অপেক্ষমাণ</span>`;
+    if (isCorrect) statusBadge = `<span class="tag tag--positive">সঠিক</span>`;
+    else if (isWrong) statusBadge = `<span class="tag tag--error">আবার দেখুন</span>`;
+
+    html += `<div class="ex35-card${cardStateClass}">
+      <div class="ex35-card-head">
+        <span class="ex35-num">${item.num}.</span>
+        <bdi dir="rtl" lang="ar" class="ar-lg">${item.ar}</bdi>
+        ${statusBadge}
+      </div>
+
+      <div class="ex35-fields">
+        <div class="field-stack">
+          <label class="field-label" for="ex-m-${i}">পদ্ধতি</label>
+          <select class="hb-select" id="ex-m-${i}" onchange="updateExAnswer(${i}, 'method', this.value)">
+            <option value=""${ans.method === `` ? ` selected` : ``}>নির্বাচন করুন…</option>
+            <option value="comb"${ans.method === `comb` ? ` selected` : ``}>এন্ডিং কম্বিনেশন</option>
+            <option value="sound"${ans.method === `sound` ? ` selected` : ``}>এন্ডিং সাউন্ড</option>
+          </select>
+        </div>
+
+        <div class="field-stack">
+          <label class="field-label" for="ex-s-${i}">অবস্থা (স্ট্যাটাস)</label>
+          <select class="hb-select" id="ex-s-${i}" onchange="updateExAnswer(${i}, 'status', this.value)">
+            <option value=""${ans.status === `` ? ` selected` : ``}>নির্বাচন করুন…</option>
+            <option value="রফা"${ans.status === `রফা` ? ` selected` : ``}>রফা</option>
+            <option value="নছব"${ans.status === `নছব` ? ` selected` : ``}>নছব</option>
+            <option value="জার"${ans.status === `জার` ? ` selected` : ``}>জার</option>
+            <option value="নছব / জার"${ans.status === `নছব / জার` ? ` selected` : ``}>নছব / জার</option>
+          </select>
+        </div>
+      </div>`;
+
+    if (bothChosen) {
+      if (isCorrect) {
+        html += `<div class="ex35-feedback ex35-feedback--ok"><strong>ব্যাখ্যা:</strong> ${item.explain}</div>`;
+      } else {
+        const expectedMethodBn = item.method === `comb` ? `এন্ডিং কম্বিনেশন` : `এন্ডিং সাউন্ড`;
+        let hintText = ``;
+        if (ans.method !== item.method && ans.status !== item.status) {
+          hintText = `পদ্ধতি এবং অবস্থা উভয়ই পুনরায় যাচাই করুন। (সংকেত: আগে দেখুন শব্দটিতে ৮টি কম্বিনেশনের কোনোটি আছে কিনা।)`;
+        } else if (ans.method !== item.method) {
+          hintText = `অবস্থা ঠিক আছে, তবে পদ্ধতিটি আবার ভাবুন: এটি <strong>${expectedMethodBn}</strong> কিনা যাচাই করুন।`;
+        } else {
+          hintText = `পদ্ধতি সঠিক হয়েছে! এবার ${expectedMethodBn} অনুযায়ী সঠিক অবস্থা নির্বাচন করুন।`;
+        }
+        html += `<div class="ex35-feedback ex35-feedback--err">${hintText}</div>`;
+      }
+    }
+
+    html += `</div>`;
+  }
+
+  if (visibleCount === 0) {
+    html = `<div class="inset inset--positive" style="grid-column: 1 / -1; max-width: none;">
+      <strong>অভিনন্দন!</strong> এই ফিল্টারে আর কোনো অসম্পূর্ণ শব্দ বাকি নেই। সব অনুশীলন দেখতে “সবগুলো (১৬)” বাটনে ক্লিক করুন।
+    </div>`;
+  }
+
+  grid.innerHTML = html;
+}
+
+function updateExAnswer(idx, field, val) {
+  if (!appState.exAnswers[idx]) {
+    appState.exAnswers[idx] = { method: ``, status: `` };
+  }
+  appState.exAnswers[idx][field] = val;
+  renderEx35();
+  saveState();
+}
+
+function setExFilter(filter) {
+  appState.exFilter = filter;
+  const filters = [`all`, `comb`, `sound`, `pending`];
+  for (let i = 0; i < filters.length; i++) {
+    const btn = document.getElementById(`ex-filter-` + filters[i]);
+    if (btn) {
+      if (filters[i] === filter) btn.classList.add(`is-active`);
+      else btn.classList.remove(`is-active`);
+    }
+  }
+  renderEx35();
+  saveState();
+}
+
+function handleResetEx35(btn) {
+  if (btn.dataset.armed !== `true`) {
+    btn.dataset.armed = `true`;
+    btn.textContent = `নিশ্চিত করতে আবার ক্লিক করুন`;
+    return;
+  }
+  btn.dataset.armed = `false`;
+  btn.textContent = `সব উত্তর মুছুন`;
+  appState.exAnswers = {};
+  appState.exFilter = `all`;
+  setExFilter(`all`);
+}
+
+// =========================================================================
+// Initialization & Persistence
+// =========================================================================
+
+async function initApp() {
+  if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+    try {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === 'object') {
+        if (saved.matrixMode) appState.matrixMode = saved.matrixMode;
+        if (saved.selectedCellId) appState.selectedCellId = saved.selectedCellId;
+        if (saved.fcWordId) appState.fcWordId = saved.fcWordId;
+        if (typeof saved.fcStep === 'number') appState.fcStep = saved.fcStep;
+        if (typeof saved.fcWrongMsg === 'string') appState.fcWrongMsg = saved.fcWrongMsg;
+        if (typeof saved.drillIndex === 'number') appState.drillIndex = saved.drillIndex;
+        if (typeof saved.drillScore === 'number') appState.drillScore = saved.drillScore;
+        if (saved.drillAnswered && typeof saved.drillAnswered === 'object') appState.drillAnswered = saved.drillAnswered;
+        if (saved.exFilter) appState.exFilter = saved.exFilter;
+        if (saved.exAnswers && typeof saved.exAnswers === 'object') appState.exAnswers = saved.exAnswers;
+      }
+    } catch (e) {
+      // Proceed with defaults if storage unavailable
+    }
+  }
+
+  // Sync UI button states from restored appState
+  setMatrixMode(appState.matrixMode);
+  setExFilter(appState.exFilter);
+  renderFlowchart();
+  renderDrill();
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+document.addEventListener(`DOMContentLoaded`, initApp);
+</script>
+</body>
+</html>
