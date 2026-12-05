@@ -1,0 +1,27 @@
+[
+  {
+    "id": "1-arabic-words",
+    "title": "তিন ধরনের আরবি শব্দ: ইসম, ফি'ল ও হরফ",
+    "file": "lessons/1-arabic-words.html"
+  },
+  {
+    "id": "2-isam-word",
+    "title": "ইসম অধ্যয়ন — পর্ব ১: বৈশিষ্ট্য ও অবস্থা (রফা, নছব, জার)",
+    "file": "lessons/2-isam-word.html"
+  },
+  {
+    "id": "3-isam-status",
+    "title": "আরবি ব্যাকরণে শব্দের অবস্থা (হাল / Status) নির্ণয় — স্ব-অধ্যয়ন সহায়িকা",
+    "file": "lessons/3-isam-status.html"
+  },
+  {
+    "id": "4-muslim-charts",
+    "title": "মুসলিমুন ছক — আরবি ইসম স্ব-শিক্ষা সহায়িকা",
+    "file": "lessons/4-muslim-charts.html"
+  },
+  {
+    "id": "5-heavy-light",
+    "title": "ভারী বনাম হালকা ইসম — ক্লাসিক্যাল আরবির স্ব-শিক্ষণ গাইড",
+    "file": "lessons/5-heavy-light.html"
+  }
+]
