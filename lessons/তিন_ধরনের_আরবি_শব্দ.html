@@ -1,0 +1,2672 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="terracotta">
+  <title>ইসমের অবস্থা ও ওজন নির্ণয় — স্বশিক্ষা গাইড (অনুশীলনী ৩.৫ ও ৩.৭)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Terracotta Style Tokens */
+      --background: #f9f3eb;
+      --surface-container-low: #f3e9dc;
+      --surface-container: #ede0d0;
+      --surface-container-high: #e4d4c0;
+      --surface-elevated: #fdfaf5;
+
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+      --featured-border: #c98a6b;
+      --emerald-border: #b5d6c9;
+      --secondary-btn-border: #c4b29e;
+      --brass-border: #d2b482;
+
+      --primary: #b84a24;
+      --on-primary: #ffffff;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+      --secondary: #8f6524;
+      --secondary-container: #f6ecd7;
+      --on-secondary-container: #5c3f11;
+      --tertiary: #1d6356;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+      --error: #b82929;
+      --error-container: #fbe8e8;
+      --on-error-container: #7a1818;
+      --on-error: #ffffff;
+
+      --data-1: #b84a24;
+      --data-2: #1d6356;
+      --data-3: #b5893e;
+      --data-4: #8c3838;
+      --data-context: #a39384;
+
+      --font-headline: 'Noto Serif Bengali', 'Cormorant Garamond', serif;
+      --font-body: 'Noto Sans Bengali', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Noto Sans Bengali', 'Plus Jakarta Sans', sans-serif;
+      --font-arabic: 'Amiri', serif;
+
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-arch: 28px 28px 6px 6px;
+      --rounded-full: 9999px;
+
+      --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.05);
+      --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.08);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-gradient: linear-gradient(90deg, #d8c3b0, #b5893e, #d8c3b0);
+
+      /* 2. Shared Tokens */
+      --positive: #1d6356;
+      --warning: #8f6524;
+      --focus: #b84a24;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.1rem, 1.3rem + 3vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.2rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.4rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography helpers */
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      letter-spacing: 0;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .title em {
+      font-style: italic;
+      color: var(--primary);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .section-title em {
+      font-style: italic;
+      color: var(--primary);
+    }
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.3;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .prose-lead {
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+      margin: var(--space-sm) 0 0 0;
+    }
+    .arabic-word {
+      font-family: var(--font-arabic);
+      direction: rtl;
+      unicode-bidi: isolate;
+      line-height: 1.65;
+      letter-spacing: 0;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .arabic-hero {
+      font-size: clamp(2.4rem, 1.8rem + 2vw, 3.25rem);
+    }
+    .arabic-lg {
+      font-size: clamp(1.85rem, 1.5rem + 1vw, 2.4rem);
+    }
+    .arabic-md {
+      font-size: 1.65rem;
+    }
+    .arabic-sm {
+      font-size: 1.35rem;
+    }
+    .code-tag {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+    }
+
+    /* Top Header & Jump Bar */
+    .top-header {
+      border-bottom: var(--warm-hairline);
+      padding-bottom: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .brand-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+      margin: 0;
+    }
+    .jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .jump-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--secondary-btn-border);
+      background: var(--surface-elevated);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .jump-link:hover {
+      background: var(--surface-container-low);
+      border-color: var(--primary);
+    }
+
+    /* Progress Strip */
+    .progress-strip {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto;
+      align-items: center;
+      gap: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+    .progress-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .prog-item {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .prog-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .prog-val {
+      font-family: var(--font-headline);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .prog-bar-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .prog-bar-track {
+      height: 10px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .prog-bar-fill {
+      height: 100%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+      width: 0%;
+    }
+
+    /* Hero & Arch Cards */
+    .hero-section {
+      padding-top: var(--space-sm);
+    }
+    .hero-head {
+      max-width: 78ch;
+    }
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-block: var(--space-lg);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .arch-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .arch-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .arch-card.is-featured {
+      background: var(--primary-container);
+      border-color: var(--featured-border);
+    }
+    .arch-kicker {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .arch-num {
+      font-family: 'Cormorant Garamond', var(--font-headline);
+      font-size: 2.35rem;
+      font-weight: 700;
+      line-height: 1.05;
+      color: var(--on-surface);
+    }
+    .arch-caption {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+
+    /* Section Containers */
+    .study-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-top: var(--space-lg);
+      border-top: var(--warm-hairline);
+    }
+    .section-band {
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: var(--warm-hairline);
+    }
+    .panel-card {
+      background: var(--surface-elevated);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+
+    /* Badges & Pills */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .icon-inline {
+      width: 1em;
+      height: 1em;
+      flex-shrink: 0;
+    }
+    .flowchart-card {
+      background: var(--surface-elevated);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      overflow-x: auto;
+    }
+    .flowchart-svg {
+      width: 100%;
+      min-width: 680px;
+      height: auto;
+      display: block;
+    }
+    .badge-emerald {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--emerald-border);
+    }
+    .badge-terracotta {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--featured-border);
+    }
+    .badge-brass {
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+      border: 1px solid var(--brass-border);
+    }
+    .badge-neutral {
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      border: 1px solid var(--outline-variant);
+    }
+    .badge-error {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      border: 1px solid var(--error);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+    }
+    .btn-secondary {
+      background: var(--surface-elevated);
+      color: var(--on-surface);
+      border-color: var(--secondary-btn-border);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-low);
+      border-color: var(--primary);
+    }
+    .btn-emerald {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .btn-emerald:hover:not(:disabled) {
+      background: var(--on-tertiary-container);
+    }
+    .btn-sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.875rem;
+    }
+
+    /* Option Choice Buttons */
+    .choice-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .choice-btn {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      min-width: 84px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .choice-btn:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .choice-btn.is-selected {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+    .choice-btn.is-correct {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-color: var(--tertiary);
+      box-shadow: 0 0 0 2px var(--tertiary);
+    }
+    .choice-btn.is-wrong {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      border-color: var(--error);
+      box-shadow: 0 0 0 2px var(--error);
+    }
+    .choice-sub {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+
+    /* Core Principles Layouts */
+    .two-col-split {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .three-col-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .trap-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .trap-card {
+      background: var(--surface-elevated);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      cursor: pointer;
+      text-align: left;
+      transition: box-shadow var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .trap-card:hover {
+      border-color: var(--primary);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .trap-card.is-active {
+      border-color: var(--primary);
+      background: var(--primary-container);
+    }
+
+    /* Reference Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-elevated);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    th {
+      background: var(--surface-container);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline);
+    }
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: middle;
+    }
+    tr:last-child td { border-bottom: none; }
+
+    /* Wizard & Lab Layouts */
+    .wizard-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .wizard-step {
+      background: var(--surface-elevated);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 700;
+      font-size: 0.875rem;
+      flex-shrink: 0;
+    }
+
+    /* Inputs & Labels */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .text-input, .select-input {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 1rem;
+    }
+    .select-input {
+      padding-right: var(--space-xl);
+    }
+    .text-input:focus, .select-input:focus {
+      border-color: var(--primary);
+      background: var(--surface-elevated);
+    }
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    /* Sub-mode Switcher */
+    .mode-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .segmented {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      background: var(--surface-container);
+      padding: var(--space-xs);
+      border-radius: var(--rounded-full);
+      border: var(--warm-hairline);
+    }
+    .seg-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: none;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .seg-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Drill Stage */
+    .drill-card {
+      background: var(--surface-elevated);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .word-stage {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .feedback-box {
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      border-left: 4px solid var(--tertiary);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .feedback-box.is-error {
+      border-left-color: var(--error);
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+    .feedback-box.is-neutral {
+      border-left-color: var(--secondary);
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+    }
+
+    /* Word Grid Cards (3.5 & 3.7) */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .card-wrapper {
+      container-type: inline-size;
+    }
+    .word-card {
+      background: var(--surface-elevated);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      box-shadow: var(--soft-shadow);
+      height: 100%;
+    }
+    .word-card.is-mastered {
+      border-color: var(--emerald-border);
+      background: var(--surface-elevated);
+    }
+    .word-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+    .word-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .blurred-ans {
+      filter: blur(5px);
+      user-select: none;
+      transition: filter var(--dur-short) var(--ease-out);
+    }
+    .word-card.is-revealed .blurred-ans {
+      filter: none;
+      user-select: auto;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--warm-hairline);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+    }
+
+    /* Container Queries & Mobile Breakpoints */
+    @container (max-width: 300px) {
+      .word-card-top {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 840px) {
+      .wizard-shell {
+        grid-template-columns: 1fr;
+      }
+      .progress-strip {
+        grid-template-columns: 1fr;
+        gap: var(--space-md);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .drill-card {
+        padding: var(--space-md);
+      }
+      .arch-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- Header -->
+    <header class="top-header">
+      <div class="brand-block">
+        <p class="kicker">বাইয়্যিনাহ ড্রিম বাংলা • ক্লাসিক্যাল আরবি’র মৌলিক বিশ্লেষণ</p>
+        <span style="font-size: 0.92rem; color: var(--on-surface-variant);">শিক্ষক ছাড়াই স্বশিক্ষা ও অনুশীলনের পূর্ণাঙ্গ ওয়ার্কস্পেস</span>
+      </div>
+      <nav class="jump-nav" aria-label="মূল বিভাগসমূহ">
+        <a class="jump-link" href="#principles">১. মূল নিয়ম</a>
+        <a class="jump-link" href="#wizard">২. ডিসিশন উইজার্ড</a>
+        <a class="jump-link" href="#ex35">৩. অনুশীলনী ৩.৫</a>
+        <a class="jump-link" href="#ex37">৪. অনুশীলনী ৩.৭ ল্যাব</a>
+      </nav>
+    </header>
+
+    <!-- Live Progress Strip -->
+    <section class="progress-strip" aria-label="আপনার শেখার অগ্রগতি">
+      <div class="progress-metrics">
+        <div class="prog-item">
+          <span class="prog-label">অনুশীলনী ৩.৫ আয়ত্ত</span>
+          <span class="prog-val" id="prog-35-text">০ / ৪৮</span>
+        </div>
+        <div class="prog-item">
+          <span class="prog-label">অনুশীলনী ৩.৭ আয়ত্ত</span>
+          <span class="prog-val" id="prog-37-text">০ / ৩২</span>
+        </div>
+        <div class="prog-item">
+          <span class="prog-label">উইজার্ড প্র্যাকটিস</span>
+          <span class="prog-val" id="prog-wiz-text">০টি</span>
+        </div>
+      </div>
+      <div class="prog-bar-wrap">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span class="prog-label">সামগ্রিক দক্ষতা</span>
+          <span class="prog-label" id="prog-total-pct">০%</span>
+        </div>
+        <div class="prog-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="prog-bar-role">
+          <div class="prog-bar-fill" id="prog-bar-fill"></div>
+        </div>
+      </div>
+      <div>
+        <button type="button" class="btn btn-secondary btn-sm" id="reset-progress-btn" onclick="handleResetProgress(this)">
+          <i data-lucide="rotate-ccw" class="icon-inline" aria-hidden="true"></i>
+          অগ্রগতি রিসেট
+        </button>
+      </div>
+    </section>
+
+    <!-- Hero -->
+    <section class="hero-section">
+      <div class="hero-head">
+        <h1 class="title">ইসমের <em>অবস্থা ও ওজন</em> নির্ণয়ের প্রাথমিক পদ্ধতি</h1>
+        <p class="prose-lead">
+          একটি আরবি ইসম দেখামাত্রই কীভাবে ৩টি সহজ ধাপে তার শেষাংশ, ওজন (ভারী/হালকা) এবং ব্যাকরণগত বৈশিষ্ট্য (কারক-বচন-লিঙ্গ) নির্ভুলভাবে বের করবেন — তার সম্পূর্ণ নিয়মাবলি, ইন্টারেক্টিভ ডিসিশন উইজার্ড এবং অনুশীলনী ৩.৫ ও ৩.৭-এর ৮০টি শব্দের প্র্যাকটিস ল্যাব।
+        </p>
+      </div>
+
+      <div class="ornament-rule" aria-hidden="true">
+        <span>◆ স্বশিক্ষা গাইড ও প্র্যাকটিস ল্যাব ◆</span>
+      </div>
+
+      <div class="arch-grid">
+        <div class="arch-card is-featured">
+          <span class="arch-kicker">শেষাংশের ধরন</span>
+          <span class="arch-num">S / C</span>
+          <span class="arch-caption">সাউন্ড বনাম কম্বিনেশন</span>
+        </div>
+        <div class="arch-card">
+          <span class="arch-kicker">৩টি কারক / অবস্থা</span>
+          <span class="arch-num">R • N • J</span>
+          <span class="arch-caption">রাফা, নসব ও জার</span>
+        </div>
+        <div class="arch-card">
+          <span class="arch-kicker">ওজন যাচাই</span>
+          <span class="arch-num">H • L • DM</span>
+          <span class="arch-caption">ভারী, হালকা ও প্রযোজ্য নয়</span>
+        </div>
+        <div class="arch-card">
+          <span class="arch-kicker">উৎসের মোট শব্দ</span>
+          <span class="arch-num">৮০</span>
+          <span class="arch-caption">৩.৫ (৪৮টি) + ৩.৭ (৩২টি)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: CORE PRINCIPLES -->
+    <section id="principles" class="study-section">
+      <div>
+        <h2 class="section-title">১. মূল ধারণাসমূহ ও <em>সিদ্ধান্ত গ্রহণের</em> সূত্র</h2>
+        <p class="prose-lead">
+          কোনো আরবি ইসম বিশ্লেষণের সময় প্রথমেই স্থির করতে হবে এর শেষাংশ কী। কারণ শেষাংশ ঠিক করতে পারলেই ওজন ও বৈশিষ্ট্যের হিসাব স্বয়ংক্রিয়ভাবে সহজ হয়ে যায়।
+        </p>
+      </div>
+
+      <!-- Visual Decision Flowchart SVG -->
+      <div class="flowchart-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm); margin-bottom:var(--space-md);">
+          <h3 class="subhead" style="margin:0;">ইসম বিশ্লেষণের সিদ্ধান্ত ফ্লো-চার্ট (Decision Flowchart)</h3>
+          <span class="badge badge-emerald">বাম থেকে ডানে ৩টি ধাপ</span>
+        </div>
+        <svg class="flowchart-svg" viewBox="0 0 920 280" role="img" aria-label="ইসমের শেষাংশ, ওজন ও বৈশিষ্ট্য নির্ণয়ের ফ্লো-চার্ট">
+          <defs>
+            <marker id="arrow-head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--outline)" />
+            </marker>
+          </defs>
+          <!-- Start Node -->
+          <rect x="12" y="102" width="160" height="76" rx="10" fill="var(--primary-container)" stroke="var(--featured-border)" stroke-width="1.5" />
+          <text x="92" y="134" text-anchor="middle" font-size="14" font-weight="700" fill="var(--on-primary-container)">ধাপ ১: শেষাংশ দেখুন</text>
+          <text x="92" y="156" text-anchor="middle" font-size="12" fill="var(--on-surface-variant)">নূন বা খোলা ‘তা’ আছে?</text>
+
+          <!-- Arrows from Step 1 -->
+          <path d="M 172 125 L 245 70" stroke="var(--outline)" stroke-width="1.8" fill="none" marker-end="url(#arrow-head)" />
+          <path d="M 172 155 L 245 210" stroke="var(--outline)" stroke-width="1.8" fill="none" marker-end="url(#arrow-head)" />
+
+          <!-- Branch S -->
+          <rect x="250" y="24" width="215" height="92" rx="10" fill="var(--tertiary-container)" stroke="var(--emerald-border)" stroke-width="1.5" />
+          <text x="357" y="50" text-anchor="middle" font-size="14" font-weight="700" fill="var(--on-tertiary-container)">এন্ডিং সাউন্ড (S)</text>
+          <text x="357" y="72" text-anchor="middle" font-size="12" fill="var(--on-surface)">তানভীন বা এক হরকত ধ্বনি</text>
+          <text x="357" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="var(--tertiary)">শুধু ১ বৈশিষ্ট্য: R / N / J</text>
+
+          <!-- Branch C -->
+          <rect x="250" y="164" width="215" height="92" rx="10" fill="var(--secondary-container)" stroke="var(--brass-border)" stroke-width="1.5" />
+          <text x="357" y="190" text-anchor="middle" font-size="14" font-weight="700" fill="var(--on-secondary-container)">এন্ডিং কম্বিনেশন (C)</text>
+          <text x="357" y="212" text-anchor="middle" font-size="12" fill="var(--on-surface)">ـَانِ / ـَيْنِ / ـُونَ / ـِينَ / ـَاتٍ</text>
+          <text x="357" y="234" text-anchor="middle" font-size="12" font-weight="700" fill="var(--secondary)">৩ বৈশিষ্ট্য: কারক-বচন-লিঙ্গ</text>
+
+          <!-- Arrows to Step 2 -->
+          <path d="M 465 70 L 535 125" stroke="var(--outline)" stroke-width="1.8" fill="none" marker-end="url(#arrow-head)" />
+          <path d="M 465 210 L 535 155" stroke="var(--outline)" stroke-width="1.8" fill="none" marker-end="url(#arrow-head)" />
+
+          <!-- Step 2: Weight -->
+          <rect x="540" y="92" width="168" height="96" rx="10" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" />
+          <text x="624" y="122" text-anchor="middle" font-size="14" font-weight="700" fill="var(--on-surface)">ধাপ ২: ওজন যাচাই</text>
+          <text x="624" y="144" text-anchor="middle" font-size="12" fill="var(--on-surface-variant)">‘ال’ থাকলে → DM</text>
+          <text x="624" y="164" text-anchor="middle" font-size="12" fill="var(--on-surface-variant)">তানভীন/নূন → H, নইলে → L</text>
+
+          <!-- Arrow to Step 3 -->
+          <path d="M 708 140 L 748 140" stroke="var(--outline)" stroke-width="1.8" fill="none" marker-end="url(#arrow-head)" />
+
+          <!-- Step 3: Output -->
+          <rect x="754" y="72" width="154" height="136" rx="10" fill="var(--surface-elevated)" stroke="var(--primary)" stroke-width="1.8" />
+          <text x="831" y="102" text-anchor="middle" font-size="14" font-weight="700" fill="var(--primary)">ধাপ ৩: পূর্ণ উত্তর</text>
+          <text x="831" y="128" text-anchor="middle" font-size="12" font-weight="600" fill="var(--on-surface)">উদাহরণ (S):</text>
+          <text x="831" y="146" text-anchor="middle" font-size="12" fill="var(--on-surface-variant)">سُورِ → L • S • J</text>
+          <text x="831" y="172" text-anchor="middle" font-size="12" font-weight="600" fill="var(--on-surface)">উদাহরণ (C):</text>
+          <text x="831" y="190" text-anchor="middle" font-size="12" fill="var(--on-surface-variant)">مُحْصِنِينَ → H • C • N/J-P-M</text>
+        </svg>
+      </div>
+
+      <!-- Step 1: Ending Sound vs Combination -->
+      <div class="two-col-split">
+        <div class="panel-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-sm);">
+            <h3 class="subhead" style="margin:0;">এন্ডিং সাউন্ড (Ending Sound — <span class="code-tag">S</span>)</h3>
+            <span class="badge badge-emerald">শুধু ১টি বৈশিষ্ট্য: কারক</span>
+          </div>
+          <p style="margin-top:0;">
+            শব্দের শেষে যখন কেবল হরকত বা তানভীনের <strong>আওয়াজ</strong> থাকে — অর্থাৎ উ/উন, আ/আন, অথবা ই/ইন ধ্বনি।
+          </p>
+          <ul style="padding-left:1.25rem; margin:0; display:flex; flex-direction:column; gap:var(--space-xs);">
+            <li><strong>রাফা (<span class="code-tag">R</span>):</strong> এক পেশ (<span class="arabic-word arabic-sm">ـُ</span>) বা দুই পেশ (<span class="arabic-word arabic-sm">ـٌ</span>) — যেমন <span class="arabic-word arabic-sm">النَّاسُ</span>, <span class="arabic-word arabic-sm">نَارٌ</span></li>
+            <li><strong>নসব (<span class="code-tag">N</span>):</strong> এক যবর (<span class="arabic-word arabic-sm">ـَ</span>) বা দুই যবর (<span class="arabic-word arabic-sm">ـً</span>) — যেমন <span class="arabic-word arabic-sm">الْكِتَابَ</span>, <span class="arabic-word arabic-sm">عِوَجًا</span></li>
+            <li><strong>জার (<span class="code-tag">J</span>):</strong> এক যের (<span class="arabic-word arabic-sm">ـِ</span>) বা দুই যের (<span class="arabic-word arabic-sm">ـٍ</span>) — যেমন <span class="arabic-word arabic-sm">نَفْسٍ</span>, <span class="arabic-word arabic-sm">الْأَرْضِ</span></li>
+          </ul>
+        </div>
+
+        <div class="panel-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-sm);">
+            <h3 class="subhead" style="margin:0;">এন্ডিং কম্বিনেশন (Ending Combination — <span class="code-tag">C</span>)</h3>
+            <span class="badge badge-terracotta">৩টি বৈশিষ্ট্য: কারক-বচন-লিঙ্গ</span>
+          </div>
+          <p style="margin-top:0;">
+            শব্দের শেষে যখন নির্দিষ্ট বর্ণের <strong>সমাহার</strong> বসে — যা একসাথে কারক, বচন (দ্বিবচন/বহুবচন) ও লিঙ্গ প্রকাশ করে।
+          </p>
+          <ul style="padding-left:1.25rem; margin:0; display:flex; flex-direction:column; gap:var(--space-xs);">
+            <li><strong>দ্বিবচন (<span class="code-tag">D</span>):</strong> <span class="arabic-word arabic-sm">ـَانِ</span> (<span class="code-tag">R</span>), <span class="arabic-word arabic-sm">ـَيْنِ</span> (<span class="code-tag">N/J</span>) — যেমন <span class="arabic-word arabic-sm">الْوَالِدَانِ</span>, <span class="arabic-word arabic-sm">الْمَلَكَيْنِ</span></li>
+            <li><strong>পুং বহুবচন (<span class="code-tag">P-M</span>):</strong> <span class="arabic-word arabic-sm">ـُونَ</span> (<span class="code-tag">R</span>), <span class="arabic-word arabic-sm">ـِينَ</span> (<span class="code-tag">N/J</span>) — যেমন <span class="arabic-word arabic-sm">الْبَنُونَ</span>, <span class="arabic-word arabic-sm">مَاشِينَ</span></li>
+            <li><strong>স্ত্রী বহুবচন (<span class="code-tag">P-F</span>):</strong> <span class="arabic-word arabic-sm">ـَاتٌ / ـَاتُ</span> (<span class="code-tag">R</span>), <span class="arabic-word arabic-sm">ـَاتٍ / ـَاتِ</span> (<span class="code-tag">N/J</span>) — যেমন <span class="arabic-word arabic-sm">صَالِحَاتٍ</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Interactive Trap Explorer -->
+      <div class="section-band">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-md);">
+          <div>
+            <h3 class="subhead" style="margin:0;">সতর্কতা পরীক্ষা: নূন (<span class="arabic-word arabic-sm">ن</span>) ও তা (<span class="arabic-word arabic-sm">ت / ة</span>)-এর ফাঁদ চিনুন</h3>
+            <p style="margin:0; font-size:0.95rem; color:var(--on-surface-variant);">
+              কোনো ইসমের শেষে <span class="arabic-word">ن</span> বা খোলা <span class="arabic-word">ت</span> দেখলেই তা এন্ডিং কম্বিনেশন (<span class="code-tag">C</span>) ভেবে বসবেন না। নিচের উদাহরণগুলোতে ক্লিক করে পার্থক্য যাচাই করুন:
+            </p>
+          </div>
+          <span class="badge badge-brass">ক্লিক করে ব্যাখ্যা দেখুন</span>
+        </div>
+
+        <div class="trap-cards" id="trap-cards-container">
+          <button type="button" class="trap-card is-active" onclick="selectTrap(0, this)">
+            <div style="display:flex; justify-content:space-between; align-items:center; width:100%;">
+              <span class="arabic-word arabic-md">عُيُونٌ</span>
+              <span class="badge badge-emerald">S • R • H</span>
+            </div>
+            <span style="font-size:0.9rem; font-weight:600;">শেষে নূন আছে, তবুও সাউন্ড!</span>
+          </button>
+
+          <button type="button" class="trap-card" onclick="selectTrap(1, this)">
+            <div style="display:flex; justify-content:space-between; align-items:center; width:100%;">
+              <span class="arabic-word arabic-md">مَاشِينَ</span>
+              <span class="badge badge-terracotta">C • N/J-P-M • H</span>
+            </div>
+            <span style="font-size:0.9rem; font-weight:600;">কম্বিনেশন (-ঈনা) + ভারী</span>
+          </button>
+
+          <button type="button" class="trap-card" onclick="selectTrap(2, this)">
+            <div style="display:flex; justify-content:space-between; align-items:center; width:100%;">
+              <span class="arabic-word arabic-md">مُعَلِّمِي</span>
+              <span class="badge badge-brass">C • N/J-P-M • L</span>
+            </div>
+            <span style="font-size:0.9rem; font-weight:600;">নূন ছাড়াই কম্বিনেশন! (হালকা)</span>
+          </button>
+
+          <button type="button" class="trap-card" onclick="selectTrap(3, this)">
+            <div style="display:flex; justify-content:space-between; align-items:center; width:100%;">
+              <span class="arabic-word arabic-md">وَاحِدَةٍ</span>
+              <span class="badge badge-emerald">S • J • H</span>
+            </div>
+            <span style="font-size:0.9rem; font-weight:600;">গোল তা (ة) মানেই সাউন্ড</span>
+          </button>
+        </div>
+
+        <div class="feedback-box is-neutral" id="trap-detail-box" style="margin-top:var(--space-md);">
+          <strong><span class="arabic-word arabic-sm">عُيُونٌ</span> (উয়ূনুন — প্রস্রবণসমূহ):</strong> এই শব্দের শেষে <span class="arabic-word">ن</span> দেখে কম্বিনেশন ভাববেন না! এখানে <span class="arabic-word">ن</span> শব্দের মূল অক্ষর এবং এর ওপর <strong>দুই পেশ (তানভীন)</strong> রয়েছে। তানভীন থাকায় এটি নিশ্চিতভাবে <strong>এন্ডিং সাউন্ড (S)</strong>, অবস্থা <strong>রাফা (R)</strong> এবং ওজন <strong>ভারী (H)</strong>।
+        </div>
+      </div>
+
+      <!-- Weight Rules & 3-Property Matrix -->
+      <div class="three-col-grid">
+        <div class="panel-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-xs);">
+            <h3 class="subhead" style="margin:0;">ভারী (<span class="code-tag">H</span> — Heavy)</h3>
+            <span class="badge badge-terracotta">H</span>
+          </div>
+          <p style="margin:0; font-size:0.95rem;">
+            <strong>সাউন্ড (S) হলে:</strong> শেষে দুই পেশ (<span class="arabic-word">ـٌ</span>), দুই যবর (<span class="arabic-word">ـً</span>) বা দুই যের (<span class="arabic-word">ـٍ</span>) অর্থাৎ তানভীন থাকলে।<br>
+            <strong>কম্বিনেশন (C) হলে:</strong> শেষে <span class="arabic-word">ن</span> থাকলে (যেমন <span class="arabic-word">مُحْصِنِينَ</span>) অথবা <span class="arabic-word">ـَاتٍ</span>-এ তানভীন থাকলে (<span class="arabic-word">سَيِّئَاتٍ</span>)।
+          </p>
+        </div>
+
+        <div class="panel-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-xs);">
+            <h3 class="subhead" style="margin:0;">হালকা (<span class="code-tag">L</span> — Light)</h3>
+            <span class="badge badge-emerald">L</span>
+          </div>
+          <p style="margin:0; font-size:0.95rem;">
+            <strong>সাউন্ড (S) হলে:</strong> <span class="arabic-word">ال</span> না থাকা সত্ত্বেও শেষে তানভীনের বদলে শুধু এক পেশ, এক যবর বা এক যের থাকলে (যেমন <span class="arabic-word">أَيْمَانُ</span>, <span class="arabic-word">عَاقِبَةُ</span>, <span class="arabic-word">حَدَائِقَ</span>)।<br>
+            <strong>কম্বিনেশন (C) হলে:</strong> শেষে <span class="arabic-word">ن</span> পড়ে গেলে (যেমন <span class="arabic-word">مُعَلِّمِي</span>, <span class="arabic-word">مُلَاقُو</span>)।
+          </p>
+        </div>
+
+        <div class="panel-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-xs);">
+            <h3 class="subhead" style="margin:0;">প্রযোজ্য নয় (<span class="code-tag">DM</span>)</h3>
+            <span class="badge badge-brass">DM</span>
+          </div>
+          <p style="margin:0; font-size:0.95rem;">
+            যেসব ইসমের শুরুতে <strong><span class="arabic-word">ال</span> (আলিফ-লাম)</strong> যুক্ত থাকে — যেমন <span class="arabic-word">الْمَلِكُ</span>, <span class="arabic-word">لِلرِّجَالِ</span>, <span class="arabic-word">الْمَلَكَيْنِ</span>, <span class="arabic-word">الْعَالَمِينَ</span> — তাদের ক্ষেত্রে ভারী বা হালকা বিবেচনা প্রযোজ্য নয় (<span class="code-tag">DM</span>)।
+          </p>
+        </div>
+      </div>
+
+      <!-- Ending Combination Complete Reference Table -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>বচন ও লিঙ্গ</th>
+              <th>রাফা (<span class="code-tag">R</span>)</th>
+              <th>নসব / জার (<span class="code-tag">N/J</span>)</th>
+              <th>ভারী (<span class="code-tag">H</span>) বনাম হালকা (<span class="code-tag">L</span>)</th>
+              <th>উৎসের উদাহরণ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>দ্বিবচন পুরুষ (<span class="code-tag">D-M</span>)</strong></td>
+              <td class="arabic-word arabic-sm">ـَانِ</td>
+              <td class="arabic-word arabic-sm">ـَيْنِ</td>
+              <td>নূন থাকলে <strong>H</strong> (বা <span class="arabic-word">ال</span> থাকলে <strong>DM</strong>), নূন না থাকলে <strong>L</strong></td>
+              <td><span class="arabic-word arabic-sm">آخَرَانِ</span> (<span class="code-tag">R-D-M</span>), <span class="arabic-word arabic-sm">الْمَلَكَيْنِ</span> (<span class="code-tag">N/J-D-M, DM</span>)</td>
+            </tr>
+            <tr>
+              <td><strong>দ্বিবচন স্ত্রী (<span class="code-tag">D-F</span>)</strong></td>
+              <td class="arabic-word arabic-sm">ـَتَانِ</td>
+              <td class="arabic-word arabic-sm">ـَتَيْنِ</td>
+              <td>নূন থাকলে <strong>H</strong>, নূন না থাকলে <strong>L</strong></td>
+              <td><span class="arabic-word arabic-sm">مِئَتَيْنِ</span> (<span class="code-tag">N/J-D-F, H</span>), <span class="arabic-word arabic-sm">الْجَنَّتَيْنِ</span></td>
+            </tr>
+            <tr>
+              <td><strong>বহুবচন পুরুষ (<span class="code-tag">P-M</span>)</strong></td>
+              <td class="arabic-word arabic-sm">ـُونَ</td>
+              <td class="arabic-word arabic-sm">ـِينَ</td>
+              <td>নূন থাকলে <strong>H</strong>, নূন পড়ে গেলে (<span class="arabic-word">ـُو / ـِي</span>) <strong>L</strong></td>
+              <td><span class="arabic-word arabic-sm">مُلَاقُو</span> (<span class="code-tag">R-P-M, L</span>), <span class="arabic-word arabic-sm">مُعَلِّمِي</span> (<span class="code-tag">N/J-P-M, L</span>)</td>
+            </tr>
+            <tr>
+              <td><strong>বহুবচন স্ত্রী (<span class="code-tag">P-F</span>)</strong></td>
+              <td class="arabic-word arabic-sm">ـَاتٌ</td>
+              <td class="arabic-word arabic-sm">ـَاتٍ</td>
+              <td>তানভীন থাকলে <strong>H</strong>, এক হরকত থাকলে <strong>L</strong></td>
+              <td><span class="arabic-word arabic-sm">سَيِّئَاتٍ</span> (<span class="code-tag">N/J-P-F, H</span>), <span class="arabic-word arabic-sm">سَمَاوَاتٍ</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 2: INTERACTIVE DECISION WIZARD -->
+    <section id="wizard" class="study-section">
+      <div>
+        <h2 class="section-title">২. স্বশিক্ষা <em>ডিসিশন উইজার্ড</em> (৩-ধাপের চেকলিস্ট)</h2>
+        <p class="prose-lead">
+          যেকোনো নতুন আরবি ইসম দেখলে নিচের ৩টি প্রশ্নের উত্তর ধাপে ধাপে নির্বাচন করুন অথবা প্রিসেট/নিজস্ব শব্দ লিখে স্বয়ংক্রিয় বিশ্লেষণ যাচাই করুন।
+        </p>
+      </div>
+
+      <div class="panel-card">
+        <div class="control-row" style="margin-bottom:var(--space-lg);">
+          <div class="field-group" style="flex:1; min-width:220px;">
+            <label class="field-label" for="wizard-preset-select">প্রিসেট শব্দ নির্বাচন করুন</label>
+            <select id="wizard-preset-select" class="select-input" onchange="loadWizardPreset(this.value)">
+              <option value="0">عُيُونٌ — নূন থাকা সত্ত্বেও এন্ডিং সাউন্ড</option>
+              <option value="1">مُعَلِّمِي — নূন পড়ে যাওয়া হালকা কম্বিনেশন</option>
+              <option value="2">لِلْمُطَفِّفِينَ — আলিফ-লাম যুক্ত কম্বিনেশন (DM)</option>
+              <option value="3">حَدَائِقَ — তানভীনবিহীন হালকা সাউন্ড</option>
+              <option value="4">مِئَتَيْنِ — দ্বিবচন স্ত্রীলিঙ্গ কম্বিনেশন</option>
+              <option value="5">مُلَاقُو — রাফা বহুবচন হালকা কম্বিনেশন</option>
+              <option value="6">وَاحِدَةٍ — গোল তা যুক্ত এন্ডিং সাউন্ড</option>
+              <option value="7">سَيِّئَاتٍ — স্ত্রীবাচক বহুবচন কম্বিনেশন</option>
+            </select>
+          </div>
+          <div class="field-group" style="flex:1; min-width:220px;">
+            <label class="field-label" for="wizard-custom-input">অথবা নিজস্ব আরবি শব্দ লিখুন (হরকতসহ)</label>
+            <input type="text" id="wizard-custom-input" class="text-input arabic-word" dir="rtl" value="عُيُونٌ" oninput="handleCustomWizardInput(this.value)">
+          </div>
+          <button type="button" class="btn btn-secondary" onclick="autoAnalyzeWizardWord()">
+            <i data-lucide="sparkles" class="icon-inline" aria-hidden="true"></i>
+            স্বয়ংক্রিয় বিশ্লেষণ দেখুন
+          </button>
+        </div>
+
+        <div class="wizard-shell">
+          <!-- Left: 3 Questions -->
+          <div style="display:flex; flex-direction:column; gap:var(--space-md);">
+            <!-- Step 1 -->
+            <div class="wizard-step">
+              <div class="step-header">
+                <span class="step-num">১</span>
+                <h3 class="subhead" style="margin:0;">শেষাংশের ধরন নির্ণয় করুন</h3>
+              </div>
+              <p style="margin:0; font-size:0.92rem; color:var(--on-surface-variant);">
+                শেষে কি দ্বিবচন (<span class="arabic-word">انِ / يْنِ</span>) বা বহুবচন (<span class="arabic-word">ونَ / ينَ / اتٍ</span> / <span class="arabic-word">ـُو / ـِي</span>) সমাহার আছে, নাকি শুধু শেষ হরকতের আওয়াজ?
+              </p>
+              <div class="choice-group">
+                <button type="button" class="choice-btn" id="wiz-end-S" onclick="setWizardEnding('S')">
+                  <span>S — সাউন্ড</span>
+                  <span class="choice-sub">শুধু কারক (১ বৈশিষ্ট্য)</span>
+                </button>
+                <button type="button" class="choice-btn" id="wiz-end-C" onclick="setWizardEnding('C')">
+                  <span>C — কম্বিনেশন</span>
+                  <span class="choice-sub">কারক-বচন-লিঙ্গ (৩ বৈশিষ্ট্য)</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="wizard-step">
+              <div class="step-header">
+                <span class="step-num">২</span>
+                <h3 class="subhead" style="margin:0;">ভারী, হালকা নাকি প্রযোজ্য নয়?</h3>
+              </div>
+              <p style="margin:0; font-size:0.92rem; color:var(--on-surface-variant);">
+                শব্দে কি <span class="arabic-word">ال</span> (বা <span class="arabic-word">لِلْ</span>) আছে? না থাকলে তানভীন বা কম্বিনেশনের নূন আছে কি?
+              </p>
+              <div class="choice-group">
+                <button type="button" class="choice-btn" id="wiz-w-H" onclick="setWizardWeight('H')">
+                  <span>H — ভারী</span>
+                  <span class="choice-sub">তানভীন / নূন আছে</span>
+                </button>
+                <button type="button" class="choice-btn" id="wiz-w-L" onclick="setWizardWeight('L')">
+                  <span>L — হালকা</span>
+                  <span class="choice-sub">তানভীন / নূন নেই</span>
+                </button>
+                <button type="button" class="choice-btn" id="wiz-w-DM" onclick="setWizardWeight('DM')">
+                  <span>DM — প্রযোজ্য নয়</span>
+                  <span class="choice-sub">ال যুক্ত শব্দ</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="wizard-step">
+              <div class="step-header">
+                <span class="step-num">৩</span>
+                <h3 class="subhead" style="margin:0;">বৈশিষ্ট্য নির্বাচন করুন</h3>
+              </div>
+
+              <!-- If S -->
+              <div id="wiz-props-S">
+                <p style="margin:0 0 var(--space-sm) 0; font-size:0.92rem; color:var(--on-surface-variant);">
+                  এন্ডিং সাউন্ড হলে শুধু ১টি বৈশিষ্ট্য (কারক) নির্ণয় করতে হবে:
+                </p>
+                <div class="choice-group">
+                  <button type="button" class="choice-btn" id="wiz-st-R" onclick="setWizardStatus('R')">R (রাফা — উ)</button>
+                  <button type="button" class="choice-btn" id="wiz-st-N" onclick="setWizardStatus('N')">N (নসব — আ)</button>
+                  <button type="button" class="choice-btn" id="wiz-st-J" onclick="setWizardStatus('J')">J (জার — ই)</button>
+                </div>
+              </div>
+
+              <!-- If C -->
+              <div id="wiz-props-C" class="hidden" style="display:flex; flex-direction:column; gap:var(--space-sm);">
+                <p style="margin:0; font-size:0.92rem; color:var(--on-surface-variant);">
+                  এন্ডিং কম্বিনেশন হলে ৩টি বৈশিষ্ট্যই একসাথে নির্বাচন করুন:
+                </p>
+                <div>
+                  <span class="field-label" style="display:block; margin-bottom:var(--space-xs);">কারক (Status):</span>
+                  <div class="choice-group">
+                    <button type="button" class="choice-btn" id="wiz-cst-R" onclick="setWizardCStatus('R')">R (রাফা)</button>
+                    <button type="button" class="choice-btn" id="wiz-cst-NJ" onclick="setWizardCStatus('N/J')">N/J (নসব/জার)</button>
+                  </div>
+                </div>
+                <div>
+                  <span class="field-label" style="display:block; margin-bottom:var(--space-xs);">বচন (Number):</span>
+                  <div class="choice-group">
+                    <button type="button" class="choice-btn" id="wiz-num-D" onclick="setWizardCNum('D')">D (দ্বিবচন)</button>
+                    <button type="button" class="choice-btn" id="wiz-num-P" onclick="setWizardCNum('P')">P (বহুবচন)</button>
+                  </div>
+                </div>
+                <div>
+                  <span class="field-label" style="display:block; margin-bottom:var(--space-xs);">লিঙ্গ (Gender):</span>
+                  <div class="choice-group">
+                    <button type="button" class="choice-btn" id="wiz-gen-M" onclick="setWizardCGender('M')">M (পুরুষবাচক)</button>
+                    <button type="button" class="choice-btn" id="wiz-gen-F" onclick="setWizardCGender('F')">F (স্ত্রীবাচক)</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Live Summary Output -->
+          <div class="panel-card" style="background:var(--surface-container-low); display:flex; flex-direction:column; gap:var(--space-md);">
+            <div style="text-align:center; padding-bottom:var(--space-md); border-bottom:var(--warm-hairline);">
+              <span class="field-label">বিশ্লেষণাধীন শব্দ</span>
+              <div class="arabic-word arabic-hero" id="wiz-display-word" style="margin-top:var(--space-xs);">عُيُونٌ</div>
+              <div id="wiz-preset-meaning" style="font-size:0.92rem; color:var(--on-surface-variant);">প্রস্রবণসমূহ / ঝরনাসমূহ</div>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:var(--space-sm);">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span>শেষাংশ:</span>
+                <strong id="wiz-out-ending" class="code-tag">—</strong>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span>ভারী / হালকা / DM:</span>
+                <strong id="wiz-out-weight" class="code-tag">—</strong>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span>বৈশিষ্ট্য:</span>
+                <strong id="wiz-out-props" class="code-tag">—</strong>
+              </div>
+            </div>
+
+            <div id="wiz-feedback" class="feedback-box is-neutral">
+              বামের ৩টি ধাপ থেকে উত্তর বেছে নিন অথবা “স্বয়ংক্রিয় বিশ্লেষণ দেখুন” বাটনে চাপ দিন।
+            </div>
+
+            <button type="button" class="btn btn-primary" onclick="verifyWizardAnswer()">
+              <i data-lucide="check-circle" class="icon-inline" aria-hidden="true"></i>
+              আমার বিশ্লেষণ যাচাই করুন
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: EXERCISE 3.5 INTERACTIVE PRACTICE -->
+    <section id="ex35" class="study-section">
+      <div class="mode-bar">
+        <div>
+          <h2 class="section-title">৩. অনুশীলনী ৩.৫: <em>৪৮টি শব্দের</em> ইন্টারেক্টিভ ড্রিল</h2>
+          <p class="prose-lead">
+            এখানে কম্বিনেশনগুলো সব ভারী। শেষাংশ (<span class="code-tag">S</span> বা <span class="code-tag">C</span>) ও অবস্থা (<span class="code-tag">R, N, J, N/J</span>) নির্ণয় করে তাৎক্ষণিক ব্যাখ্যা মিলিয়ে নিন।
+          </p>
+        </div>
+        <div class="segmented" role="tablist" aria-label="অনুশীলনী ৩.৫ মোড">
+          <button type="button" class="seg-btn is-active" id="tab-35-quiz" onclick="switch35Mode('quiz')">ড্রিল কুইজ মোড</button>
+          <button type="button" class="seg-btn" id="tab-35-all" onclick="switch35Mode('all')">৪৮টি শব্দের তালিকা</button>
+        </div>
+      </div>
+
+      <!-- 3.5 Quiz Mode -->
+      <div id="view-35-quiz" class="drill-card">
+        <div class="control-row" style="justify-content:space-between; border-bottom:var(--warm-hairline); padding-bottom:var(--space-md);">
+          <div class="control-row">
+            <div class="field-group">
+              <label class="field-label" for="filter-35-quiz">অনুশীলনের ধারা</label>
+              <select id="filter-35-quiz" class="select-input" onchange="change35QuizFilter(this.value)">
+                <option value="all">সবগুলো শব্দ (৪৮টি)</option>
+                <option value="unmastered">বাকি থাকা শব্দগুলো</option>
+                <option value="C">শুধু এন্ডিং কম্বিনেশন (C)</option>
+                <option value="tricky">ফাঁদযুক্ত শব্দ (নূন বা তা যুক্ত)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="jump-35-select">নির্দিষ্ট নম্বরে যান</label>
+              <select id="jump-35-select" class="select-input" onchange="jump35ToNumber(this.value)"></select>
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; gap:var(--space-sm);">
+            <span class="badge badge-brass" id="q35-counter">শব্দ ১ / ৪৮</span>
+            <span class="badge badge-emerald hidden" id="q35-mastered-pill">আয়ত্তকৃত</span>
+          </div>
+        </div>
+
+        <div class="word-stage">
+          <div>
+            <span class="field-label" id="q35-item-num">অনুশীলনী ৩.৫ — ক্রমিক #১</span>
+            <div class="arabic-word arabic-hero" id="q35-word">النَّاسُ</div>
+          </div>
+          <div style="text-align:right;">
+            <span class="badge badge-neutral" id="q35-hint-badge">টিপস: শেষ অক্ষরের হরকত বা নূন লক্ষ্য করুন</span>
+          </div>
+        </div>
+
+        <div class="two-col-split">
+          <div>
+            <span class="field-label" style="display:block; margin-bottom:var(--space-xs);">১. শেষাংশ কী?</span>
+            <div class="choice-group">
+              <button type="button" class="choice-btn" id="q35-end-S" onclick="pick35End('S')">
+                <span>S</span>
+                <span class="choice-sub">এন্ডিং সাউন্ড</span>
+              </button>
+              <button type="button" class="choice-btn" id="q35-end-C" onclick="pick35End('C')">
+                <span>C</span>
+                <span class="choice-sub">এন্ডিং কম্বিনেশন</span>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <span class="field-label" style="display:block; margin-bottom:var(--space-xs);">২. অবস্থা (Status) কী?</span>
+            <div class="choice-group">
+              <button type="button" class="choice-btn" id="q35-st-R" onclick="pick35Status('R')">R (রাফা)</button>
+              <button type="button" class="choice-btn" id="q35-st-N" onclick="pick35Status('N')">N (নসব)</button>
+              <button type="button" class="choice-btn" id="q35-st-J" onclick="pick35Status('J')">J (জার)</button>
+              <button type="button" class="choice-btn" id="q35-st-NJ" onclick="pick35Status('N/J')">N/J (নসব/জার)</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="q35-feedback" class="feedback-box is-neutral hidden"></div>
+
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:var(--space-sm);">
+          <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm);">
+            <button type="button" class="btn btn-primary" onclick="check35Answer()">উত্তর যাচাই করুন</button>
+            <button type="button" class="btn btn-secondary" onclick="reveal35Answer()">সঠিক উত্তর দেখুন</button>
+          </div>
+          <div style="display:flex; gap:var(--space-sm);">
+            <button type="button" class="btn btn-secondary" onclick="nav35(-1)">← পূর্ববর্তী</button>
+            <button type="button" class="btn btn-emerald" onclick="nav35(1)">পরবর্তী শব্দ →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3.5 Full Reference Mode -->
+      <div id="view-35-all" class="hidden" style="display:flex; flex-direction:column; gap:var(--space-md);">
+        <div class="panel-card control-row" style="justify-content:space-between;">
+          <div class="control-row">
+            <div class="field-group">
+              <label class="field-label" for="search-35-all">শব্দ খুঁজুন (ক্রমিক বা আরবি)</label>
+              <input type="text" id="search-35-all" class="text-input" oninput="render35Grid()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="filter-35-end">শেষাংশ ফিল্টার</label>
+              <select id="filter-35-end" class="select-input" onchange="render35Grid()">
+                <option value="all">সব (S ও C)</option>
+                <option value="S">এন্ডিং সাউন্ড (S)</option>
+                <option value="C">এন্ডিং কম্বিনেশন (C)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="filter-35-st">অবস্থা ফিল্টার</label>
+              <select id="filter-35-st" class="select-input" onchange="render35Grid()">
+                <option value="all">সব অবস্থা</option>
+                <option value="R">রাফা (R)</option>
+                <option value="N">নসব (N)</option>
+                <option value="J">জার (J)</option>
+                <option value="N/J">নসব/জার (N/J)</option>
+              </select>
+            </div>
+          </div>
+          <button type="button" class="btn btn-secondary" id="toggle-35-blur" onclick="toggle35Blur()">
+            সেলফ-চেক: উত্তর আড়াল করুন
+          </button>
+        </div>
+
+        <div class="card-grid" id="grid-35-container"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: EXERCISE 3.7 FULL ANALYSIS LAB -->
+    <section id="ex37" class="study-section">
+      <div class="mode-bar">
+        <div>
+          <h2 class="section-title">৪. অনুশীলনী ৩.৭: <em>পূর্ণাঙ্গ বিশ্লেষণ ল্যাব</em> (৩২টি শব্দ)</h2>
+          <p class="prose-lead">
+            সোর্সের জটিল ৩২টি শব্দের সম্পূর্ণ বিশ্লেষণ: প্রথমে শেষাংশ (<span class="code-tag">S/C</span>), তারপর ওজন (<span class="code-tag">H/L/DM</span>), এবং পরিশেষে সম্পূর্ণ বৈশিষ্ট্য (<span class="code-tag">কারক-বচন-লিঙ্গ</span>)।
+          </p>
+        </div>
+        <div class="segmented" role="tablist" aria-label="অনুশীলনী ৩.৭ মোড">
+          <button type="button" class="seg-btn is-active" id="tab-37-test" onclick="switch37Mode('test')">ধাপে ধাপে সেলফ-টেস্ট</button>
+          <button type="button" class="seg-btn" id="tab-37-lab" onclick="switch37Mode('lab')">সম্পূর্ণ ল্যাব ও ফিল্টার</button>
+        </div>
+      </div>
+
+      <!-- 3.7 Step-by-step Self Test Mode -->
+      <div id="view-37-test" class="drill-card">
+        <div class="control-row" style="justify-content:space-between; border-bottom:var(--warm-hairline); padding-bottom:var(--space-md);">
+          <div class="control-row">
+            <div class="field-group">
+              <label class="field-label" for="filter-37-test">অনুশীলনের ফিল্টার</label>
+              <select id="filter-37-test" class="select-input" onchange="change37TestFilter(this.value)">
+                <option value="all">সবগুলো শব্দ (৩২টি)</option>
+                <option value="unmastered">বাকি থাকা শব্দগুলো</option>
+                <option value="L">হালকা (L) শব্দসমূহ</option>
+                <option value="DM">প্রযোজ্য নয় (DM) শব্দসমূহ</option>
+                <option value="C">এন্ডিং কম্বিনেশন (C)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="jump-37-select">নির্দিষ্ট নম্বরে যান</label>
+              <select id="jump-37-select" class="select-input" onchange="jump37ToNumber(this.value)"></select>
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; gap:var(--space-sm);">
+            <span class="badge badge-brass" id="q37-counter">শব্দ ১ / ৩২</span>
+            <span class="badge badge-emerald hidden" id="q37-mastered-pill">আয়ত্তকৃত</span>
+          </div>
+        </div>
+
+        <div class="word-stage">
+          <div>
+            <span class="field-label" id="q37-item-num">অনুশীলনী ৩.৭ — ক্রমিক #১</span>
+            <div class="arabic-word arabic-hero" id="q37-word">سُورِ</div>
+          </div>
+          <div style="text-align:right;">
+            <span class="badge badge-neutral" id="q37-rule-reminder">নিয়ম: প্রথমে শেষাংশ (S/C), তারপর H/L/DM নির্ণয় করুন</span>
+          </div>
+        </div>
+
+        <!-- 3-step controls -->
+        <div class="two-col-split">
+          <div style="display:flex; flex-direction:column; gap:var(--space-md);">
+            <div>
+              <span class="field-label" style="display:block; margin-bottom:var(--space-xs);">ধাপ ১ — শেষাংশ কী?</span>
+              <div class="choice-group">
+                <button type="button" class="choice-btn" id="q37-end-S" onclick="pick37End('S')">
+                  <span>S</span>
+                  <span class="choice-sub">সাউন্ড (১ বৈশিষ্ট্য)</span>
+                </button>
+                <button type="button" class="choice-btn" id="q37-end-C" onclick="pick37End('C')">
+                  <span>C</span>
+                  <span class="choice-sub">কম্বিনেশন (৩ বৈশিষ্ট্য)</span>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <span class="field-label" style="display:block; margin-bottom:var(--space-xs);">ধাপ ২ — ভারী / হালকা / প্রযোজ্য নয়?</span>
+              <div class="choice-group">
+                <button type="button" class="choice-btn" id="q37-w-H" onclick="pick37Weight('H')">H (ভারী)</button>
+                <button type="button" class="choice-btn" id="q37-w-L" onclick="pick37Weight('L')">L (হালকা)</button>
+                <button type="button" class="choice-btn" id="q37-w-DM" onclick="pick37Weight('DM')">DM (প্রযোজ্য নয়)</button>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <span class="field-label" style="display:block; margin-bottom:var(--space-xs);">ধাপ ৩ — বৈশিষ্ট্যাবলী নির্ণয় করুন</span>
+            <!-- S properties -->
+            <div id="q37-props-S">
+              <div class="choice-group">
+                <button type="button" class="choice-btn" id="q37-st-R" onclick="pick37SStatus('R')">R (রাফা)</button>
+                <button type="button" class="choice-btn" id="q37-st-N" onclick="pick37SStatus('N')">N (নসব)</button>
+                <button type="button" class="choice-btn" id="q37-st-J" onclick="pick37SStatus('J')">J (জার)</button>
+              </div>
+            </div>
+
+            <!-- C properties -->
+            <div id="q37-props-C" class="hidden" style="display:flex; flex-direction:column; gap:var(--space-sm);">
+              <div class="choice-group">
+                <button type="button" class="choice-btn" id="q37-cst-R" onclick="pick37CStatus('R')">R (রাফা)</button>
+                <button type="button" class="choice-btn" id="q37-cst-NJ" onclick="pick37CStatus('N/J')">N/J (নসব/জার)</button>
+              </div>
+              <div class="choice-group">
+                <button type="button" class="choice-btn" id="q37-num-D" onclick="pick37CNum('D')">D (দ্বিবচন)</button>
+                <button type="button" class="choice-btn" id="q37-num-P" onclick="pick37CNum('P')">P (বহুবচন)</button>
+              </div>
+              <div class="choice-group">
+                <button type="button" class="choice-btn" id="q37-gen-M" onclick="pick37CGender('M')">M (পুরুষবাচক)</button>
+                <button type="button" class="choice-btn" id="q37-gen-F" onclick="pick37CGender('F')">F (স্ত্রীবাচক)</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="q37-feedback" class="feedback-box is-neutral hidden"></div>
+
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:var(--space-sm);">
+          <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm);">
+            <button type="button" class="btn btn-primary" onclick="check37Answer()">সম্পূর্ণ বিশ্লেষণ যাচাই</button>
+            <button type="button" class="btn btn-secondary" onclick="reveal37Answer()">উত্তর ও ব্যাখ্যা দেখুন</button>
+          </div>
+          <div style="display:flex; gap:var(--space-sm);">
+            <button type="button" class="btn btn-secondary" onclick="nav37(-1)">← পূর্ববর্তী</button>
+            <button type="button" class="btn btn-emerald" onclick="nav37(1)">পরবর্তী শব্দ →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3.7 Full Lab Explorer -->
+      <div id="view-37-lab" class="hidden" style="display:flex; flex-direction:column; gap:var(--space-md);">
+        <div class="panel-card control-row" style="justify-content:space-between;">
+          <div class="control-row">
+            <div class="field-group">
+              <label class="field-label" for="search-37-lab">শব্দ বা বৈশিষ্ট্য খুঁজুন</label>
+              <input type="text" id="search-37-lab" class="text-input" oninput="render37Grid()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="filter-37-weight">ভারী / হালকা ফিল্টার</label>
+              <select id="filter-37-weight" class="select-input" onchange="render37Grid()">
+                <option value="all">সব ওজন (H, L, DM)</option>
+                <option value="H">ভারী (H)</option>
+                <option value="L">হালকা (L)</option>
+                <option value="DM">প্রযোজ্য নয় (DM)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="filter-37-end">শেষাংশ ফিল্টার</label>
+              <select id="filter-37-end" class="select-input" onchange="render37Grid()">
+                <option value="all">সব (S ও C)</option>
+                <option value="S">এন্ডিং সাউন্ড (S)</option>
+                <option value="C">এন্ডিং কম্বিনেশন (C)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="filter-37-st">কারক ফিল্টার</label>
+              <select id="filter-37-st" class="select-input" onchange="render37Grid()">
+                <option value="all">সব কারক</option>
+                <option value="R">রাফা (R)</option>
+                <option value="N">নসব (N)</option>
+                <option value="J">জার (J)</option>
+                <option value="N/J">নসব/জার (N/J)</option>
+              </select>
+            </div>
+          </div>
+          <button type="button" class="btn btn-secondary" id="toggle-37-blur" onclick="toggle37Blur()">
+            সেলফ-চেক: উত্তর আড়াল করুন
+          </button>
+        </div>
+
+        <div class="card-grid" id="grid-37-container"></div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div>
+        <strong>উৎস:</strong> অনুশীলনী বই — বাইয়্যিনাহ ড্রিম বাংলা ক্লাসিক্যাল আরবী’র মৌলিক বিশ্লেষণ (অনুশীলনী ৩.৫ ও ৩.৭: ইসমের অবস্থা ও স্ট্যাটাস নিরূপণের প্রাথমিক পদ্ধতি)।
+      </div>
+      <div>
+        সর্বমোট ৮০টি শব্দ • স্বয়ংক্রিয় অগ্রগতি সংরক্ষিত হয়
+      </div>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* ============================================================
+       DATA: EXERCISE 3.5 (All 48 Words)
+       ============================================================ */
+    const EX35_DATA = [
+      { id: 1, ar: `النَّاسُ`, end: `S`, status: `R`, tricky: false, exp: `শেষে এক পেশ (উ-আওয়াজ) থাকায় এটি এন্ডিং সাউন্ড (S) এবং রাফা (R)।` },
+      { id: 2, ar: `الْكِتَابَ`, end: `S`, status: `N`, tricky: false, exp: `শেষে এক যবর (আ-আওয়াজ) থাকায় এটি এন্ডিং সাউন্ড (S) এবং নসব (N)।` },
+      { id: 3, ar: `نَفْسٍ`, end: `S`, status: `J`, tricky: false, exp: `শেষে দুই যের (ইন-আওয়াজ) থাকায় এটি এন্ডিং সাউন্ড (S) এবং জার (J)।` },
+      { id: 4, ar: `مَاشِينَ`, end: `C`, status: `N/J`, tricky: true, exp: `শেষে 'ـِينَ' (ঈনা) সমাহার থাকায় এটি বহুবচন এন্ডিং কম্বিনেশন (C) এবং অবস্থা নসব/জার (N/J)।` },
+      { id: 5, ar: `وَاحِدَةٍ`, end: `S`, status: `J`, tricky: true, exp: `শেষে গোল তা (ة) রয়েছে, খোলা তা (ت) নয় — তাই এটি এন্ডিং সাউন্ড (S) এবং দুই যেরের কারণে জার (J)।` },
+      { id: 6, ar: `عِوَجًا`, end: `S`, status: `N`, tricky: false, exp: `শেষে দুই যবর (আন-আওয়াজ) থাকায় এটি এন্ডিং সাউন্ড (S) এবং নসব (N)।` },
+      { id: 7, ar: `اللَّهَ`, end: `S`, status: `N`, tricky: false, exp: `শেষে এক যবর (আ-আওয়াজ) থাকায় এটি এন্ডিং সাউন্ড (S) এবং নসব (N)।` },
+      { id: 8, ar: `الْبَنُونَ`, end: `C`, status: `R`, tricky: true, exp: `শেষে 'ـُونَ' (ঊনা) সমাহার থাকায় এটি বহুবচন এন্ডিং কম্বিনেশন (C) এবং রাফা (R)।` },
+      { id: 9, ar: `الْخَبِيثَ`, end: `S`, status: `N`, tricky: false, exp: `শেষে এক যবর থাকায় এটি এন্ডিং সাউন্ড (S) এবং নসব (N)।` },
+      { id: 10, ar: `الْبَحْرَيْنِ`, end: `C`, status: `N/J`, tricky: true, exp: `শেষে 'ـَيْنِ' (আইনি) সমাহার থাকায় এটি দ্বিবচন এন্ডিং কম্বিনেশন (C) এবং নসব/জার (N/J)।` },
+      { id: 11, ar: `بِالطَّيِّبِ`, end: `S`, status: `J`, tricky: false, exp: `শেষে এক যের (ই-আওয়াজ) এবং শুরুতে 'بِ' থাকায় এটি এন্ডিং সাউন্ড (S) এবং জার (J)। (নোট: মূল ছকে N মুদ্রিত থাকলেও শেষের যের অনুযায়ী সঠিক অবস্থা J।)` },
+      { id: 12, ar: `صَابِرًا`, end: `S`, status: `N`, tricky: false, exp: `শেষে দুই যবর থাকায় এটি এন্ডিং সাউন্ড (S) এবং নসব (N)।` },
+      { id: 13, ar: `حُوبًا`, end: `S`, status: `N`, tricky: false, exp: `শেষে দুই যবর থাকায় এটি এন্ডিং সাউন্ড (S) এবং নসব (N)।` },
+      { id: 14, ar: `السَّفِينَةِ`, end: `S`, status: `J`, tricky: true, exp: `শেষে গোল তা (ة)-এর নিচে যের থাকায় এটি এন্ডিং সাউন্ড (S) এবং জার (J)।` },
+      { id: 15, ar: `ثَلَاثَ`, end: `S`, status: `N`, tricky: false, exp: `শেষে এক যবর থাকায় এটি এন্ডিং সাউন্ড (S) এবং নসব (N)।` },
+      { id: 16, ar: `الْأَرْضِ`, end: `S`, status: `J`, tricky: false, exp: `শেষে এক যের থাকায় এটি এন্ডিং সাউন্ড (S) এবং জার (J)।` },
+      { id: 17, ar: `نِحْلَةً`, end: `S`, status: `N`, tricky: true, exp: `শেষে গোল তা (ة)-এর ওপর দুই যবর থাকায় এটি এন্ডিং সাউন্ড (S) এবং নসব (N)।` },
+      { id: 18, ar: `صَالِحَاتٍ`, end: `C`, status: `N/J`, tricky: true, exp: `শেষে আলিফ ও খোলা তা 'ـَاتٍ' (আতিন) সমাহার থাকায় স্ত্রীবাচক বহুবচন কম্বিনেশন (C) এবং নসব/জার (N/J)।` },
+      { id: 19, ar: `هَنِيئًا`, end: `S`, status: `N`, tricky: false, exp: `শেষে দুই যবর থাকায় এটি এন্ডিং সাউন্ড (S) এবং নসব (N)।` },
+      { id: 20, ar: `بَشَرٌ`, end: `S`, status: `R`, tricky: false, exp: `শেষে দুই পেশ (উন-আওয়াজ) থাকায় এটি এন্ডিং সাউন্ড (S) এবং রাফা (R)।` },
+      { id: 21, ar: `الْوَالِدَانِ`, end: `C`, status: `R`, tricky: true, exp: `শেষে 'ـَانِ' (আনি) সমাহার থাকায় দ্বিবচন কম্বিনেশন (C) এবং রাফা (R)।` },
+      { id: 22, ar: `الْحِزْبَيْنِ`, end: `C`, status: `N/J`, tricky: true, exp: `শেষে 'ـَيْنِ' (আইনি) সমাহার থাকায় দ্বিবচন কম্বিনেশন (C) এবং নসব/জার (N/J)।` },
+      { id: 23, ar: `الْأَقْرَبُونَ`, end: `C`, status: `R`, tricky: true, exp: `শেষে 'ـُونَ' (ঊনা) সমাহার থাকায় বহুবচন কম্বিনেশন (C) এবং রাফা (R)।` },
+      { id: 24, ar: `بِسُلْطَانٍ`, end: `S`, status: `J`, tricky: true, exp: `শেষে 'انٍ' থাকলেও এর ওপর দুই যের তানভীন আছে, দ্বিবচন 'ـَانِ' নয় — তাই এটি এন্ডিং সাউন্ড (S) এবং জার (J)।` },
+      { id: 25, ar: `الْأُنْثَيَيْنِ`, end: `C`, status: `N/J`, tricky: true, exp: `শেষে 'ـَيْنِ' (আইনি) সমাহার থাকায় দ্বিবচন কম্বিনেশন (C) এবং নসব/জার (N/J)।` },
+      { id: 26, ar: `مُتَّكِئِينَ`, end: `C`, status: `N/J`, tricky: true, exp: `শেষে 'ـِينَ' (ঈনা) সমাহার থাকায় বহুবচন কম্বিনেশন (C) এবং নসব/জার (N/J)।` },
+      { id: 27, ar: `الرُّبُعُ`, end: `S`, status: `R`, tricky: false, exp: `শেষে এক পেশ থাকায় এটি এন্ডিং সাউন্ড (S) এবং রাফা (R)।` },
+      { id: 28, ar: `الْجَنَّتَيْنِ`, end: `C`, status: `N/J`, tricky: true, exp: `শেষে 'ـَتَيْنِ' (তাইনি) সমাহার থাকায় দ্বিবচন কম্বিনেশন (C) এবং নসব/জার (N/J)।` },
+      { id: 29, ar: `خَالِدِينَ`, end: `C`, status: `N/J`, tricky: true, exp: `শেষে 'ـِينَ' (ঈনা) সমাহার থাকায় বহুবচন কম্বিনেশন (C) এবং নসব/জার (N/J)।` },
+      { id: 30, ar: `قَائِمَةً`, end: `S`, status: `N`, tricky: true, exp: `গোল তা (ة)-এর ওপর দুই যবর থাকায় এটি এন্ডিং সাউন্ড (S) এবং নসব (N)।` },
+      { id: 31, ar: `الْمُجْرِمُونَ`, end: `C`, status: `R`, tricky: true, exp: `শেষে 'ـُونَ' (ঊনা) সমাহার থাকায় বহুবচন কম্বিনেশন (C) এবং রাফা (R)।` },
+      { id: 32, ar: `السَّمَاءِ`, end: `S`, status: `J`, tricky: false, exp: `শেষে এক যের থাকায় এটি এন্ডিং সাউন্ড (S) এবং জার (J)।` },
+      { id: 33, ar: `مُنْذِرِينَ`, end: `C`, status: `N/J`, tricky: true, exp: `শেষে 'ـِينَ' (ঈনা) সমাহার থাকায় বহুবচন কম্বিনেশন (C) এবং নসব/জার (N/J)।` },
+      { id: 34, ar: `سَمَاوَاتٍ`, end: `C`, status: `N/J`, tricky: true, exp: `শেষে 'ـَاتٍ' (আতিন) সমাহার থাকায় স্ত্রীবাচক বহুবচন কম্বিনেশন (C) এবং নসব/জার (N/J)।` },
+      { id: 35, ar: `لِغُلَامَيْنِ`, end: `C`, status: `N/J`, tricky: true, exp: `শেষে 'ـَيْنِ' (আইনি) সমাহার থাকায় দ্বিবচন কম্বিনেশন (C) এবং নসব/জার (N/J)।` },
+      { id: 36, ar: `الْمُضِلِّينَ`, end: `C`, status: `N/J`, tricky: true, exp: `শেষে 'ـِينَ' (ঈনা) সমাহার থাকায় বহুবচন কম্বিনেশন (C) এবং নসব/জার (N/J)।` },
+      { id: 37, ar: `مُتَفَرِّقَةٍ`, end: `S`, status: `J`, tricky: true, exp: `শেষে গোল তা (ة)-এ দুই যের থাকায় এটি এন্ডিং সাউন্ড (S) এবং জার (J)।` },
+      { id: 38, ar: `وَاحِدَةً`, end: `S`, status: `N`, tricky: true, exp: `শেষে গোল তা (ة)-এ দুই যবর থাকায় এটি এন্ডিং সাউন্ড (S) এবং নসব (N)।` },
+      { id: 39, ar: `آخَرَانِ`, end: `C`, status: `R`, tricky: true, exp: `শেষে 'ـَانِ' (আনি) সমাহার থাকায় দ্বিবচন কম্বিনেশন (C) এবং রাফা (R)।` },
+      { id: 40, ar: `إِسْتَبْرَقٍ`, end: `S`, status: `J`, tricky: false, exp: `শেষে দুই যের থাকায় এটি এন্ডিং সাউন্ড (S) এবং জার (J)।` },
+      { id: 41, ar: `تَائِبَاتٍ`, end: `C`, status: `N/J`, tricky: true, exp: `শেষে 'ـَاتٍ' (আতিন) সমাহার থাকায় স্ত্রীবাচক বহুবচন কম্বিনেশন (C) এবং নসব/জার (N/J)।` },
+      { id: 42, ar: `صَعِيدًا`, end: `S`, status: `N`, tricky: false, exp: `শেষে দুই যবর থাকায় এটি এন্ডিং সাউন্ড (S) এবং নসব (N)।` },
+      { id: 43, ar: `وَلَدَانِ`, end: `C`, status: `R`, tricky: true, exp: `শেষে 'ـَانِ' (আনি) সমাহার থাকায় দ্বিবচন কম্বিনেশন (C) এবং রাফা (R)।` },
+      { id: 44, ar: `أَخَوَاتٍ`, end: `C`, status: `N/J`, tricky: true, exp: `শেষে 'ـَاتٍ' (আতিন) সমাহার থাকায় স্ত্রীবাচক বহুবচন কম্বিনেশন (C) এবং নসব/জার (N/J)।` },
+      { id: 45, ar: `رِجَالًا`, end: `S`, status: `N`, tricky: false, exp: `শেষে দুই যবর থাকায় এটি এন্ডিং সাউন্ড (S) এবং নসব (N)।` },
+      { id: 46, ar: `عُيُونٌ`, end: `S`, status: `R`, tricky: true, exp: `সতর্কতা: শেষে নূন (ن) থাকলেও এর ওপর দুই পেশ তানভীন আছে! এটি মূল বর্ণের নূন, তাই এন্ডিং সাউন্ড (S) এবং রাফা (R)।` },
+      { id: 47, ar: `قَوْمٍ`, end: `S`, status: `J`, tricky: false, exp: `শেষে দুই যের থাকায় এটি এন্ডিং সাউন্ড (S) এবং জার (J)।` },
+      { id: 48, ar: `رَجُلَيْنِ`, end: `C`, status: `N/J`, tricky: true, exp: `শেষে 'ـَيْنِ' (আইনি) সমাহার থাকায় দ্বিবচন কম্বিনেশন (C) এবং নসব/জার (N/J)।` }
+    ];
+
+    /* ============================================================
+       DATA: EXERCISE 3.7 (All 32 Complex Words)
+       ============================================================ */
+    const EX37_DATA = [
+      { id: 1, ar: `سُورِ`, end: `S`, weight: `L`, props: `J`, st: `J`, num: null, gen: null, exp: `একটি মাত্র যের আছে, কোনো তানভীন বা 'ال' নেই — তাই এন্ডিং সাউন্ড (S), হালকা (L) এবং জার (J)। (নোট: যদি 'سُورٍ' দুই যের হয়, তবে ভারী H হবে।)` },
+      { id: 2, ar: `أَيْمَانُ`, end: `S`, weight: `L`, props: `R`, st: `R`, num: null, gen: null, exp: `শেষে এক পেশ, তানভীন বা 'ال' নেই — তাই এন্ডিং সাউন্ড (S), হালকা (L) এবং রাফা (R)।` },
+      { id: 3, ar: `مُحْصِنِينَ`, end: `C`, weight: `H`, props: `N/J-P-M`, st: `N/J`, num: `P`, gen: `M`, exp: `শেষে 'ـِينَ' ও নূন রয়েছে এবং 'ال' নেই — তাই কম্বিনেশন (C), ভারী (H) এবং বৈশিষ্ট্য N/J-P-M।` },
+      { id: 4, ar: `سَيِّئَاتٍ`, end: `C`, weight: `H`, props: `N/J-P-F`, st: `N/J`, num: `P`, gen: `F`, exp: `শেষে 'ـَاتٍ' সমাহার ও তানভীন থাকায় স্ত্রীবাচক বহুবচন কম্বিনেশন (C), ভারী (H) এবং বৈশিষ্ট্য N/J-P-F।` },
+      { id: 5, ar: `مُعْرِضِينَ`, end: `C`, weight: `H`, props: `N/J-P-M`, st: `N/J`, num: `P`, gen: `M`, exp: `শেষে 'ـِينَ' ও নূন থাকায় কম্বিনেশন (C), ভারী (H) এবং বৈশিষ্ট্য N/J-P-M।` },
+      { id: 6, ar: `لِلرِّجَالِ`, end: `S`, weight: `DM`, props: `J`, st: `J`, num: null, gen: null, exp: `শুরুতে 'لِ + ال' (আলিফ-লাম) যুক্ত থাকায় ওজন প্রযোজ্য নয় (DM), শেষাংশ সাউন্ড (S) এবং শেষে যের থাকায় জার (J)।` },
+      { id: 7, ar: `مُسَافِحِينَ`, end: `C`, weight: `H`, props: `N/J-P-M`, st: `N/J`, num: `P`, gen: `M`, exp: `শেষে 'ـِينَ' ও নূন থাকায় কম্বিনেশন (C), ভারী (H) এবং বৈশিষ্ট্য N/J-P-M।` },
+      { id: 8, ar: `الْفَرْضَةِ`, end: `S`, weight: `DM`, props: `J`, st: `J`, num: null, gen: null, exp: `'ال' যুক্ত থাকায় DM, গোল তা থাকায় সাউন্ড (S) এবং শেষে যের থাকায় জার (J)।` },
+      { id: 9, ar: `عَاقِبَةُ`, end: `S`, weight: `L`, props: `R`, st: `R`, num: null, gen: null, exp: `'ال' নেই এবং শেষে তানভীনহীন এক পেশ থাকায় এন্ডিং সাউন্ড (S), হালকা (L) এবং রাফা (R)।` },
+      { id: 10, ar: `قَانِتِينَ`, end: `C`, weight: `H`, props: `N/J-P-M`, st: `N/J`, num: `P`, gen: `M`, exp: `শেষে 'ـِينَ' ও নূন থাকায় কম্বিনেশন (C), ভারী (H) এবং বৈশিষ্ট্য N/J-P-M।` },
+      { id: 11, ar: `الْمَلِكُ`, end: `S`, weight: `DM`, props: `R`, st: `R`, num: null, gen: null, exp: `'ال' থাকায় ওজন প্রযোজ্য নয় (DM), শেষাংশ সাউন্ড (S) এবং শেষে পেশ থাকায় রাফা (R)।` },
+      { id: 12, ar: `تِجَارَةً`, end: `S`, weight: `H`, props: `N`, st: `N`, num: null, gen: null, exp: `শেষে গোল তা-এর ওপর দুই যবর তানভীন থাকায় সাউন্ড (S), ভারী (H) এবং নসব (N)।` },
+      { id: 13, ar: `وَالِدٍ`, end: `S`, weight: `H`, props: `J`, st: `J`, num: null, gen: null, exp: `শেষে দুই যের তানভীন থাকায় সাউন্ড (S), ভারী (H) এবং জার (J)।` },
+      { id: 14, ar: `نَارٌ`, end: `S`, weight: `H`, props: `R`, st: `R`, num: null, gen: null, exp: `শেষে দুই পেশ তানভীন থাকায় সাউন্ড (S), ভারী (H) এবং রাফা (R)।` },
+      { id: 15, ar: `الْإِنْسَانُ`, end: `S`, weight: `DM`, props: `R`, st: `R`, num: null, gen: null, exp: `'ال' থাকায় DM; শেষে নূন থাকলেও তা মূল অক্ষর এবং ওপরে এক পেশ থাকায় সাউন্ড (S) এবং রাফা (R)।` },
+      { id: 16, ar: `سُنَنَ`, end: `S`, weight: `L`, props: `N`, st: `N`, num: null, gen: null, exp: `'ال' নেই এবং শেষে এক যবর থাকায় সাউন্ড (S), হালকা (L) এবং নসব (N)।` },
+      { id: 17, ar: `تَذْكِرَةٌ`, end: `S`, weight: `H`, props: `R`, st: `R`, num: null, gen: null, exp: `গোল তা-এর ওপর দুই পেশ তানভীন থাকায় সাউন্ড (S), ভারী (H) এবং রাফা (R)।` },
+      { id: 18, ar: `السَّبِيلَ`, end: `S`, weight: `DM`, props: `N`, st: `N`, num: null, gen: null, exp: `'ال' থাকায় DM, শেষাংশ সাউন্ড (S) এবং শেষে যবর থাকায় নসব (N)।` },
+      { id: 19, ar: `الْمَاءَ`, end: `S`, weight: `DM`, props: `N`, st: `N`, num: null, gen: null, exp: `'ال' থাকায় DM, শেষাংশ সাউন্ড (S) এবং শেষে যবর থাকায় নসব (N)।` },
+      { id: 20, ar: `عِنَبًا`, end: `S`, weight: `H`, props: `N`, st: `N`, num: null, gen: null, exp: `শেষে দুই যবর তানভীন থাকায় সাউন্ড (S), ভারী (H) এবং নসব (N)।` },
+      { id: 21, ar: `حَدَائِقَ`, end: `S`, weight: `L`, props: `N`, st: `N`, num: null, gen: null, exp: `'ال' নেই এবং তানভীনের বদলে এক যবর থাকায় (গাইরে মুনসারিফ) সাউন্ড (S), হালকা (L) এবং নসব (N)।` },
+      { id: 22, ar: `لِلْمُطَفِّفِينَ`, end: `C`, weight: `DM`, props: `N/J-P-M`, st: `N/J`, num: `P`, gen: `M`, exp: `'لِ + ال' যুক্ত থাকায় DM; এবং শেষে 'ـِينَ' থাকায় কম্বিনেশন (C) ও বৈশিষ্ট্য N/J-P-M।` },
+      { id: 23, ar: `مَجِيدٌ`, end: `S`, weight: `H`, props: `R`, st: `R`, num: null, gen: null, exp: `শেষে দুই পেশ তানভীন থাকায় সাউন্ড (S), ভারী (H) এবং রাফা (R)।` },
+      { id: 24, ar: `الْغَاشِيَةِ`, end: `S`, weight: `DM`, props: `J`, st: `J`, num: null, gen: null, exp: `'ال' থাকায় DM, গোল তা থাকায় সাউন্ড (S) এবং শেষে যের থাকায় জার (J)।` },
+      { id: 25, ar: `مُعَلِّمِي`, end: `C`, weight: `L`, props: `N/J-P-M`, st: `N/J`, num: `P`, gen: `M`, exp: `গুরুত্বপূর্ণ: মূল শব্দ 'مُعَلِّمِينَ' থেকে নূন পড়ে গিয়ে 'مُعَلِّمِي' হয়েছে! তাই এটি কম্বিনেশন (C), হালকা (L) এবং N/J-P-M।` },
+      { id: 26, ar: `عَذَابٍ`, end: `S`, weight: `H`, props: `J`, st: `J`, num: null, gen: null, exp: `শেষে দুই যের তানভীন থাকায় সাউন্ড (S), ভারী (H) এবং জার (J)।` },
+      { id: 27, ar: `الْمَلَكَيْنِ`, end: `C`, weight: `DM`, props: `N/J-D-M`, st: `N/J`, num: `D`, gen: `M`, exp: `'ال' থাকায় DM; এবং 'ـَيْنِ' থাকায় দ্বিবচন পুরুষবাচক কম্বিনেশন (C) — N/J-D-M।` },
+      { id: 28, ar: `مُلَاقُو`, end: `C`, weight: `L`, props: `R-P-M`, st: `R`, num: `P`, gen: `M`, exp: `গুরুত্বপূর্ণ: মূল শব্দ 'مُلَاقُونَ' থেকে শেষের নূন পড়ে যাওয়ায় হালকা (L) কম্বিনেশন (C) এবং বৈশিষ্ট্য R-P-M।` },
+      { id: 29, ar: `مِئَتَيْنِ`, end: `C`, weight: `H`, props: `N/J-D-F`, st: `N/J`, num: `D`, gen: `F`, exp: `শব্দটি স্ত্রীবাচক (মীআতুন = শত), এর দ্বিবচন 'ـَتَيْنِ' ও নূন থাকায় কম্বিনেশন (C), ভারী (H) এবং N/J-D-F।` },
+      { id: 30, ar: `طُولًا`, end: `S`, weight: `H`, props: `N`, st: `N`, num: null, gen: null, exp: `শেষে দুই যবর তানভীন থাকায় সাউন্ড (S), ভারী (H) এবং নসব (N)।` },
+      { id: 31, ar: `الْعَالَمِينَ`, end: `C`, weight: `DM`, props: `N/J-P-M`, st: `N/J`, num: `P`, gen: `M`, exp: `'ال' যুক্ত থাকায় DM; এবং 'ـِينَ' থাকায় কম্বিনেশন (C) ও বৈশিষ্ট্য N/J-P-M।` },
+      { id: 32, ar: `السَّائِلَ`, end: `S`, weight: `DM`, props: `N`, st: `N`, num: null, gen: null, exp: `'ال' থাকায় DM, শেষাংশ সাউন্ড (S) এবং শেষে যবর থাকায় নসব (N)।` }
+    ];
+
+    /* ============================================================
+       DATA: TRAPS & WIZARD PRESETS
+       ============================================================ */
+    const TRAP_DETAILS = [
+      `<strong><span class="arabic-word arabic-sm">عُيُونٌ</span> (উয়ূনুন — প্রস্রবণসমূহ):</strong> এই শব্দের শেষে <span class="arabic-word">ن</span> দেখে কম্বিনেশন ভাববেন না! এখানে <span class="arabic-word">ن</span> শব্দের মূল অক্ষর এবং এর ওপর <strong>দুই পেশ (তানভীন)</strong> রয়েছে। তানভীন থাকায় এটি নিশ্চিতভাবে <strong>এন্ডিং সাউন্ড (S)</strong>, অবস্থা <strong>রাফা (R)</strong> এবং ওজন <strong>ভারী (H)</strong>।`,
+      `<strong><span class="arabic-word arabic-sm">مَاشِينَ</span> (মাশীনা — চলমান ব্যক্তিরা):</strong> এখানে শেষে <span class="arabic-word">ـِينَ</span> সমাহার রয়েছে (নসব/জার বহুবচন পুংলিঙ্গ)। শেষে নূন থাকায় ওজন <strong>ভারী (H)</strong> এবং ৩টি বৈশিষ্ট্য <strong>N/J-P-M</strong>।`,
+      `<strong><span class="arabic-word arabic-sm">مُعَلِّمِي</span> (মু‘আল্লিমী — শিক্ষকবৃন্দ):</strong> মূল শব্দ ছিল <span class="arabic-word">مُعَلِّمِينَ</span>। শেষের নূনটি পড়ে যাওয়ায় এটি <strong>হালকা (L)</strong> হয়ে গেছে, তবে শেষাংশ এখনো <strong>এন্ডিং কম্বিনেশন (C)</strong> এবং বৈশিষ্ট্য <strong>N/J-P-M</strong>।`,
+      `<strong><span class="arabic-word arabic-sm">وَاحِدَةٍ</span> (ওয়াহিদাতিন — একজন/একটি):</strong> শেষে গোল তা (<span class="arabic-word">ة</span>) থাকলে তা কখনোই এন্ডিং কম্বিনেশন নয়। কম্বিনেশন হতে হলে খোলা তা (<span class="arabic-word">ـَاتٌ / ـَاتٍ</span>) হতে হবে। তাই এটি <strong>সাউন্ড (S)</strong>, <strong>জার (J)</strong>, <strong>ভারী (H)</strong>।`
+    ];
+
+    const WIZARD_PRESETS = [
+      { ar: `عُيُونٌ`, meaning: `প্রস্রবণসমূহ / ঝরনাসমূহ`, end: `S`, weight: `H`, st: `R`, num: null, gen: null, exp: `শেষে নূনের ওপর দুই পেশ তানভীন থাকায় এটি এন্ডিং সাউন্ড (S), ভারী (H) এবং রাফা (R)।` },
+      { ar: `مُعَلِّمِي`, meaning: `শিক্ষকগণ (নূন পড়ে যাওয়া রূপ)`, end: `C`, weight: `L`, st: `N/J`, num: `P`, gen: `M`, exp: `'مُعَلِّمِينَ' থেকে নূন লোপ পাওয়ায় এটি কম্বিনেশন (C), হালকা (L) এবং N/J-P-M।` },
+      { ar: `لِلْمُطَفِّفِينَ`, meaning: `ওজনে কমদানকারীদের জন্য`, end: `C`, weight: `DM`, st: `N/J`, num: `P`, gen: `M`, exp: `'لِ + ال' থাকায় ওজন DM; 'ـِينَ' থাকায় কম্বিনেশন (C) এবং N/J-P-M।` },
+      { ar: `حَدَائِقَ`, meaning: `বাগানসমূহ (গাইরে মুনসারিফ)`, end: `S`, weight: `L`, st: `N`, num: null, gen: null, exp: `'ال' নেই কিন্তু শেষে তানভীন ছাড়া এক যবর থাকায় সাউন্ড (S), হালকা (L) এবং নসব (N)।` },
+      { ar: `مِئَتَيْنِ`, meaning: `দুই শত`, end: `C`, weight: `H`, st: `N/J`, num: `D`, gen: `F`, exp: `স্ত্রীবাচক শব্দের দ্বিবচন 'ـَتَيْنِ' ও নূন থাকায় কম্বিনেশন (C), ভারী (H) এবং N/J-D-F।` },
+      { ar: `مُلَاقُو`, meaning: `সাক্ষাৎকারীগণ (নূন পড়ে যাওয়া রূপ)`, end: `C`, weight: `L`, st: `R`, num: `P`, gen: `M`, exp: `'مُلَاقُونَ' থেকে নূন লোপ পাওয়ায় কম্বিনেশন (C), হালকা (L) এবং R-P-M।` },
+      { ar: `وَاحِدَةٍ`, meaning: `একজন / একটি (স্ত্রী)`, end: `S`, weight: `H`, st: `J`, num: null, gen: null, exp: `গোল তা (ة)-এর নিচে দুই যের থাকায় এটি এন্ডিং সাউন্ড (S), ভারী (H) এবং জার (J)।` },
+      { ar: `سَيِّئَاتٍ`, meaning: `মন্দ কাজসমূহ`, end: `C`, weight: `H`, st: `N/J`, num: `P`, gen: `F`, exp: `শেষে 'ـَاتٍ' সমাহার ও তানভীন থাকায় কম্বিনেশন (C), ভারী (H) এবং N/J-P-F।` }
+    ];
+
+    /* ============================================================
+       APP STATE
+       ============================================================ */
+    let appState = {
+      mastered35: [],
+      mastered37: [],
+      wizardDone: 0
+    };
+
+    let wizState = {
+      word: `عُيُونٌ`,
+      presetIndex: 0,
+      end: null,
+      weight: null,
+      sStatus: null,
+      cStatus: null,
+      cNum: null,
+      cGen: null
+    };
+
+    let ex35State = {
+      mode: `quiz`,
+      filter: `all`,
+      list: [...EX35_DATA],
+      idx: 0,
+      pickEnd: null,
+      pickStatus: null,
+      blurAll: false,
+      revealedIds: []
+    };
+
+    let ex37State = {
+      mode: `test`,
+      filter: `all`,
+      list: [...EX37_DATA],
+      idx: 0,
+      pickEnd: null,
+      pickWeight: null,
+      pickSStatus: null,
+      pickCStatus: null,
+      pickCNum: null,
+      pickCGen: null,
+      blurAll: false,
+      revealedIds: []
+    };
+
+    /* ============================================================
+       PERSISTENCE HELPERS (notebookAppApi)
+       ============================================================ */
+    async function saveProgress() {
+      updateProgressUI();
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState({
+            mastered35: appState.mastered35,
+            mastered37: appState.mastered37,
+            wizardDone: appState.wizardDone
+          });
+        } catch (e) {
+          /* ignore transient error */
+        }
+      }
+    }
+
+    function toBanglaDigits(num) {
+      const map = [`০`, `১`, `২`, `৩`, `৪`, `৫`, `৬`, `৭`, `৮`, `৯`];
+      return String(num).replace(/\d/g, d => map[Number(d)]);
+    }
+
+    function updateProgressUI() {
+      const m35 = appState.mastered35.length;
+      const m37 = appState.mastered37.length;
+      const total = EX35_DATA.length + EX37_DATA.length;
+      const pct = Math.round(((m35 + m37) / total) * 100);
+
+      const t35 = document.getElementById('prog-35-text');
+      const t37 = document.getElementById('prog-37-text');
+      const twiz = document.getElementById('prog-wiz-text');
+      const tpct = document.getElementById('prog-total-pct');
+      const fill = document.getElementById('prog-bar-fill');
+      const role = document.getElementById('prog-bar-role');
+
+      if (t35) t35.textContent = `${toBanglaDigits(m35)} / ৪৮`;
+      if (t37) t37.textContent = `${toBanglaDigits(m37)} / ৩২`;
+      if (twiz) twiz.textContent = `${toBanglaDigits(appState.wizardDone)}টি`;
+      if (tpct) tpct.textContent = `${toBanglaDigits(pct)}%`;
+      if (fill) fill.style.width = `${pct}%`;
+      if (role) role.setAttribute('aria-valuenow', String(pct));
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `নিশ্চিত করতে আবার চাপুন`;
+        setTimeout(() => {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = `অগ্রগতি রিসেট`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `অগ্রগতি রিসেট`;
+      appState.mastered35 = [];
+      appState.mastered37 = [];
+      appState.wizardDone = 0;
+      saveProgress();
+      render35Drill();
+      render35Grid();
+      render37Drill();
+      render37Grid();
+    }
+
+    /* ============================================================
+       SECTION 1: TRAP EXPLORER
+       ============================================================ */
+    function selectTrap(index, btnEl) {
+      const container = document.getElementById('trap-cards-container');
+      if (container) {
+        const cards = container.querySelectorAll('.trap-card');
+        cards.forEach(c => c.classList.remove('is-active'));
+      }
+      if (btnEl) btnEl.classList.add('is-active');
+      const box = document.getElementById('trap-detail-box');
+      if (box && TRAP_DETAILS[index]) {
+        box.innerHTML = TRAP_DETAILS[index];
+      }
+    }
+
+    /* ============================================================
+       SECTION 2: DECISION WIZARD
+       ============================================================ */
+    function loadWizardPreset(val) {
+      const idx = Number(val);
+      const item = WIZARD_PRESETS[idx];
+      if (!item) return;
+      wizState.presetIndex = idx;
+      wizState.word = item.ar;
+      const inp = document.getElementById('wizard-custom-input');
+      if (inp) inp.value = item.ar;
+      const dw = document.getElementById('wiz-display-word');
+      if (dw) dw.textContent = item.ar;
+      const dm = document.getElementById('wiz-preset-meaning');
+      if (dm) dm.textContent = item.meaning;
+      clearWizardSelections();
+    }
+
+    function handleCustomWizardInput(val) {
+      const cleaned = val.trim();
+      wizState.presetIndex = -1;
+      wizState.word = cleaned || `—`;
+      const dw = document.getElementById('wiz-display-word');
+      if (dw) dw.textContent = wizState.word;
+      const dm = document.getElementById('wiz-preset-meaning');
+      if (dm) dm.textContent = `আপনার দেওয়া শব্দ`;
+      clearWizardSelections();
+    }
+
+    function clearWizardSelections() {
+      wizState.end = null;
+      wizState.weight = null;
+      wizState.sStatus = null;
+      wizState.cStatus = null;
+      wizState.cNum = null;
+      wizState.cGen = null;
+      syncWizardUI();
+      const fb = document.getElementById('wiz-feedback');
+      if (fb) {
+        fb.className = `feedback-box is-neutral`;
+        fb.textContent = `বামের ৩টি ধাপ থেকে উত্তর বেছে নিন অথবা “স্বয়ংক্রিয় বিশ্লেষণ দেখুন” বাটনে চাপ দিন।`;
+      }
+    }
+
+    function setWizardEnding(endVal) {
+      wizState.end = endVal;
+      syncWizardUI();
+    }
+
+    function setWizardWeight(wVal) {
+      wizState.weight = wVal;
+      syncWizardUI();
+    }
+
+    function setWizardStatus(sVal) {
+      wizState.sStatus = sVal;
+      syncWizardUI();
+    }
+
+    function setWizardCStatus(val) {
+      wizState.cStatus = val;
+      syncWizardUI();
+    }
+
+    function setWizardCNum(val) {
+      wizState.cNum = val;
+      syncWizardUI();
+    }
+
+    function setWizardCGender(val) {
+      wizState.cGen = val;
+      syncWizardUI();
+    }
+
+    function toggleSelectedClass(id, isSel) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove('is-selected', 'is-correct', 'is-wrong');
+      if (isSel) el.classList.add('is-selected');
+    }
+
+    function syncWizardUI() {
+      toggleSelectedClass('wiz-end-S', wizState.end === 'S');
+      toggleSelectedClass('wiz-end-C', wizState.end === 'C');
+
+      toggleSelectedClass('wiz-w-H', wizState.weight === 'H');
+      toggleSelectedClass('wiz-w-L', wizState.weight === 'L');
+      toggleSelectedClass('wiz-w-DM', wizState.weight === 'DM');
+
+      const propsS = document.getElementById('wiz-props-S');
+      const propsC = document.getElementById('wiz-props-C');
+      if (wizState.end === 'C') {
+        if (propsS) propsS.classList.add('hidden');
+        if (propsC) propsC.classList.remove('hidden');
+      } else {
+        if (propsS) propsS.classList.remove('hidden');
+        if (propsC) propsC.classList.add('hidden');
+      }
+
+      toggleSelectedClass('wiz-st-R', wizState.sStatus === 'R');
+      toggleSelectedClass('wiz-st-N', wizState.sStatus === 'N');
+      toggleSelectedClass('wiz-st-J', wizState.sStatus === 'J');
+
+      toggleSelectedClass('wiz-cst-R', wizState.cStatus === 'R');
+      toggleSelectedClass('wiz-cst-NJ', wizState.cStatus === 'N/J');
+      toggleSelectedClass('wiz-num-D', wizState.cNum === 'D');
+      toggleSelectedClass('wiz-num-P', wizState.cNum === 'P');
+      toggleSelectedClass('wiz-gen-M', wizState.cGen === 'M');
+      toggleSelectedClass('wiz-gen-F', wizState.cGen === 'F');
+
+      const outEnd = document.getElementById('wiz-out-ending');
+      const outW = document.getElementById('wiz-out-weight');
+      const outP = document.getElementById('wiz-out-props');
+
+      if (outEnd) outEnd.textContent = wizState.end === 'S' ? `S (এন্ডিং সাউন্ড)` : wizState.end === 'C' ? `C (এন্ডিং কম্বিনেশন)` : `—`;
+      if (outW) outW.textContent = wizState.weight ? wizState.weight : `—`;
+      if (outP) {
+        if (wizState.end === 'S') {
+          outP.textContent = wizState.sStatus || `—`;
+        } else if (wizState.end === 'C') {
+          const p1 = wizState.cStatus || `?`;
+          const p2 = wizState.cNum || `?`;
+          const p3 = wizState.cGen || `?`;
+          outP.textContent = `${p1}-${p2}-${p3}`;
+        } else {
+          outP.textContent = `—`;
+        }
+      }
+    }
+
+    function analyzeArabicWordHeuristic(rawWord) {
+      const w = rawWord.trim();
+      const hasAl = /^(ال|لِل|بِال|كَال|فَال|وَال|الْ|لِلْ)/.test(w) || w.startsWith(`ال`) || w.startsWith(`لل`);
+
+      // Check tanween at end (always Ending Sound unless feminine plural -اتٌ/-اتٍ)
+      const hasTanweenFath = /[\u064B]/.test(w.slice(-3));
+      const hasTanweenDamm = /[\u064C]/.test(w.slice(-2));
+      const hasTanweenKasr = /[\u064D]/.test(w.slice(-2));
+
+      // Feminine sound plural: ـاتٌ / ـاتٍ / ـاتُ / ـاتِ
+      if (/(اتٌ|اتٍ|اتُ|اتِ|اَتٌ|اَتٍ|اَتُ|اَتِ)$/.test(w)) {
+        const isRaf = /(اتٌ|اتُ|اَتٌ|اَتُ)$/.test(w);
+        const weight = hasAl ? `DM` : (hasTanweenDamm || hasTanweenKasr) ? `H` : `L`;
+        return {
+          end: `C`, weight, st: isRaf ? `R` : `N/J`, num: `P`, gen: `F`,
+          exp: `শেষে 'ـَات' স্ত্রীবাচক বহুবচন কম্বিনেশন (C) দেখা যাচ্ছে।`
+        };
+      }
+
+      // Dual: ـَانِ / ـَيْنِ / ـَتَانِ / ـَتَيْنِ
+      if (/(تَانِ|تَيْنِ|َانِ|َيْنِ|انِ|ينِ|يْنِ)$/.test(w) && !hasTanweenDamm && !hasTanweenKasr && !hasTanweenFath) {
+        const isFem = /(تَانِ|تَيْنِ|تَينِ)$/.test(w);
+        const isRaf = /انِ$/.test(w);
+        return {
+          end: `C`, weight: hasAl ? `DM` : `H`, st: isRaf ? `R` : `N/J`, num: `D`, gen: isFem ? `F` : `M`,
+          exp: `শেষে দ্বিবচন কম্বিনেশন (${isRaf ? `ـَانِ` : `ـَيْنِ`}) রয়েছে।`
+        };
+      }
+
+      // Masculine Plural: ـُونَ / ـِينَ
+      if (/(ُونَ|ِينَ|ونَ|ينَ)$/.test(w) && !hasTanweenDamm && !hasTanweenKasr && !hasTanweenFath) {
+        const isRaf = /ونَ$/.test(w);
+        return {
+          end: `C`, weight: hasAl ? `DM` : `H`, st: isRaf ? `R` : `N/J`, num: `P`, gen: `M`,
+          exp: `শেষে পুংলিঙ্গ বহুবচন কম্বিনেশন (${isRaf ? `ـُونَ` : `ـِينَ`}) রয়েছে।`
+        };
+      }
+
+      // Light Masc Plural dropped noon (ends in ـُو or ـِي without tanween/shadda? heuristic)
+      if (/(ُو|و|ِي)$/.test(w) && !hasTanweenDamm && !hasTanweenKasr && !hasTanweenFath && !/[\u064E\u064F\u0650]$/.test(w)) {
+        const isRaf = /(ُو|و)$/.test(w);
+        return {
+          end: `C`, weight: hasAl ? `DM` : `L`, st: isRaf ? `R` : `N/J`, num: `P`, gen: `M`,
+          exp: `সম্ভাব্য নূন পড়ে যাওয়া হালকা (L) বহুবচন কম্বিনেশন (${isRaf ? `ـُو` : `ـِي`})।`
+        };
+      }
+
+      // Default: Ending Sound
+      let st = `R`;
+      if (hasTanweenFath || /\u064E$/.test(w) || /\u064Eا$/.test(w)) st = `N`;
+      else if (hasTanweenKasr || /\u0650$/.test(w)) st = `J`;
+      else if (hasTanweenDamm || /\u064F$/.test(w)) st = `R`;
+
+      let weight = `L`;
+      if (hasAl) weight = `DM`;
+      else if (hasTanweenFath || hasTanweenDamm || hasTanweenKasr) weight = `H`;
+
+      return {
+        end: `S`, weight, st, num: null, gen: null,
+        exp: `শেষে হরকতের ধ্বনি থাকায় এটি এন্ডিং সাউন্ড (S)। ${hasAl ? `'ال' থাকায় DM` : (weight === `H` ? `তানভীন থাকায় ভারী (H)` : `তানভীন না থাকায় হালকা (L)`)} এবং অবস্থা ${st}।`
+      };
+    }
+
+    function getWizardTarget() {
+      if (wizState.presetIndex >= 0 && WIZARD_PRESETS[wizState.presetIndex]) {
+        return WIZARD_PRESETS[wizState.presetIndex];
+      }
+      // Check if matches any word in EX37 or EX35
+      const match37 = EX37_DATA.find(x => x.ar === wizState.word);
+      if (match37) return match37;
+      return analyzeArabicWordHeuristic(wizState.word);
+    }
+
+    function verifyWizardAnswer() {
+      const fb = document.getElementById('wiz-feedback');
+      if (!fb) return;
+
+      if (!wizState.end || !wizState.weight) {
+        fb.className = `feedback-box is-error`;
+        fb.textContent = `অনুগ্রহ করে প্রথমে ধাপ ১ (শেষাংশ) এবং ধাপ ২ (ওজন) নির্বাচন করুন।`;
+        return;
+      }
+
+      if (wizState.end === 'S' && !wizState.sStatus) {
+        fb.className = `feedback-box is-error`;
+        fb.textContent = `ধাপ ৩ থেকে কারক (R, N অথবা J) নির্বাচন করুন।`;
+        return;
+      }
+
+      if (wizState.end === 'C' && (!wizState.cStatus || !wizState.cNum || !wizState.cGen)) {
+        fb.className = `feedback-box is-error`;
+        fb.textContent = `এন্ডিং কম্বিনেশনের জন্য ধাপ ৩-এর তিনটি বৈশিষ্ট্যই (কারক, বচন, লিঙ্গ) নির্বাচন করুন।`;
+        return;
+      }
+
+      const target = getWizardTarget();
+      let isMatch = (wizState.end === target.end && wizState.weight === target.weight);
+      if (isMatch && target.end === 'S') {
+        isMatch = (wizState.sStatus === target.st);
+      } else if (isMatch && target.end === 'C') {
+        isMatch = (wizState.cStatus === target.st && wizState.cNum === target.num && wizState.cGen === target.gen);
+      }
+
+      if (isMatch) {
+        fb.className = `feedback-box`;
+        fb.innerHTML = `<strong>চমৎকার! আপনার বিশ্লেষণ সম্পূর্ণ সঠিক।</strong><br>${target.exp}`;
+        appState.wizardDone += 1;
+        saveProgress();
+      } else {
+        const expectedProps = target.end === 'S' ? target.st : `${target.st}-${target.num}-${target.gen}`;
+        fb.className = `feedback-box is-error`;
+        fb.innerHTML = `<strong>আবার একটু মিলিয়ে নিন।</strong> সঠিক উত্তর: <span class="code-tag">${target.end} • ${target.weight} • ${expectedProps}</span><br>${target.exp}`;
+      }
+    }
+
+    function autoAnalyzeWizardWord() {
+      const target = getWizardTarget();
+      wizState.end = target.end;
+      wizState.weight = target.weight;
+      if (target.end === 'S') {
+        wizState.sStatus = target.st;
+        wizState.cStatus = null;
+        wizState.cNum = null;
+        wizState.cGen = null;
+      } else {
+        wizState.sStatus = null;
+        wizState.cStatus = target.st;
+        wizState.cNum = target.num;
+        wizState.cGen = target.gen;
+      }
+      syncWizardUI();
+      const fb = document.getElementById('wiz-feedback');
+      if (fb) {
+        const pStr = target.end === 'S' ? target.st : `${target.st}-${target.num}-${target.gen}`;
+        fb.className = `feedback-box`;
+        fb.innerHTML = `<strong>স্বয়ংক্রিয় বিশ্লেষণ: <span class="code-tag">${target.end} • ${target.weight} • ${pStr}</span></strong><br>${target.exp}`;
+      }
+    }
+
+    /* ============================================================
+       SECTION 3: EXERCISE 3.5 DRILL & GRID
+       ============================================================ */
+    function switch35Mode(mode) {
+      ex35State.mode = mode;
+      const tabQ = document.getElementById('tab-35-quiz');
+      const tabA = document.getElementById('tab-35-all');
+      const viewQ = document.getElementById('view-35-quiz');
+      const viewA = document.getElementById('view-35-all');
+
+      if (mode === 'quiz') {
+        if (tabQ) tabQ.classList.add('is-active');
+        if (tabA) tabA.classList.remove('is-active');
+        if (viewQ) viewQ.classList.remove('hidden');
+        if (viewA) viewA.classList.add('hidden');
+        render35Drill();
+      } else {
+        if (tabA) tabA.classList.add('is-active');
+        if (tabQ) tabQ.classList.remove('is-active');
+        if (viewA) viewA.classList.remove('hidden');
+        if (viewQ) viewQ.classList.add('hidden');
+        render35Grid();
+      }
+    }
+
+    function change35QuizFilter(fVal) {
+      ex35State.filter = fVal;
+      if (fVal === 'all') ex35State.list = [...EX35_DATA];
+      else if (fVal === 'unmastered') {
+        const rem = EX35_DATA.filter(x => !appState.mastered35.includes(x.id));
+        ex35State.list = rem.length ? rem : [...EX35_DATA];
+      } else if (fVal === 'C') {
+        ex35State.list = EX35_DATA.filter(x => x.end === 'C');
+      } else if (fVal === 'tricky') {
+        ex35State.list = EX35_DATA.filter(x => x.tricky);
+      }
+      ex35State.idx = 0;
+      populate35JumpDropdown();
+      reset35Pickers();
+      render35Drill();
+    }
+
+    function populate35JumpDropdown() {
+      const sel = document.getElementById('jump-35-select');
+      if (!sel) return;
+      sel.innerHTML = ex35State.list.map((item, i) =>
+        `<option value="${i}">#${toBanglaDigits(item.id)} — ${item.ar}</option>`
+      ).join('');
+      sel.value = String(ex35State.idx);
+    }
+
+    function jump35ToNumber(idxStr) {
+      ex35State.idx = Number(idxStr) || 0;
+      reset35Pickers();
+      render35Drill();
+    }
+
+    function reset35Pickers() {
+      ex35State.pickEnd = null;
+      ex35State.pickStatus = null;
+      const fb = document.getElementById('q35-feedback');
+      if (fb) fb.classList.add('hidden');
+    }
+
+    function pick35End(val) {
+      ex35State.pickEnd = val;
+      render35Buttons();
+    }
+
+    function pick35Status(val) {
+      ex35State.pickStatus = val;
+      render35Buttons();
+    }
+
+    function render35Buttons() {
+      toggleSelectedClass('q35-end-S', ex35State.pickEnd === 'S');
+      toggleSelectedClass('q35-end-C', ex35State.pickEnd === 'C');
+      toggleSelectedClass('q35-st-R', ex35State.pickStatus === 'R');
+      toggleSelectedClass('q35-st-N', ex35State.pickStatus === 'N');
+      toggleSelectedClass('q35-st-J', ex35State.pickStatus === 'J');
+      toggleSelectedClass('q35-st-NJ', ex35State.pickStatus === 'N/J');
+    }
+
+    function render35Drill() {
+      if (!ex35State.list.length) ex35State.list = [...EX35_DATA];
+      if (ex35State.idx >= ex35State.list.length) ex35State.idx = 0;
+      const item = ex35State.list[ex35State.idx];
+
+      const numEl = document.getElementById('q35-item-num');
+      const wordEl = document.getElementById('q35-word');
+      const cntEl = document.getElementById('q35-counter');
+      const mPill = document.getElementById('q35-mastered-pill');
+      const jSel = document.getElementById('jump-35-select');
+
+      if (numEl) numEl.textContent = `অনুশীলনী ৩.৫ — ক্রমিক #${toBanglaDigits(item.id)}`;
+      if (wordEl) wordEl.textContent = item.ar;
+      if (cntEl) cntEl.textContent = `শব্দ ${toBanglaDigits(ex35State.idx + 1)} / ${toBanglaDigits(ex35State.list.length)}`;
+      if (jSel) jSel.value = String(ex35State.idx);
+      if (mPill) {
+        if (appState.mastered35.includes(item.id)) mPill.classList.remove('hidden');
+        else mPill.classList.add('hidden');
+      }
+      render35Buttons();
+    }
+
+    function check35Answer() {
+      const item = ex35State.list[ex35State.idx];
+      const fb = document.getElementById('q35-feedback');
+      if (!item || !fb) return;
+
+      if (!ex35State.pickEnd || !ex35State.pickStatus) {
+        fb.className = `feedback-box is-error`;
+        fb.classList.remove('hidden');
+        fb.textContent = `অনুগ্রহ করে শেষাংশ (S/C) এবং অবস্থা (R/N/J/N/J) উভয়ই নির্বাচন করুন।`;
+        return;
+      }
+
+      const ok = (ex35State.pickEnd === item.end && ex35State.pickStatus === item.status);
+      fb.classList.remove('hidden');
+
+      if (ok) {
+        fb.className = `feedback-box`;
+        fb.innerHTML = `<strong>সঠিক উত্তর! (<span class="code-tag">${item.end} • ${item.status}</span>)</strong><br>${item.exp}`;
+        if (!appState.mastered35.includes(item.id)) {
+          appState.mastered35.push(item.id);
+          saveProgress();
+        }
+        render35Drill();
+      } else {
+        fb.className = `feedback-box is-error`;
+        fb.innerHTML = `<strong>ভুল হয়েছে।</strong> আপনার উত্তর: <span class="code-tag">${ex35State.pickEnd} • ${ex35State.pickStatus}</span> | সঠিক উত্তর: <span class="code-tag">${item.end} • ${item.status}</span><br>${item.exp}`;
+      }
+    }
+
+    function reveal35Answer() {
+      const item = ex35State.list[ex35State.idx];
+      const fb = document.getElementById('q35-feedback');
+      if (!item || !fb) return;
+      ex35State.pickEnd = item.end;
+      ex35State.pickStatus = item.status;
+      render35Buttons();
+      fb.className = `feedback-box is-neutral`;
+      fb.classList.remove('hidden');
+      fb.innerHTML = `<strong>সঠিক উত্তর: <span class="code-tag">${item.end} • ${item.status}</span></strong><br>${item.exp}`;
+    }
+
+    function nav35(delta) {
+      ex35State.idx = (ex35State.idx + delta + ex35State.list.length) % ex35State.list.length;
+      reset35Pickers();
+      render35Drill();
+    }
+
+    function toggle35Blur() {
+      ex35State.blurAll = !ex35State.blurAll;
+      ex35State.revealedIds = [];
+      const btn = document.getElementById('toggle-35-blur');
+      if (btn) btn.textContent = ex35State.blurAll ? `সব উত্তর দেখান` : `সেলফ-চেক: উত্তর আড়াল করুন`;
+      render35Grid();
+    }
+
+    function reveal35Card(id) {
+      if (!ex35State.revealedIds.includes(id)) {
+        ex35State.revealedIds.push(id);
+      }
+      render35Grid();
+    }
+
+    function render35Grid() {
+      const container = document.getElementById('grid-35-container');
+      if (!container) return;
+      const q = (document.getElementById('search-35-all')?.value || ``).trim();
+      const fEnd = document.getElementById('filter-35-end')?.value || `all`;
+      const fSt = document.getElementById('filter-35-st')?.value || `all`;
+
+      const filtered = EX35_DATA.filter(item => {
+        if (fEnd !== `all` && item.end !== fEnd) return false;
+        if (fSt !== `all` && item.status !== fSt) return false;
+        if (q && !item.ar.includes(q) && !String(item.id).includes(q) && !toBanglaDigits(item.id).includes(q)) return false;
+        return true;
+      });
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="panel-card">কোনো শব্দ পাওয়া যায়নি। অনুগ্রহ করে ফিল্টার পরিবর্তন করুন।</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => {
+        const isMastered = appState.mastered35.includes(item.id);
+        const isRevealed = !ex35State.blurAll || ex35State.revealedIds.includes(item.id);
+        const endClass = item.end === `S` ? `badge-emerald` : `badge-terracotta`;
+        return `
+          <div class="card-wrapper">
+            <article class="word-card ${isMastered ? `is-mastered` : ``} ${isRevealed ? `is-revealed` : ``}">
+              <div class="word-card-top">
+                <div style="display:flex; align-items:center; gap:var(--space-sm);">
+                  <span class="badge badge-neutral">#${toBanglaDigits(item.id)}</span>
+                  <span class="arabic-word arabic-md">${item.ar}</span>
+                </div>
+                ${isMastered ? `<span class="badge badge-emerald">আয়ত্তকৃত</span>` : ``}
+              </div>
+              <div class="${isRevealed ? `` : `blurred-ans`}" style="display:flex; flex-direction:column; gap:var(--space-xs);">
+                <div class="word-badges">
+                  <span class="badge ${endClass} code-tag">${item.end === `S` ? `S (সাউন্ড)` : `C (কম্বিনেশন)`}</span>
+                  <span class="badge badge-brass code-tag">অবস্থা: ${item.status}</span>
+                </div>
+                <p style="margin:0; font-size:0.88rem; color:var(--on-surface-variant);">${item.exp}</p>
+              </div>
+              ${!isRevealed ? `<button type="button" class="btn btn-secondary btn-sm" onclick="reveal35Card(${item.id})">উত্তর দেখুন</button>` : ``}
+            </article>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* ============================================================
+       SECTION 4: EXERCISE 3.7 SELF-TEST & LAB
+       ============================================================ */
+    function switch37Mode(mode) {
+      ex37State.mode = mode;
+      const tabT = document.getElementById('tab-37-test');
+      const tabL = document.getElementById('tab-37-lab');
+      const viewT = document.getElementById('view-37-test');
+      const viewL = document.getElementById('view-37-lab');
+
+      if (mode === 'test') {
+        if (tabT) tabT.classList.add('is-active');
+        if (tabL) tabL.classList.remove('is-active');
+        if (viewT) viewT.classList.remove('hidden');
+        if (viewL) viewL.classList.add('hidden');
+        render37Drill();
+      } else {
+        if (tabL) tabL.classList.add('is-active');
+        if (tabT) tabT.classList.remove('is-active');
+        if (viewL) viewL.classList.remove('hidden');
+        if (viewT) viewT.classList.add('hidden');
+        render37Grid();
+      }
+    }
+
+    function change37TestFilter(fVal) {
+      ex37State.filter = fVal;
+      if (fVal === 'all') ex37State.list = [...EX37_DATA];
+      else if (fVal === 'unmastered') {
+        const rem = EX37_DATA.filter(x => !appState.mastered37.includes(x.id));
+        ex37State.list = rem.length ? rem : [...EX37_DATA];
+      } else if (fVal === 'L') {
+        ex37State.list = EX37_DATA.filter(x => x.weight === 'L');
+      } else if (fVal === 'DM') {
+        ex37State.list = EX37_DATA.filter(x => x.weight === 'DM');
+      } else if (fVal === 'C') {
+        ex37State.list = EX37_DATA.filter(x => x.end === 'C');
+      }
+      ex37State.idx = 0;
+      populate37JumpDropdown();
+      reset37Pickers();
+      render37Drill();
+    }
+
+    function populate37JumpDropdown() {
+      const sel = document.getElementById('jump-37-select');
+      if (!sel) return;
+      sel.innerHTML = ex37State.list.map((item, i) =>
+        `<option value="${i}">#${toBanglaDigits(item.id)} — ${item.ar}</option>`
+      ).join('');
+      sel.value = String(ex37State.idx);
+    }
+
+    function jump37ToNumber(idxStr) {
+      ex37State.idx = Number(idxStr) || 0;
+      reset37Pickers();
+      render37Drill();
+    }
+
+    function reset37Pickers() {
+      ex37State.pickEnd = null;
+      ex37State.pickWeight = null;
+      ex37State.pickSStatus = null;
+      ex37State.pickCStatus = null;
+      ex37State.pickCNum = null;
+      ex37State.pickCGen = null;
+      const fb = document.getElementById('q37-feedback');
+      if (fb) fb.classList.add('hidden');
+    }
+
+    function pick37End(val) { ex37State.pickEnd = val; render37Buttons(); }
+    function pick37Weight(val) { ex37State.pickWeight = val; render37Buttons(); }
+    function pick37SStatus(val) { ex37State.pickSStatus = val; render37Buttons(); }
+    function pick37CStatus(val) { ex37State.pickCStatus = val; render37Buttons(); }
+    function pick37CNum(val) { ex37State.pickCNum = val; render37Buttons(); }
+    function pick37CGender(val) { ex37State.pickCGen = val; render37Buttons(); }
+
+    function render37Buttons() {
+      toggleSelectedClass('q37-end-S', ex37State.pickEnd === 'S');
+      toggleSelectedClass('q37-end-C', ex37State.pickEnd === 'C');
+
+      toggleSelectedClass('q37-w-H', ex37State.pickWeight === 'H');
+      toggleSelectedClass('q37-w-L', ex37State.pickWeight === 'L');
+      toggleSelectedClass('q37-w-DM', ex37State.pickWeight === 'DM');
+
+      const boxS = document.getElementById('q37-props-S');
+      const boxC = document.getElementById('q37-props-C');
+      if (ex37State.pickEnd === 'C') {
+        if (boxS) boxS.classList.add('hidden');
+        if (boxC) boxC.classList.remove('hidden');
+      } else {
+        if (boxS) boxS.classList.remove('hidden');
+        if (boxC) boxC.classList.add('hidden');
+      }
+
+      toggleSelectedClass('q37-st-R', ex37State.pickSStatus === 'R');
+      toggleSelectedClass('q37-st-N', ex37State.pickSStatus === 'N');
+      toggleSelectedClass('q37-st-J', ex37State.pickSStatus === 'J');
+
+      toggleSelectedClass('q37-cst-R', ex37State.pickCStatus === 'R');
+      toggleSelectedClass('q37-cst-NJ', ex37State.pickCStatus === 'N/J');
+      toggleSelectedClass('q37-num-D', ex37State.pickCNum === 'D');
+      toggleSelectedClass('q37-num-P', ex37State.pickCNum === 'P');
+      toggleSelectedClass('q37-gen-M', ex37State.pickCGen === 'M');
+      toggleSelectedClass('q37-gen-F', ex37State.pickCGen === 'F');
+    }
+
+    function render37Drill() {
+      if (!ex37State.list.length) ex37State.list = [...EX37_DATA];
+      if (ex37State.idx >= ex37State.list.length) ex37State.idx = 0;
+      const item = ex37State.list[ex37State.idx];
+
+      const numEl = document.getElementById('q37-item-num');
+      const wordEl = document.getElementById('q37-word');
+      const cntEl = document.getElementById('q37-counter');
+      const mPill = document.getElementById('q37-mastered-pill');
+      const jSel = document.getElementById('jump-37-select');
+
+      if (numEl) numEl.textContent = `অনুশীলনী ৩.৭ — ক্রমিক #${toBanglaDigits(item.id)}`;
+      if (wordEl) wordEl.textContent = item.ar;
+      if (cntEl) cntEl.textContent = `শব্দ ${toBanglaDigits(ex37State.idx + 1)} / ${toBanglaDigits(ex37State.list.length)}`;
+      if (jSel) jSel.value = String(ex37State.idx);
+      if (mPill) {
+        if (appState.mastered37.includes(item.id)) mPill.classList.remove('hidden');
+        else mPill.classList.add('hidden');
+      }
+      render37Buttons();
+    }
+
+    function check37Answer() {
+      const item = ex37State.list[ex37State.idx];
+      const fb = document.getElementById('q37-feedback');
+      if (!item || !fb) return;
+
+      if (!ex37State.pickEnd || !ex37State.pickWeight) {
+        fb.className = `feedback-box is-error`;
+        fb.classList.remove('hidden');
+        fb.textContent = `অনুগ্রহ করে ধাপ ১ (শেষাংশ) এবং ধাপ ২ (H/L/DM) নির্বাচন করুন।`;
+        return;
+      }
+
+      if (ex37State.pickEnd === 'S' && !ex37State.pickSStatus) {
+        fb.className = `feedback-box is-error`;
+        fb.classList.remove('hidden');
+        fb.textContent = `ধাপ ৩ থেকে কারক (R/N/J) নির্বাচন করুন।`;
+        return;
+      }
+
+      if (ex37State.pickEnd === 'C' && (!ex37State.pickCStatus || !ex37State.pickCNum || !ex37State.pickCGen)) {
+        fb.className = `feedback-box is-error`;
+        fb.classList.remove('hidden');
+        fb.textContent = `কম্বিনেশনের জন্য ধাপ ৩-এর তিনটি বৈশিষ্ট্যই (কারক, বচন, লিঙ্গ) নির্বাচন করুন।`;
+        return;
+      }
+
+      let ok = (ex37State.pickEnd === item.end && ex37State.pickWeight === item.weight);
+      if (ok && item.end === 'S') ok = (ex37State.pickSStatus === item.st);
+      if (ok && item.end === 'C') ok = (ex37State.pickCStatus === item.st && ex37State.pickCNum === item.num && ex37State.pickCGen === item.gen);
+
+      fb.classList.remove('hidden');
+      if (ok) {
+        fb.className = `feedback-box`;
+        fb.innerHTML = `<strong>নিখুঁত বিশ্লেষণ! (<span class="code-tag">${item.weight} • ${item.end} • ${item.props}</span>)</strong><br>${item.exp}`;
+        if (!appState.mastered37.includes(item.id)) {
+          appState.mastered37.push(item.id);
+          saveProgress();
+        }
+        render37Drill();
+      } else {
+        fb.className = `feedback-box is-error`;
+        fb.innerHTML = `<strong>আবার যাচাই করুন।</strong> সঠিক বিশ্লেষণ: <span class="code-tag">${item.weight} • ${item.end} • ${item.props}</span><br>${item.exp}`;
+      }
+    }
+
+    function reveal37Answer() {
+      const item = ex37State.list[ex37State.idx];
+      const fb = document.getElementById('q37-feedback');
+      if (!item || !fb) return;
+
+      ex37State.pickEnd = item.end;
+      ex37State.pickWeight = item.weight;
+      if (item.end === 'S') {
+        ex37State.pickSStatus = item.st;
+      } else {
+        ex37State.pickCStatus = item.st;
+        ex37State.pickCNum = item.num;
+        ex37State.pickCGen = item.gen;
+      }
+      render37Buttons();
+      fb.className = `feedback-box is-neutral`;
+      fb.classList.remove('hidden');
+      fb.innerHTML = `<strong>সঠিক বিশ্লেষণ: <span class="code-tag">${item.weight} • ${item.end} • ${item.props}</span></strong><br>${item.exp}`;
+    }
+
+    function nav37(delta) {
+      ex37State.idx = (ex37State.idx + delta + ex37State.list.length) % ex37State.list.length;
+      reset37Pickers();
+      render37Drill();
+    }
+
+    function toggle37Blur() {
+      ex37State.blurAll = !ex37State.blurAll;
+      ex37State.revealedIds = [];
+      const btn = document.getElementById('toggle-37-blur');
+      if (btn) btn.textContent = ex37State.blurAll ? `সব উত্তর দেখান` : `সেলফ-চেক: উত্তর আড়াল করুন`;
+      render37Grid();
+    }
+
+    function reveal37Card(id) {
+      if (!ex37State.revealedIds.includes(id)) {
+        ex37State.revealedIds.push(id);
+      }
+      render37Grid();
+    }
+
+    function render37Grid() {
+      const container = document.getElementById('grid-37-container');
+      if (!container) return;
+      const q = (document.getElementById('search-37-lab')?.value || ``).trim().toLowerCase();
+      const fW = document.getElementById('filter-37-weight')?.value || `all`;
+      const fE = document.getElementById('filter-37-end')?.value || `all`;
+      const fS = document.getElementById('filter-37-st')?.value || `all`;
+
+      const filtered = EX37_DATA.filter(item => {
+        if (fW !== `all` && item.weight !== fW) return false;
+        if (fE !== `all` && item.end !== fE) return false;
+        if (fS !== `all` && item.st !== fS) return false;
+        if (q) {
+          const hay = `${item.id} ${toBanglaDigits(item.id)} ${item.ar} ${item.props.toLowerCase()} ${item.exp.toLowerCase()}`;
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="panel-card">ফিল্টার অনুযায়ী কোনো শব্দ পাওয়া যায়নি।</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => {
+        const isMastered = appState.mastered37.includes(item.id);
+        const isRevealed = !ex37State.blurAll || ex37State.revealedIds.includes(item.id);
+        const wBadge = item.weight === `H` ? `badge-terracotta` : item.weight === `L` ? `badge-emerald` : `badge-brass`;
+        const wLabel = item.weight === `H` ? `H (ভারী)` : item.weight === `L` ? `L (হালকা)` : `DM (প্রযোজ্য নয়)`;
+        return `
+          <div class="card-wrapper">
+            <article class="word-card ${isMastered ? `is-mastered` : ``} ${isRevealed ? `is-revealed` : ``}">
+              <div class="word-card-top">
+                <div style="display:flex; align-items:center; gap:var(--space-sm);">
+                  <span class="badge badge-neutral">#${toBanglaDigits(item.id)}</span>
+                  <span class="arabic-word arabic-md">${item.ar}</span>
+                </div>
+                ${isMastered ? `<span class="badge badge-emerald">আয়ত্তকৃত</span>` : ``}
+              </div>
+              <div class="${isRevealed ? `` : `blurred-ans`}" style="display:flex; flex-direction:column; gap:var(--space-xs);">
+                <div class="word-badges">
+                  <span class="badge ${wBadge} code-tag">${wLabel}</span>
+                  <span class="badge badge-neutral code-tag">${item.end === `S` ? `S (সাউন্ড)` : `C (কম্বিনেশন)`}</span>
+                  <span class="badge badge-brass code-tag">বৈশিষ্ট্য: ${item.props}</span>
+                </div>
+                <p style="margin:0; font-size:0.88rem; color:var(--on-surface-variant);">${item.exp}</p>
+              </div>
+              ${!isRevealed ? `<button type="button" class="btn btn-secondary btn-sm" onclick="reveal37Card(${item.id})">উত্তর দেখুন</button>` : ``}
+            </article>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* ============================================================
+       INITIALIZATION
+       ============================================================ */
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (Array.isArray(saved.mastered35)) appState.mastered35 = saved.mastered35;
+            if (Array.isArray(saved.mastered37)) appState.mastered37 = saved.mastered37;
+            if (typeof saved.wizardDone === 'number') appState.wizardDone = saved.wizardDone;
+          }
+        } catch (e) {
+          /* start fresh */
+        }
+      }
+
+      updateProgressUI();
+      populate35JumpDropdown();
+      populate37JumpDropdown();
+      syncWizardUI();
+      render35Drill();
+      render35Grid();
+      render37Drill();
+      render37Grid();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
