@@ -1,0 +1,2414 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="terracotta">
+  <title>ইসম অধ্যয়ন: নমনীয়তা (Flexibility) — স্ব-শিক্ষণ ও অনুশীলনী</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Terracotta Style Tokens */
+      --background: #f9f3eb;
+      --surface-container-low: #f3e9dc;
+      --surface-container: #ede0d0;
+      --surface-container-high: #e4d4c0;
+      --surface-card: #fcf8f2;
+
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+      --secondary-btn-border: #c4b29e;
+
+      --primary: #b84a24;
+      --on-primary: #ffffff;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+      --primary-border-warm: #c98a6b;
+
+      --secondary: #8f6524;
+      --secondary-container: #f5ebd6;
+      --on-secondary-container: #5c3e10;
+      --secondary-border: #d4b98a;
+
+      --tertiary: #1d6356;
+      --on-tertiary: #ffffff;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+      --tertiary-border: #b5d6c9;
+
+      --error: #b82929;
+      --on-error: #ffffff;
+      --error-container: #fae8e8;
+      --on-error-container: #7a1919;
+      --error-border: #e0b0b0;
+
+      --data-1: #b84a24;
+      --data-2: #1d6356;
+      --data-3: #b5893e;
+      --data-4: #8c3838;
+      --data-context: #a39384;
+
+      /* Fonts: Bangla primary + Cormorant/Jakarta + Amiri for Arabic */
+      --font-headline: 'Noto Serif Bengali', 'Cormorant Garamond', serif;
+      --font-body: 'Noto Sans Bengali', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Noto Sans Bengali', 'Plus Jakarta Sans', sans-serif;
+      --font-arabic: 'Amiri', serif;
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-arch: 28px 28px 6px 6px;
+      --rounded-full: 9999px;
+
+      /* Effects */
+      --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.04);
+      --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.07);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-gradient: linear-gradient(90deg, #d8c3b0, #b5893e, #d8c3b0);
+
+      /* 3. Shared Foundation Tokens */
+      --positive: #1d6356;
+      --warning: #8f6524;
+      --focus: #b84a24;
+
+      /* Narrative Type Scale (Bangla readable proportions) */
+      --display-size: clamp(2.15rem, 1.4rem + 2.8vw, 3.35rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.3vw, 2.05rem);
+      --subhead-size: clamp(1.15rem, 1.02rem + 0.5vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    /* Focus Accessibility */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Layout Container */
+    .page-shell {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-lg) var(--space-2xl);
+    }
+    .page-shell * { min-width: 0; }
+
+    /* Arabic Typography */
+    .ar {
+      font-family: var(--font-arabic);
+      font-size: 1.38em;
+      line-height: 1.75;
+      font-weight: 700;
+      direction: rtl;
+      unicode-bidi: isolate;
+      display: inline-block;
+      padding-inline: 0.12em;
+    }
+    .ar-lg {
+      font-family: var(--font-arabic);
+      font-size: clamp(1.65rem, 1.35rem + 1vw, 2.25rem);
+      line-height: 1.7;
+      font-weight: 700;
+      direction: rtl;
+      unicode-bidi: isolate;
+    }
+    .ar-xl {
+      font-family: var(--font-arabic);
+      font-size: clamp(2.2rem, 1.8rem + 1.5vw, 3rem);
+      line-height: 1.6;
+      font-weight: 700;
+      direction: rtl;
+      unicode-bidi: isolate;
+    }
+
+    /* Top Course Bar */
+    .study-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--warm-hairline);
+      margin-bottom: var(--space-xl);
+    }
+    .course-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .progress-pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .progress-badge {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .progress-badge strong {
+      color: var(--primary);
+    }
+
+    /* Hero */
+    .hero {
+      padding-block: var(--space-sm) var(--space-xl);
+    }
+    .hero-eyebrow {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0 0 var(--space-sm);
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md);
+      max-width: 24ch;
+    }
+    .title em {
+      font-style: italic;
+      color: var(--primary);
+    }
+    .hero-lede {
+      font-size: var(--subhead-size);
+      line-height: 1.55;
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      margin: 0 0 var(--space-lg);
+    }
+
+    /* Brass Diamond Divider */
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-block: var(--space-lg);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    /* Quick Section Jump Bar */
+    .toc-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xl);
+    }
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: var(--label-size);
+      font-weight: 600;
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background: var(--surface-container-high);
+      transform: translateY(-1px);
+    }
+    .toc-num {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* Riad Arch Metric Cards */
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-2xl);
+    }
+    .arch-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      transition: box-shadow var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .arch-card:hover {
+      box-shadow: var(--soft-shadow-raised);
+      transform: translateY(-2px);
+    }
+    .arch-card.is-featured {
+      background: var(--primary-container);
+      border-color: var(--primary-border-warm);
+    }
+    .arch-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .arch-figure {
+      font-family: var(--font-headline);
+      font-size: clamp(1.35rem, 1.15rem + 0.6vw, 1.65rem);
+      font-weight: 700;
+      color: var(--on-surface);
+      line-height: 1.25;
+      margin-bottom: var(--space-xs);
+    }
+    .arch-caption {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+
+    /* Section Structure */
+    .study-section {
+      padding-block: var(--space-xl);
+      border-top: var(--warm-hairline);
+    }
+    .section-header {
+      margin-bottom: var(--space-lg);
+    }
+    .section-kicker {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.25;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+    .section-desc {
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Prose & Asymmetric Split */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .prose-block p {
+      max-width: 65ch;
+      margin: 0 0 var(--space-md);
+    }
+    .rule-list {
+      margin: 0 0 var(--space-md);
+      padding-inline-start: 1.25rem;
+    }
+    .rule-list li {
+      margin-bottom: var(--space-sm);
+    }
+
+    /* Tonal Callout */
+    .callout-panel {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin-block: var(--space-md);
+    }
+    .callout-panel.is-emerald {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary-border);
+      border-left: 4px solid var(--tertiary);
+      color: var(--on-tertiary-container);
+    }
+    .callout-panel.is-brass {
+      background: var(--secondary-container);
+      border-color: var(--secondary-border);
+      border-left: 4px solid var(--secondary);
+      color: var(--on-secondary-container);
+    }
+    .callout-title {
+      font-weight: 700;
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3em;
+      padding: 0.22rem 0.7rem;
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .badge-emerald {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--tertiary-border);
+    }
+    .badge-terracotta {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--primary-border-warm);
+    }
+    .badge-brass {
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+      border: 1px solid var(--secondary-border);
+    }
+    .badge-neutral {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      border: var(--warm-hairline);
+    }
+
+    /* Interactive Panel Card */
+    .interactive-panel {
+      background: var(--surface-card);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+    .panel-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--warm-hairline);
+    }
+    .panel-heading {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      margin: 0;
+    }
+
+    /* Pill Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-lg);
+      border-radius: var(--rounded-full);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--on-primary-container);
+    }
+    .btn-secondary {
+      background: transparent;
+      border-color: var(--secondary-btn-border);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-low);
+    }
+    .btn-pill {
+      background: var(--surface-container-low);
+      border-color: var(--outline-variant);
+      color: var(--on-surface);
+      padding: var(--space-xs) var(--space-md);
+    }
+    .btn-pill:hover {
+      background: var(--surface-container-high);
+    }
+    .btn-pill.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-pill.is-emerald.is-active {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+      border-color: var(--tertiary);
+    }
+    .btn-pill.is-brass.is-active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-card);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      margin-block: var(--space-md);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: start;
+      font-size: 0.95rem;
+    }
+    thead th {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--warm-hairline);
+      vertical-align: middle;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr.highlight-row {
+      background: var(--primary-container);
+    }
+
+    /* Concept Diagram (Ism 4 properties -> Flexibility) */
+    .diagram-box {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .prop-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .prop-node {
+      background: var(--surface-card);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      text-align: center;
+    }
+    .prop-node.is-status {
+      background: var(--primary-container);
+      border-color: var(--primary-border-warm);
+    }
+    .sub-branches {
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 1px dashed var(--outline);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .sub-node {
+      background: var(--surface-card);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      font-size: var(--label-size);
+      text-align: center;
+    }
+    .sub-node.is-flex {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary-border);
+      color: var(--on-tertiary-container);
+      font-weight: 700;
+    }
+
+    /* Interactive Status Transformer Lab */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .word-selector-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: var(--space-sm);
+    }
+    .word-chip {
+      text-align: start;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .word-chip:hover {
+      background: var(--surface-container);
+    }
+    .word-chip.is-selected {
+      background: var(--primary-container);
+      box-shadow: 0 0 0 2px var(--primary);
+      border-color: transparent;
+    }
+    .word-chip-ar {
+      font-family: var(--font-arabic);
+      font-size: 1.35rem;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--on-surface);
+    }
+    .word-chip-meta {
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+    .lab-stage {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .lab-display-word {
+      background: var(--surface-card);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      text-align: center;
+    }
+    .lab-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .lab-metric-box {
+      background: var(--surface-card);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      text-align: center;
+    }
+    .lab-metric-label {
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      margin-bottom: 2px;
+    }
+    .lab-metric-val {
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    /* 3 Categories Deep Dive Cards */
+    .cat-band {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+    .cat-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--warm-hairline);
+    }
+    .cat-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      margin: 0;
+    }
+    .three-case-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-block: var(--space-md);
+    }
+    .case-tile {
+      background: var(--surface-card);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      text-align: center;
+    }
+    .case-name {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .case-ending {
+      font-size: 0.85rem;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* Partly Flexible Sub-Rules Grid */
+    .subrule-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .subrule-card {
+      background: var(--surface-card);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .subrule-title {
+      font-family: var(--font-headline);
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0;
+    }
+    .exception-box {
+      background: var(--tertiary-container);
+      border: 1px solid var(--tertiary-border);
+      color: var(--on-tertiary-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.9rem;
+    }
+
+    /* Exception Tester Control */
+    .tester-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .select-input {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-xl) var(--space-xs) var(--space-md);
+      font-weight: 600;
+    }
+
+    /* Quiz Workspace (Exercises 3.8 & 3.8a) */
+    .quiz-controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+    .score-summary {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .score-num {
+      font-family: var(--font-headline);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .quiz-card {
+      background: var(--surface-card);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      box-shadow: var(--soft-shadow);
+      transition: box-shadow var(--dur-short) var(--ease-out);
+    }
+    .quiz-card.is-correct {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary-border);
+    }
+    .quiz-card.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error-border);
+    }
+    .quiz-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .q-num {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .q-meaning {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+    }
+    .q-word-wrap {
+      text-align: center;
+      padding: var(--space-sm) 0;
+      background: var(--background);
+      border-radius: var(--rounded);
+      border: var(--warm-hairline);
+    }
+    .q-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .q-opt-btn {
+      flex: 1 1 auto;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .q-opt-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .q-opt-btn.is-picked {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .q-opt-btn.is-picked-correct {
+      background: var(--tertiary);
+      color: var(--on-tertiary);
+      border-color: var(--tertiary);
+    }
+    .q-opt-btn.is-picked-wrong {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+    .q-feedback {
+      font-size: 0.88rem;
+      line-height: 1.5;
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--surface-card);
+      border: var(--warm-hairline);
+    }
+    .q-feedback.ok {
+      color: var(--on-tertiary-container);
+      border-color: var(--tertiary-border);
+    }
+    .q-feedback.bad {
+      color: var(--on-error-container);
+      border-color: var(--error-border);
+    }
+
+    /* 3.8(a) Two-Step Card Controls */
+    .step-group-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+      margin-bottom: 2px;
+      display: block;
+    }
+
+    /* Inline Notice / Empty State */
+    .empty-notice {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      text-align: center;
+      color: var(--on-surface-variant);
+    }
+
+    /* Collapsible Details */
+    details.study-details {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      margin-top: var(--space-md);
+    }
+    details.study-details summary {
+      cursor: pointer;
+      font-weight: 700;
+      padding: var(--space-xs) 0;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Footer */
+    .study-footer {
+      margin-top: var(--space-2xl);
+      padding-top: var(--space-lg);
+      border-top: var(--warm-hairline);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Reveal Animation */
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-section.is-pending {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    @media (max-width: 780px) {
+      .split-grid,
+      .lab-grid,
+      .tester-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-shell {
+        padding: var(--space-md) var(--space-md) var(--space-xl);
+      }
+      .three-case-row,
+      .lab-metrics {
+        grid-template-columns: 1fr;
+      }
+      .prop-grid,
+      .sub-branches {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <!-- Top Progress & Context Bar -->
+    <div class="study-topbar">
+      <div class="course-kicker">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
+        </svg>
+        <span>ইসম অধ্যয়ন · অধ্যায় ৩.১.১.৬ · স্ব-শিক্ষণ মডিউল</span>
+      </div>
+      <div class="progress-pill-group">
+        <span class="progress-badge" id="top-score-38">অনুশীলনী ৩.৮: <strong>০ / ২৬</strong></span>
+        <span class="progress-badge" id="top-score-38a">অনুশীলনী ৩.৮ (ক): <strong>০ / ১৫</strong></span>
+      </div>
+    </div>
+
+    <!-- Hero -->
+    <header class="hero">
+      <p class="hero-eyebrow">আরবি ব্যাকরণে ইসমের স্ট্যাটাস নির্ণয়ের মূল চাবিকাঠি</p>
+      <h1 class="title">ইসমের <em>নমনীয়তা</em> ও স্ট্যাটাস বিশ্লেষণ</h1>
+      <p class="hero-lede">
+        একটি ইসমের শেষাংশে যবর (<span class="ar" dir="rtl" lang="ar">ـَ</span>) দেখলেই কি তা সবসময় নছব হয়? নাকি কখনো তা জার, কিংবা একেবারেই পরিবর্তনহীন? শিক্ষক ছাড়াই নিজে নিজে সম্পূর্ণ নিয়ম, ব্যতিক্রম ও অনুশীলনী আয়ত্ত করার জন্য এই ইন্টারঅ্যাক্টিভ পাঠটি সাজানো হয়েছে।
+      </p>
+
+      <div class="ornament-rule" aria-hidden="true">◆ ইসম অধ্যয়ন · নমনীয়তা (Flexibility) ◆</div>
+
+      <nav class="toc-strip" aria-label="পাঠের ধাপসমূহ">
+        <a class="toc-link" href="#sec-concept"><span class="toc-num">১.</span> মূল ধারণা ও ছক</a>
+        <a class="toc-link" href="#sec-lab"><span class="toc-num">২.</span> ৩ বিভাগ ও ট্রান্সফরমার ল্যাব</a>
+        <a class="toc-link" href="#sec-exceptions"><span class="toc-num">৩.</span> আংশিক নমনীয় ও ব্যতিক্রম</a>
+        <a class="toc-link" href="#sec-significance"><span class="toc-num">৪.</span> স্ট্যাটাস নির্ণয়ের যুক্তি</a>
+        <a class="toc-link" href="#sec-ex38"><span class="toc-num">৫.</span> অনুশীলনী ৩.৮ (২৬টি)</a>
+        <a class="toc-link" href="#sec-ex38a"><span class="toc-num">৬.</span> অনুশীলনী ৩.৮ (ক) (১৫টি)</a>
+      </nav>
+
+      <!-- 4 Riad Arch Cards -->
+      <div class="arch-grid">
+        <div class="arch-card is-featured">
+          <div class="arch-label">অবস্থান</div>
+          <div class="arch-figure">স্ট্যাটাস (<span class="ar" dir="rtl" lang="ar">إِعْرَاب</span>)</div>
+          <div class="arch-caption">চার বৈশিষ্ট্যের একটি সাব-টপিক</div>
+        </div>
+        <div class="arch-card">
+          <div class="arch-label">প্রযোজ্য ক্ষেত্র</div>
+          <div class="arch-figure">এন্ডিং সাউন্ড</div>
+          <div class="arch-caption">কেবল একবচন ও ভগ্ন বহুবচন</div>
+        </div>
+        <div class="arch-card">
+          <div class="arch-label">শ্রেণিবিভাগ</div>
+          <div class="arch-figure">৩টি বিভাগ</div>
+          <div class="arch-caption">সম্পূর্ণ · আংশিক · অনমনীয়</div>
+        </div>
+        <div class="arch-card">
+          <div class="arch-label">সেলফ-চেক অনুশীলনী</div>
+          <div class="arch-figure">৪১টি প্রশ্ন</div>
+          <div class="arch-caption">তাৎক্ষণিক ব্যাখ্যাসহ যাচাই</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Section 1: Concept & Muslim Chart -->
+    <section id="sec-concept" class="study-section reveal-section">
+      <div class="section-header">
+        <div class="section-kicker">ধাপ ১ · মৌলিক ধারণা</div>
+        <h2 class="section-title">নমনীয়তা ইসমের চার বৈশিষ্ট্যের একটি নয় — এটি স্ট্যাটাসেরই অংশ</h2>
+        <p class="section-desc">
+          ইসমের চারটি প্রধান বৈশিষ্ট্য হলো অবস্থা (Status), লিঙ্গ (Gender), বচন (Number) এবং ধরণ (Type)। “হালকা ও ভারী” টপিকের মতো <strong>নমনীয়তা (Flexibility)</strong>-ও অবস্থা বা স্ট্যাটাস (<span class="ar" dir="rtl" lang="ar">إِعْرَاب</span>) অধ্যয়ের একটি সহায়ক উপ-বিষয়।
+        </p>
+      </div>
+
+      <div class="split-grid">
+        <div class="prose-block">
+          <p>
+            স্ট্যাটাস পরিবর্তনের সাথে সাথে একটি ইসমের <strong>শেষাংশে কতটুকু পরিবর্তন ঘটে</strong>, সেই বিষয়টির সাথেই নমনীয়তার ধারণা যুক্ত। তবে এখানে একটি খুব গুরুত্বপূর্ণ সীমারেখা আছে:
+          </p>
+          <div class="callout-panel is-emerald">
+            <span class="callout-title">নমনীয়তা কোথায় প্রযোজ্য?</span>
+            <p style="margin:0;">
+              মুসলিমুন ছকের মধ্যে নমনীয়তা শুধুমাত্র <strong>এন্ডিং সাউন্ড (Ending Sound)</strong> ইসমগুলোর জন্য প্রযোজ্য। অর্থাৎ এটি কেবল <strong>একবচন</strong> এবং <strong>ভগ্ন বহুবচন (Broken Plural)</strong> শব্দের ক্ষেত্রে কাজ করে—দ্বিবচন বা পুরুষ-বহুবচনের মতো <em>এন্ডিং কম্বিনেশন</em> শব্দের ক্ষেত্রে নয়।
+            </p>
+          </div>
+          <p>
+            ডানপাশের <strong>ছক-তুলনা টগলার</strong> ব্যবহার করে দেখুন কেন <span class="ar" dir="rtl" lang="ar">مُسْلِمٌ</span> (একবচন) ও <span class="ar" dir="rtl" lang="ar">أَقْلَامٌ</span> (ভগ্ন বহুবচন) নমনীয়তার আওতায় পড়ে, কিন্তু <span class="ar" dir="rtl" lang="ar">مُسْلِمَانِ</span> বা <span class="ar" dir="rtl" lang="ar">مُسْلِمُونَ</span> পড়ে না।
+          </p>
+        </div>
+
+        <div class="diagram-box">
+          <div class="panel-top" style="margin-bottom: var(--space-md);">
+            <strong style="font-size: 0.95rem;">ইসমের ৪ বৈশিষ্ট্য ও নমনীয়তার অবস্থান</strong>
+            <span class="badge badge-terracotta">স্ট্যাটাস সাব-টপিক</span>
+          </div>
+          <div class="prop-grid">
+            <div class="prop-node is-status">
+              <strong>অবস্থা / স্ট্যাটাস (<span class="ar" dir="rtl" lang="ar">إِعْرَاب</span>)</strong>
+              <div style="font-size:0.8rem; color: var(--on-primary-container);">রফা · নছব · জার</div>
+            </div>
+            <div class="prop-node">
+              <strong>লিঙ্গ (<span class="ar" dir="rtl" lang="ar">جِنْس</span>)</strong>
+              <div style="font-size:0.8rem; color: var(--on-surface-variant);">পুংলিঙ্গ · স্ত্রীলিঙ্গ</div>
+            </div>
+            <div class="prop-node">
+              <strong>বচন (<span class="ar" dir="rtl" lang="ar">عَدَد</span>)</strong>
+              <div style="font-size:0.8rem; color: var(--on-surface-variant);">একবচন · দ্বিবচন · বহুবচন</div>
+            </div>
+            <div class="prop-node">
+              <strong>ধরণ (<span class="ar" dir="rtl" lang="ar">قِسْم</span>)</strong>
+              <div style="font-size:0.8rem; color: var(--on-surface-variant);">নির্দিষ্ট · অনির্দিষ্ট</div>
+            </div>
+          </div>
+
+          <div class="sub-branches">
+            <div class="sub-node">
+              হালকা ও ভারী<br>
+              <span style="font-weight:400;">তানউইন থাকা বা না থাকা</span>
+            </div>
+            <div class="sub-node is-flex">
+              নমনীয়তা (Flexibility)<br>
+              <span style="font-weight:400;">সম্পূর্ণ · আংশিক · অনমনীয়</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Muslim & Broken Plural Comparison Table -->
+      <div class="interactive-panel" style="margin-top: var(--space-xl);">
+        <div class="panel-top">
+          <h3 class="panel-heading">মুসলিমুন ছক ও ভগ্ন বহুবচন: কোথায় নমনীয়তা কাজ করে?</h3>
+          <div class="btn-row" role="group" aria-label="ছকের ফিল্টার">
+            <button type="button" class="btn btn-pill is-active" id="btn-chart-all" onclick="setChartMode('all')">সম্পূর্ণ ছক দেখুন</button>
+            <button type="button" class="btn btn-pill is-emerald" id="btn-chart-flex" onclick="setChartMode('flex-only')">শুধু নমনীয়তা প্রযোজ্য কলাম</button>
+          </div>
+        </div>
+        <p id="chart-mode-caption" style="margin: 0 0 var(--space-sm); font-size: 0.92rem; color: var(--on-surface-variant);">
+          সবগুলো কলাম দৃশ্যমান। হাইলাইট করা কলামগুলো <strong>এন্ডিং সাউন্ড</strong> (একবচন ও ভগ্ন বহুবচন), যেখানে নমনীয়তা প্রযোজ্য।
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>স্ট্যাটাস (কারক)</th>
+                <th class="col-flex">একবচন (কলম)</th>
+                <th class="col-flex">ভগ্ন বহুবচন (কলমগুলো)</th>
+                <th class="col-flex">একবচন (মুসলিম)</th>
+                <th class="col-combo">দ্বিবচন (এন্ডিং কম্বিনেশন)</th>
+                <th class="col-combo">বহুবচন পুং (কম্বিনেশন)</th>
+                <th class="col-combo">বহুবচন স্ত্রী</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>রফা (<span class="ar" dir="rtl" lang="ar">رَفْع</span>)</strong><br><span style="font-size:0.8rem; color:var(--on-surface-variant);">কর্তৃকারক</span></td>
+                <td class="col-flex highlight-cell"><span class="ar" dir="rtl" lang="ar">قَلَمٌ</span></td>
+                <td class="col-flex highlight-cell"><span class="ar" dir="rtl" lang="ar">أَقْلَامٌ</span></td>
+                <td class="col-flex highlight-cell"><span class="ar" dir="rtl" lang="ar">مُسْلِمٌ</span></td>
+                <td class="col-combo"><span class="ar" dir="rtl" lang="ar">مُسْلِمَانِ</span></td>
+                <td class="col-combo"><span class="ar" dir="rtl" lang="ar">مُسْلِمُونَ</span></td>
+                <td class="col-combo"><span class="ar" dir="rtl" lang="ar">مُسْلِمَاتٌ</span></td>
+              </tr>
+              <tr>
+                <td><strong>নছব (<span class="ar" dir="rtl" lang="ar">نَصْب</span>)</strong><br><span style="font-size:0.8rem; color:var(--on-surface-variant);">কর্মকারক</span></td>
+                <td class="col-flex highlight-cell"><span class="ar" dir="rtl" lang="ar">قَلَمًا</span></td>
+                <td class="col-flex highlight-cell"><span class="ar" dir="rtl" lang="ar">أَقْلَامًا</span></td>
+                <td class="col-flex highlight-cell"><span class="ar" dir="rtl" lang="ar">مُسْلِمًا</span></td>
+                <td class="col-combo"><span class="ar" dir="rtl" lang="ar">مُسْلِمَيْنِ</span></td>
+                <td class="col-combo"><span class="ar" dir="rtl" lang="ar">مُسْلِمِينَ</span></td>
+                <td class="col-combo"><span class="ar" dir="rtl" lang="ar">مُسْلِمَاتٍ</span></td>
+              </tr>
+              <tr>
+                <td><strong>জার (<span class="ar" dir="rtl" lang="ar">جَرّ</span>)</strong><br><span style="font-size:0.8rem; color:var(--on-surface-variant);">সম্বন্ধকারক</span></td>
+                <td class="col-flex highlight-cell"><span class="ar" dir="rtl" lang="ar">قَلَمٍ</span></td>
+                <td class="col-flex highlight-cell"><span class="ar" dir="rtl" lang="ar">أَقْلَامٍ</span></td>
+                <td class="col-flex highlight-cell"><span class="ar" dir="rtl" lang="ar">مُسْلِمٍ</span></td>
+                <td class="col-combo"><span class="ar" dir="rtl" lang="ar">مُسْلِمَيْنِ</span></td>
+                <td class="col-combo"><span class="ar" dir="rtl" lang="ar">مُسْلِمِينَ</span></td>
+                <td class="col-combo"><span class="ar" dir="rtl" lang="ar">مُسْلِمَاتٍ</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Interactive 3 Categories & Transformer Lab -->
+    <section id="sec-lab" class="study-section reveal-section">
+      <div class="section-header">
+        <div class="section-kicker">ধাপ ২ · তিন ধরন ও হাতে-কলমে পরীক্ষা</div>
+        <h2 class="section-title">নমনীয়তার ৩টি বিভাগ: ৩ ফর্ম, ২ ফর্ম এবং ১ ফর্ম</h2>
+        <p class="section-desc">
+          স্ট্যাটাস অনুযায়ী একটি ইসম কয়টি আলাদা রূপ ধারণ করতে পারে, তার ভিত্তিতে ইসম তিন প্রকার। নিচের ল্যাবরেটরিতে যেকোনো একটি শব্দ বেছে নিয়ে রফা, নছব ও জারে এর রূপ পরিবর্তন পর্যবেক্ষণ করুন।
+        </p>
+      </div>
+
+      <!-- Interactive Status Transformer Lab -->
+      <div class="interactive-panel" style="margin-bottom: var(--space-xl);">
+        <div class="panel-top">
+          <h3 class="panel-heading">ইন্টারঅ্যাক্টিভ স্ট্যাটাস ট্রান্সফরমার ল্যাব</h3>
+          <span class="badge badge-brass">শব্দ ও স্ট্যাটাস পরিবর্তন করে দেখুন</span>
+        </div>
+        <div class="lab-grid">
+          <div>
+            <span class="field-label" style="display:block; margin-bottom: var(--space-sm);">১. পরীক্ষার জন্য একটি শব্দ নির্বাচন করুন:</span>
+            <div class="word-selector-list" id="lab-word-list"></div>
+          </div>
+          <div class="lab-stage">
+            <div>
+              <span class="field-label" style="display:block; margin-bottom: var(--space-sm);">২. স্ট্যাটাস (কারক) পরিবর্তন করুন:</span>
+              <div class="btn-row" role="group" aria-label="স্ট্যাটাস নির্বাচন">
+                <button type="button" class="btn btn-pill is-active" id="lab-btn-r" onclick="setLabCase('R')">রফা (<span class="ar" dir="rtl" lang="ar" style="font-size:1em;">رَفْع</span>)</button>
+                <button type="button" class="btn btn-pill" id="lab-btn-n" onclick="setLabCase('N')">নছব (<span class="ar" dir="rtl" lang="ar" style="font-size:1em;">نَصْب</span>)</button>
+                <button type="button" class="btn btn-pill" id="lab-btn-j" onclick="setLabCase('J')">জার (<span class="ar" dir="rtl" lang="ar" style="font-size:1em;">جَرّ</span>)</button>
+              </div>
+            </div>
+
+            <div class="lab-display-word">
+              <div id="lab-type-badge" style="margin-bottom: var(--space-xs);"></div>
+              <div class="ar-xl" id="lab-arabic-out" dir="rtl" lang="ar">مُسْلِمٌ</div>
+              <div id="lab-pronunciation" style="font-weight: 700; color: var(--primary); margin-top: 2px;">মুসলিমুন (উন)</div>
+              <p id="lab-explain" style="margin: var(--space-sm) 0 0; font-size: 0.92rem; color: var(--on-surface-variant);"></p>
+            </div>
+
+            <div class="lab-metrics">
+              <div class="lab-metric-box">
+                <div class="lab-metric-label">মোট রূপ (ফর্ম)</div>
+                <div class="lab-metric-val" id="lab-m-forms">৩টি ভিন্ন রূপ</div>
+              </div>
+              <div class="lab-metric-box">
+                <div class="lab-metric-label">তানউইন (ভারী)?</div>
+                <div class="lab-metric-val" id="lab-m-heavy">হ্যাঁ, হতে পারে</div>
+              </div>
+              <div class="lab-metric-box">
+                <div class="lab-metric-label">কাসরা / যের নেয়?</div>
+                <div class="lab-metric-val" id="lab-m-kasra">হ্যাঁ, নেয়</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category 1: Fully Flexible -->
+      <div class="cat-band">
+        <div class="cat-header">
+          <h3 class="cat-title">১) সম্পূর্ণ নমনীয় (<span class="ar" dir="rtl" lang="ar">مُعْرَب / مُنْصَرِف</span> — Fully Flexible)</h3>
+          <span class="badge badge-emerald">কোড: F · ৩টি ভিন্ন শেষাংশ</span>
+        </div>
+        <p>যেসব ইসম স্ট্যাটাস পরিবর্তনের সাথে সাথে শেষাংশে কাঙ্ক্ষিত পরিবর্তন করে, সেগুলোকে সম্পূর্ণ নমনীয় ইসম বলে।</p>
+        <ul class="rule-list">
+          <li><strong>বেশিরভাগ ইসমই সম্পূর্ণ নমনীয়</strong> (যেমন: <span class="ar" dir="rtl" lang="ar">مُسْلِمٌ</span>, <span class="ar" dir="rtl" lang="ar">قَلَمٌ</span>, <span class="ar" dir="rtl" lang="ar">مَسْجِدٌ</span>, <span class="ar" dir="rtl" lang="ar">مُحَمَّدٌ</span>)।</li>
+          <li>এটি <strong>ভারী</strong> (তানউইনযুক্ত) অথবা <strong>হালকা</strong> (তানউইনহীন) — উভয়ই হতে পারে।</li>
+          <li>এগুলো সম্পূর্ণভাবে ও নিঃসন্দেহে অবস্থা বা কারক প্রকাশ করতে পারে।</li>
+        </ul>
+        <div class="three-case-row">
+          <div class="case-tile">
+            <div class="case-name">রফা (<span class="ar" dir="rtl" lang="ar">رَفْع</span>)</div>
+            <div class="ar-lg" dir="rtl" lang="ar">مُسْلِمٌ</div>
+            <div class="case-ending">উন (ـٌ) / হালকা: উ (ـُ)</div>
+          </div>
+          <div class="case-tile">
+            <div class="case-name">নছব (<span class="ar" dir="rtl" lang="ar">نَصْب</span>)</div>
+            <div class="ar-lg" dir="rtl" lang="ar">مُسْلِمًا</div>
+            <div class="case-ending">আন (ـًا) / হালকা: আ (ـَ)</div>
+          </div>
+          <div class="case-tile">
+            <div class="case-name">জার (<span class="ar" dir="rtl" lang="ar">جَرّ</span>)</div>
+            <div class="ar-lg" dir="rtl" lang="ar">مُسْلِمٍ</div>
+            <div class="case-ending">ইন (ـٍ) / হালকা: ই (ـِ)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category 2: Non-flexible -->
+      <div class="cat-band">
+        <div class="cat-header">
+          <h3 class="cat-title">২) সম্পূর্ণ অনমনীয় (<span class="ar" dir="rtl" lang="ar">مَبْنِيّ</span> — Non-flexible)</h3>
+          <span class="badge badge-brass">কোড: N · ৩ স্ট্যাটাসে মাত্র ১টি রূপ</span>
+        </div>
+        <p>এটি সম্পূর্ণ নমনীয়তার ঠিক উল্টো কনসেপ্ট। রফা, নছব এবং জার — তিন অবস্থায়ই একটি মাত্র রূপ বিরাজমান থাকে। ফলে শুধু শব্দ দেখে আলাদা করে এর স্ট্যাটাস বোঝা যায় না; বাক্যের আশেপাশের শব্দের দিকে তাকিয়ে এর স্ট্যাটাস নির্ণয় করতে হয়।</p>
+
+        <div class="three-case-row">
+          <div class="case-tile">
+            <div class="case-name">রফা (<span class="ar" dir="rtl" lang="ar">رَفْع</span>)</div>
+            <div class="ar-lg" dir="rtl" lang="ar">مُوسَىٰ</div>
+            <div class="case-ending">কোনো পরিবর্তন নেই</div>
+          </div>
+          <div class="case-tile">
+            <div class="case-name">নছব (<span class="ar" dir="rtl" lang="ar">نَصْب</span>)</div>
+            <div class="ar-lg" dir="rtl" lang="ar">مُوسَىٰ</div>
+            <div class="case-ending">একই রূপ</div>
+          </div>
+          <div class="case-tile">
+            <div class="case-name">জার (<span class="ar" dir="rtl" lang="ar">جَرّ</span>)</div>
+            <div class="ar-lg" dir="rtl" lang="ar">مُوسَىٰ</div>
+            <div class="case-ending">একই রূপ</div>
+          </div>
+        </div>
+
+        <h4 style="margin: var(--space-md) 0 var(--space-xs); font-family: var(--font-headline);">অনমনীয় ইসম চেনার ২টি প্রধান উপায়:</h4>
+        <ul class="rule-list">
+          <li><strong>(ক) শেষে খালি আলিফ (<span class="ar" dir="rtl" lang="ar">ا</span>) অথবা আলিফ মাকসুরা (<span class="ar" dir="rtl" lang="ar">ى</span> / <span class="ar" dir="rtl" lang="ar">أَلِف مَقْصُورَة</span>) যুক্ত ইসম:</strong> যেমন <span class="ar" dir="rtl" lang="ar">مُوسَىٰ</span> (মূসা), <span class="ar" dir="rtl" lang="ar">عِيسَىٰ</span> (ঈসা), <span class="ar" dir="rtl" lang="ar">زَكَرِيَّا</span> (যাকারিয়া), <span class="ar" dir="rtl" lang="ar">دُنْيَا</span> (দুনিয়া), <span class="ar" dir="rtl" lang="ar">دَاكَا</span> (ঢাকা), <span class="ar" dir="rtl" lang="ar">هُدًى</span> (হিদায়াত)।</li>
+          <li><strong>(খ) ইসম মাউসুল (<span class="ar" dir="rtl" lang="ar">الْأَسْمَاءُ الْمَوْصُولَة</span>) এবং ইসমুল ইশারা (<span class="ar" dir="rtl" lang="ar">أَسْمَاءُ الْإِشَارَةِ</span>)-এর একবচন ও বহুবচন শব্দসমূহ:</strong> নিচের তালিকাটি মুখস্থ রাখুন।</li>
+        </ul>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ইসমুল ইশারা (<span class="ar" dir="rtl" lang="ar">أَسْمَاءُ الْإِشَارَةِ</span>) — একবচন ও বহুবচন</th>
+                <th>আল-আসমাউল মাউসুলা (<span class="ar" dir="rtl" lang="ar">الْأَسْمَاءُ الْمَوْصُولَة</span>)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <strong>কাছের:</strong>
+                  <span class="ar" dir="rtl" lang="ar">هٰذَا</span> ·
+                  <span class="ar" dir="rtl" lang="ar">هٰذِهِ</span> ·
+                  <span class="ar" dir="rtl" lang="ar">هٰؤُلَاءِ</span>
+                </td>
+                <td>
+                  <strong>পুংবাচক:</strong>
+                  <span class="ar" dir="rtl" lang="ar">الَّذِي</span> (একবচন) ·
+                  <span class="ar" dir="rtl" lang="ar">الَّذِينَ</span> (বহুবচন)
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>দূরের:</strong>
+                  <span class="ar" dir="rtl" lang="ar">ذٰلِكَ</span> ·
+                  <span class="ar" dir="rtl" lang="ar">تِلْكَ</span> ·
+                  <span class="ar" dir="rtl" lang="ar">أُولٰئِكَ</span>
+                </td>
+                <td>
+                  <strong>স্ত্রীবাচক ও সাধারণ:</strong>
+                  <span class="ar" dir="rtl" lang="ar">الَّتِي</span> ·
+                  <span class="ar" dir="rtl" lang="ar">اللَّاتِي</span> ·
+                  <span class="ar" dir="rtl" lang="ar">اللَّائِي</span> ·
+                  <span class="ar" dir="rtl" lang="ar">مَا</span> ·
+                  <span class="ar" dir="rtl" lang="ar">مَنْ</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Category 3: Partly Flexible -->
+      <div class="cat-band" style="background: var(--primary-container); border-color: var(--primary-border-warm);">
+        <div class="cat-header" style="border-bottom-color: var(--primary-border-warm);">
+          <h3 class="cat-title">৩) আংশিক নমনীয় (<span class="ar" dir="rtl" lang="ar">مَمْنُوعٌ مِنَ الصَّرْفِ</span> — Partly Flexible)</h3>
+          <span class="badge badge-terracotta">কোড: P · মাত্র ২টি রূপ (যের ও তানউইন নিষিদ্ধ)</span>
+        </div>
+        <p>আংশিক নমনীয় ইসম স্ট্যাটাস পরিবর্তনের সাথে সাথে কিছুটা নমনীয় ও কিছুটা অনমনীয় আচরণ করে। এর দুটি কঠোর নীতি হলো:</p>
+        <ul class="rule-list">
+          <li><strong>(ক) ভারী হতে পারে না ও কাসরা নেয় না:</strong> এগুলো কখনোই <strong>তানউইন</strong> নিতে পারে না এবং শেষ বর্ণে কোনো অবস্থায় <strong>যের / কাসরা</strong> নিতে পারে না।</li>
+          <li><strong>(খ) ২টি ফর্ম:</strong> পেশ (দাম্মা) দিয়ে <strong>রফা (<span class="ar" dir="rtl" lang="ar">رَفْع</span>)</strong> এবং যবর (ফাতহা) দিয়ে <strong>নছব (<span class="ar" dir="rtl" lang="ar">نَصْب</span>) ও জার (<span class="ar" dir="rtl" lang="ar">جَرّ</span>)</strong> উভয়ই প্রকাশ করা হয়।</li>
+        </ul>
+
+        <div class="three-case-row">
+          <div class="case-tile">
+            <div class="case-name">রফা (<span class="ar" dir="rtl" lang="ar">رَفْع</span>)</div>
+            <div class="ar-lg" dir="rtl" lang="ar">مَكَّةُ</div>
+            <div class="case-ending">দাম্মা / পেশ (ـُ) — তানউইন নেই</div>
+          </div>
+          <div class="case-tile">
+            <div class="case-name">নছব (<span class="ar" dir="rtl" lang="ar">نَصْب</span>)</div>
+            <div class="ar-lg" dir="rtl" lang="ar">مَكَّةَ</div>
+            <div class="case-ending">ফাতহা / যবর (ـَ)</div>
+          </div>
+          <div class="case-tile">
+            <div class="case-name">জার (<span class="ar" dir="rtl" lang="ar">جَرّ</span>)</div>
+            <div class="ar-lg" dir="rtl" lang="ar">مَكَّةَ</div>
+            <div class="case-ending">ফাতহা / যবর (ـَ) — যের নেয় না!</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Partly Flexible 3 Rules & Exceptions -->
+    <section id="sec-exceptions" class="study-section reveal-section">
+      <div class="section-header">
+        <div class="section-kicker">ধাপ ৩ · আংশিক নমনীয়ের ৩টি ধরন ও ব্যতিক্রম</div>
+        <h2 class="section-title">কখন আংশিক নমনীয়, আর কখন ব্যতিক্রমে সম্পূর্ণ নমনীয় হয়?</h2>
+        <p class="section-desc">
+          প্রাথমিক অনুশীলনের জন্য আংশিক নমনীয় (<span class="ar" dir="rtl" lang="ar">المَمْنُوعُ مِنَ الصَّرْفِ</span>)-এর তিনটি প্রধান শ্রেণি বিবেচনা করা হয়। তবে এদের সাথে দুটি বিখ্যাত ব্যতিক্রম রয়েছে—যা পরীক্ষায় প্রায়ই আসে।
+        </p>
+      </div>
+
+      <div class="subrule-grid">
+        <!-- Rule A: Places -->
+        <div class="subrule-card">
+          <h3 class="subrule-title">ক) কোনো স্থানের নাম</h3>
+          <p style="margin:0; font-size:0.93rem;">যেকোনো স্থানের নাম, তা আরব হোক বা অনারব (৩ বর্ণের বেশি হলে):</p>
+          <ul class="rule-list" style="margin:0; font-size:0.92rem;">
+            <li><span class="ar" dir="rtl" lang="ar">مَكَّةُ · مَكَّةَ · مَكَّةَ</span> (আরব স্থান)</li>
+            <li><span class="ar" dir="rtl" lang="ar">يَثْرِبُ · يَثْرِبَ · يَثْرِبَ</span> (আরব স্থান)</li>
+            <li><span class="ar" dir="rtl" lang="ar">جَهَنَّمُ · جَهَنَّمَ · جَهَنَّمَ</span> (অনারব স্থান)</li>
+          </ul>
+          <div class="exception-box">
+            <strong>ব্যতিক্রম ১ (৩ বর্ণ + মাঝের সুকুন → F):</strong><br>
+            <span class="ar" dir="rtl" lang="ar">عَدْنٌ · عَدْنًا · عَدْنٍ</span> (মাঝের বর্ণ <span class="ar" dir="rtl" lang="ar">دْ</span>-এ সুকুন থাকায় সম্পূর্ণ নমনীয়!)
+          </div>
+          <div class="exception-box">
+            <strong>ব্যতিক্রম ২ (সামনে <span class="ar" dir="rtl" lang="ar">ال</span> যুক্ত হলে → F):</strong><br>
+            <span class="ar" dir="rtl" lang="ar">الْعِرَاقُ · الْعِرَاقَ · الْعِرَاقِ</span> এবং <span class="ar" dir="rtl" lang="ar">الْهِنْدُ · الْهِنْدَ · الْهِنْدِ</span> (কাসরা নিয়েছে!)
+          </div>
+        </div>
+
+        <!-- Rule B: Non-Arab Names -->
+        <div class="subrule-card">
+          <h3 class="subrule-title">খ) অনারব ব্যক্তি নাম</h3>
+          <p style="margin:0; font-size:0.93rem;">কুরআনে উল্লিখিত নবী-রাসুলদের মধ্যে কেবল <strong>৪ জন আরব</strong> (তাই তাঁদের নাম <strong>F</strong>), আর বাকি সবাই অনারব (<strong>P</strong>):</p>
+          <div style="background: var(--surface-container-low); padding: var(--space-xs) var(--space-sm); border-radius: var(--rounded); font-size:0.88rem;">
+            <strong>৪ জন আরব নবী (সম্পূর্ণ নমনীয় F):</strong><br>
+            ১. <span class="ar" dir="rtl" lang="ar">مُحَمَّدٌ</span> (মুহাম্মাদ সা.) · ২. <span class="ar" dir="rtl" lang="ar">شُعَيْبٌ</span> (শুয়াইব আ.) · ৩. <span class="ar" dir="rtl" lang="ar">هُودٌ</span> (হুদ আ.) · ৪. <span class="ar" dir="rtl" lang="ar">صَالِحٌ</span> (সালিহ আ.)
+          </div>
+          <ul class="rule-list" style="margin:0; font-size:0.92rem;">
+            <li><strong>অনারব (P):</strong> <span class="ar" dir="rtl" lang="ar">إِبْرَاهِيمُ</span> · <span class="ar" dir="rtl" lang="ar">يُوسُفُ</span> · <span class="ar" dir="rtl" lang="ar">إِسْمَاعِيلُ</span> · <span class="ar" dir="rtl" lang="ar">يَعْقُوبُ</span> · <span class="ar" dir="rtl" lang="ar">مَرْيَمُ</span></li>
+          </ul>
+          <div class="exception-box">
+            <strong>ব্যতিক্রম (৩ বর্ণ + মাঝের সুকুন → F):</strong><br>
+            <span class="ar" dir="rtl" lang="ar">نُوحٌ · نُوحًا · نُوحٍ</span> এবং <span class="ar" dir="rtl" lang="ar">لُوطٌ · لُوطًا · لُوطٍ</span> (৩ বর্ণ ও মাঝে সুকুন থাকায় সম্পূর্ণ নমনীয়!)
+          </div>
+        </div>
+
+        <!-- Rule C: Feminine & Certain Masculine Names -->
+        <div class="subrule-card">
+          <h3 class="subrule-title">গ) স্ত্রীবাচক ও স্বতন্ত্র পুরুষ নাম</h3>
+          <p style="margin:0; font-size:0.93rem;">সব <strong>স্ত্রীবাচক ব্যক্তি নাম</strong> আংশিক নমনীয়। আর যেসব পুরুষবাচক ব্যক্তি নামের স্ত্রীবাচক ভার্সন হয় না, সেসব <strong>স্বতন্ত্র পুরুষবাচক ব্যক্তি নাম</strong>-ও আংশিক নমনীয়:</p>
+          <ul class="rule-list" style="margin:0; font-size:0.92rem;">
+            <li><strong>স্ত্রী ব্যক্তি নাম (P):</strong> <span class="ar" dir="rtl" lang="ar">عَائِشَةُ</span> · <span class="ar" dir="rtl" lang="ar">خَدِيجَةُ</span> · <span class="ar" dir="rtl" lang="ar">زَيْنَبُ</span></li>
+            <li><strong>স্বতন্ত্র পুরুষ নাম (P):</strong> <span class="ar" dir="rtl" lang="ar">حَمْزَةُ</span> · <span class="ar" dir="rtl" lang="ar">مُعَاوِيَةُ</span> · <span class="ar" dir="rtl" lang="ar">عُمَرُ</span> · <span class="ar" dir="rtl" lang="ar">عُثْمَانُ</span></li>
+          </ul>
+          <div class="exception-box">
+            <strong>মনে রাখুন:</strong> সাধারণ কোনো স্ত্রীবাচক বস্তু যেমন <span class="ar" dir="rtl" lang="ar">سَفِينَةٌ</span> (নৌকা) ব্যক্তির নাম নয়, তাই এটি <strong>সম্পূর্ণ নমনীয় (F)</strong>! আবার ৩ বর্ণের ব্যক্তি নামের মাঝে সুকুন থাকলে সেটিও সম্পূর্ণ নমনীয় হবে।
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Rule & Exception Checker -->
+      <div class="interactive-panel" style="margin-top: var(--space-xl);">
+        <div class="panel-top">
+          <h3 class="panel-heading">ব্যতিক্রম যাচাইকারী: ৩টি প্রশ্নে নমনীয়তা নির্ণয় করুন</h3>
+          <span class="badge badge-emerald">হাতে-কলমে যুক্তি যাচাই</span>
+        </div>
+        <div class="tester-grid">
+          <div>
+            <div class="field-group">
+              <label class="field-label" for="sel-category">১. শব্দটি কী ধরনের ইসম?</label>
+              <select class="select-input" id="sel-category" onchange="evaluateTester()">
+                <option value="place">স্থানের নাম (যেমন: মক্কা, আদন, ইরাক)</option>
+                <option value="nonarab">অনারব ব্যক্তির নাম (যেমন: ইবরাহিম, নূহ)</option>
+                <option value="arab_prophet">আরব নবীর নাম (মুহাম্মাদ, শুয়াইব, হুদ, সালিহ)</option>
+                <option value="female_person">স্ত্রীবাচক ব্যক্তি নাম / স্বতন্ত্র পুরুষ নাম (আয়িশা, হামযা)</option>
+                <option value="alif_end">শেষে খালি আলিফ (ا) বা আলিফ মাকসুরা (ى) যুক্ত (মূসা, ঢাকা)</option>
+                <option value="ishara_mawsul">ইসমুল ইশারা / ইসম মাউসুল — একবচন ও বহুবচন</option>
+                <option value="combo">দ্বিবচন বা পুরুষ বহুবচন (এন্ডিং কম্বিনেশন)</option>
+                <option value="regular">সাধারণ এন্ডিং সাউন্ড ইসম (কলম, মসজিদ, সাফিনাহ)</option>
+              </select>
+            </div>
+            <div class="field-group" id="group-three-sukoon">
+              <label class="field-label" for="sel-sukoon">২. এটি কি ৩ বর্ণের এবং মাঝের বর্ণে সুকুন আছে?</label>
+              <select class="select-input" id="sel-sukoon" onchange="evaluateTester()">
+                <option value="no">না (৩ বর্ণের বেশি অথবা মাঝের বর্ণে সুকুন নেই)</option>
+                <option value="yes">হ্যাঁ, ঠিক ৩ বর্ণ এবং মাঝের বর্ণে সুকুন আছে</option>
+              </select>
+            </div>
+            <div class="field-group" id="group-has-al">
+              <label class="field-label" for="sel-al">৩. শব্দের শুরুতে কি আল (<span class="ar" dir="rtl" lang="ar" style="font-size:1em;">ال</span>) যুক্ত আছে?</label>
+              <select class="select-input" id="sel-al" onchange="evaluateTester()">
+                <option value="no">না (<span class="ar" dir="rtl" lang="ar" style="font-size:1em;">ال</span> নেই)</option>
+                <option value="yes">হ্যাঁ, শুরুতে <span class="ar" dir="rtl" lang="ar" style="font-size:1em;">ال</span> আছে</option>
+              </select>
+            </div>
+          </div>
+          <div class="lab-stage" id="tester-result-box">
+            <div id="tester-badge-wrap"></div>
+            <div style="font-family: var(--font-headline); font-size: 1.35rem; font-weight: 700;" id="tester-verdict">আংশিক নমনীয় (P)</div>
+            <p id="tester-reason" style="margin: 0; font-size: 0.95rem;"></p>
+            <div style="background: var(--surface-card); padding: var(--space-sm) var(--space-md); border-radius: var(--rounded); border: var(--warm-hairline); font-size: 0.9rem;" id="tester-example"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Significance in Status Determination -->
+    <section id="sec-significance" class="study-section reveal-section">
+      <div class="section-header">
+        <div class="section-kicker">ধাপ ৪ · স্ট্যাটাস নির্ণয়ের তাৎপর্য</div>
+        <h2 class="section-title">যবর দেখলেই কি নছব? — নমনীয়তা অনুযায়ী স্ট্যাটাস বলার সঠিক নিয়ম</h2>
+        <p class="section-desc">
+          নমনীয়তা জানার আসল উদ্দেশ্য হলো স্ট্যাটাস নির্ণয়ে ভুল এড়ানো। সাধারণ নিয়মে আমরা বলি—পেশ হলে রফা, যবর হলে নছব, যের হলে জার। কিন্তু নমনীয়তা ভেদে এই নিয়ম কীভাবে বদলে যায়, নিচে দেখুন:
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>নমনীয়তার ধরন</th>
+              <th>শেষে পেশ (<span class="ar" dir="rtl" lang="ar">ـُ / ـٌ</span>)</th>
+              <th>শেষে যবর (<span class="ar" dir="rtl" lang="ar">ـَ / ـً</span>)</th>
+              <th>শেষে যের (<span class="ar" dir="rtl" lang="ar">ـِ / ـٍ</span>)</th>
+              <th>বাস্তব উদাহরণ ও ব্যাখ্যা</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="badge badge-emerald">সম্পূর্ণ নমনীয় (F)</span></td>
+              <td><strong>রফা (R)</strong></td>
+              <td><strong>নছব (N)</strong></td>
+              <td><strong>জার (J)</strong></td>
+              <td><span class="ar" dir="rtl" lang="ar">آيَةً</span> → নিশ্চিতভাবে <strong>নছব (N)</strong> · <span class="ar" dir="rtl" lang="ar">عَدْنٍ</span> → নিশ্চিতভাবে <strong>জার (J)</strong></td>
+            </tr>
+            <tr class="highlight-row">
+              <td><span class="badge badge-terracotta">আংশিক নমনীয় (P)</span></td>
+              <td><strong>রফা (R)</strong></td>
+              <td><strong>নছব অথবা জার (N/J)</strong><br><span style="font-size:0.8rem; color:var(--on-primary-container);">শুধু নছব বলা যাবে না!</span></td>
+              <td><em>যের গ্রহণ করে না</em></td>
+              <td><span class="ar" dir="rtl" lang="ar">عَائِشَةَ</span> বা <span class="ar" dir="rtl" lang="ar">فِرْعَوْنَ</span> → যবর দেখে বলতে হবে <strong>নছব অথবা জার (N/J)</strong></td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-brass">সম্পূর্ণ অনমনীয় (N)</span></td>
+              <td colspan="3" style="text-align:center;"><strong>রফা, নছব বা জার বলা যাবে না — বলতে হবে অনমনীয় / মাবনি (NF)</strong></td>
+              <td><span class="ar" dir="rtl" lang="ar">عِيسَىٰ</span> বা <span class="ar" dir="rtl" lang="ar">هُدًى</span> → স্ট্যাটাস হিসেবে <strong>NF (অনমনীয়)</strong></td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-neutral">এন্ডিং কম্বিনেশন</span></td>
+              <td colspan="3" style="text-align:center;">নমনীয়তার নিয়ম এখানে প্রযোজ্য নয় — দ্বিবচন বা বহুবচনের কম্বিনেশন চার্ট অনুসরণ করবে</td>
+              <td><span class="ar" dir="rtl" lang="ar">الْبَحْرَيْنِ</span> → দ্বিবচন <strong>يْنِ</strong> হওয়ায় এটি <strong>নছব অথবা জার (N/J)</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 5: Exercise 3.8 -->
+    <section id="sec-ex38" class="study-section reveal-section">
+      <div class="section-header">
+        <div class="section-kicker">ধাপ ৫ · অনুশীলনী ৩.৮ (সেলফ-চেক)</div>
+        <h2 class="section-title">অনুশীলনী ৩.৮: নমনীয়তা শনাক্তকরণ (F, P, এবং N)</h2>
+        <p class="section-desc">
+          নিচের প্রতিটি ইসম কোন ধরনের নমনীয়তায় পড়ে তা নির্বাচন করুন: <strong>সম্পূর্ণ নমনীয় (F)</strong>, <strong>আংশিক নমনীয় (P)</strong>, অথবা <strong>অনমনীয় (N)</strong>। ক্লিক করার সাথে সাথেই সঠিক উত্তর ও কারণ জানতে পারবেন।
+        </p>
+      </div>
+
+      <div class="quiz-controls-bar">
+        <div class="score-summary">
+          <div>
+            <div style="font-size: var(--label-size); font-weight:700; color:var(--on-surface-variant);">আপনার স্কোর</div>
+            <div class="score-num" id="ex38-score-text">০ / ২৬ সঠিক</div>
+          </div>
+          <span class="badge badge-emerald" id="ex38-progress-text">উত্তর দেওয়া হয়েছে: ০ / ২৬</span>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-pill is-active" id="filter-38-all" onclick="setFilter38('all')">সবগুলো</button>
+          <button type="button" class="btn btn-pill" id="filter-38-unanswered" onclick="setFilter38('unanswered')">বাকি আছে</button>
+          <button type="button" class="btn btn-pill" id="filter-38-wrong" onclick="setFilter38('wrong')">ভুল উত্তর</button>
+          <button type="button" class="btn btn-secondary" id="reset-38-btn" onclick="resetEx38(this)">রিসেট করুন</button>
+        </div>
+      </div>
+
+      <div class="quiz-grid" id="ex38-grid"></div>
+    </section>
+
+    <!-- Section 6: Exercise 3.8(a) -->
+    <section id="sec-ex38a" class="study-section reveal-section">
+      <div class="section-header">
+        <div class="section-kicker">ধাপ ৬ · অনুশীলনী ৩.৮ (ক) (দুই-ধাপের চ্যালেঞ্জ)</div>
+        <h2 class="section-title">অনুশীলনী ৩.৮ (ক): নমনীয়তা ও স্ট্যাটাস একসাথে নির্ণয়</h2>
+        <p class="section-desc">
+          নমনীয়তার বিষয়টি বিবেচনা করে নিচের ১৫টি শব্দের প্রথমে <strong>নমনীয়তা (F / P / N / কম্বিনেশন)</strong> এবং তারপর <strong>স্ট্যাটাস (R = রফা, N = নছব, J = জার, N/J = নছব অথবা জার, NF = অনমনীয়/মাবনি)</strong> নির্বাচন করে “যাচাই করুন” বাটনে চাপ দিন।
+        </p>
+      </div>
+
+      <div class="quiz-controls-bar">
+        <div class="score-summary">
+          <div>
+            <div style="font-size: var(--label-size); font-weight:700; color:var(--on-surface-variant);">সম্পূর্ণ সঠিক (উভয় অংশ)</div>
+            <div class="score-num" id="ex38a-score-text">০ / ১৫ সঠিক</div>
+          </div>
+          <span class="badge badge-terracotta" id="ex38a-progress-text">যাচাইকৃত: ০ / ১৫</span>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-pill is-active" id="filter-38a-all" onclick="setFilter38a('all')">সবগুলো (১৫টি)</button>
+          <button type="button" class="btn btn-pill" id="filter-38a-unanswered" onclick="setFilter38a('unanswered')">বাকি আছে</button>
+          <button type="button" class="btn btn-pill" id="filter-38a-wrong" onclick="setFilter38a('wrong')">ভুল উত্তর</button>
+          <button type="button" class="btn btn-secondary" id="reset-38a-btn" onclick="resetEx38a(this)">রিসেট করুন</button>
+        </div>
+      </div>
+
+      <div class="quiz-grid" id="ex38a-grid"></div>
+    </section>
+
+    <footer class="study-footer">
+      <div>উৎস: ‘ইসম অধ্যয়ন- নমনীয়তা.pdf’ (অধ্যায় ৩.১.১.৬ ও অনুশীলনী ৩.৮, ৩.৮ ক) অবলম্বনে স্ব-শিক্ষণ সংস্করণ।</div>
+      <div>সব উত্তর ও প্রগ্রেস স্বয়ংক্রিয়ভাবে সংরক্ষিত হয়।</div>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // 1. DATA DEFINITIONS (Backticks for all strings)
+    // =========================================================================
+
+    const LAB_WORDS = [
+      {
+        id: `muslim`,
+        ar: { R: `مُسْلِمٌ`, N: `مُسْلِمًا`, J: `مُسْلِمٍ` },
+        pron: { R: `মুসলিমুন (ـٌ)`, N: `মুসলিমান (ـًا)`, J: `মুসলিমিন (ـٍ)` },
+        short: `مُسْلِمٌ`,
+        catLabel: `সম্পূর্ণ নমনীয় (F)`,
+        badgeClass: `badge-emerald`,
+        forms: `৩টি ভিন্ন রূপ`,
+        heavy: `হ্যাঁ, হতে পারে`,
+        kasra: `হ্যাঁ, নেয়`,
+        explain: `সাধারণ এন্ডিং সাউন্ড ইসম। ৩ স্ট্যাটাসে ৩টি স্পষ্ট ভিন্ন রূপ ধারণ করে এবং তানউইন ও কাসরা উভয়ই গ্রহণ করে।`
+      },
+      {
+        id: `makkah`,
+        ar: { R: `مَكَّةُ`, N: `مَكَّةَ`, J: `مَكَّةَ` },
+        pron: { R: `মাক্কাতু (ـُ)`, N: `মাক্কাতা (ـَ)`, J: `মাক্কাতা (ـَ)` },
+        short: `مَكَّةُ`,
+        catLabel: `আংশিক নমনীয় (P)`,
+        badgeClass: `badge-terracotta`,
+        forms: `২টি রূপ (যবর = N/J)`,
+        heavy: `না (তানউইন নিষিদ্ধ)`,
+        kasra: `না (যের নেয় না)`,
+        explain: `৩ বর্ণের বেশি আরব স্থানের নাম। এটি তানউইন ও যের নেয় না; তাই নছব এবং জার উভয় অবস্থায়ই শেষে যবর (ـَ) থাকে।`
+      },
+      {
+        id: `adn`,
+        ar: { R: `عَدْنٌ`, N: `عَدْنًا`, J: `عَدْنٍ` },
+        pron: { R: `আদনুন (ـٌ)`, N: `আদনান (ـًا)`, J: `আদনিন (ـٍ)` },
+        short: `عَدْنٌ`,
+        catLabel: `সম্পূর্ণ নমনীয় (F · ব্যতিক্রম)`,
+        badgeClass: `badge-emerald`,
+        forms: `৩টি ভিন্ন রূপ`,
+        heavy: `হ্যাঁ (ব্যতিক্রম!)`,
+        kasra: `হ্যাঁ, নেয়`,
+        explain: `স্থানের নাম হলেও এটি ঠিক ৩ বর্ণের এবং মাঝের বর্ণে (دْ) সুকুন আছে! এই ব্যতিক্রমের কারণে এটি সম্পূর্ণ নমনীয়।`
+      },
+      {
+        id: `iraq`,
+        ar: { R: `الْعِرَاقُ`, N: `الْعِرَاقَ`, J: `الْعِرَاقِ` },
+        pron: { R: `আল-ইরাক্বু (ـُ)`, N: `আল-ইরাক্বা (ـَ)`, J: `আল-ইরাক্বি (ـِ)` },
+        short: `الْعِرَاقُ`,
+        catLabel: `সম্পূর্ণ নমনীয় (F · ব্যতিক্রম)`,
+        badgeClass: `badge-emerald`,
+        forms: `৩টি ভিন্ন রূপ`,
+        heavy: `হালকা (ال থাকায়)`,
+        kasra: `হ্যাঁ, নেয়`,
+        explain: `স্থানের নামের শুরুতে আল (ال) যুক্ত থাকলে সেটি আর আংশিক নমনীয় থাকে না, বরং সম্পূর্ণ নমনীয় হয়ে যায় এবং জারে কাসরা (ـِ) নেয়।`
+      },
+      {
+        id: `ibrahim`,
+        ar: { R: `إِبْرَاهِيمُ`, N: `إِبْرَاهِيمَ`, J: `إِبْرَاهِيمَ` },
+        pron: { R: `ইবরাহিমু (ـُ)`, N: `ইবরাহিমা (ـَ)`, J: `ইবরাহিমা (ـَ)` },
+        short: `إِبْرَاهِيمُ`,
+        catLabel: `আংশিক নমনীয় (P)`,
+        badgeClass: `badge-terracotta`,
+        forms: `২টি রূপ (যবর = N/J)`,
+        heavy: `না (তানউইন নিষিদ্ধ)`,
+        kasra: `না (যের নেয় না)`,
+        explain: `৩ বর্ণের অধিক অনারব নবীর নাম। তাই এটি আংশিক নমনীয় — নছব ও জার উভয় অবস্থায় শেষে যবর হয়।`
+      },
+      {
+        id: `nuh`,
+        ar: { R: `نُوحٌ`, N: `نُوحًا`, J: `نُوحٍ` },
+        pron: { R: `নূহুন (ـٌ)`, N: `নূহান (ـًا)`, J: `নূহিন (ـٍ)` },
+        short: `نُوحٌ`,
+        catLabel: `সম্পূর্ণ নমনীয় (F · ব্যতিক্রম)`,
+        badgeClass: `badge-emerald`,
+        forms: `৩টি ভিন্ন রূপ`,
+        heavy: `হ্যাঁ (ব্যতিক্রম!)`,
+        kasra: `হ্যাঁ, নেয়`,
+        explain: `অনারব নবীর নাম হলেও এতে মাত্র ৩টি বর্ণ এবং মাঝের বর্ণে (وْ) সুকুন রয়েছে! তাই ব্যতিক্রমের নিয়মে এটি সম্পূর্ণ নমনীয়।`
+      },
+      {
+        id: `hamzah`,
+        ar: { R: `حَمْزَةُ`, N: `حَمْزَةَ`, J: `حَمْزَةَ` },
+        pron: { R: `হামযাতু (ـُ)`, N: `হামযাতা (ـَ)`, J: `হামযাতা (ـَ)` },
+        short: `حَمْزَةُ`,
+        catLabel: `আংশিক নমনীয় (P)`,
+        badgeClass: `badge-terracotta`,
+        forms: `২টি রূপ (যবর = N/J)`,
+        heavy: `না (তানউইন নিষিদ্ধ)`,
+        kasra: `না (যের নেয় না)`,
+        explain: `স্বতন্ত্র পুরুষবাচক ব্যক্তি নাম (যার স্ত্রীবাচক ভার্সন হয় না, শেষে ة রয়েছে)। তাই এটি আংশিক নমনীয়।`
+      },
+      {
+        id: `musa`,
+        ar: { R: `مُوسَىٰ`, N: `مُوسَىٰ`, J: `مُوسَىٰ` },
+        pron: { R: `মূসা (অপরিবর্তিত)`, N: `মূসা (অপরিবর্তিত)`, J: `মূসা (অপরিবর্তিত)` },
+        short: `مُوسَىٰ`,
+        catLabel: `সম্পূর্ণ অনমনীয় (N)`,
+        badgeClass: `badge-brass`,
+        forms: `মাত্র ১টি রূপ`,
+        heavy: `না (অপরিবর্তনীয়)`,
+        kasra: `না (কোনো পরিবর্তন নয়)`,
+        explain: `শব্দের শেষে আলিফ মাকসুরা (ىٰ) থাকায় এটি সম্পূর্ণ অনমনীয় (مبني)। রফা, নছব, জার তিন অবস্থায়ই ঠিক একই রকম থাকে।`
+      }
+    ];
+
+    // Exercise 3.8 Items (all 26 clear items from source table 3.8, keeping original numbers)
+    const EX38_ITEMS = [
+      { num: 3, ar: `يُوسُف`, meaning: `ইউসুফ (আ.)`, ans: `P`, reason: `৩ বর্ণের অধিক অনারব ব্যক্তি/নবীর নাম; তাই এটি আংশিক নমনীয় (P)।` },
+      { num: 4, ar: `عِيسَىٰ`, meaning: `ঈসা (আ.)`, ans: `N`, reason: `শব্দের শেষে আলিফ মাকসুরা (ىٰ) থাকায় এটি সম্পূর্ণ অনমনীয় (N)।` },
+      { num: 7, ar: `لُوط`, meaning: `লূত (আ.)`, ans: `F`, reason: `অনারব নবীর নাম হলেও এটি ঠিক ৩ বর্ণের এবং মাঝের বর্ণে (وْ) সুকুন রয়েছে — ব্যতিক্রমের নিয়মে সম্পূর্ণ নমনীয় (F)।` },
+      { num: 8, ar: `مُحَمَّد`, meaning: `মুহাম্মাদ (সা.)`, ans: `F`, reason: `আরব ৪ জন নবীর একজন হওয়ায় এটি খাঁটি আরবি নাম ও সম্পূর্ণ নমনীয় (F)।` },
+      { num: 9, ar: `سَفِينَة`, meaning: `নৌকা`, ans: `F`, reason: `এটি কোনো ব্যক্তির স্ত্রীবাচক নাম নয়, বরং সাধারণ বস্তুর নাম (নৌকা)। তাই এটি সম্পূর্ণ নমনীয় (F)।` },
+      { num: 10, ar: `صَاحِب`, meaning: `সাথী / মালিক`, ans: `F`, reason: `সাধারণ এন্ডিং সাউন্ড ইসম; এটি কোনো ব্যতিক্রম গোষ্ঠীতে পড়ে না, তাই সম্পূর্ণ নমনীয় (F)।` },
+      { num: 11, ar: `مَسْجِد`, meaning: `মসজিদ`, ans: `F`, reason: `সাধারণ এন্ডিং সাউন্ড ইসম (কোনো নির্দিষ্ট শহরের/দেশের ব্যক্তি বা স্থান নাম নয়), তাই সম্পূর্ণ নমনীয় (F)।` },
+      { num: 12, ar: `هٰذَا`, meaning: `এইটি`, ans: `N`, reason: `এটি একটি ইসমুল ইশারা (একবচন), যা সর্বদা সম্পূর্ণ অনমনীয় (N)।` },
+      { num: 13, ar: `دَاكَا`, meaning: `ঢাকা`, ans: `N`, reason: `স্থানের নাম হলেও শব্দের শেষে খালি আলিফ (ا) রয়েছে! শেষে আলিফ থাকার কারণে এটি সম্পূর্ণ অনমনীয় (N)।` },
+      { num: 14, ar: `آدَم`, meaning: `আদম (আ.)`, ans: `P`, reason: `৩ বর্ণের অধিক অনারব ব্যক্তি নাম (أ + ا + د + م); তাই আংশিক নমনীয় (P)।` },
+      { num: 15, ar: `قَلَم`, meaning: `কলম`, ans: `F`, reason: `সাধারণ এন্ডিং সাউন্ড ইসম; ৩ স্ট্যাটাসে ৩ রূপ ধারণ করে, তাই সম্পূর্ণ নমনীয় (F)।` },
+      { num: 16, ar: `مُصَيْطِر`, meaning: `নিয়ন্ত্রক`, ans: `F`, reason: `সাধারণ এন্ডিং সাউন্ড ইসম; তাই এটি সম্পূর্ণ নমনীয় (F)।` },
+      { num: 17, ar: `فِرْعَوْن`, meaning: `ফেরাউন`, ans: `P`, reason: `৩ বর্ণের অধিক অনারব ব্যক্তি/উপাধি নাম; তাই এটি আংশিক নমনীয় (P)।` },
+      { num: 18, ar: `الذِّكْرَىٰ`, meaning: `স্মরণ / উপদেশ`, ans: `N`, reason: `শব্দের শেষে আলিফ মাকসুরা (ىٰ) রয়েছে; তাই এটি সম্পূর্ণ অনমনীয় (N)।` },
+      { num: 19, ar: `إِطْعَام`, meaning: `খাওয়ানো`, ans: `F`, reason: `সাধারণ এন্ডিং সাউন্ড ইসম (মাজদার); তাই এটি সম্পূর্ণ নমনীয় (F)।` },
+      { num: 20, ar: `يَتِيم`, meaning: `এতিম`, ans: `F`, reason: `সাধারণ এন্ডিং সাউন্ড ইসম; তানউইন ও কাসরা উভয়ই নেয়, তাই সম্পূর্ণ নমনীয় (F)।` },
+      { num: 21, ar: `نَار`, meaning: `আগুন`, ans: `F`, reason: `সাধারণ এন্ডিং সাউন্ড ইসম; তাই এটি সম্পূর্ণ নমনীয় (F)।` },
+      { num: 22, ar: `رَسُول`, meaning: `রাসুল / বার্তাবাহক`, ans: `F`, reason: `সাধারণ এন্ডিং সাউন্ড ইসম; তাই এটি সম্পূর্ণ নমনীয় (F)।` },
+      { num: 23, ar: `الْأُنْثَىٰ`, meaning: `নারী / স্ত্রী`, ans: `N`, reason: `শব্দের শেষে আলিফ মাকসুরা (ىٰ) থাকার কারণে এটি সম্পূর্ণ অনমনীয় (N)।` },
+      { num: 24, ar: `ابْتِغَاء`, meaning: `অন্বেষণ করা`, ans: `F`, reason: `সাধারণ এন্ডিং সাউন্ড ইসম (মাজদার)। এটি সম্পূর্ণ নমনীয় (F) — যেমন কুরআনে ابْتِغَاءَ / ابْتِغَاءٍ ব্যবহৃত হয়।` },
+      { num: 25, ar: `رَبّ`, meaning: `প্রতিপালক`, ans: `F`, reason: `সাধারণ এন্ডিং সাউন্ড ইসম; তাই সম্পূর্ণ নমনীয় (F)।` },
+      { num: 26, ar: `عَلَق`, meaning: `জমাট রক্তপিণ্ড`, ans: `F`, reason: `সাধারণ এন্ডিং সাউন্ড ইসম; তাই সম্পূর্ণ নমনীয় (F)।` },
+      { num: 27, ar: `الرُّجْعَىٰ`, meaning: `প্রত্যাবর্তন`, ans: `N`, reason: `শব্দের শেষে আলিফ মাকসুরা (ىٰ) থাকায় এটি সম্পূর্ণ অনমনীয় (N)।` },
+      { num: 28, ar: `إِبْرَاهِيم`, meaning: `ইবরাহিম (আ.)`, ans: `P`, reason: `৩ বর্ণের অধিক অনারব নবীর নাম; তাই এটি আংশিক নমনীয় (P)।` },
+      { num: 29, ar: `لَهَب`, meaning: `অগ্নিশিখা / লাহাব`, ans: `F`, reason: `খাঁটি আরবি সাধারণ ইসম (এবং ৩ বর্ণে মাঝের সুকুন নয়, কুরআনে لَهَبٍ রূপে জার হয়েছে); তাই সম্পূর্ণ নমনীয় (F)।` },
+      { num: 30, ar: `أَحَد`, meaning: `এক / একজন`, ans: `F`, reason: `সাধারণ এন্ডিং সাউন্ড ইসম; তাই এটি সম্পূর্ণ নমনীয় (F)।` }
+    ];
+
+    // Exercise 3.8(a) Items (15 items with both flexibility and status)
+    const EX38A_ITEMS = [
+      {
+        num: 1, ar: `آيَةً`, meaning: `নিদর্শন`,
+        ansFlex: `F`, ansStatus: `N`,
+        reason: `সাধারণ এন্ডিং সাউন্ড ইসম হওয়ায় নমনীয়তা F (সম্পূর্ণ নমনীয়)। শেষে ফাতহাতাইন (ـً) থাকায় স্ট্যাটাস নিশ্চিতভাবে N (নছব)।`
+      },
+      {
+        num: 2, ar: `عَائِشَةَ`, meaning: `আয়িশা (রা.)`,
+        ansFlex: `P`, ansStatus: `NJ`,
+        reason: `স্ত্রীবাচক ব্যক্তি নাম হওয়ায় নমনীয়তা P (আংশিক নমনীয়)। আংশিক নমনীয় শব্দের শেষে যবর (ـَ) থাকলে তা নছব অথবা জার (N/J) উভয়ই হতে পারে।`
+      },
+      {
+        num: 3, ar: `نَفْسٍ`, meaning: `প্রাণ / সত্তা`,
+        ansFlex: `F`, ansStatus: `J`,
+        reason: `সাধারণ এন্ডিং সাউন্ড ইসম হওয়ায় নমনীয়তা F। শেষে কাসরাতাইন (ـٍ) থাকায় স্ট্যাটাস J (জার)।`
+      },
+      {
+        num: 4, ar: `فِرْعَوْنَ`, meaning: `ফেরাউন`,
+        ansFlex: `P`, ansStatus: `NJ`,
+        reason: `৩ বর্ণের অধিক অনারব নাম হওয়ায় এটি আংশিক নমনীয় (P)। শেষে যবর (ـَ) থাকায় স্ট্যাটাস N/J (নছব অথবা জার)।`
+      },
+      {
+        num: 5, ar: `يَثْرِبَ`, meaning: `ইয়াসরিব (মদিনার পূর্বনাম)`,
+        ansFlex: `P`, ansStatus: `NJ`,
+        reason: `৩ বর্ণের অধিক আরব স্থানের নাম হওয়ায় এটি আংশিক নমনীয় (P)। শেষে যবর (ـَ) থাকায় স্ট্যাটাস N/J (নছব অথবা জার)।`
+      },
+      {
+        num: 6, ar: `عِيسَىٰ`, meaning: `ঈসা (আ.)`,
+        ansFlex: `N`, ansStatus: `NF`,
+        reason: `শেষে আলিফ মাকসুরা (ىٰ) থাকায় এটি অনমনীয় (N)। অনমনীয় ইসমকে রফা/নছব/জার না বলে NF (অনমনীয়/মাবনি) বলতে হয়।`
+      },
+      {
+        num: 7, ar: `سُلْطَانٍ`, meaning: `প্রমাণ / ক্ষমতা`,
+        ansFlex: `F`, ansStatus: `J`,
+        reason: `সাধারণ এন্ডিং সাউন্ড ইসম হওয়ায় এটি F। শেষে কাসরাতাইন (ـٍ) থাকায় স্ট্যাটাস J (জার)।`
+      },
+      {
+        num: 8, ar: `حَمْزَةُ`, meaning: `হামযা (রা.)`,
+        ansFlex: `P`, ansStatus: `R`,
+        reason: `স্বতন্ত্র পুরুষবাচক ব্যক্তি নাম হওয়ায় নমনীয়তা P। শেষে পেশ (ـُ) থাকায় স্ট্যাটাস R (রফা) — কারণ আংশিক নমনীয় শব্দে পেশ সবসময় রফাই নির্দেশ করে।`
+      },
+      {
+        num: 9, ar: `عَدْنٍ`, meaning: `আদন (চিরস্থায়ী জান্নাত)`,
+        ansFlex: `F`, ansStatus: `J`,
+        reason: `স্থানের নাম হলেও এটি ঠিক ৩ বর্ণের এবং মাঝের বর্ণে সুকুন (دْ) আছে! তাই ব্যতিক্রমের নিয়মে এটি F (সম্পূর্ণ নমনীয়) এবং কাসরাতাইন (ـٍ) থাকায় স্ট্যাটাস J (জার)।`
+      },
+      {
+        num: 10, ar: `الْبَحْرَيْنِ`, meaning: `দুটি সমুদ্র`,
+        ansFlex: `COMBO`, ansStatus: `NJ`,
+        reason: `সতর্কতা! এটি এন্ডিং কম্বিনেশন (দ্বিবচন يْنِ)। নমনীয়তা শুধুমাত্র এন্ডিং সাউন্ড ইসমের জন্য প্রযোজ্য, কম্বিনেশনের জন্য নয়। দ্বিবচন يْنِ ফর্ম অনুযায়ী এর স্ট্যাটাস N/J (নছব অথবা জার)।`
+      },
+      {
+        num: 11, ar: `الْعِرَاقَ`, meaning: `ইরাক`,
+        ansFlex: `F`, ansStatus: `N`,
+        reason: `স্থানের নামের শুরুতে ال যুক্ত থাকায় ব্যতিক্রমের নিয়মে এটি F (সম্পূর্ণ নমনীয়)! যেহেতু এটি সম্পূর্ণ নমনীয় (কাসরা নিতে সক্ষম), তাই শেষে যবর (ـَ) থাকা মানেই নিশ্চিতভাবে N (নছব), জার নয়।`
+      },
+      {
+        num: 12, ar: `صَابِرًا`, meaning: `ধৈর্যশীল`,
+        ansFlex: `F`, ansStatus: `N`,
+        reason: `সাধারণ এন্ডিং সাউন্ড ইসম হওয়ায় এটি F। শেষে ফাতহাতাইন (ـً) থাকায় স্ট্যাটাস N (নছব)।`
+      },
+      {
+        num: 13, ar: `حُوبًا`, meaning: `মহা পাপ`,
+        ansFlex: `F`, ansStatus: `N`,
+        reason: `সাধারণ এন্ডিং সাউন্ড ইসম হওয়ায় এটি F। শেষে ফাতহাতাইন (ـً) থাকায় স্ট্যাটাস N (নছব)।`
+      },
+      {
+        num: 14, ar: `هُدًى`, meaning: `হিদায়াত / পথনির্দেশ`,
+        ansFlex: `N`, ansStatus: `NF`,
+        reason: `শেষে আলিফ মাকসুরা (ى) থাকায় এটি মাকসুর/অনমনীয় ইসম (N)। তানউইন থাকলেও এটি সব স্ট্যাটাসেই হুবহু هُدًى থাকে, তাই স্ট্যাটাস NF (অনমনীয়/মাবনি)।`
+      },
+      {
+        num: 15, ar: `إِسْحَاقَ`, meaning: `ইসহাক (আ.)`,
+        ansFlex: `P`, ansStatus: `NJ`,
+        reason: `৩ বর্ণের অধিক অনারব নবীর নাম হওয়ায় এটি P (আংশিক নমনীয়)। শেষে যবর (ـَ) থাকায় এর স্ট্যাটাস N/J (নছব অথবা জার)।`
+      }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE
+    // =========================================================================
+
+    let appState = {
+      selectedLabWord: `muslim`,
+      selectedLabCase: `R`,
+      chartMode: `all`,
+      filter38: `all`,
+      filter38a: `all`,
+      answers38: {},       // { [num]: 'F' | 'P' | 'N' }
+      draft38a: {},        // { [num]: { flex: ..., status: ... } }
+      checked38a: {}       // { [num]: { flex: ..., status: ... } }
+    };
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Safe fallback if running outside host
+      }
+    }
+
+    // =========================================================================
+    // 3. SECTION 1: CHART TOGGLE
+    // =========================================================================
+
+    function setChartMode(mode) {
+      appState.chartMode = mode;
+      renderChartMode();
+      persistState();
+    }
+
+    function renderChartMode() {
+      const btnAll = document.getElementById(`btn-chart-all`);
+      const btnFlex = document.getElementById(`btn-chart-flex`);
+      const caption = document.getElementById(`chart-mode-caption`);
+      const comboCells = document.querySelectorAll(`.col-combo`);
+      const flexCells = document.querySelectorAll(`.highlight-cell`);
+
+      if (btnAll) btnAll.classList.toggle(`is-active`, appState.chartMode === `all`);
+      if (btnFlex) btnFlex.classList.toggle(`is-active`, appState.chartMode === `flex-only`);
+
+      comboCells.forEach(cell => {
+        cell.style.display = appState.chartMode === `flex-only` ? `none` : ``;
+      });
+      flexCells.forEach(cell => {
+        cell.style.background = appState.chartMode === `flex-only` ? `var(--tertiary-container)` : ``;
+      });
+
+      if (caption) {
+        caption.innerHTML = appState.chartMode === `flex-only`
+          ? `এখন কেবল <strong>এন্ডিং সাউন্ড (একবচন ও ভগ্ন বহুবচন)</strong> কলাম দেখানো হচ্ছে — ইসমের নমনীয়তা শুধুমাত্র এদের জন্যই প্রযোজ্য।`
+          : `সবগুলো কলাম দৃশ্যমান। বাম দিকের তিনটি কলাম <strong>এন্ডিং সাউন্ড</strong> (একবচন ও ভগ্ন বহুবচন), যেখানে নমনীয়তা প্রযোজ্য।`;
+      }
+    }
+
+    // =========================================================================
+    // 4. SECTION 2: INTERACTIVE TRANSFORMER LAB
+    // =========================================================================
+
+    function selectLabWord(id) {
+      appState.selectedLabWord = id;
+      renderLab();
+      persistState();
+    }
+
+    function setLabCase(c) {
+      appState.selectedLabCase = c;
+      renderLab();
+      persistState();
+    }
+
+    function renderLab() {
+      const listEl = document.getElementById(`lab-word-list`);
+      if (!listEl) return;
+
+      listEl.innerHTML = LAB_WORDS.map(w => {
+        const active = w.id === appState.selectedLabWord ? `is-selected` : ``;
+        return `
+          <button type="button" class="word-chip ${active}" onclick="selectLabWord('${w.id}')">
+            <span class="word-chip-ar" dir="rtl" lang="ar">${w.short}</span>
+            <span class="word-chip-meta">${w.catLabel}</span>
+          </button>
+        `;
+      }).join(``);
+
+      const word = LAB_WORDS.find(w => w.id === appState.selectedLabWord) || LAB_WORDS[0];
+      const curCase = appState.selectedLabCase || `R`;
+
+      const btnR = document.getElementById(`lab-btn-r`);
+      const btnN = document.getElementById(`lab-btn-n`);
+      const btnJ = document.getElementById(`lab-btn-j`);
+      if (btnR) btnR.classList.toggle(`is-active`, curCase === `R`);
+      if (btnN) btnN.classList.toggle(`is-active`, curCase === `N`);
+      if (btnJ) btnJ.classList.toggle(`is-active`, curCase === `J`);
+
+      const badgeWrap = document.getElementById(`lab-type-badge`);
+      const arOut = document.getElementById(`lab-arabic-out`);
+      const pronOut = document.getElementById(`lab-pronunciation`);
+      const expOut = document.getElementById(`lab-explain`);
+      const mForms = document.getElementById(`lab-m-forms`);
+      const mHeavy = document.getElementById(`lab-m-heavy`);
+      const mKasra = document.getElementById(`lab-m-kasra`);
+
+      if (badgeWrap) badgeWrap.innerHTML = `<span class="badge ${word.badgeClass}">${word.catLabel}</span>`;
+      if (arOut) arOut.textContent = word.ar[curCase];
+      if (pronOut) pronOut.textContent = word.pron[curCase];
+      if (expOut) expOut.textContent = word.explain;
+      if (mForms) mForms.textContent = word.forms;
+      if (mHeavy) mHeavy.textContent = word.heavy;
+      if (mKasra) mKasra.textContent = word.kasra;
+    }
+
+    // =========================================================================
+    // 5. SECTION 3: EXCEPTION RULE TESTER
+    // =========================================================================
+
+    function evaluateTester() {
+      const catEl = document.getElementById(`sel-category`);
+      const sukoonEl = document.getElementById(`sel-sukoon`);
+      const alEl = document.getElementById(`sel-al`);
+      const sukoonGroup = document.getElementById(`group-three-sukoon`);
+      const alGroup = document.getElementById(`group-has-al`);
+
+      const badgeWrap = document.getElementById(`tester-badge-wrap`);
+      const verdictEl = document.getElementById(`tester-verdict`);
+      const reasonEl = document.getElementById(`tester-reason`);
+      const exampleEl = document.getElementById(`tester-example`);
+
+      if (!catEl || !sukoonEl || !alEl) return;
+
+      const cat = catEl.value;
+      const hasSukoon = sukoonEl.value === `yes`;
+      const hasAl = alEl.value === `yes`;
+
+      // Show/hide relevant sub-questions
+      const showSukoon = (cat === `place` || cat === `nonarab` || cat === `female_person`);
+      const showAl = (cat === `place`);
+      if (sukoonGroup) sukoonGroup.style.display = showSukoon ? `flex` : `none`;
+      if (alGroup) alGroup.style.display = showAl ? `flex` : `none`;
+
+      let badge = `<span class="badge badge-emerald">সম্পূর্ণ নমনীয় (F)</span>`;
+      let verdict = `সম্পূর্ণ নমনীয় (F)`;
+      let reason = ``;
+      let example = ``;
+
+      if (cat === `combo`) {
+        badge = `<span class="badge badge-neutral">প্রযোজ্য নয় (এন্ডিং কম্বিনেশন)</span>`;
+        verdict = `নমনীয়তা প্রযোজ্য নয়`;
+        reason = `নমনীয়তা শুধুমাত্র এন্ডিং সাউন্ড (একবচন ও ভগ্ন বহুবচন) ইসমের জন্য প্রযোজ্য। দ্বিবচন ও সাউন্ড পুরুষ বহুবচন এন্ডিং কম্বিনেশন ছকে চলে।`;
+        example = `উদাহরণ: <span class="ar" dir="rtl" lang="ar">مُسْلِمَانِ / مُسْلِمَيْنِ</span> বা <span class="ar" dir="rtl" lang="ar">الْبَحْرَيْنِ</span>`;
+      } else if (cat === `alif_end`) {
+        badge = `<span class="badge badge-brass">সম্পূর্ণ অনমনীয় (N)</span>`;
+        verdict = `সম্পূর্ণ অনমনীয় (N — মাবনি)`;
+        reason = `যেসব ইসমের শেষে খালি আলিফ (ا) বা আলিফ মাকসুরা (ى) থাকে, সেগুলো ৩ স্ট্যাটাসে একই থাকে। স্ট্যাটাস বলতে হবে NF।`;
+        example = `উদাহরণ: <span class="ar" dir="rtl" lang="ar">مُوسَىٰ</span>, <span class="ar" dir="rtl" lang="ar">دَاكَا</span>, <span class="ar" dir="rtl" lang="ar">دُنْيَا</span>`;
+      } else if (cat === `ishara_mawsul`) {
+        badge = `<span class="badge badge-brass">সম্পূর্ণ অনমনীয় (N)</span>`;
+        verdict = `সম্পূর্ণ অনমনীয় (N — মাবনি)`;
+        reason = `ইসমুল ইশারা ও ইসম মাউসুলের একবচন ও বহুবচন শব্দসমূহ কখনো রূপ পরিবর্তন করে না।`;
+        example = `উদাহরণ: <span class="ar" dir="rtl" lang="ar">هٰذَا</span>, <span class="ar" dir="rtl" lang="ar">ذٰلِكَ</span>, <span class="ar" dir="rtl" lang="ar">الَّذِي</span>, <span class="ar" dir="rtl" lang="ar">الَّذِينَ</span>`;
+      } else if (cat === `arab_prophet` || cat === `regular`) {
+        badge = `<span class="badge badge-emerald">সম্পূর্ণ নমনীয় (F)</span>`;
+        verdict = `সম্পূর্ণ নমনীয় (F)`;
+        reason = cat === `arab_prophet`
+          ? `৪ জন আরব নবীর নাম খাঁটি আরবি ও সাধারণ নিয়মে সম্পূর্ণ নমনীয়।`
+          : `সাধারণ এন্ডিং সাউন্ড ইসম ৩ স্ট্যাটাসে ৩টি ভিন্ন রূপ গ্রহণ করে।`;
+        example = cat === `arab_prophet`
+          ? `উদাহরণ: <span class="ar" dir="rtl" lang="ar">مُحَمَّدٌ / مُحَمَّدًا / مُحَمَّدٍ</span>`
+          : `উদাহরণ: <span class="ar" dir="rtl" lang="ar">قَلَمٌ / قَلَمًا / قَلَمٍ</span>`;
+      } else if (cat === `place`) {
+        if (hasAl) {
+          badge = `<span class="badge badge-emerald">সম্পূর্ণ নমনীয় (F · ব্যতিক্রম)</span>`;
+          verdict = `ব্যতিক্রম: সম্পূর্ণ নমনীয় (F)`;
+          reason = `স্থানের নামের সামনে আল (ال) যুক্ত থাকলে সেটি আংশিক নমনীয় থাকে না, বরং কাসরা গ্রহণ করে সম্পূর্ণ নমনীয় হয়ে যায়।`;
+          example = `উদাহরণ: <span class="ar" dir="rtl" lang="ar">الْعِرَاقُ / الْعِرَاقَ / الْعِرَاقِ</span> · <span class="ar" dir="rtl" lang="ar">الْهِنْدُ / الْهِنْدَ / الْهِنْدِ</span>`;
+        } else if (hasSukoon) {
+          badge = `<span class="badge badge-emerald">সম্পূর্ণ নমনীয় (F · ব্যতিক্রম)</span>`;
+          verdict = `ব্যতিক্রম: সম্পূর্ণ নমনীয় (F)`;
+          reason = `৩ বর্ণের স্থানের নামের মাঝের বর্ণে সুকুন থাকলে সেটি সম্পূর্ণ নমনীয় হয় এবং তানউইন ও কাসরা নেয়।`;
+          example = `উদাহরণ: <span class="ar" dir="rtl" lang="ar">عَدْنٌ / عَدْنًا / عَدْنٍ</span>`;
+        } else {
+          badge = `<span class="badge badge-terracotta">আংশিক নমনীয় (P)</span>`;
+          verdict = `আংশিক নমনীয় (P)`;
+          reason = `৩ বর্ণের অধিক স্থানের নাম (আরব বা অনারব) এবং সামনে ال না থাকলে তা আংশিক নমনীয় হয়। জারে যবর নেবে।`;
+          example = `উদাহরণ: <span class="ar" dir="rtl" lang="ar">مَكَّةُ / مَكَّةَ / مَكَّةَ</span> · <span class="ar" dir="rtl" lang="ar">يَثْرِبُ / يَثْرِبَ / يَثْرِبَ</span>`;
+        }
+      } else if (cat === `nonarab`) {
+        if (hasSukoon) {
+          badge = `<span class="badge badge-emerald">সম্পূর্ণ নমনীয় (F · ব্যতিক্রম)</span>`;
+          verdict = `ব্যতিক্রম: সম্পূর্ণ নমনীয় (F)`;
+          reason = `৩ বর্ণের অনারব ব্যক্তি নামের মাঝের বর্ণে সুকুন থাকলে সেটি ব্যতিক্রমের নিয়মে সম্পূর্ণ নমনীয় হয়।`;
+          example = `উদাহরণ: <span class="ar" dir="rtl" lang="ar">نُوحٌ / نُوحًا / نُوحٍ</span> · <span class="ar" dir="rtl" lang="ar">لُوطٌ / لُوطًا / لُوطٍ</span>`;
+        } else {
+          badge = `<span class="badge badge-terracotta">আংশিক নমনীয় (P)</span>`;
+          verdict = `আংশিক নমনীয় (P)`;
+          reason = `৩ বর্ণের অধিক অনারব ব্যক্তি নাম আংশিক নমনীয়; তাই এটি তানউইন ও কাসরা নেয় না।`;
+          example = `উদাহরণ: <span class="ar" dir="rtl" lang="ar">إِبْرَاهِيمُ / إِبْرَاهِيمَ / إِبْرَاهِيمَ</span> · <span class="ar" dir="rtl" lang="ar">يُوسُفُ / يُوسُفَ / يُوسُفَ</span>`;
+        }
+      } else if (cat === `female_person`) {
+        if (hasSukoon) {
+          badge = `<span class="badge badge-emerald">সম্পূর্ণ নমনীয় (F · ব্যতিক্রম)</span>`;
+          verdict = `ব্যতিক্রম: সম্পূর্ণ নমনীয় (F)`;
+          reason = `এখানেও ৩ বর্ণের নামের মাঝের বর্ণে সুকুন থাকলে সেটি সম্পূর্ণ নমনীয় হিসেবে গণ্য হতে পারে।`;
+          example = `যেমন ৩ বর্ণ ও মাঝের সুকুনযুক্ত নাম তানউইন গ্রহণ করতে পারে।`;
+        } else {
+          badge = `<span class="badge badge-terracotta">আংশিক নমনীয় (P)</span>`;
+          verdict = `আংশিক নমনীয় (P)`;
+          reason = `সব স্ত্রীবাচক ব্যক্তি নাম এবং স্বতন্ত্র পুরুষবাচক ব্যক্তি নাম আংশিক নমনীয়।`;
+          example = `উদাহরণ: <span class="ar" dir="rtl" lang="ar">عَائِشَةُ / عَائِشَةَ / عَائِشَةَ</span> · <span class="ar" dir="rtl" lang="ar">حَمْزَةُ / حَمْزَةَ / حَمْزَةَ</span>`;
+        }
+      }
+
+      if (badgeWrap) badgeWrap.innerHTML = badge;
+      if (verdictEl) verdictEl.textContent = verdict;
+      if (reasonEl) reasonEl.textContent = reason;
+      if (exampleEl) exampleEl.innerHTML = example;
+    }
+
+    // =========================================================================
+    // 6. EXERCISE 3.8 QUIZ
+    // =========================================================================
+
+    function pickEx38(num, choice) {
+      appState.answers38[num] = choice;
+      renderEx38();
+      updateTopSummary();
+      persistState();
+    }
+
+    function setFilter38(f) {
+      appState.filter38 = f;
+      renderEx38();
+      persistState();
+    }
+
+    function resetEx38(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `নিশ্চিত করতে আবার ক্লিক করুন`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `রিসেট করুন`;
+      appState.answers38 = {};
+      appState.filter38 = `all`;
+      renderEx38();
+      updateTopSummary();
+      persistState();
+    }
+
+    function renderEx38() {
+      const grid = document.getElementById(`ex38-grid`);
+      if (!grid) return;
+
+      const total = EX38_ITEMS.length;
+      let answeredCount = 0;
+      let correctCount = 0;
+
+      EX38_ITEMS.forEach(item => {
+        const picked = appState.answers38[item.num];
+        if (picked) {
+          answeredCount++;
+          if (picked === item.ans) correctCount++;
+        }
+      });
+
+      const scoreText = document.getElementById(`ex38-score-text`);
+      const progText = document.getElementById(`ex38-progress-text`);
+      if (scoreText) scoreText.textContent = `${toBanglaNum(correctCount)} / ${toBanglaNum(total)} সঠিক`;
+      if (progText) progText.textContent = `উত্তর দেওয়া হয়েছে: ${toBanglaNum(answeredCount)} / ${toBanglaNum(total)}`;
+
+      const fAll = document.getElementById(`filter-38-all`);
+      const fUn = document.getElementById(`filter-38-unanswered`);
+      const fWrong = document.getElementById(`filter-38-wrong`);
+      if (fAll) fAll.classList.toggle(`is-active`, appState.filter38 === `all`);
+      if (fUn) fUn.classList.toggle(`is-active`, appState.filter38 === `unanswered`);
+      if (fWrong) fWrong.classList.toggle(`is-active`, appState.filter38 === `wrong`);
+
+      const filtered = EX38_ITEMS.filter(item => {
+        const picked = appState.answers38[item.num];
+        if (appState.filter38 === `unanswered`) return !picked;
+        if (appState.filter38 === `wrong`) return picked && picked !== item.ans;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty-notice" style="grid-column: 1 / -1;">এই ফিল্টারে কোনো প্রশ্ন নেই। সবগুলো দেখতে “সবগুলো” বাটনে ক্লিক করুন।</div>`;
+        return;
+      }
+
+      const optLabels = [
+        { code: `F`, text: `F · সম্পূর্ণ নমনীয়` },
+        { code: `P`, text: `P · আংশিক নমনীয়` },
+        { code: `N`, text: `N · অনমনীয়` }
+      ];
+
+      grid.innerHTML = filtered.map(item => {
+        const picked = appState.answers38[item.num];
+        const isCorrect = picked && picked === item.ans;
+        const isWrong = picked && picked !== item.ans;
+        const cardClass = isCorrect ? `is-correct` : (isWrong ? `is-wrong` : ``);
+
+        const buttonsHtml = optLabels.map(o => {
+          let cls = `q-opt-btn`;
+          if (picked === o.code) {
+            cls += isCorrect ? ` is-picked-correct` : ` is-picked-wrong`;
+          } else if (isWrong && item.ans === o.code) {
+            cls += ` is-picked-correct`;
+          }
+          return `<button type="button" class="${cls}" onclick="pickEx38(${item.num}, '${o.code}')">${o.text}</button>`;
+        }).join(``);
+
+        const feedbackHtml = picked
+          ? `<div class="q-feedback ${isCorrect ? `ok` : `bad`}">
+               <strong>${isCorrect ? `সঠিক!` : `সঠিক উত্তর: ${item.ans}`}</strong> — ${item.reason}
+             </div>`
+          : ``;
+
+        return `
+          <div class="quiz-card ${cardClass}">
+            <div class="quiz-card-top">
+              <span class="q-num">প্রশ্ন ${toBanglaNum(item.num)}</span>
+              <span class="q-meaning">${item.meaning}</span>
+            </div>
+            <div class="q-word-wrap">
+              <span class="ar-lg" dir="rtl" lang="ar">${item.ar}</span>
+            </div>
+            <div class="q-options">${buttonsHtml}</div>
+            ${feedbackHtml}
+          </div>
+        `;
+      }).join(``);
+    }
+
+    // =========================================================================
+    // 7. EXERCISE 3.8(a) TWO-STEP QUIZ
+    // =========================================================================
+
+    function pick38aFlex(num, val) {
+      if (!appState.draft38a[num]) appState.draft38a[num] = {};
+      appState.draft38a[num].flex = val;
+      // Clear checked state if user edits
+      if (appState.checked38a[num]) delete appState.checked38a[num];
+      renderEx38a();
+      persistState();
+    }
+
+    function pick38aStatus(num, val) {
+      if (!appState.draft38a[num]) appState.draft38a[num] = {};
+      appState.draft38a[num].status = val;
+      if (appState.checked38a[num]) delete appState.checked38a[num];
+      renderEx38a();
+      persistState();
+    }
+
+    function check38a(num) {
+      const draft = appState.draft38a[num];
+      const msgEl = document.getElementById(`msg-38a-${num}`);
+      if (!draft || !draft.flex || !draft.status) {
+        if (msgEl) {
+          msgEl.textContent = `অনুগ্রহ করে প্রথমে নমনীয়তা এবং স্ট্যাটাস — উভয় অংশই নির্বাচন করুন।`;
+          msgEl.style.display = `block`;
+        }
+        return;
+      }
+      appState.checked38a[num] = { flex: draft.flex, status: draft.status };
+      renderEx38a();
+      updateTopSummary();
+      persistState();
+    }
+
+    function setFilter38a(f) {
+      appState.filter38a = f;
+      renderEx38a();
+      persistState();
+    }
+
+    function resetEx38a(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `নিশ্চিত করতে আবার ক্লিক করুন`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `রিসেট করুন`;
+      appState.draft38a = {};
+      appState.checked38a = {};
+      appState.filter38a = `all`;
+      renderEx38a();
+      updateTopSummary();
+      persistState();
+    }
+
+    function is38aFullyCorrect(item, ans) {
+      return ans && ans.flex === item.ansFlex && ans.status === item.ansStatus;
+    }
+
+    function renderEx38a() {
+      const grid = document.getElementById(`ex38a-grid`);
+      if (!grid) return;
+
+      const total = EX38A_ITEMS.length;
+      let checkedCount = 0;
+      let correctCount = 0;
+
+      EX38A_ITEMS.forEach(item => {
+        const chk = appState.checked38a[item.num];
+        if (chk) {
+          checkedCount++;
+          if (is38aFullyCorrect(item, chk)) correctCount++;
+        }
+      });
+
+      const scoreText = document.getElementById(`ex38a-score-text`);
+      const progText = document.getElementById(`ex38a-progress-text`);
+      if (scoreText) scoreText.textContent = `${toBanglaNum(correctCount)} / ${toBanglaNum(total)} সঠিক`;
+      if (progText) progText.textContent = `যাচাইকৃত: ${toBanglaNum(checkedCount)} / ${toBanglaNum(total)}`;
+
+      const fAll = document.getElementById(`filter-38a-all`);
+      const fUn = document.getElementById(`filter-38a-unanswered`);
+      const fWrong = document.getElementById(`filter-38a-wrong`);
+      if (fAll) fAll.classList.toggle(`is-active`, appState.filter38a === `all`);
+      if (fUn) fUn.classList.toggle(`is-active`, appState.filter38a === `unanswered`);
+      if (fWrong) fWrong.classList.toggle(`is-active`, appState.filter38a === `wrong`);
+
+      const filtered = EX38A_ITEMS.filter(item => {
+        const chk = appState.checked38a[item.num];
+        if (appState.filter38a === `unanswered`) return !chk;
+        if (appState.filter38a === `wrong`) return chk && !is38aFullyCorrect(item, chk);
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty-notice" style="grid-column: 1 / -1;">এই ফিল্টারে কোনো প্রশ্ন নেই। সবগুলো দেখতে “সবগুলো (১৫টি)” বাটনে ক্লিক করুন।</div>`;
+        return;
+      }
+
+      const flexOpts = [
+        { code: `F`, text: `F (সম্পূর্ণ)` },
+        { code: `P`, text: `P (আংশিক)` },
+        { code: `N`, text: `N (অনমনীয়)` },
+        { code: `COMBO`, text: `কম্বিনেশন` }
+      ];
+      const statusOpts = [
+        { code: `R`, text: `R (রফা)` },
+        { code: `N`, text: `N (নছব)` },
+        { code: `J`, text: `J (জার)` },
+        { code: `NJ`, text: `N/J (নছব/জার)` },
+        { code: `NF`, text: `NF (অনমনীয়)` }
+      ];
+
+      grid.innerHTML = filtered.map(item => {
+        const draft = appState.draft38a[item.num] || {};
+        const chk = appState.checked38a[item.num];
+        const ok = chk ? is38aFullyCorrect(item, chk) : false;
+        const bad = chk && !ok;
+        const cardClass = ok ? `is-correct` : (bad ? `is-wrong` : ``);
+
+        const flexBtns = flexOpts.map(o => {
+          let cls = `q-opt-btn`;
+          if (chk) {
+            if (chk.flex === o.code) {
+              cls += chk.flex === item.ansFlex ? ` is-picked-correct` : ` is-picked-wrong`;
+            } else if (o.code === item.ansFlex) {
+              cls += ` is-picked-correct`;
+            }
+          } else if (draft.flex === o.code) {
+            cls += ` is-picked`;
+          }
+          return `<button type="button" class="${cls}" onclick="pick38aFlex(${item.num}, '${o.code}')">${o.text}</button>`;
+        }).join(``);
+
+        const statusBtns = statusOpts.map(o => {
+          let cls = `q-opt-btn`;
+          if (chk) {
+            if (chk.status === o.code) {
+              cls += chk.status === item.ansStatus ? ` is-picked-correct` : ` is-picked-wrong`;
+            } else if (o.code === item.ansStatus) {
+              cls += ` is-picked-correct`;
+            }
+          } else if (draft.status === o.code) {
+            cls += ` is-picked`;
+          }
+          return `<button type="button" class="${cls}" onclick="pick38aStatus(${item.num}, '${o.code}')">${o.text}</button>`;
+        }).join(``);
+
+        const ansFlexLabel = item.ansFlex === `COMBO` ? `কম্বিনেশন (প্রযোজ্য নয়)` : item.ansFlex;
+        const ansStatusLabel = item.ansStatus === `NJ` ? `N/J` : item.ansStatus;
+
+        const feedbackHtml = chk
+          ? `<div class="q-feedback ${ok ? `ok` : `bad`}">
+               <strong>${ok ? `চমৎকার! দুটি অংশই সঠিক।` : `সঠিক উত্তর: নমনীয়তা = ${ansFlexLabel}, স্ট্যাটাস = ${ansStatusLabel}`}</strong><br>
+               ${item.reason}
+             </div>`
+          : `<div class="q-feedback bad" id="msg-38a-${item.num}" style="display:none;"></div>
+             <button type="button" class="btn btn-primary" style="width:100%; margin-top: var(--space-xs);" onclick="check38a(${item.num})">উত্তর যাচাই করুন</button>`;
+
+        return `
+          <div class="quiz-card ${cardClass}">
+            <div class="quiz-card-top">
+              <span class="q-num">প্রশ্ন ${toBanglaNum(item.num)}</span>
+              <span class="q-meaning">${item.meaning}</span>
+            </div>
+            <div class="q-word-wrap">
+              <span class="ar-lg" dir="rtl" lang="ar">${item.ar}</span>
+            </div>
+            <span class="step-group-label">ধাপ ১: নমনীয়তা নির্বাচন করুন</span>
+            <div class="q-options">${flexBtns}</div>
+            <span class="step-group-label">ধাপ ২: স্ট্যাটাস নির্বাচন করুন</span>
+            <div class="q-options">${statusBtns}</div>
+            ${feedbackHtml}
+          </div>
+        `;
+      }).join(``);
+    }
+
+    // =========================================================================
+    // 8. UTILITIES & INITIALIZATION
+    // =========================================================================
+
+    function toBanglaNum(n) {
+      const digits = [`০`, `১`, `২`, `৩`, `৪`, `৫`, `৬`, `৭`, `৮`, `৯`];
+      return String(n).replace(/\d/g, d => digits[Number(d)]);
+    }
+
+    function updateTopSummary() {
+      let c38 = 0;
+      EX38_ITEMS.forEach(item => {
+        if (appState.answers38[item.num] === item.ans) c38++;
+      });
+      let c38a = 0;
+      EX38A_ITEMS.forEach(item => {
+        if (is38aFullyCorrect(item, appState.checked38a[item.num])) c38a++;
+      });
+
+      const el38 = document.getElementById(`top-score-38`);
+      const el38a = document.getElementById(`top-score-38a`);
+      if (el38) el38.innerHTML = `অনুশীলনী ৩.৮: <strong>${toBanglaNum(c38)} / ${toBanglaNum(EX38_ITEMS.length)}</strong>`;
+      if (el38a) el38a.innerHTML = `অনুশীলনী ৩.৮ (ক): <strong>${toBanglaNum(c38a)} / ${toBanglaNum(EX38A_ITEMS.length)}</strong>`;
+    }
+
+    function initRevealObserver() {
+      if (typeof IntersectionObserver === `undefined`) return;
+      const sections = document.querySelectorAll(`.reveal-section`);
+      sections.forEach(s => s.classList.add(`is-pending`));
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.remove(`is-pending`);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      sections.forEach(s => observer.observe(s));
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, appState, saved);
+          }
+        }
+      } catch (e) {
+        // Ignore load failure
+      }
+
+      renderChartMode();
+      renderLab();
+      evaluateTester();
+      renderEx38();
+      renderEx38a();
+      updateTopSummary();
+      initRevealObserver();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
