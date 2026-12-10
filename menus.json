@@ -1,0 +1,68 @@
+[
+  {
+    "menuId": "menu-1",
+    "menuTitle": "সকল পাঠসমূহ",
+    "lessons": [
+      {
+        "id": "1-arabic-words",
+        "title": "তিন ধরনের আরবি শব্দ: ইসম, ফি'ল ও হরফ",
+        "file": "lessons/1-arabic-words.html"
+      },
+      {
+        "id": "2-isam-word",
+        "title": "ইসম অধ্যয়ন — পর্ব ১: বৈশিষ্ট্য ও অবস্থা (রফা, নছব, জার)",
+        "file": "lessons/2-isam-word.html"
+      },
+      {
+        "id": "3-isam-status",
+        "title": "আরবি ব্যাকরণে শব্দের অবস্থা (হাল / Status) নির্ণয় — স্ব-অধ্যয়ন সহায়িকা",
+        "file": "lessons/3-isam-status.html"
+      },
+      {
+        "id": "4-muslim-charts",
+        "title": "মুসলিমুন ছক — আরবি ইসম স্ব-শিক্ষা সহায়িকা",
+        "file": "lessons/4-muslim-charts.html"
+      },
+      {
+        "id": "5-heavy-light",
+        "title": "ভারী বনাম হালকা ইসম — ক্লাসিক্যাল আরবির স্ব-শিক্ষণ গাইড",
+        "file": "lessons/5-heavy-light.html"
+      },
+      {
+        "id": "6-isam-con",
+        "title": "ইসমের অবস্থা বা স্ট্যাটাস নিরূপণের প্রাথমিক পদ্ধতি — স্ব-শিক্ষণ নির্দেশিকা",
+        "file": "lessons/6-isam-con.html"
+      },
+      {
+        "id": "7-reciew-isam",
+        "title": "তিন ধরনের আরবি শব্দ ও ইসমের অবস্থা — স্ব-শিক্ষণ অনুশীলনী",
+        "file": "lessons/7-reciew-isam.html"
+      },
+      {
+        "id": "8-muslim-chart",
+        "title": "মুসলিমুন ছক — শিক্ষক ছাড়াই আরবি ইসম ও স্ট্যাটাস শেখার স্ব-শিক্ষণ অনুশীলনী",
+        "file": "lessons/8-muslim-chart.html"
+      },
+      {
+        "id": "9-heavy-light",
+        "title": "হালকা, ভারী এবং মুসলিমুন ছক — স্বশিক্ষণ গাইড",
+        "file": "lessons/9-heavy-light.html"
+      },
+      {
+        "id": "10-ex-isam",
+        "title": "ইসম অধ্যয়ন: নমনীয়তা (Flexibility) — স্ব-শিক্ষণ ও অনুশীলনী",
+        "file": "lessons/10-ex-isam.html"
+      },
+      {
+        "id": "10-three-word",
+        "title": "ইসমের অবস্থা ও ওজন নির্ণয় — স্বশিক্ষা গাইড (অনুশীলনী ৩.৫ ও ৩.৭)",
+        "file": "lessons/10-three-word.html"
+      },
+      {
+        "id": "11-ex2-isam",
+        "title": "ইসমের নমনীয়তা ও স্ট্যাটাস অধ্যয়ন — অনুশীলনী ৩.৮ ও ৩.৮ ক",
+        "file": "lessons/11-ex2-isam.html"
+      }
+    ]
+  }
+]
