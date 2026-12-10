@@ -4,11 +4,6 @@
     "menuTitle": "আরবী ইসম",
     "lessons": [
       {
-        "id": "1-arabic-words",
-        "title": "তিন ধরনের আরবি শব্দ: ইসম, ফি'ল ও হরফ",
-        "file": "lessons/1-arabic-words.html"
-      },
-      {
         "id": "2-isam-word",
         "title": "ইসম অধ্যয়ন — পর্ব ১: বৈশিষ্ট্য ও অবস্থা (রফা, নছব, জার)",
         "file": "lessons/2-isam-word.html"
@@ -62,6 +57,17 @@
         "id": "11-ex2-isam",
         "title": "ইসমের নমনীয়তা ও স্ট্যাটাস অধ্যয়ন — অনুশীলনী ৩.৮ ও ৩.৮ ক",
         "file": "lessons/11-ex2-isam.html"
+      }
+    ]
+  },
+  {
+    "menuId": "menu-1796913564979",
+    "menuTitle": "হরফ",
+    "lessons": [
+      {
+        "id": "1-arabic-words",
+        "title": "তিন ধরনের আরবি শব্দ: ইসম, ফি'ল ও হরফ",
+        "file": "lessons/1-arabic-words.html"
       }
     ]
   }
