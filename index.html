@@ -67,6 +67,7 @@
       padding: 2px 10px;
       border-radius: 999px;
       margin-bottom: 6px;
+      user-select: none;
     }
 
     .portal-title {
@@ -128,10 +129,15 @@
       border-color: var(--primary);
       color: var(--primary);
     }
+    /* ডিফল্টভাবে মেনু সাজান বাটন সবার জন্য হাইড থাকবে */
     .sync-btn.builder-btn {
+      display: none;
       background: var(--primary-container);
       border-color: var(--primary-border);
       color: var(--primary);
+    }
+    body.admin-unlocked .sync-btn.builder-btn {
+      display: inline-block;
     }
 
     .lesson-list {
@@ -396,7 +402,7 @@
       z-index: 20;
     }
 
-    /* Visual On-Page Menu Manager Modal */
+    /* Admin Visual Menu Manager Modal */
     .modal-backdrop {
       display: none;
       position: fixed;
@@ -648,7 +654,7 @@
 
   <aside class="sidebar" id="sidebar">
     <div class="sidebar-header">
-      <span class="portal-kicker">স্ব-শিক্ষণ সহায়িকা</span>
+      <span class="portal-kicker" id="portalKicker">স্ব-শিক্ষণ সহায়িকা</span>
       <div class="portal-title">আরবি ব্যাকরণ ও ভাষা শিক্ষা</div>
       <div class="lesson-count" id="lessonCount">মোট পাঠ: লোড হচ্ছে...</div>
       <input type="text" class="search-box" id="searchInput" placeholder="অধ্যায় বা টপিক খুঁজুন..." />
@@ -683,23 +689,24 @@
     </div>
   </main>
 
-  <!-- On-Page Visual Menu Manager Modal -->
+  <!-- Admin Visual Menu Manager Modal -->
   <div class="modal-backdrop" id="menuManagerModal">
     <div class="modal-box">
       <div class="modal-header">
-        <h2>⚙️ মেনু ও সাব-মেনু সাজান</h2>
+        <h2>⚙️ মেনু ও সাব-মেনু সাজান (অ্যাডমিন প্যানেল)</h2>
         <button type="button" class="modal-close" onclick="closeMenuBuilder()">✕</button>
       </div>
       <div class="modal-body">
         <div class="token-box">
           <div class="token-box-title">
-            <span>🔑 অটো-পাবলিশ সেটআপ (শুধু প্রথমবার ১ বারের জন্য)</span>
+            <span>🔐 অ্যাডমিন কন্ট্রোল ও GitHub টোকেন</span>
             <a href="https://github.com/settings/tokens/new?description=StudyPortalMenu&scopes=public_repo" target="_blank">টোকেন তৈরি করুন ↗</a>
           </div>
-          <div>উপরের লিংকে গিয়ে নিচে <strong>Generate token</strong> চাপুন, কোডটি কপি করে নিচে বসান। এরপর প্রতিবার <strong>“💾 সেভ ও পাবলিশ করুন”</strong> চাপলেই ওয়েবসাইটে অটোমেটিক সেভ হয়ে যাবে।</div>
+          <div>এই বাটনটি সাধারণ ভিজিটরদের জন্য লুকানো থাকে। শুধু আপনার টোকেন সেভ থাকলেই <strong>“💾 সেভ ও পাবলিশ করুন”</strong> কাজ করবে।</div>
           <div class="token-input-row">
             <input type="password" id="ghTokenInput" placeholder="ghp_xxxxxxxxxxxx... (GitHub টোকেন এখানে পেস্ট করুন)" />
             <button type="button" class="btn-secondary" onclick="saveGitHubToken()">টোকেন সেভ</button>
+            <button type="button" class="btn-secondary" onclick="lockAdminMode()" title="এই ব্রাউজার থেকে অ্যাডমিন বাটন লুকান">🔒 লক করুন</button>
           </div>
         </div>
 
@@ -724,7 +731,7 @@
     const GITHUB_USER = "mrahmangemini-create";
     const GITHUB_REPO = "arabic-study";
     const LESSONS_FOLDER = "lessons";
-    const CACHE_KEY = "auto_lessons_cache_v11";
+    const CACHE_KEY = "auto_lessons_cache_v12";
     const TOKEN_KEY = "study_portal_gh_token";
 
     const DEFAULT_LESSONS = [
@@ -753,6 +760,44 @@
     const newTabBtn = document.getElementById("newTabBtn");
     const syncTextEl = document.getElementById("syncText");
 
+    // অ্যাডমিন বাটন কন্ট্রোল (শুধুমাত্র টোকেন সেভ থাকলে বা #admin দিলে বা ৫ বার ট্যাপ করলে দেখাবে)
+    function checkAdminAccess() {
+      const hasToken = !!localStorage.getItem(TOKEN_KEY);
+      const isAdminHash = window.location.hash.toLowerCase().includes("admin");
+      if (hasToken || isAdminHash) {
+        document.body.classList.add("admin-unlocked");
+        if (isAdminHash) {
+          try {
+            window.history.replaceState(null, "", window.location.pathname);
+          } catch (e) {}
+        }
+      }
+    }
+
+    function setupSecretAdminTap() {
+      let tapCount = 0;
+      let tapTimer = null;
+      const kicker = document.getElementById("portalKicker");
+      if (!kicker) return;
+      kicker.addEventListener("click", () => {
+        tapCount++;
+        clearTimeout(tapTimer);
+        if (tapCount >= 5) {
+          tapCount = 0;
+          document.body.classList.add("admin-unlocked");
+          openMenuBuilder();
+        } else {
+          tapTimer = setTimeout(() => { tapCount = 0; }, 2000);
+        }
+      });
+    }
+
+    function lockAdminMode() {
+      localStorage.removeItem(TOKEN_KEY);
+      document.body.classList.remove("admin-unlocked");
+      closeMenuBuilder();
+    }
+
     function toBanglaDigits(n) {
       const digits = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
       return String(n).replace(/\d/g, d => digits[Number(d)]);
@@ -768,7 +813,7 @@
 
     function getCleanHashId() {
       const rawHash = window.location.hash.replace(/^#/, "").split("?")[0].trim();
-      if (!rawHash) return "";
+      if (!rawHash || rawHash.toLowerCase() === "admin") return "";
       try {
         return decodeURIComponent(rawHash);
       } catch (e) {
@@ -827,7 +872,6 @@
       } catch (e) {}
     }
 
-    // ১. GitHub Actions দ্বারা অটো-আপডেট হওয়া lessons.json পড়া
     async function fetchAutoLessons() {
       try {
         const res = await fetch(`lessons.json?t=${Date.now()}`, { cache: "no-store" });
@@ -840,7 +884,6 @@
       }
     }
 
-    // ২. ওয়েবসাইট থেকে সেভ করা কাস্টম menus.json পড়া
     async function fetchCustomMenus() {
       try {
         const res = await fetch(`menus.json?t=${Date.now()}`, { cache: "no-store" });
@@ -852,7 +895,6 @@
       }
     }
 
-    // কাস্টম মেনু + অটোমেটিক নতুন ক্লাস একত্রিত করা
     function mergeMenusWithLessons(allLessons, customMenus) {
       const lessonsList = (allLessons && allLessons.length > 0) ? allLessons : [...DEFAULT_LESSONS];
       const lessonByFile = new Map();
@@ -886,7 +928,6 @@
         });
       });
 
-      // নতুন কোনো ক্লাস আপলোড হলে তা স্বয়ংক্রিয়ভাবে নিচে যুক্ত হবে
       const unassigned = lessonsList.filter(l => !usedFiles.has(decodeURIComponent(l.file)));
       if (unassigned.length > 0) {
         let newMenu = resultMenus.find(m => m.menuId === "menu-unassigned");
@@ -950,7 +991,10 @@
     }
 
     function init() {
-      for (let i = 1; i <= 10; i++) {
+      checkAdminAccess();
+      setupSecretAdminTap();
+
+      for (let i = 1; i <= 11; i++) {
         try { localStorage.removeItem(`auto_lessons_cache_v${i}`); } catch (e) {}
       }
 
@@ -974,7 +1018,6 @@
       const foundIdx = FLAT_LESSONS.findIndex(item => item.id === hashId);
       const startIdx = foundIdx >= 0 ? foundIdx : 0;
 
-      // শুধু সক্রিয় পাঠের মেনুটি ওপেন থাকবে, বাকিগুলো হাইড থাকবে
       openMenuIds.clear();
       if (FLAT_LESSONS[startIdx]) {
         openMenuIds.add(FLAT_LESSONS[startIdx].menuId);
@@ -1093,7 +1136,7 @@
       }
     }
 
-    /* ================= ON-PAGE VISUAL MENU BUILDER & AUTO-PUBLISH ================= */
+    /* ================= ADMIN VISUAL MENU BUILDER & AUTO-PUBLISH ================= */
     let draftMenus = [];
 
     function setFeedback(msg, isError = false) {
@@ -1123,6 +1166,7 @@
         return;
       }
       localStorage.setItem(TOKEN_KEY, val);
+      document.body.classList.add("admin-unlocked");
       setFeedback("✅ টোকেন ব্রাউজারে সেভ হয়েছে! এখন মেনু সাজিয়ে 'সেভ ও পাবলিশ করুন' চাপুন।");
     }
 
@@ -1229,7 +1273,6 @@
     }
 
     async function saveAndPublishMenus() {
-      // ফাঁকা মেনু বাদ দিয়ে পরিচ্ছন্ন তালিকা তৈরি
       const cleanMenus = draftMenus.filter(m => m.menuTitle && m.menuTitle.trim());
       MENUS = JSON.parse(JSON.stringify(cleanMenus));
       localStorage.setItem(CACHE_KEY, JSON.stringify(MENUS));
@@ -1242,6 +1285,7 @@
         return;
       }
       localStorage.setItem(TOKEN_KEY, token);
+      document.body.classList.add("admin-unlocked");
 
       const publishBtn = document.getElementById("publishBtn");
       publishBtn.disabled = true;
@@ -1250,7 +1294,6 @@
       const apiUrl = `https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/menus.json`;
 
       try {
-        // আগে থেকে menus.json থাকলে তার sha সংগ্রহ করা
         let existingSha = null;
         const getRes = await fetch(apiUrl, {
           headers: {
