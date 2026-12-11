@@ -1,0 +1,2075 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="terracotta">
+  <title>অধ্যায় ৪ : ইসমের স্ট্যাটাসের ব্যবহার ও ইদাফা বাক্যাংশ — ইন্টারেক্টিভ পাঠ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces — Terracotta palette */
+      --background: #f9f3eb;
+      --surface-container-low: #f3e9dc;
+      --surface-container: #ede0d0;
+      --surface-container-high: #e4d4c0;
+      --surface-card-pure: #fcf8f2;
+
+      /* Ink */
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+
+      /* Borders */
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+      --primary-border-warm: #c98a6b;
+      --secondary-btn-border: #c4b29e;
+      --tertiary-border-soft: #b5d6c9;
+
+      /* Accents */
+      --primary: #b84a24;
+      --on-primary: #ffffff;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+      --secondary: #8f6524;
+      --secondary-container: #f5ebd8;
+      --on-secondary-container: #634414;
+      --tertiary: #1d6356;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+      --error: #b82929;
+      --on-error: #ffffff;
+      --error-container: #fae8e8;
+      --on-error-container: #8a1c1c;
+
+      /* Semantic */
+      --positive: #1d6356;
+      --warning: #8f6524;
+      --focus: #b84a24;
+
+      /* Data series */
+      --data-1: #b84a24;
+      --data-2: #1d6356;
+      --data-3: #b5893e;
+      --data-4: #8c3838;
+      --data-context: #a39384;
+
+      /* Fonts (Non-Latin script listed first per design foundation) */
+      --font-headline: 'Noto Serif Bengali', 'Cormorant Garamond', serif;
+      --font-body: 'Noto Sans Bengali', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Noto Sans Bengali', 'Plus Jakarta Sans', sans-serif;
+      --font-arabic: 'Amiri', serif;
+
+      /* Type Scale — Narrative */
+      --display-size: clamp(2.15rem, 1.35rem + 3.1vw, 3.45rem);
+      --headline-size: clamp(1.55rem, 1.18rem + 1.6vw, 2.25rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.15rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.85rem);
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-arch: 28px 28px 6px 6px;
+      --rounded-full: 9999px;
+
+      /* Effects */
+      --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.04);
+      --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.08);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-gradient: linear-gradient(90deg, #d8c3b0, #b5893e, #d8c3b0);
+      --focus-ring: 3px solid var(--focus);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1080px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Arabic Typography */
+    .ar {
+      font-family: var(--font-arabic);
+      direction: rtl;
+      unicode-bidi: isolate;
+      font-weight: 700;
+      line-height: 1.9;
+      display: inline-block;
+    }
+    .ar-inline {
+      font-size: 1.28em;
+      padding-inline: var(--space-xs);
+      color: var(--on-surface);
+    }
+    .ar-display {
+      font-family: var(--font-arabic);
+      direction: rtl;
+      unicode-bidi: isolate;
+      font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.5rem);
+      font-weight: 700;
+      line-height: 1.85;
+    }
+
+    /* Typography Helpers */
+    .kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0;
+      margin-bottom: var(--space-sm);
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      letter-spacing: 0;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+    }
+    .title em, .section-heading em {
+      font-style: normal;
+      color: var(--primary);
+      text-decoration: underline;
+      text-decoration-color: var(--primary-border-warm);
+      text-underline-offset: 6px;
+      text-decoration-thickness: 2px;
+    }
+
+    .lede {
+      font-size: clamp(1.1rem, 1.02rem + 0.35vw, 1.25rem);
+      color: var(--on-surface-variant);
+      max-width: 66ch;
+      margin: 0;
+      line-height: 1.7;
+    }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    .section-subhead {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.35;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    .prose {
+      max-width: 65ch;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+    .prose-muted {
+      color: var(--on-surface-variant);
+    }
+
+    /* Terracotta Defining Treatment: Brass Diamond Ornament Rule */
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-block: var(--space-lg);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    /* Terracotta Defining Treatment: Riad Arch Metric & Chapter Cards */
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+
+    .arch-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .arch-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .arch-card.is-featured {
+      background: var(--primary-container);
+      border-color: var(--primary-border-warm);
+    }
+
+    .arch-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .arch-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.35rem, 1.15rem + 0.8vw, 1.75rem);
+      color: var(--on-surface);
+      line-height: 1.25;
+    }
+    .arch-card.is-featured .arch-value {
+      color: var(--on-primary-container);
+    }
+    .arch-caption {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+
+    /* Terracotta Defining Treatment: Zellige Emerald Badge */
+    .badge-emerald {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--tertiary-border-soft);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    .badge-terracotta {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--primary-border-warm);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    .badge-brass {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    /* Chapter Navigation Bar (Scroll-to-section anchors, NOT content-hiding tabs) */
+    .toc-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+    }
+    .toc-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-in-out), border-color var(--dur-short) var(--ease-in-out);
+    }
+    .toc-link:hover {
+      background: var(--surface-container);
+      border-color: var(--outline-variant);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-short) var(--ease-in-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .btn:active {
+      transform: translateY(1px);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--on-primary-container);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--on-surface);
+      border-color: var(--secondary-btn-border);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-low);
+    }
+    .btn-tertiary {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .btn-tertiary:hover {
+      background: var(--on-tertiary-container);
+    }
+    .btn-sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.875rem;
+    }
+    .btn[aria-pressed="true"], .btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary[aria-pressed="true"], .btn-secondary.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Sections & Plaster Bands */
+    .narrative-section {
+      padding-block: var(--space-lg);
+    }
+    .plaster-band {
+      background: var(--surface-container);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+    }
+    .panel-card {
+      background: var(--surface-card-pure);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+    .panel-low {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    /* Two-column asymmetric layout for prose + interactive visual */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* 4.1 Spectrum Selector */
+    .segment-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .taxonomy-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .taxonomy-card {
+      background: var(--surface-card-pure);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .taxonomy-card.is-focus {
+      border-color: var(--primary-border-warm);
+      background: var(--primary-container);
+    }
+
+    /* 4.2.1 Order Flipper */
+    .flipper-stage {
+      background: var(--surface-card-pure);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+    .flipper-visual {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-block: var(--space-md);
+    }
+    .lang-box {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .lang-box.is-arabic {
+      background: var(--primary-container);
+      border-color: var(--primary-border-warm);
+    }
+    .token-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .token-row-rtl {
+      display: flex;
+      flex-direction: row;
+      direction: rtl;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .word-chip {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+    .word-chip.is-mudaf {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary-border-warm);
+    }
+    .word-chip.is-ilaihi {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-color: var(--tertiary-border-soft);
+    }
+    .word-chip.is-connector {
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+      border-color: var(--outline-variant);
+      padding-inline: var(--space-sm);
+    }
+    .chip-role {
+      font-size: 0.75rem;
+      font-weight: 700;
+      opacity: 0.9;
+    }
+
+    /* 4.2.1 9-item Drill Grid */
+    .drill-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .drill-card {
+      background: var(--surface-card-pure);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      box-shadow: var(--soft-shadow);
+    }
+    .drill-card.is-solved {
+      border-color: var(--tertiary-border-soft);
+      background: var(--tertiary-container);
+    }
+    .drill-phrase {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .drill-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .drill-feedback {
+      font-size: 0.875rem;
+      font-weight: 600;
+      min-height: 1.4em;
+    }
+    .feedback-ok { color: var(--on-tertiary-container); }
+    .feedback-err { color: var(--on-error-container); }
+
+    /* 4.2.2 Rules & Inspector */
+    .rules-trio {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-block: var(--space-lg);
+    }
+    .rule-pill-card {
+      background: var(--surface-card-pure);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      box-shadow: var(--soft-shadow);
+    }
+    .rule-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: var(--space-sm);
+    }
+
+    /* Grammar Lab Validator */
+    .lab-checker-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .lab-status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+    }
+    .lab-status-row.is-pass {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary-border-soft);
+      color: var(--on-tertiary-container);
+    }
+    .lab-status-row.is-fail {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-error-container);
+    }
+
+    /* Source Jarr Table */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--rounded-lg);
+      border: var(--warm-hairline);
+      background: var(--surface-card-pure);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+    }
+    th, td {
+      padding: var(--space-md);
+      border-bottom: var(--warm-hairline);
+      vertical-align: middle;
+    }
+    th {
+      background: var(--surface-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      text-align: left;
+    }
+    td:first-child, th:first-child {
+      text-align: left;
+    }
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+    tbody tr:hover {
+      background: var(--surface-container-low);
+    }
+
+    /* 4.2.3 Chain Visualizer */
+    .chain-diagram {
+      display: flex;
+      flex-direction: row-reverse;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: stretch;
+      gap: var(--space-md);
+      margin-block: var(--space-lg);
+    }
+    .chain-node {
+      flex: 1 1 200px;
+      max-width: 280px;
+      background: var(--surface-card-pure);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      text-align: center;
+      cursor: pointer;
+      transition: border-color var(--dur-short) var(--ease-in-out), transform var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-in-out);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .chain-node:hover {
+      transform: translateY(-2px);
+      border-color: var(--secondary);
+    }
+    .chain-node.is-selected {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .chain-connector {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--secondary);
+      font-weight: 700;
+      padding-inline: var(--space-xs);
+    }
+
+    /* Callouts & Collapsible Details */
+    .callout-emerald {
+      background: var(--tertiary-container);
+      border-left: 4px solid var(--tertiary);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      color: var(--on-tertiary-container);
+    }
+    .callout-brass {
+      background: var(--secondary-container);
+      border-left: 4px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      color: var(--on-surface);
+    }
+
+    details.note-drawer {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    details.note-drawer summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--on-surface);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 44px;
+    }
+    details.note-drawer summary::-webkit-details-marker {
+      display: none;
+    }
+    details.note-drawer[open] summary {
+      margin-bottom: var(--space-sm);
+      border-bottom: var(--warm-hairline);
+      padding-bottom: var(--space-sm);
+    }
+
+    /* Quiz Section */
+    .quiz-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      min-height: 48px;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-card-pure);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-in-out), border-color var(--dur-short) var(--ease-in-out);
+    }
+    .quiz-option:hover:not(:disabled) {
+      background: var(--surface-container-low);
+      border-color: var(--outline);
+    }
+    .quiz-option.is-correct {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary);
+      color: var(--on-tertiary-container);
+      font-weight: 700;
+    }
+    .quiz-option.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-error-container);
+    }
+
+    /* Footer */
+    .source-footer {
+      border-top: var(--warm-hairline);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    /* Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive Media Query */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .split-grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-lg);
+      }
+      .plaster-band {
+        padding: var(--space-lg) var(--space-md);
+      }
+      .chain-diagram {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .chain-node {
+        max-width: none;
+      }
+      .chain-connector {
+        transform: rotate(90deg);
+        padding-block: var(--space-xs);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- HERO SECTION -->
+    <header>
+      <div class="kicker-row">
+        <span>অধ্যায় ৪ • বাক্যাংশ — পর্ব ১ (<bdi dir="rtl" lang="ar" class="ar">مُرَكَّبَاتٌ نَاقِصَةٌ</bdi>)</span>
+        <span class="badge-emerald" id="mastery-summary-pill">অগ্রগতি: ০% সম্পন্ন</span>
+      </div>
+
+      <h1 class="title">ইসমের স্ট্যাটাসের ব্যবহার ও <em>ইদাফা</em> বাক্যাংশ</h1>
+      <p class="lede">
+        ইসমের বাকি ৩টি বৈশিষ্ট্য শেখার আগে এই অধ্যায়ে আমরা জানব কীভাবে একাধিক শব্দ মিলে বাক্যাংশ তৈরি করে।
+        বিশেষ করে যেসব ইসমের <strong>নছব</strong> ও <strong>জার</strong> অবস্থায় একই চেহারা থাকে,
+        বাক্যাংশের নিয়ম জানলে সহজেই আলাদা করা যায় কখন স্ট্যাটাস নছব হবে আর কখন জার হবে।
+      </p>
+
+      <!-- Riad Arch Summary Cards -->
+      <div class="arch-grid">
+        <div class="arch-card">
+          <span class="arch-label">বাক্যাংশের ধরন</span>
+          <span class="arch-value">২ শ্রেণি</span>
+          <span class="arch-caption">ইসম-ইসম ও হরফ-ইসম</span>
+        </div>
+        <div class="arch-card is-featured">
+          <span class="arch-label">ইদাফার ৩ মূল শর্ত</span>
+          <span class="arch-value">হালকা · আল-মুক্ত · জার</span>
+          <span class="arch-caption">পাশাপাশি অবস্থান বাধ্যতামূলক</span>
+        </div>
+        <div class="arch-card">
+          <span class="arch-label">শনাক্তকরণ অনুশীলন</span>
+          <span class="arch-value" id="arch-drill-stat">০ / ৯টি</span>
+          <span class="arch-caption">মুদাফ ও মুদাফ ইলাইহি</span>
+        </div>
+        <div class="arch-card">
+          <span class="arch-label">আত্মমূল্যায়ন কুইজ</span>
+          <span class="arch-value" id="arch-quiz-stat">০ / ৬টি</span>
+          <span class="arch-caption">উদাহরণ ও চেইন যাচাই</span>
+        </div>
+      </div>
+
+      <div class="ornament-rule" aria-hidden="true">
+        <span>◆</span>
+        <span>সহজ শেখার পাঠক্রম</span>
+        <span>◆</span>
+      </div>
+
+      <!-- Quick Section Jump Strip -->
+      <nav class="toc-strip" aria-label="পাঠের অধ্যায়সমূহ">
+        <div class="toc-links">
+          <button type="button" class="toc-link" onclick="scrollToSection('sec-4-1')">৪.১ বাক্যাংশ কী?</button>
+          <button type="button" class="toc-link" onclick="scrollToSection('sec-4-2-1')">৪.২.১ অর্থ ও ক্রম</button>
+          <button type="button" class="toc-link" onclick="scrollToSection('sec-4-2-2')">৪.২.২ ব্যাকরণ ল্যাব</button>
+          <button type="button" class="toc-link" onclick="scrollToSection('sec-4-2-3')">৪.২.৩ ইদাফা চেইন</button>
+          <button type="button" class="toc-link" onclick="scrollToSection('sec-quiz')">চূড়ান্ত কুইজ</button>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="reset-progress-btn" onclick="handleResetProgress(this)">অগ্রগতি রিসেট</button>
+      </nav>
+    </header>
+
+    <!-- SECTION 4.1 -->
+    <section id="sec-4-1" class="narrative-section reveal">
+      <div class="split-grid">
+        <div>
+          <span class="badge-brass">৪.১ পরিচিতি</span>
+          <h2 class="section-heading">বাক্যাংশ হলো শব্দের চেয়ে বড়, কিন্তু পূর্ণ বাক্যের চেয়ে ছোট একক</h2>
+          <p class="prose">
+            একটি শব্দ বাক্যে এককভাবে বসতে পারে, আবার অন্য শব্দের সাথে যুক্ত হয়ে <strong>বাক্যাংশ (Phrase)</strong> তৈরি করতে পারে।
+            দুই বা ততোধিক শব্দ যখন পরস্পরের মধ্যে একটি অর্থপূর্ণ সম্পর্ক গড়ে তোলে—কিন্তু <em>সম্পূর্ণ ভাব প্রকাশ করে না</em>—তখন সেই শব্দমালা একত্রে একটি বাক্যাংশ তৈরি করে।
+          </p>
+          <p class="prose">
+            বাক্যাংশ বাক্যে একটি একক সত্তা হিসেবে ব্যবহৃত হয়। মনে রাখা জরুরি: <strong>শুধু একাধিক “হরফ” শব্দ দিয়ে কখনো বাক্যাংশ তৈরি হয় না</strong>;
+            বাক্যাংশ হতে হলে শব্দগুলো “ইসম + ইসম” অথবা “হরফ + ইসম” হতে হবে।
+          </p>
+
+          <div class="callout-emerald">
+            <strong>এই পর্বের লক্ষ্য:</strong> প্রাথমিকভাবে ৫টি বাক্যাংশ থাকলেও ইসমের স্ট্যাটাসের ব্যবহার পর্যবেক্ষণের জন্য এই পর্বে আমরা ৩টি বাক্যাংশের পরিচিতি জানব এবং প্রথমটি—<strong>ইদাফা (<bdi dir="rtl" lang="ar" class="ar">الإِضَافَةُ</bdi>)</strong>—গভীরভাবে শিখব।
+          </div>
+        </div>
+
+        <!-- Interactive Spectrum Explorer -->
+        <div class="panel-card">
+          <h3 class="section-subhead">পার্থক্য যাচাই: শব্দ, বাক্যাংশ ও বাক্যাংশ চেইন</h3>
+          <p class="prose-muted" style="margin-top:0;">প্রতিটি ধাপ নির্বাচন করে দেখুন কীভাবে শব্দের সম্পর্ক বদলায়:</p>
+          <div class="segment-group" role="group" aria-label="গঠনের স্তর নির্বাচন">
+            <button type="button" class="btn btn-secondary btn-sm is-active" id="spec-btn-word" onclick="setSpectrumMode('word')">১. একক শব্দ</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="spec-btn-phrase" onclick="setSpectrumMode('phrase')">২. বাক্যাংশ</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="spec-btn-chain" onclick="setSpectrumMode('chain')">৩. বাক্যাংশ চেইন</button>
+          </div>
+          <div id="spectrum-display" class="panel-low"></div>
+
+          <div class="taxonomy-grid">
+            <div class="taxonomy-card is-focus">
+              <span class="badge-terracotta">ইসম–ইসম বাক্যাংশ</span>
+              <strong>(১) ইদাফা (<bdi dir="rtl" lang="ar" class="ar">الإِضَافَةُ</bdi>)</strong>
+              <span class="prose-muted" style="font-size:0.92rem;">দুটি ইসম মিলে মালিকানা বা অধীন সম্পর্ক বোঝায়। এই পাঠের মূল বিষয়।</span>
+            </div>
+            <div class="taxonomy-card">
+              <span class="badge-emerald">হরফ–ইসম বাক্যাংশ</span>
+              <strong>(২) জার ও মাজরূর (<bdi dir="rtl" lang="ar" class="ar">الجَارُّ وَالمَجْرُورُ</bdi>)</strong>
+              <strong>(৩) হরফ নছব ও তার ইসম (<bdi dir="rtl" lang="ar" class="ar">حَرْفُ النَّصْبِ وَاسْمُهَا</bdi>)</strong>
+              <span class="prose-muted" style="font-size:0.92rem;">পরবর্তী পর্বে বিস্তারিত আলোচিত হবে।</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4.2.1 -->
+    <section id="sec-4-2-1" class="narrative-section plaster-band reveal">
+      <span class="badge-terracotta">৪.২.১ ইদাফার অর্থ ও গঠন</span>
+      <h2 class="section-heading">বাংলায় “এর” দিয়ে মালিকানা, আর আরবিতে ঠিক উল্টো ক্রম</h2>
+      <p class="prose">
+        <strong>ইদাফা (<bdi dir="rtl" lang="ar" class="ar">الإِضَافَةُ</bdi>)</strong> এমন এক বাক্যাংশ যা মালিকানা বা অধীন সম্পর্ক বর্ণনা করে।
+        বাংলায় দুটি শব্দের মাঝে <strong>“এর”</strong> যুক্ত করে এটি প্রকাশ করা হয়—যেমন <em>“আল্লাহ-এর ঘর”</em> বা <em>“আল্লাহর ঘর”</em>।
+      </p>
+      <p class="prose">
+        বাংলায় <strong>“এর”</strong>-এর আগের শব্দটি হলো মালিক বা স্বত্বাধিকারী (দ্বিতীয় অংশ = <strong>মুদাফ ইলাইহি / <bdi dir="rtl" lang="ar" class="ar">مُضَافٌ إِلَيْهِ</bdi></strong>),
+        এবং <strong>“এর”</strong>-এর পরের শব্দটি হলো যার মালিকানা (প্রথম অংশ = <strong>মুদাফ / <bdi dir="rtl" lang="ar" class="ar">مُضَافٌ</bdi></strong>)।
+        কিন্তু আরবিতে বাংলার হিসেবে উল্টো ক্রমে লেখা হয়—অর্থাৎ আগে বসে <strong>মুদাফ</strong> (ডানে), আর পরে বসে <strong>মুদাফ ইলাইহি</strong> (বামে)।
+        ইংরেজিতে <em>“the book of Allah”</em> আরবি ক্রমের অনুরূপ, আর <em>“Allah’s book”</em> বাংলা ক্রমের অনুরূপ।
+      </p>
+
+      <!-- Interactive Order Flipper -->
+      <div class="flipper-stage">
+        <div class="kicker-row" style="margin-bottom: var(--space-sm);">
+          <span>ইন্টারেক্টিভ ক্রম রূপান্তরকারী (বাংলা ↔ ইংরেজি ↔ আরবি)</span>
+          <span class="badge-emerald">রঙ সংকেত: কমলা = মুদাফ | সবুজ = মুদাফ ইলাইহি</span>
+        </div>
+
+        <div class="segment-group" id="flipper-presets" role="group" aria-label="উদাহরণ নির্বাচন করুন">
+          <button type="button" class="btn btn-secondary btn-sm is-active" onclick="selectFlipperExample(0)">আল্লাহর বই</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="selectFlipperExample(1)">আল্লাহর ঘর</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="selectFlipperExample(2)">আমার কলম</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="selectFlipperExample(3)">আল্লাহর রাসূল</button>
+        </div>
+
+        <div id="flipper-output"></div>
+      </div>
+
+      <!-- 9 Source Practice Items -->
+      <div style="margin-top: var(--space-xl);">
+        <h3 class="section-subhead">নিজে চেষ্টা করুন: নিচের ৯টি বাংলা বাক্যাংশে কোনটি “মুদাফ” শনাক্ত করুন</h3>
+        <p class="prose prose-muted">
+          মনে রাখুন: বাংলায় “এর” (বা র/দের) যুক্ত মালিক অংশটি <strong>মুদাফ ইলাইহি</strong>, আর পরের অংশটি <strong>মুদাফ</strong>।
+          প্রতিটি কার্ডে মুদাফ শব্দটিতে ক্লিক করুন:
+        </p>
+        <div id="drill-container" class="drill-grid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 4.2.2 -->
+    <section id="sec-4-2-2" class="narrative-section reveal">
+      <span class="badge-emerald">৪.২.২ ইদাফার ব্যাকরণ</span>
+      <h2 class="section-heading">ইদাফা গঠনের ৩টি অলঙ্ঘনীয় শর্ত ও ব্যাকরণ ল্যাব</h2>
+      <p class="prose">
+        যেকোনো দুটি ইসম পাশাপাশি বসলেই ইদাফা হয় না। ইদাফা গঠনের জন্য নিচের তিনটি ব্যাকরণিক শর্ত পূরণ হতেই হবে—এবং
+        <strong>মুদাফ ও মুদাফ ইলাইহি সবসময় পাশাপাশি থাকবে, মাঝে অন্য কোনো শব্দ আসতে পারবে না</strong>।
+      </p>
+
+      <div class="rules-trio">
+        <div class="rule-pill-card">
+          <span class="rule-num">১</span>
+          <h3 class="section-subhead">মুদাফ অবশ্যই হালকা (Light) হবে</h3>
+          <p class="prose-muted" style="margin:0;">
+            মুদাফের শেষে তানউইন (দুই পেশ/যবর/যের) থাকবে না; দ্বিবচন বা পুরুষবাচক বহুবচন হলে শেষের <bdi dir="rtl" lang="ar" class="ar">ن</bdi> (নুন) অপসারিত হবে।
+          </p>
+        </div>
+        <div class="rule-pill-card">
+          <span class="rule-num">২</span>
+          <h3 class="section-subhead">মুদাফ “আল” (<bdi dir="rtl" lang="ar" class="ar">ال</bdi>) নিতে পারবে না</h3>
+          <p class="prose-muted" style="margin:0;">
+            মুদাফ শব্দটির শুরুতে কখনোই নির্দিষ্টবাচক <bdi dir="rtl" lang="ar" class="ar">ال</bdi> যুক্ত হতে পারবে না।
+          </p>
+        </div>
+        <div class="rule-pill-card">
+          <span class="rule-num">৩</span>
+          <h3 class="section-subhead">মুদাফ ইলাইহি-এর স্ট্যাটাস “জার” হবে</h3>
+          <p class="prose-muted" style="margin:0;">
+            দ্বিতীয় শব্দটি (মুদাফ ইলাইহি) সর্বদা <strong>জার (মাজরূর)</strong> স্ট্যাটাসে থাকবে—তা যের, যবর বা নীরব রূপ যেভাবেই প্রকাশিত হোক।
+          </p>
+        </div>
+      </div>
+
+      <!-- Interactive Grammar Lab -->
+      <div class="split-grid" style="margin-top: var(--space-lg);">
+        <div class="panel-card">
+          <h3 class="section-subhead">ইদাফা ব্যাকরণ পরীক্ষক: সঠিক না ভুল?</h3>
+          <p class="prose-muted" style="margin-top:0;">
+            একটি উদাহরণ বেছে নিয়ে দেখুন তিনটি শর্ত পূরণ হচ্ছে কি না, অথবা কোন নিয়ম ভঙ্গ হয়েছে:
+          </p>
+          <div class="segment-group" role="group" aria-label="ব্যাকরণ পরীক্ষার উদাহরণ">
+            <button type="button" class="btn btn-secondary btn-sm is-active" id="lab-btn-0" onclick="selectLabCase(0)"><bdi dir="rtl" lang="ar" class="ar">رَسُولُ اللهِ</bdi></button>
+            <button type="button" class="btn btn-secondary btn-sm" id="lab-btn-1" onclick="selectLabCase(1)"><bdi dir="rtl" lang="ar" class="ar">رَسُولٌ اللهِ</bdi></button>
+            <button type="button" class="btn btn-secondary btn-sm" id="lab-btn-2" onclick="selectLabCase(2)"><bdi dir="rtl" lang="ar" class="ar">الرَّسُولُ اللهِ</bdi></button>
+            <button type="button" class="btn btn-secondary btn-sm" id="lab-btn-3" onclick="selectLabCase(3)"><bdi dir="rtl" lang="ar" class="ar">جُنْدُ إِبْلِيسَ</bdi></button>
+            <button type="button" class="btn btn-secondary btn-sm" id="lab-btn-4" onclick="selectLabCase(4)"><bdi dir="rtl" lang="ar" class="ar">مُسْلِمُو مَكَّةَ</bdi></button>
+            <button type="button" class="btn btn-secondary btn-sm" id="lab-btn-5" onclick="selectLabCase(5)"><bdi dir="rtl" lang="ar" class="ar">مُسْلِمُونَ مَكَّةَ</bdi></button>
+          </div>
+          <div id="lab-inspector-output"></div>
+        </div>
+
+        <!-- 5 Source Worked Examples -->
+        <div class="panel-low">
+          <h3 class="section-subhead">উৎস থেকে ৫টি বিশেষ উদাহরণের বিশ্লেষণ</h3>
+          <p class="prose-muted" style="margin-top:0;">প্রতিটি উদাহরণে ক্লিক করে মুদাফ ও মুদাফ ইলাইহির সূক্ষ্ম নিয়ম দেখুন:</p>
+          <div class="segment-group" id="worked-selector" role="group" aria-label="বিশ্লেষিত উদাহরণসমূহ">
+            <button type="button" class="btn btn-secondary btn-sm is-active" onclick="selectWorkedExample(0)">১. <bdi dir="rtl" lang="ar" class="ar">رَسُولُ اللهِ</bdi></button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="selectWorkedExample(1)">২. <bdi dir="rtl" lang="ar" class="ar">جُنْدُ إِبْلِيسَ</bdi></button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="selectWorkedExample(2)">৩. <bdi dir="rtl" lang="ar" class="ar">قَوْمُ مُوسَى</bdi></button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="selectWorkedExample(3)">৪. <bdi dir="rtl" lang="ar" class="ar">مُسْلِمُو مَكَّةَ</bdi></button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="selectWorkedExample(4)">৫. <bdi dir="rtl" lang="ar" class="ar">رَبُّنَا</bdi></button>
+          </div>
+          <div id="worked-detail-box" class="panel-card"></div>
+        </div>
+      </div>
+
+      <!-- Jarr Status Reference Table from Source -->
+      <div style="margin-top: var(--space-xl);">
+        <h3 class="section-subhead">মুদাফ ইলাইহি হিসেবে ইসম কীভাবে “জার” স্ট্যাটাস প্রদর্শন করে?</h3>
+        <p class="prose prose-muted">
+          মুদাফ ইলাইহি সবসময় জার হলেও ইসমের ধরনভেদে তার বাহ্যিক চেহারা ভিন্ন হয়। নিচের সারণিতে ৭টি রূপ দেখুন:
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ইসমের ধরন</th>
+                <th>জার স্ট্যাটাসের উদাহরণ</th>
+                <th>কীভাবে জার বোঝা যায়?</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>সম্পূর্ণ নমনীয়</strong></td>
+                <td><bdi dir="rtl" lang="ar" class="ar ar-inline">مُسْلِمٍ</bdi></td>
+                <td>শেষে স্পষ্ট যের / তানউইন যের (ـٍ / ـِ) থাকে।</td>
+              </tr>
+              <tr>
+                <td><strong>সম্পূর্ণ অনমনীয়</strong></td>
+                <td><bdi dir="rtl" lang="ar" class="ar ar-inline">مُوسَى</bdi></td>
+                <td>বাহ্যিক কোনো পরিবর্তন হয় না; আগের হালকা ও আল-মুক্ত মুদাফ দেখে জার ধরা হয়।</td>
+              </tr>
+              <tr>
+                <td><strong>আংশিক নমনীয়</strong></td>
+                <td><bdi dir="rtl" lang="ar" class="ar ar-inline">يُوسُفَ</bdi></td>
+                <td>সাধারণত যবর (ফাতহা) নিয়ে জার স্ট্যাটাস প্রকাশ করে (তানউইন নেয় না)।</td>
+              </tr>
+              <tr>
+                <td><strong>শেষাংশের সমাহার (দ্বিবচন)</strong></td>
+                <td><bdi dir="rtl" lang="ar" class="ar ar-inline">مُسْلِمَيْنِ</bdi></td>
+                <td>শেষে <strong>-আইনি</strong> (<bdi dir="rtl" lang="ar" class="ar">ـَيْنِ</bdi>) ধ্বনি থাকে (নছব ও জারের চেহারা এক)।</td>
+              </tr>
+              <tr>
+                <td><strong>শেষাংশের সমাহার (পুরুষবাচক বহুবচন)</strong></td>
+                <td><bdi dir="rtl" lang="ar" class="ar ar-inline">مُسْلِمِينَ</bdi></td>
+                <td>শেষে <strong>-ঈনা</strong> (<bdi dir="rtl" lang="ar" class="ar">ـِينَ</bdi>) ধ্বনি থাকে (নছব ও জারের চেহারা এক)।</td>
+              </tr>
+              <tr>
+                <td><strong>শেষাংশের সমাহার (স্ত্রীবাচক বহুবচন)</strong></td>
+                <td><bdi dir="rtl" lang="ar" class="ar ar-inline">مُسْلِمَاتٍ</bdi></td>
+                <td>শেষে <strong>-আতিন</strong> (<bdi dir="rtl" lang="ar" class="ar">ـَاتٍ</bdi>) ধ্বনি থাকে।</td>
+              </tr>
+              <tr>
+                <td><strong>সংযুক্ত সর্বনাম</strong></td>
+                <td><bdi dir="rtl" lang="ar" class="ar ar-inline">ـهُ</bdi></td>
+                <td>ইসমের শেষে সর্বনাম যুক্ত হলেই ইদাফা হয়; সর্বনামটি জার স্ট্যাটাসে থাকে।</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Crucial Grammar Notes (Progressive Disclosure + Callouts) -->
+      <div style="margin-top: var(--space-lg); display: grid; gap: var(--space-md);">
+        <div class="callout-brass">
+          <strong>গুরুত্বপূর্ণ নোট — আংশিক নমনীয় ইসমের বিশেষ ব্যতিক্রম:</strong>
+          আংশিক নমনীয় ইসম সাধারণত জার অবস্থায় যবর নেয়। কিন্তু <strong>দুটি বিশেষ ক্ষেত্রে</strong> তা সম্পূর্ণ নমনীয় হয়ে জার অবস্থায় <strong>যের</strong> নিয়ে থাকে:
+          (১) আগে <strong>“আল” (<bdi dir="rtl" lang="ar" class="ar">ال</bdi>)</strong> যুক্ত হলে, এবং (২) সেই আংশিক নমনীয় ইসমটি নিজে <strong>মুদাফ</strong> হলে।
+        </div>
+
+        <details class="note-drawer">
+          <summary>
+            <span>স্মরণ রাখুন: নছব ও জার আলাদা করার এবং নির্দিষ্ট হওয়ার ৪টি মূল সূত্র</span>
+            <span class="badge-emerald">বিস্তারিত দেখুন</span>
+          </summary>
+          <ul style="margin: 0; padding-left: var(--space-lg); display: grid; gap: var(--space-xs);">
+            <li><strong>হালকা + আল-মুক্ত সংকেত:</strong> আপনি যদি একটি ইসমকে হালকা দেখেন, তার সামনে “আল” না থাকে এবং পাশেই আরেকটি ইসম থাকে—তবে সেখানে ইদাফা গঠনের প্রবল সম্ভাবনা রয়েছে (যদিও পরের শব্দটি আংশিক নমনীয় বা অনমনীয় হওয়ায় তাৎক্ষণিক জার নাও মনে হতে পারে)।</li>
+            <li><strong>ইসম হালকা হওয়ার কারণ:</strong> একটি ইসম হালকা হওয়ার অন্যতম প্রধান কারণ হলো যখন সেটি <strong>মুদাফ</strong> হয়।</li>
+            <li><strong>ইসম জার হওয়ার ২টি কারণ:</strong> (১) যদি এটি <strong>মুদাফ ইলাইহি</strong> হয়, (২) যদি এটি <strong>হরফ জারের পরে</strong> বসে।</li>
+            <li><strong>নির্দিষ্ট (মারেফা) হওয়ার নিয়ম:</strong> মুদাফ ইলাইহি যদি নির্দিষ্ট হয়, তবে মুদাফ ইসমটিও নির্দিষ্ট হিসেবে বিবেচিত হবে (যা নির্দিষ্ট হওয়ার ৭টি কারণের একটি)।</li>
+          </ul>
+        </details>
+      </div>
+    </section>
+
+    <!-- SECTION 4.2.3 -->
+    <section id="sec-4-2-3" class="narrative-section plaster-band reveal">
+      <span class="badge-terracotta">৪.২.৩ ইদাফা চেইন</span>
+      <h2 class="section-heading">মাঝখানের শব্দটি যখন একই সাথে মুদাফ ইলাইহি এবং মুদাফ</h2>
+      <p class="prose">
+        বাংলায় <em>“আমার মায়ের খাবার”</em> বাক্যাংশটি লক্ষ করুন—এখানে দুটি ইদাফা পাশাপাশি যুক্ত হয়েছে: <strong>আমার মা</strong> + <strong>মায়ের খাবার</strong>।
+        প্রথমটিতে “মা” হলো মুদাফ, আর পরেরটিতে “মা” হলো মুদাফ ইলাইহি। দুইয়ের অধিক ইসম এভাবে পরপর যুক্ত হয়ে <strong>ইদাফা চেইন</strong> তৈরি করে।
+      </p>
+
+      <!-- Interactive Chain Visualizer -->
+      <div class="panel-card">
+        <div class="kicker-row">
+          <span>ইন্টারেক্টিভ চেইন বিশ্লেষক — প্রতিটি পদে ক্লিক করে দ্বৈত ভূমিকা দেখুন</span>
+          <div class="segment-group" style="margin-bottom:0;" role="group" aria-label="চেইন উদাহরণ পরিবর্তন">
+            <button type="button" class="btn btn-secondary btn-sm is-active" id="chain-mode-quran" onclick="setChainMode('quran')"><bdi dir="rtl" lang="ar" class="ar">مَالِكِ يَوْمِ الدِّينِ</bdi></button>
+            <button type="button" class="btn btn-secondary btn-sm" id="chain-mode-bangla" onclick="setChainMode('bangla')">আমার মায়ের খাবার</button>
+          </div>
+        </div>
+
+        <div id="chain-nodes-container" class="chain-diagram"></div>
+        <div id="chain-detail-panel" class="panel-low"></div>
+      </div>
+    </section>
+
+    <!-- MASTERY QUIZ SECTION -->
+    <section id="sec-quiz" class="narrative-section reveal">
+      <span class="badge-emerald">আত্মমূল্যায়ন</span>
+      <h2 class="section-heading">অধ্যায় ৪ যাচাই: ৬টি প্রশ্নে আপনার দখল পরীক্ষা করুন</h2>
+      <p class="prose prose-muted">
+        উৎসের ব্যাকরণিক নিয়ম ও উদাহরণগুলোর ওপর ভিত্তি করে তৈরি ৬টি প্রশ্ন। প্রতিটি উত্তরের সাথে সাথেই ব্যাখ্যা দেখতে পাবেন:
+      </p>
+
+      <div id="quiz-container" style="display: grid; gap: var(--space-md);"></div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="source-footer">
+      <div>
+        <strong>উৎস:</strong> অধ্যায় ৪ — বাক্যাংশ: পর্ব ১ (<bdi dir="rtl" lang="ar" class="ar">مُرَكَّبَاتٌ نَاقِصَةٌ</bdi>) — ইসমের স্ট্যাটাসের ব্যবহার ও ইদাফা বাক্যাংশ।
+      </div>
+      <div id="footer-status-note">আপনার অনুশীলনের অগ্রগতি স্বয়ংক্রিয়ভাবে সংরক্ষিত হয়।</div>
+    </footer>
+
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    // =========================================================================
+    // DATA DEFINITIONS (All strings use backticks per defensive JS guidelines)
+    // =========================================================================
+    const SPECTRUM_DATA = {
+      word: {
+        badge: `একক ইসম`,
+        arabic: `بَيْتٌ`,
+        bangla: `একটি ঘর`,
+        explanation: `একটি একক শব্দ নিজের মতো করে অর্থ দেয় এবং বাক্যে স্বাধীনভাবে বসতে পারে। এখানে অন্য শব্দের সাথে কোনো বাক্যাংশের সম্পর্ক তৈরি হয়নি।`
+      },
+      phrase: {
+        badge: `বাক্যাংশ (ইদাফা)`,
+        arabic: `بَيْتُ اللهِ`,
+        bangla: `আল্লাহ-এর ঘর`,
+        explanation: `দুটি ইসম পরস্পরের সাথে মালিকানার সম্পর্কে যুক্ত হয়েছে। এটি একক শব্দের চেয়ে প্রসারিত, কিন্তু পূর্ণ বাক্য নয় (সম্পূর্ণ ভাব প্রকাশ করে না)। বাক্যে এটি একটি একক সত্তা হিসেবে কাজ করে।`
+      },
+      chain: {
+        badge: `বাক্যাংশ চেইন`,
+        arabic: `مَالِكِ يَوْمِ الدِّينِ`,
+        bangla: `বিচারের দিনের অধিপতি`,
+        explanation: `একাধিক ইদাফা বাক্যাংশ পরপর সংযুক্ত হয়ে চেইন গঠন করেছে। পুরো চেইনটিও বাক্যে একটি একক সত্তা হিসেবে ব্যবহৃত হয়।`
+      }
+    };
+
+    const FLIPPER_EXAMPLES = [
+      {
+        banglaOwner: `আল্লাহ`,
+        banglaItem: `বই`,
+        banglaFull: `আল্লাহ-এর বই (আল্লাহর বই)`,
+        literalOrder: `বই আল্লাহ-এর`,
+        englishOf: `The book of Allah`,
+        englishApostrophe: `Allah’s book`,
+        arabicMudaf: `كِتَابُ`,
+        arabicIlaihi: `اللهِ`,
+        note: `বাংলায় "আল্লাহ" (মুদাফ ইলাইহি) আগে এবং "বই" (মুদাফ) পরে। আরবিতে ঠিক উল্টো—ডান দিকে আগে كِتَابُ (মুদাফ), তারপর বামে اللهِ (মুদাফ ইলাইহি)।`
+      },
+      {
+        banglaOwner: `আল্লাহ`,
+        banglaItem: `ঘর`,
+        banglaFull: `আল্লাহ-এর ঘর (আল্লাহর ঘর)`,
+        literalOrder: `ঘর আল্লাহ-এর`,
+        englishOf: `The house of Allah`,
+        englishApostrophe: `Allah’s house`,
+        arabicMudaf: `بَيْتُ`,
+        arabicIlaihi: `اللهِ`,
+        note: `আরবি আক্ষরিক ক্রম হলো "ঘর আল্লাহ-এর"। بَيْتُ হলো মুদাফ (হালকা ও আল-মুক্ত) এবং اللهِ হলো মুদাফ ইলাইহি (জার)।`
+      },
+      {
+        banglaOwner: `আমার`,
+        banglaItem: `কলম`,
+        banglaFull: `আমার কলম`,
+        literalOrder: `কলম আমার`,
+        englishOf: `Pen of mine`,
+        englishApostrophe: `My pen`,
+        arabicMudaf: `قَلَمُ`,
+        arabicIlaihi: `ـي (قَلَمِي)`,
+        note: `ইংরেজিতে "Pen of mine" এবং আরবিতে সংযুক্ত সর্বনাম যুক্ত হয়ে قَلَمِي — এখানে প্রথমাংশ قَلَم হলো মুদাফ এবং সংযুক্ত সর্বনাম ـي হলো মুদাফ ইলাইহি।`
+      },
+      {
+        banglaOwner: `আল্লাহ`,
+        banglaItem: `রাসূল`,
+        banglaFull: `আল্লাহ-এর রাসূল`,
+        literalOrder: `রাসূল আল্লাহ-এর`,
+        englishOf: `Messenger of Allah`,
+        englishApostrophe: `Allah’s messenger`,
+        arabicMudaf: `رَسُولُ`,
+        arabicIlaihi: `اللهِ`,
+        note: `رَسُولُ শব্দের শেষে এক পেশ (হালকা) ও শুরুতে "আল" নেই; আর اللهِ শব্দের শেষে যের (জার স্ট্যাটাস)।`
+      }
+    ];
+
+    const DRILL_ITEMS = [
+      { id: `d1`, phrase: `আমার বাড়ী`, options: [`আমার`, `বাড়ী`], mudaf: `বাড়ী`, ilaihi: `আমার` },
+      { id: `d2`, phrase: `এক ফিকহ-এর বই`, options: [`এক ফিকহ`, `বই`], mudaf: `বই`, ilaihi: `এক ফিকহ` },
+      { id: `d3`, phrase: `তার মতামত`, options: [`তার`, `মতামত`], mudaf: `মতামত`, ilaihi: `তার` },
+      { id: `d4`, phrase: `ইংল্যান্ডের রাণী`, options: [`ইংল্যান্ড`, `রাণী`], mudaf: `রাণী`, ilaihi: `ইংল্যান্ড` },
+      { id: `d5`, phrase: `তাদের কান্না`, options: [`তাদের`, `কান্না`], mudaf: `কান্না`, ilaihi: `তাদের` },
+      { id: `d6`, phrase: `বাংলাদেশের রাজধানী`, options: [`বাংলাদেশ`, `রাজধানী`], mudaf: `রাজধানী`, ilaihi: `বাংলাদেশ` },
+      { id: `d7`, phrase: `তার পরিকল্পনা`, options: [`তার`, `পরিকল্পনা`], mudaf: `পরিকল্পনা`, ilaihi: `তার` },
+      { id: `d8`, phrase: `জঙ্গলের রাজা`, options: [`জঙ্গল`, `রাজা`], mudaf: `রাজা`, ilaihi: `জঙ্গল` },
+      { id: `d9`, phrase: `আমাদের মা`, options: [`আমাদের`, `মা`], mudaf: `মা`, ilaihi: `আমাদের` }
+    ];
+
+    const LAB_CASES = [
+      {
+        arabic: `رَسُولُ اللهِ`,
+        meaning: `আল্লাহ-এর রাসূল`,
+        valid: true,
+        r1: { pass: true, text: `মুদাফ رَسُولُ হালকা (এক পেশ, তানউইন নেই)।` },
+        r2: { pass: true, text: `মুদাফে “আল” (ال) নেই।` },
+        r3: { pass: true, text: `মুদাফ ইলাইহি اللهِ স্পষ্ট যের নিয়ে জার অবস্থায় আছে।` },
+        summary: `সঠিক ইদাফা! তিনটি ব্যাকরণিক শর্তই শতভাগ পূরণ হয়েছে।`
+      },
+      {
+        arabic: `رَسُولٌ اللهِ`,
+        meaning: `ভুল গঠন (মুদাফ ভারী)`,
+        valid: false,
+        r1: { pass: false, text: `মুদাফ رَسُولٌ ভারী (তানউইন আছে) — শর্ত ভঙ্গ হয়েছে!` },
+        r2: { pass: true, text: `মুদাফে “আল” (ال) নেই।` },
+        r3: { pass: true, text: `মুদাফ ইলাইহি اللهِ জার অবস্থায় আছে।` },
+        summary: `ভুল ইদাফা: মুদাফে কখনো তানউইন থাকতে পারে না। সঠিক রূপ হবে رَسُولُ اللهِ।`
+      },
+      {
+        arabic: `الرَّسُولُ اللهِ`,
+        meaning: `ভুল গঠন (মুদাফে আল আছে)`,
+        valid: false,
+        r1: { pass: true, text: `মুদাফ হালকা আছে।` },
+        r2: { pass: false, text: `মুদাফ الرَّسُولُ-তে “আল” (ال) যুক্ত হয়েছে — শর্ত ভঙ্গ হয়েছে!` },
+        r3: { pass: true, text: `মুদাফ ইলাইহি اللهِ জার অবস্থায় আছে।` },
+        summary: `ভুল ইদাফা: মুদাফ কখনোই "আল" নিতে পারে না। সঠিক রূপ হবে رَسُولُ اللهِ।`
+      },
+      {
+        arabic: `جُنْدُ إِبْلِيسَ`,
+        meaning: `ইবলীসের বাহিনী`,
+        valid: true,
+        r1: { pass: true, text: `মুদাফ جُنْدُ হালকা (এক পেশ)।` },
+        r2: { pass: true, text: `মুদাফে “আল” (ال) নেই।` },
+        r3: { pass: true, text: `إِبْلِيسَ একটি আংশিক নমনীয় শব্দ—তাই যবর (ফাতহা) নিয়েই জার স্ট্যাটাস প্রকাশ করছে!` },
+        summary: `সঠিক ইদাফা! আপাতদৃষ্টিতে যবর মনে হলেও এটি আংশিক নমনীয় ইসমের জার স্ট্যাটাস।`
+      },
+      {
+        arabic: `مُسْلِمُو مَكَّةَ`,
+        meaning: `মক্কার মুসলিমগণ`,
+        valid: true,
+        r1: { pass: true, text: `مُسْلِمُونَ থেকে শেষের নুন (ن) বাদ গিয়ে مُسْلِمُو হয়ে হালকা হয়েছে।` },
+        r2: { pass: true, text: `মুদাফে “আল” (ال) নেই।` },
+        r3: { pass: true, text: `مَكَّةَ আংশিক নমনীয় হওয়ায় ফাতহা (যবর) নিয়ে জার স্ট্যাটাস প্রকাশ করছে।` },
+        summary: `সঠিক ইদাফা! বহুবচন মুদাফ নুন বাদ দিয়ে হালকা হয়েছে এবং মক্কাহ শব্দটি যবরে জার হয়েছে।`
+      },
+      {
+        arabic: `مُسْلِمُونَ مَكَّةَ`,
+        meaning: `ভুল গঠন (নুন বাদ যায়নি)`,
+        valid: false,
+        r1: { pass: false, text: `مُسْلِمُونَ শব্দে শেষের নুন (ن) রয়ে গেছে—অর্থাৎ এটি ভারী (Heavy), হালকা হয়নি!` },
+        r2: { pass: true, text: `মুদাফে “আল” (ال) নেই।` },
+        r3: { pass: true, text: `مَكَّةَ জার স্ট্যাটাসে আছে।` },
+        summary: `ভুল ইদাফা: পুরুষবাচক বহুবচনকে হালকা করতে শেষের নুন বাদ দিয়ে مُسْلِمُو করতে হবে।`
+      }
+    ];
+
+    const WORKED_EXAMPLES = [
+      {
+        arabic: `رَسُولُ اللهِ`,
+        bangla: `আল্লাহ-এর রাসূল`,
+        mudaf: `رَسُولُ`,
+        mudafNote: `হালকা (এক পেশ), “আল” নেই।`,
+        ilaihi: `اللهِ`,
+        ilaihiNote: `মুদাফকে অনুসরণ করে স্পষ্ট যের নিয়ে জার হয়েছে।`,
+        takeaway: `ইদাফার সবচেয়ে সরল ও আদর্শ উদাহরণ।`
+      },
+      {
+        arabic: `جُنْدُ إِبْلِيسَ`,
+        bangla: `ইবলীসের বাহিনী`,
+        mudaf: `جُنْدُ`,
+        mudafNote: `হালকা, “আল” নেই।`,
+        ilaihi: `إِبْلِيسَ`,
+        ilaihiNote: `আংশিক নমনীয় শব্দ—ফলে যেরের বদলে যবর নিয়ে জার স্ট্যাটাস প্রকাশ করছে।`,
+        takeaway: `মনে রাখবেন: আংশিক নমনীয় শব্দের আগে হালকা ও আল-মুক্ত শব্দ থাকলে সেটি ইদাফা হয়, যদিও পরের শব্দটি যবর দেখে নছব মনে হতে পারে!`
+      },
+      {
+        arabic: `قَوْمُ مُوسَى`,
+        bangla: `মূসার কাওম`,
+        mudaf: `قَوْمُ`,
+        mudafNote: `হালকা, “আল” নেই।`,
+        ilaihi: `مُوسَى`,
+        ilaihiNote: `সম্পূর্ণ অনমনীয় শব্দ—ফলে স্ট্যাটাস পরিবর্তনের কোনো বাহ্যিক চিহ্ন নেই, তবুও এটি জার।`,
+        takeaway: `অনমনীয় শব্দের আগে হালকা ও আল-মুক্ত ইসম বসলে সেখানে ইদাফা তৈরি হয়েছে বুঝতে হবে।`
+      },
+      {
+        arabic: `مُسْلِمُو مَكَّةَ`,
+        bangla: `মক্কার মুসলিমগণ`,
+        mudaf: `مُسْلِمُو`,
+        mudafNote: `“নুন” (ن) অপসারণের মাধ্যমে হালকা হয়েছে (مُسْلِمُونَ → مُسْلِمُو), “আল” নেই।`,
+        ilaihi: `مَكَّةَ`,
+        ilaihiNote: `আংশিক নমনীয় শব্দ হওয়ায় ফাতহা (যবর) নিয়ে জার স্ট্যাটাস প্রকাশ করছে।`,
+        takeaway: `পুরুষবাচক বহুবচন বা দ্বিবচন মুদাফ হলে শেষের নুন বাদ পড়ে (এবং লিখিত রূপে মুসলিমিউ-এর শেষে আলিফ যোগ হয় না)।`
+      },
+      {
+        arabic: `رَبُّنَا`,
+        bangla: `আমাদের রব`,
+        mudaf: `رَبُّ`,
+        mudafNote: `হালকা, “আল” নেই।`,
+        ilaihi: `نَا`,
+        ilaihiNote: `সংযুক্ত সর্বনাম—ইসমের শেষে যুক্ত হওয়ায় এর স্ট্যাটাস সরাসরি জার।`,
+        takeaway: `নোট: সংযুক্ত সর্বনাম যখনই কোনো ইসমের শেষে যুক্ত হয়, তখনই সেটি একটি ইদাফা তৈরি করে!`
+      }
+    ];
+
+    const CHAIN_MODES = {
+      quran: {
+        title: `মালিকি ইয়াওমিদ্দিন (কুরআনিক উদাহরণ)`,
+        fullArabic: `مَالِكِ يَوْمِ الدِّينِ`,
+        fullBangla: `বিচারের দিনের অধিপতি (the Master of the Day of Judgement)`,
+        nodes: [
+          {
+            word: `مَالِكِ`,
+            meaning: `অধিপতি`,
+            roleTag: `শুধু মুদাফ`,
+            lightCheck: `হালকা (এক যের; এখানে পূর্ববর্তী প্রসঙ্গ অনুযায়ী জার)`,
+            alCheck: `“আল” (ال) নেই`,
+            jarrCheck: `নিজে মুদাফ; এর পরের শব্দ يَوْمِ এর সাথে যুক্ত`,
+            explanation: `চেইনের প্রথম আরবি শব্দ مَالِكِ হালকা এবং আল-মুক্ত—এটি পরবর্তী শব্দ يَوْمِ-এর জন্য মুদাফ হিসেবে কাজ করছে।`
+          },
+          {
+            word: `يَوْمِ`,
+            meaning: `দিন`,
+            roleTag: `মুদাফ ইলাইহি + মুদাফ`,
+            lightCheck: `হালকা (তানউইন নেই — পরের শব্দের মুদাফ হওয়ায়)`,
+            alCheck: `“আল” (ال) নেই — পরের শব্দের মুদাফ হওয়ায়`,
+            jarrCheck: `স্ট্যাটাস জার (আগের শব্দ مَالِكِ-এর মুদাফ ইলাইহি হওয়ায়)`,
+            explanation: `এটিই চেইনের সেতুবন্ধন! স্ট্যাটাস জার হওয়ায় এটি আগের শব্দ مَالِكِ-এর মুদাফ ইলাইহি, আবার “আল” ছাড়া হালকা হওয়ায় এটি পরের শব্দ الدِّينِ-এর জন্য মুদাফ হিসেবে কাজ করছে।`
+          },
+          {
+            word: `الدِّينِ`,
+            meaning: `বিচার / প্রতিদান`,
+            roleTag: `শুধু মুদাফ ইলাইহি`,
+            lightCheck: `এতে “আল” আছে (তাই হালকা/ভারী শর্ত এর ওপর নয়)`,
+            alCheck: `“আল” (ال) যুক্ত — কারণ এটি মুদাফ নয়, এবং এটি নির্দিষ্ট`,
+            jarrCheck: `স্ট্যাটাস জার (মুদাফ يَوْمِ-কে অনুসরণ করে জার হয়েছে)`,
+            explanation: `চেইনের শেষ শব্দ الدِّينِ কেবল মুদাফ ইলাইহি। এটি নির্দিষ্ট হওয়ায় পুরো ইদাফা চেইনটিও (مَالِكِ ও يَوْمِ) নির্দিষ্ট অর্থ লাভ করেছে!`
+          }
+        ]
+      },
+      bangla: {
+        title: `আমার মায়ের খাবার (বাংলা সমতুল্য বিশ্লেষণ)`,
+        fullArabic: `طَعَامُ أُمِّي`,
+        fullBangla: `আমার মা + মায়ের খাবার → আমার মায়ের খাবার`,
+        nodes: [
+          {
+            word: `খাবার (طَعَامُ)`,
+            meaning: `প্রথম অংশ (আরবি ক্রমে ডানে)`,
+            roleTag: `শুধু মুদাফ`,
+            lightCheck: `হালকা`,
+            alCheck: `“আল” নেই`,
+            jarrCheck: `নিজের মালিকানা হিসেবে “মা”-এর সাথে যুক্ত`,
+            explanation: `প্রথম বাক্যাংশ “মায়ের খাবার”-এ “খাবার” হলো মুদাফ।`
+          },
+          {
+            word: `মা (أُمِّ)`,
+            meaning: `মাঝের কমন ফ্যাক্টর`,
+            roleTag: `মুদাফ ইলাইহি + মুদাফ`,
+            lightCheck: `হালকা`,
+            alCheck: `“আল” নেই`,
+            jarrCheck: `“খাবার”-এর মুদাফ ইলাইহি হয়ে জার`,
+            explanation: `“মা” শব্দটি দুটি বাক্যাংশের কমন ফ্যাক্টর: “খাবার”-এর সাপেক্ষে মুদাফ ইলাইহি এবং “আমার”-এর সাপেক্ষে মুদাফ।`
+          },
+          {
+            word: `আমার (ـي)`,
+            meaning: `শেষ মালিক (সংযুক্ত সর্বনাম)`,
+            roleTag: `শুধু মুদাফ ইলাইহি`,
+            lightCheck: `সর্বনাম (অনমনীয়)`,
+            alCheck: `সর্বনামে “আল” বসে না`,
+            jarrCheck: `সংযুক্ত সর্বনাম হিসেবে স্ট্যাটাস জার`,
+            explanation: `ইসমের শেষে সংযুক্ত সর্বনাম বসে “আমার মা” ইদাফা অংশটি সম্পূর্ণ করেছে।`
+          }
+        ]
+      }
+    };
+
+    const QUIZ_QUESTIONS = [
+      {
+        id: `q1`,
+        prompt: `১. আরবি ইদাফা বাক্যাংশে “বাংলাদেশের রাজধানী” প্রকাশ করতে চাইলে কোন শব্দটি প্রথমে (ডানে) বসবে?`,
+        options: [
+          `বাংলাদেশ (মুদাফ ইলাইহি)`,
+          `রাজধানী (মুদাফ)`,
+          `যে কোনো একটি আগে বসতে পারে`,
+          `মাঝে একটি হরফ বসবে`
+        ],
+        correctIdx: 1,
+        explain: `আরবিতে বাংলা ক্রমের ঠিক উল্টো করে লেখা হয়: আগে মুদাফ (রাজধানী), তারপর মুদাফ ইলাইহি (বাংলাদেশ)।`
+      },
+      {
+        id: `q2`,
+        prompt: `২. ইদাফার মুদাফ সম্পর্কে নিচের কোন দুটি শর্ত অবশ্যই মানতে হয়?`,
+        options: [
+          `মুদাফ ভারী হবে এবং “আল” নেবে`,
+          `মুদাফ হালকা হবে এবং “আল” নিতে পারবে না`,
+          `মুদাফ সবসময় জার স্ট্যাটাসে থাকবে`,
+          `মুদাফে সর্বদা তানউইন থাকবে`
+        ],
+        correctIdx: 1,
+        explain: `ইদাফার প্রথম দুটি শর্তই হলো: মুদাফকে অবশ্যই হালকা হতে হবে এবং মুদাফ “আল” (ال) নিতে পারবে না।`
+      },
+      {
+        id: `q3`,
+        prompt: `৩. جُنْدُ إِبْلِيسَ (ইবলীসের বাহিনী) বাক্যাংশে إِبْلِيسَ শব্দটির শেষে যবর থাকা সত্ত্বেও এর স্ট্যাটাস কী?`,
+        options: [
+          `রাফা (Rafa)`,
+          `নছব (Nasb)`,
+          `জার (Jarr) — কারণ এটি আংশিক নমনীয় মুদাফ ইলাইহি`,
+          `এটি কোনো ইদাফা নয়`
+        ],
+        correctIdx: 2,
+        explain: `আংশিক নমনীয় ইসম সাধারণত জার অবস্থায় যবর (ফাতহা) নেয়। আগের শব্দ جُنْدُ হালকা ও আল-মুক্ত হওয়ায় ইদাফা প্রমাণিত হয় এবং إِبْلِيسَ-এর স্ট্যাটাস জার।`
+      },
+      {
+        id: `q4`,
+        prompt: `৪. আংশিক নমনীয় ইসম সাধারণত জার অবস্থায় যবর নেয়—কিন্তু কোন দুটি ক্ষেত্রে তা যের নেয়?`,
+        options: [
+          `যখন বহুবচন হয় অথবা তানউইন নেয়`,
+          `যখন আগে “আল” যুক্ত হয় অথবা শব্দটি নিজে মুদাফ হয়`,
+          `যখন বাক্যের শেষে বসে অথবা সর্বনাম হয়`,
+          `আংশিক নমনীয় ইসম কখনোই যের নেয় না`
+        ],
+        correctIdx: 1,
+        explain: `উৎস ৪.২.২ অনুযায়ী: আংশিক নমনীয় ইসমের আগে “আল” যুক্ত হলে অথবা সেটি নিজে মুদাফ হলে সম্পূর্ণ নমনীয় হয়ে জার অবস্থায় যের নেয়।`
+      },
+      {
+        id: `q5`,
+        prompt: `৫. مُسْلِمُو مَكَّةَ (মক্কার মুসলিমগণ) বাক্যাংশে মুদাফ কীভাবে হালকা হয়েছে?`,
+        options: [
+          `“আল” যোগ করে`,
+          `তানউইন যোগ করে`,
+          `শেষের “নুন” (ن) অপসারণ করে`,
+          `শেষে যের দিয়ে`
+        ],
+        correctIdx: 2,
+        explain: `মুসলিমূনা (مُسْلِمُونَ) শব্দটি পুরুষবাচক বহুবচন; শেষের “নুন” (ن) অপসারণ করে একে হালকা (مُسْلِمُو) করা হয়েছে।`
+      },
+      {
+        id: `q6`,
+        prompt: `৬. مَالِكِ يَوْمِ الدِّينِ চেইনে মাঝখানের শব্দ يَوْمِ কেন “আল”-মুক্ত ও হালকা এবং একই সাথে জার স্ট্যাটাসে আছে?`,
+        options: [
+          `কারণ এটি আগের শব্দের মুদাফ ইলাইহি (তাই জার) এবং পরের শব্দের মুদাফ (তাই হালকা ও আল-মুক্ত)`,
+          `কারণ এটি একটি হরফ জার`,
+          `কারণ এটি একটি সংযুক্ত সর্বনাম`,
+          `কারণ এটি সম্পূর্ণ অনমনীয় ইসম`
+        ],
+        correctIdx: 0,
+        explain: `ইদাফা চেইনের মাঝখানের শব্দ দ্বিমুখী ভূমিকা পালন করে: আগের শব্দের জন্য মুদাফ ইলাইহি হওয়ায় জার হয়, আর পরের শব্দের জন্য মুদাফ হওয়ায় হালকা ও আল-মুক্ত থাকে।`
+      }
+    ];
+
+    // =========================================================================
+    // PERSISTENT APP STATE
+    // =========================================================================
+    let appState = {
+      spectrumMode: `word`,
+      flipperIdx: 0,
+      labIdx: 0,
+      workedIdx: 0,
+      chainMode: `quran`,
+      chainNodeIdx: 1,
+      drillSolved: {},
+      quizAnswers: {}
+    };
+
+    async function saveState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Ignore persistence errors outside host
+      }
+    }
+
+    // =========================================================================
+    // NAVIGATION & UTILITY HANDLERS (Hoisted function declarations)
+    // =========================================================================
+    function scrollToSection(id) {
+      const target = document.getElementById(id);
+      if (target) {
+        target.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `নিশ্চিত করতে আবার ক্লিক করুন`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `অগ্রগতি রিসেট`;
+      appState.drillSolved = {};
+      appState.quizAnswers = {};
+      renderDrills();
+      renderQuiz();
+      updateProgressStats();
+      saveState();
+    }
+
+    function updateProgressStats() {
+      const drillCount = Object.values(appState.drillSolved).filter(Boolean).length;
+      const quizCorrect = QUIZ_QUESTIONS.reduce((acc, q) => {
+        return acc + (appState.quizAnswers[q.id] === q.correctIdx ? 1 : 0);
+      }, 0);
+      const totalTasks = DRILL_ITEMS.length + QUIZ_QUESTIONS.length;
+      const doneTasks = drillCount + Object.keys(appState.quizAnswers).length;
+      const pct = Math.round((doneTasks / totalTasks) * 100);
+
+      const drillStat = document.getElementById(`arch-drill-stat`);
+      if (drillStat) drillStat.textContent = `${toBanglaDigits(drillCount)} / ৯টি`;
+
+      const quizStat = document.getElementById(`arch-quiz-stat`);
+      if (quizStat) quizStat.textContent = `${toBanglaDigits(quizCorrect)} / ৬টি সঠিক`;
+
+      const pill = document.getElementById(`mastery-summary-pill`);
+      if (pill) pill.textContent = `অগ্রগতি: ${toBanglaDigits(pct)}% সম্পন্ন`;
+    }
+
+    function toBanglaDigits(num) {
+      const digits = [`০`, `১`, `২`, `৩`, `৪`, `৫`, `৬`, `৭`, `৮`, `৯`];
+      return String(num).replace(/\d/g, d => digits[Number(d)]);
+    }
+
+    // =========================================================================
+    // 4.1 SPECTRUM MODE
+    // =========================================================================
+    function setSpectrumMode(mode) {
+      appState.spectrumMode = mode;
+      renderSpectrum();
+      saveState();
+    }
+
+    function renderSpectrum() {
+      const modes = [`word`, `phrase`, `chain`];
+      modes.forEach(m => {
+        const btn = document.getElementById(`spec-btn-${m}`);
+        if (btn) {
+          btn.classList.toggle(`is-active`, appState.spectrumMode === m);
+          btn.setAttribute(`aria-pressed`, appState.spectrumMode === m ? `true` : `false`);
+        }
+      });
+
+      const container = document.getElementById(`spectrum-display`);
+      if (!container) return;
+      const data = SPECTRUM_DATA[appState.spectrumMode] || SPECTRUM_DATA.word;
+      container.innerHTML = `
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-sm);">
+          <span class="badge-terracotta">${data.badge}</span>
+          <span class="ar ar-display">${data.arabic}</span>
+        </div>
+        <div style="font-weight:700; margin-bottom:var(--space-xs);">বাংলা অর্থ: ${data.bangla}</div>
+        <p class="prose-muted" style="margin:0; font-size:0.95rem;">${data.explanation}</p>
+      `;
+    }
+
+    // =========================================================================
+    // 4.2.1 ORDER FLIPPER
+    // =========================================================================
+    function selectFlipperExample(idx) {
+      appState.flipperIdx = idx;
+      renderFlipper();
+      saveState();
+    }
+
+    function renderFlipper() {
+      const presetWrap = document.getElementById(`flipper-presets`);
+      if (presetWrap) {
+        const buttons = presetWrap.querySelectorAll(`button`);
+        buttons.forEach((b, i) => {
+          b.classList.toggle(`is-active`, i === appState.flipperIdx);
+          b.setAttribute(`aria-pressed`, i === appState.flipperIdx ? `true` : `false`);
+        });
+      }
+
+      const out = document.getElementById(`flipper-output`);
+      if (!out) return;
+      const ex = FLIPPER_EXAMPLES[appState.flipperIdx] || FLIPPER_EXAMPLES[0];
+
+      out.innerHTML = `
+        <div class="flipper-visual">
+          <div class="lang-box">
+            <span class="arch-label">বাংলা ক্রম (মালিক আগে, বস্তু পরে)</span>
+            <div class="token-row">
+              <div class="word-chip is-ilaihi">
+                <span>${ex.banglaOwner}</span>
+                <span class="chip-role">মুদাফ ইলাইহি</span>
+              </div>
+              <div class="word-chip is-connector">
+                <span>এর</span>
+              </div>
+              <div class="word-chip is-mudaf">
+                <span>${ex.banglaItem}</span>
+                <span class="chip-role">মুদাফ</span>
+              </div>
+            </div>
+            <div class="prose-muted" style="font-size:0.9rem;">প্রচলিত রূপ: <strong>${ex.banglaFull}</strong></div>
+          </div>
+
+          <div class="lang-box">
+            <span class="arch-label">আক্ষরিক রূপান্তর ও ইংরেজি সমান্তরাল</span>
+            <div style="font-weight:700; color:var(--on-surface);">আক্ষরিক: “${ex.literalOrder}”</div>
+            <div style="font-size:0.92rem; color:var(--on-surface-variant);">
+              ইংরেজি (আরবি ক্রমে): <strong>${ex.englishOf}</strong><br>
+              ইংরেজি (বাংলা ক্রমে): <strong>${ex.englishApostrophe}</strong>
+            </div>
+          </div>
+
+          <div class="lang-box is-arabic">
+            <span class="arch-label">আরবি ক্রম (ডান → বাম: মুদাফ আগে, মুদাফ ইলাইহি পরে)</span>
+            <div class="token-row-rtl">
+              <div class="word-chip is-mudaf">
+                <span class="ar" style="font-size:1.55rem;">${ex.arabicMudaf}</span>
+                <span class="chip-role">১ম: মুদাফ</span>
+              </div>
+              <div class="word-chip is-ilaihi">
+                <span class="ar" style="font-size:1.55rem;">${ex.arabicIlaihi}</span>
+                <span class="chip-role">২য়: মুদাফ ইলাইহি</span>
+              </div>
+            </div>
+            <div style="font-size:0.88rem; color:var(--on-primary-container);">${ex.note}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 4.2.1 9-ITEM DRILL
+    // =========================================================================
+    function answerDrill(itemId, chosenWord) {
+      const item = DRILL_ITEMS.find(d => d.id === itemId);
+      if (!item) return;
+
+      const fb = document.getElementById(`drill-fb-${itemId}`);
+      const card = document.getElementById(`drill-card-${itemId}`);
+
+      if (chosenWord === item.mudaf) {
+        appState.drillSolved[itemId] = true;
+        if (card) card.classList.add(`is-solved`);
+        if (fb) {
+          fb.className = `drill-feedback feedback-ok`;
+          fb.textContent = `সঠিক! “${item.mudaf}” হলো মুদাফ এবং “${item.ilaihi}” হলো মুদাফ ইলাইহি।`;
+        }
+        updateProgressStats();
+        saveState();
+      } else {
+        if (fb) {
+          fb.className = `drill-feedback feedback-err`;
+          fb.textContent = `আবার ভাবুন: “${chosenWord}” হলো মালিক/অধিকারী (মুদাফ ইলাইহি)। যার মালিকানা বোঝাচ্ছে সেটিই মুদাফ।`;
+        }
+      }
+      renderDrillButtonsState(itemId);
+    }
+
+    function renderDrillButtonsState(itemId) {
+      const item = DRILL_ITEMS.find(d => d.id === itemId);
+      if (!item) return;
+      const solved = Boolean(appState.drillSolved[itemId]);
+      item.options.forEach((opt, i) => {
+        const btn = document.getElementById(`drill-btn-${itemId}-${i}`);
+        if (btn) {
+          if (solved && opt === item.mudaf) {
+            btn.classList.add(`is-active`);
+          } else if (!solved) {
+            btn.classList.remove(`is-active`);
+          }
+        }
+      });
+    }
+
+    function renderDrills() {
+      const container = document.getElementById(`drill-container`);
+      if (!container) return;
+
+      container.innerHTML = DRILL_ITEMS.map((item, idx) => {
+        const solved = Boolean(appState.drillSolved[item.id]);
+        return `
+          <div id="drill-card-${item.id}" class="drill-card ${solved ? `is-solved` : ``}">
+            <div class="arch-label">অনুশীলন ${toBanglaDigits(idx + 1)} — মুদাফ কোনটি?</div>
+            <div class="drill-phrase">${item.phrase}</div>
+            <div class="drill-options">
+              ${item.options.map((opt, oIdx) => `
+                <button type="button"
+                  id="drill-btn-${item.id}-${oIdx}"
+                  class="btn btn-secondary btn-sm ${solved && opt === item.mudaf ? `is-active` : ``}"
+                  onclick="answerDrill('${item.id}', '${opt}')">${opt}</button>
+              `).join(``)}
+            </div>
+            <div id="drill-fb-${item.id}" class="drill-feedback ${solved ? `feedback-ok` : ``}">
+              ${solved ? `সঠিক! “${item.mudaf}” হলো মুদাফ এবং “${item.ilaihi}” হলো মুদাফ ইলাইহি।` : `উপরের দুটি অংশ থেকে মুদাফ বাছাই করুন।`}
+            </div>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    // =========================================================================
+    // 4.2.2 GRAMMAR LAB & WORKED EXAMPLES
+    // =========================================================================
+    function selectLabCase(idx) {
+      appState.labIdx = idx;
+      renderLab();
+      saveState();
+    }
+
+    function renderLab() {
+      LAB_CASES.forEach((_, i) => {
+        const btn = document.getElementById(`lab-btn-${i}`);
+        if (btn) {
+          btn.classList.toggle(`is-active`, i === appState.labIdx);
+          btn.setAttribute(`aria-pressed`, i === appState.labIdx ? `true` : `false`);
+        }
+      });
+
+      const out = document.getElementById(`lab-inspector-output`);
+      if (!out) return;
+      const item = LAB_CASES[appState.labIdx] || LAB_CASES[0];
+
+      out.innerHTML = `
+        <div class="panel-low" style="margin-bottom: var(--space-md); text-align:center;">
+          <div class="ar ar-display">${item.arabic}</div>
+          <div style="font-weight:700; margin-top:var(--space-xs);">অর্থ: ${item.meaning}</div>
+        </div>
+        <div class="lab-checker-list">
+          <div class="lab-status-row ${item.r1.pass ? `is-pass` : `is-fail`}">
+            <span><strong>শর্ত ১ (হালকা):</strong> ${item.r1.text}</span>
+            <strong>${item.r1.pass ? `পূরণ` : `ভঙ্গ`}</strong>
+          </div>
+          <div class="lab-status-row ${item.r2.pass ? `is-pass` : `is-fail`}">
+            <span><strong>শর্ত ২ (আল-মুক্ত):</strong> ${item.r2.text}</span>
+            <strong>${item.r2.pass ? `পূরণ` : `ভঙ্গ`}</strong>
+          </div>
+          <div class="lab-status-row ${item.r3.pass ? `is-pass` : `is-fail`}">
+            <span><strong>শর্ত ৩ (জার):</strong> ${item.r3.text}</span>
+            <strong>${item.r3.pass ? `পূরণ` : `ভঙ্গ`}</strong>
+          </div>
+        </div>
+        <div class="callout-emerald" style="margin-top: var(--space-md); ${!item.valid ? `background: var(--error-container); color: var(--on-error-container); border-left-color: var(--error);` : ``}">
+          <strong>ফলাফল:</strong> ${item.summary}
+        </div>
+      `;
+    }
+
+    function selectWorkedExample(idx) {
+      appState.workedIdx = idx;
+      renderWorked();
+      saveState();
+    }
+
+    function renderWorked() {
+      const wrap = document.getElementById(`worked-selector`);
+      if (wrap) {
+        const btns = wrap.querySelectorAll(`button`);
+        btns.forEach((b, i) => {
+          b.classList.toggle(`is-active`, i === appState.workedIdx);
+          b.setAttribute(`aria-pressed`, i === appState.workedIdx ? `true` : `false`);
+        });
+      }
+
+      const box = document.getElementById(`worked-detail-box`);
+      if (!box) return;
+      const ex = WORKED_EXAMPLES[appState.workedIdx] || WORKED_EXAMPLES[0];
+
+      box.innerHTML = `
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); border-bottom:var(--warm-hairline); padding-bottom:var(--space-sm); margin-bottom:var(--space-md);">
+          <span class="ar ar-display">${ex.arabic}</span>
+          <span class="badge-brass">${ex.bangla}</span>
+        </div>
+        <div style="display:grid; gap:var(--space-sm);">
+          <div class="word-chip is-mudaf" style="align-items:flex-start; text-align:left;">
+            <span class="chip-role">মুদাফ: <bdi dir="rtl" lang="ar" class="ar" style="font-size:1.25rem;">${ex.mudaf}</bdi></span>
+            <span style="font-weight:500; font-size:0.92rem;">${ex.mudafNote}</span>
+          </div>
+          <div class="word-chip is-ilaihi" style="align-items:flex-start; text-align:left;">
+            <span class="chip-role">মুদাফ ইলাইহি: <bdi dir="rtl" lang="ar" class="ar" style="font-size:1.25rem;">${ex.ilaihi}</bdi></span>
+            <span style="font-weight:500; font-size:0.92rem;">${ex.ilaihiNote}</span>
+          </div>
+          <div style="font-size:0.94rem; color:var(--on-surface); padding-top:var(--space-xs);">
+            <strong>মূল শিক্ষণীয়:</strong> ${ex.takeaway}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 4.2.3 CHAIN VISUALIZER
+    // =========================================================================
+    function setChainMode(mode) {
+      appState.chainMode = mode;
+      appState.chainNodeIdx = 1;
+      renderChain();
+      saveState();
+    }
+
+    function selectChainNode(idx) {
+      appState.chainNodeIdx = idx;
+      renderChain();
+      saveState();
+    }
+
+    function renderChain() {
+      const qBtn = document.getElementById(`chain-mode-quran`);
+      const bBtn = document.getElementById(`chain-mode-bangla`);
+      if (qBtn) {
+        qBtn.classList.toggle(`is-active`, appState.chainMode === `quran`);
+        qBtn.setAttribute(`aria-pressed`, appState.chainMode === `quran` ? `true` : `false`);
+      }
+      if (bBtn) {
+        bBtn.classList.toggle(`is-active`, appState.chainMode === `bangla`);
+        bBtn.setAttribute(`aria-pressed`, appState.chainMode === `bangla` ? `true` : `false`);
+      }
+
+      const data = CHAIN_MODES[appState.chainMode] || CHAIN_MODES.quran;
+      const nodesEl = document.getElementById(`chain-nodes-container`);
+      const detailEl = document.getElementById(`chain-detail-panel`);
+      if (!nodesEl || !detailEl) return;
+
+      nodesEl.innerHTML = data.nodes.map((node, i) => {
+        const selected = appState.chainNodeIdx === i;
+        const connector = i < data.nodes.length - 1
+          ? `<div class="chain-connector" aria-hidden="true">←</div>`
+          : ``;
+        return `
+          <button type="button" class="chain-node ${selected ? `is-selected` : ``}" onclick="selectChainNode(${i})">
+            <span class="badge-terracotta">${node.roleTag}</span>
+            <span class="ar" style="font-size:1.75rem; color:var(--on-surface);">${node.word}</span>
+            <span style="font-weight:700; color:var(--on-surface);">${node.meaning}</span>
+            <span style="font-size:0.82rem; color:var(--tertiary); font-weight:600;">ক্লিক করে বিশ্লেষণ দেখুন</span>
+          </button>
+          ${connector}
+        `;
+      }).join(``);
+
+      const active = data.nodes[appState.chainNodeIdx] || data.nodes[0];
+      detailEl.innerHTML = `
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-sm);">
+          <div>
+            <span class="arch-label">${data.title}</span>
+            <div style="font-weight:700; font-size:1.1rem;">${data.fullBangla}</div>
+          </div>
+          <span class="ar" style="font-size:1.6rem;">${data.fullArabic}</span>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap:var(--space-sm); margin-bottom:var(--space-md);">
+          <div class="panel-card" style="padding:var(--space-sm) var(--space-md);">
+            <div class="arch-label">হালকা কি না?</div>
+            <div style="font-weight:600; font-size:0.92rem;">${active.lightCheck}</div>
+          </div>
+          <div class="panel-card" style="padding:var(--space-sm) var(--space-md);">
+            <div class="arch-label">“আল” আছে কি না?</div>
+            <div style="font-weight:600; font-size:0.92rem;">${active.alCheck}</div>
+          </div>
+          <div class="panel-card" style="padding:var(--space-sm) var(--space-md);">
+            <div class="arch-label">স্ট্যাটাস জার কি না?</div>
+            <div style="font-weight:600; font-size:0.92rem;">${active.jarrCheck}</div>
+          </div>
+        </div>
+        <div class="callout-emerald">
+          <strong>${active.word} (${active.roleTag}):</strong> ${active.explanation}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // MASTERY QUIZ
+    // =========================================================================
+    function answerQuiz(qId, optIdx) {
+      appState.quizAnswers[qId] = optIdx;
+      renderQuiz();
+      updateProgressStats();
+      saveState();
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      if (!container) return;
+
+      container.innerHTML = QUIZ_QUESTIONS.map(q => {
+        const chosen = appState.quizAnswers[q.id];
+        const hasAnswered = chosen !== undefined;
+        return `
+          <div class="panel-card">
+            <h3 class="section-subhead" style="font-size:1.15rem;">${q.prompt}</h3>
+            <div style="display:grid; gap:var(--space-sm); margin-top:var(--space-sm);">
+              ${q.options.map((opt, idx) => {
+                let cls = `quiz-option`;
+                if (hasAnswered) {
+                  if (idx === q.correctIdx) cls += ` is-correct`;
+                  else if (idx === chosen) cls += ` is-wrong`;
+                }
+                return `
+                  <button type="button" class="${cls}" onclick="answerQuiz('${q.id}', ${idx})">
+                    <span>${opt}</span>
+                    ${hasAnswered && idx === q.correctIdx ? `<span>সঠিক উত্তর</span>` : ``}
+                    ${hasAnswered && idx === chosen && idx !== q.correctIdx ? `<span>আপনার উত্তর</span>` : ``}
+                  </button>
+                `;
+              }).join(``)}
+            </div>
+            ${hasAnswered ? `
+              <div class="${chosen === q.correctIdx ? `callout-emerald` : `callout-brass`}" style="margin-top:var(--space-md);">
+                <strong>ব্যাখ্যা:</strong> ${q.explain}
+              </div>
+            ` : ``}
+          </div>
+        `;
+      }).join(``);
+    }
+
+    // =========================================================================
+    // SCROLL REVEAL & INITIALIZATION
+    // =========================================================================
+    function initScrollReveals() {
+      const els = document.querySelectorAll(`.reveal`);
+      if (!(`IntersectionObserver` in window)) {
+        els.forEach(el => el.classList.add(`is-visible`));
+        return;
+      }
+      const obs = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      els.forEach(el => obs.observe(el));
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              spectrumMode: saved.spectrumMode || `word`,
+              flipperIdx: typeof saved.flipperIdx === `number` ? saved.flipperIdx : 0,
+              labIdx: typeof saved.labIdx === `number` ? saved.labIdx : 0,
+              workedIdx: typeof saved.workedIdx === `number` ? saved.workedIdx : 0,
+              chainMode: saved.chainMode || `quran`,
+              chainNodeIdx: typeof saved.chainNodeIdx === `number` ? saved.chainNodeIdx : 1,
+              drillSolved: saved.drillSolved && typeof saved.drillSolved === `object` ? saved.drillSolved : {},
+              quizAnswers: saved.quizAnswers && typeof saved.quizAnswers === `object` ? saved.quizAnswers : {}
+            };
+          }
+        }
+      } catch (err) {
+        // Fallback to default state
+      }
+
+      renderSpectrum();
+      renderFlipper();
+      renderDrills();
+      renderLab();
+      renderWorked();
+      renderChain();
+      renderQuiz();
+      updateProgressStats();
+      initScrollReveals();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
