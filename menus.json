@@ -79,20 +79,47 @@
         "file": "lessons/14-pronoun-part2.html"
       },
       {
-        "id": "15-pronoun-part4",
-        "title": "আরবি সর্বনাম — রিভিউ ও অনুশীলনী (সূরা ইউসুফ ৭–১৪)",
-        "file": "lessons/15-pronoun-part4.html"
+        "id": "18-idafa-02",
+        "title": "ইদাফাহ বাক্যাংশ চেইন এবং অনুশীলনী — সহজ আরবি ব্যাকরণ",
+        "file": "lessons/18-idafa-02.html"
       }
     ]
   },
   {
     "menuId": "menu-unassigned",
     "menuTitle": "নতুন যুক্ত পাঠসমূহ",
-    "lessons": []
+    "lessons": [
+      {
+        "id": "15-pronoun-part3",
+        "title": "আরবি সর্বনাম অনুশীলনী — ইন্টারেক্টিভ বাংলা ও আরবি চর্চা",
+        "file": "lessons/15-pronoun-part3.html"
+      },
+      {
+        "id": "16-pronoun-part4",
+        "title": "আরবি সর্বনাম — রিভিউ ও অনুশীলনী (সূরা ইউসুফ ৭–১৪)",
+        "file": "lessons/16-pronoun-part4.html"
+      }
+    ]
   },
   {
     "menuId": "menu-1796957549432",
     "menuTitle": "বাক্যাংশঃ পর্বঃ০১",
-    "lessons": []
+    "lessons": [
+      {
+        "id": "17-idafa-01",
+        "title": "অধ্যায় ৪ : ইসমের স্ট্যাটাসের ব্যবহার ও ইদাফা বাক্যাংশ — ইন্টারেক্টিভ পাঠ",
+        "file": "lessons/17-idafa-01.html"
+      },
+      {
+        "id": "15-pronoun-part4",
+        "title": "আরবি সর্বনাম — রিভিউ ও অনুশীলনী (সূরা ইউসুফ ৭–১৪)",
+        "file": "lessons/15-pronoun-part4.html"
+      },
+      {
+        "id": "19-idafa-03",
+        "title": "স্পেশাল ইদ্বাফাহ ও বিশেষ ৫টি ইসম — সহজ আরবি ব্যাকরণ পাঠ",
+        "file": "lessons/19-idafa-03.html"
+      }
+    ]
   }
 ]
