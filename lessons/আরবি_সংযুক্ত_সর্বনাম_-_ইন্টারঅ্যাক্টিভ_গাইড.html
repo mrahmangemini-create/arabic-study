@@ -1,0 +1,2356 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="narrative">
+<meta name="design-style" content="terracotta">
+<title>আরবি সংযুক্ত সর্বনাম (الضَّمَائِرُ الْمُتَّصِلَةُ) — সহজ পাঠ ও অনুশীলনী</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+
+  /* 1. Terracotta Style Palette */
+  --background: #f9f3eb;
+  --surface-container-low: #f3e9dc;
+  --surface-container: #ede0d0;
+  --surface-container-high: #e4d4c0;
+  --surface-elevated: #fcf8f2;
+
+  /* Ink */
+  --on-surface: #261b15;
+  --on-surface-variant: #57483f;
+
+  /* Borders */
+  --outline: #9e8a78;
+  --outline-variant: #dfd0be;
+  --primary-border: #c98a6b;
+  --tertiary-border: #b5d6c9;
+  --secondary-button-border: #c4b29e;
+  --error-border: #e0b3b3;
+
+  /* Accents */
+  --primary: #b84a24;
+  --on-primary: #ffffff;
+  --primary-container: #f7ebe0;
+  --on-primary-container: #7d2e12;
+  --secondary: #8f6524;
+  --secondary-container: #f4ebd8;
+  --on-secondary-container: #5c3f11;
+  --tertiary: #1d6356;
+  --tertiary-container: #e1efe9;
+  --on-tertiary-container: #13473d;
+  --error: #b82929;
+  --error-container: #fbeaea;
+  --on-error-container: #7a1919;
+  --on-error: #ffffff;
+
+  /* Data series */
+  --data-1: #b84a24;
+  --data-2: #1d6356;
+  --data-3: #b5893e;
+  --data-4: #8c3838;
+  --data-context: #a39384;
+
+  /* Fonts */
+  --font-headline: 'Noto Serif Bengali', 'Cormorant Garamond', serif;
+  --font-body: 'Noto Sans Bengali', 'Plus Jakarta Sans', sans-serif;
+  --font-label: 'Noto Sans Bengali', 'Plus Jakarta Sans', sans-serif;
+  --font-arabic: 'Amiri', serif;
+
+  /* Shape */
+  --rounded: 0.375rem;
+  --rounded-lg: 0.75rem;
+  --rounded-arch: 28px 28px 6px 6px;
+  --rounded-full: 9999px;
+
+  /* Style effects */
+  --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.04);
+  --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.08);
+  --warm-hairline: 1px solid var(--outline-variant);
+  --brass-gradient: linear-gradient(90deg, #d8c3b0, #b5893e, #d8c3b0);
+
+  /* 3. Shared Foundation Tokens */
+  --positive: #1d6356;
+  --warning: #8f6524;
+  --focus: #b84a24;
+
+  /* Narrative Type Scale */
+  --display-size: clamp(2.125rem, 1.4rem + 2.8vw, 3.35rem);
+  --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.15rem);
+  --subhead-size: clamp(1.125rem, 1.02rem + 0.5vw, 1.375rem);
+  --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.875rem);
+  --arabic-display: clamp(1.75rem, 1.3rem + 1.8vw, 2.65rem);
+  --arabic-lg: clamp(1.375rem, 1.15rem + 0.9vw, 1.875rem);
+  --arabic-md: clamp(1.1875rem, 1.08rem + 0.4vw, 1.45rem);
+
+  /* Spacing scale */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 5.5rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; margin: 0; padding: 0; }
+header { position: static !important; }
+
+body {
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.page-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2xl);
+  padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+  max-width: 1120px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.page-grid * { min-width: 0; }
+
+/* Typography */
+h1, h2, h3, h4 {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  color: var(--on-surface);
+  margin: 0;
+  letter-spacing: 0;
+}
+
+p {
+  margin: 0;
+  max-width: 68ch;
+}
+
+.ar {
+  font-family: var(--font-arabic);
+  direction: rtl;
+  unicode-bidi: isolate;
+  letter-spacing: 0 !important;
+  line-height: 1.75;
+  font-weight: 700;
+}
+
+.ar-lg { font-size: var(--arabic-lg); }
+.ar-md { font-size: var(--arabic-md); }
+.ar-display { font-size: var(--arabic-display); }
+
+.kicker {
+  display: inline-block;
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  color: var(--primary);
+  letter-spacing: 0;
+  margin-bottom: var(--space-sm);
+}
+
+.hero-header {
+  padding-top: var(--space-md);
+  display: grid;
+  gap: var(--space-md);
+}
+
+.hero-title {
+  font-size: var(--display-size);
+  line-height: 1.18;
+  font-weight: 700;
+}
+
+.hero-title em {
+  font-style: normal;
+  color: var(--primary);
+  text-decoration: underline;
+  text-decoration-color: var(--primary-border);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+.hero-subtitle-ar {
+  font-family: var(--font-arabic);
+  font-size: var(--arabic-lg);
+  color: var(--secondary);
+  font-weight: 700;
+}
+
+.hero-lede {
+  font-size: var(--subhead-size);
+  line-height: 1.6;
+  color: var(--on-surface-variant);
+  max-width: 64ch;
+}
+
+/* Ornamental brass diamond rule */
+.ornament-rule {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-block: var(--space-sm);
+  color: var(--secondary);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.ornament-rule::before,
+.ornament-rule::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--brass-gradient);
+}
+
+/* Riad Arch Metric Cards */
+.arch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: var(--space-lg);
+}
+
+.arch-card {
+  background: var(--surface-container-low);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded-arch);
+  padding: var(--space-lg) var(--space-md) var(--space-md);
+  text-align: center;
+  box-shadow: var(--soft-shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+}
+.arch-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--soft-shadow-raised);
+}
+.arch-card.is-featured {
+  background: var(--primary-container);
+  border-color: var(--primary-border);
+}
+.arch-label {
+  font-size: var(--label-size);
+  font-weight: 700;
+  color: var(--on-surface-variant);
+}
+.arch-figure {
+  font-family: var(--font-headline);
+  font-size: clamp(1.75rem, 1.35rem + 1.2vw, 2.35rem);
+  font-weight: 700;
+  color: var(--on-surface);
+  line-height: 1.15;
+}
+.arch-card.is-featured .arch-figure {
+  color: var(--on-primary-container);
+}
+.arch-caption {
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--tertiary);
+}
+
+/* Narrative Sections */
+.section-block {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.section-band {
+  background: var(--surface-container);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-xl) var(--space-lg);
+  border: var(--warm-hairline);
+}
+
+.section-header {
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.section-title {
+  font-size: var(--headline-size);
+  line-height: 1.24;
+}
+
+.section-title em {
+  font-style: normal;
+  color: var(--primary);
+}
+
+.section-intro {
+  color: var(--on-surface-variant);
+  max-width: 66ch;
+}
+
+/* Badges & Pills */
+.badge-emerald {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  background: var(--tertiary-container);
+  color: var(--on-tertiary-container);
+  border: 1px solid var(--tertiary-border);
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded-full);
+  font-size: var(--label-size);
+  font-weight: 700;
+}
+
+.badge-terracotta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  border: 1px solid var(--primary-border);
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded-full);
+  font-size: var(--label-size);
+  font-weight: 700;
+}
+
+.badge-brass {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  background: var(--secondary-container);
+  color: var(--on-secondary-container);
+  border: 1px solid var(--outline-variant);
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded-full);
+  font-size: var(--label-size);
+  font-weight: 700;
+}
+
+/* Controls & Buttons */
+.control-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  align-items: flex-end;
+  justify-content: space-between;
+  background: var(--surface-container-low);
+  border: var(--warm-hairline);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+}
+
+.control-group {
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.control-label {
+  font-size: var(--label-size);
+  font-weight: 700;
+  color: var(--on-surface-variant);
+}
+
+.pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.pill-btn {
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded-full);
+  border: 1px solid var(--secondary-button-border);
+  background: var(--surface-elevated);
+  color: var(--on-surface);
+  font-size: var(--label-size);
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  transition: background-color var(--dur-short) var(--ease-in-out), color var(--dur-short) var(--ease-in-out), box-shadow var(--dur-short) var(--ease-in-out);
+}
+.pill-btn:hover {
+  background: var(--surface-container-high);
+}
+.pill-btn[aria-pressed="true"],
+.pill-btn.is-active {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+
+.primary-btn {
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: var(--rounded-full);
+  border: 1px solid var(--primary);
+  background: var(--primary);
+  color: var(--on-primary);
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  transition: background-color var(--dur-short) var(--ease-in-out), transform var(--dur-micro) var(--ease-out);
+}
+.primary-btn:hover {
+  background: var(--on-primary-container);
+}
+.primary-btn:active {
+  transform: scale(0.98);
+}
+
+.secondary-btn {
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: var(--rounded-full);
+  border: 1px solid var(--secondary-button-border);
+  background: transparent;
+  color: var(--on-surface);
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  transition: background-color var(--dur-short) var(--ease-in-out);
+}
+.secondary-btn:hover {
+  background: var(--surface-container-high);
+}
+
+/* Table */
+.table-panel {
+  background: var(--surface-elevated);
+  border: var(--warm-hairline);
+  border-radius: var(--rounded-lg);
+  box-shadow: var(--soft-shadow);
+  overflow-x: auto;
+}
+
+table.pronoun-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  min-width: 640px;
+}
+
+.pronoun-table thead th {
+  background: var(--surface-container);
+  color: var(--on-surface);
+  font-size: var(--label-size);
+  font-weight: 700;
+  padding: var(--space-md);
+  border-bottom: 1px solid var(--outline-variant);
+}
+
+.pronoun-table tbody td {
+  padding: var(--space-md);
+  border-bottom: 1px solid var(--outline-variant);
+  vertical-align: middle;
+}
+
+.pronoun-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.pronoun-table tbody tr.is-dual {
+  background: var(--surface-container-low);
+}
+
+.pronoun-table tbody tr.is-ana {
+  background: var(--primary-container);
+}
+
+.pronoun-table tbody tr.is-highlighted {
+  box-shadow: inset 4px 0 0 var(--tertiary);
+}
+
+.cell-person {
+  display: grid;
+  gap: 2px;
+}
+.cell-person-main {
+  font-weight: 700;
+  color: var(--on-surface);
+}
+.cell-person-sub {
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+}
+
+.cell-ar-pair {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cell-note {
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+}
+
+.shortcut-transform {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  background: var(--tertiary-container);
+  color: var(--on-tertiary-container);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--rounded);
+  font-size: var(--label-size);
+  font-weight: 700;
+}
+
+/* Dual-column split & container query wrapper */
+.card-wrapper {
+  container-type: inline-size;
+}
+
+.two-col-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.equal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: var(--space-lg);
+}
+
+.panel-card {
+  background: var(--surface-elevated);
+  border: var(--warm-hairline);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  box-shadow: var(--soft-shadow);
+  display: grid;
+  gap: var(--space-md);
+}
+
+.panel-card-soft {
+  background: var(--surface-container-low);
+  border: var(--warm-hairline);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  display: grid;
+  gap: var(--space-md);
+}
+
+/* Contrast compare boxes */
+.compare-split {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: var(--space-md);
+}
+
+.compare-box {
+  background: var(--surface-container-low);
+  border: var(--warm-hairline);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  display: grid;
+  gap: var(--space-xs);
+}
+.compare-box.is-terracotta {
+  background: var(--primary-container);
+  border-color: var(--primary-border);
+}
+.compare-box.is-emerald {
+  background: var(--tertiary-container);
+  border-color: var(--tertiary-border);
+}
+
+.highlight-token {
+  background: var(--primary);
+  color: var(--on-primary);
+  padding: 0 var(--space-xs);
+  border-radius: var(--rounded);
+}
+.highlight-token-emerald {
+  background: var(--tertiary);
+  color: var(--on-primary);
+  padding: 0 var(--space-xs);
+  border-radius: var(--rounded);
+}
+
+/* Lab Visual Result Stage */
+.lab-stage {
+  background: var(--surface-container-low);
+  border: 1px solid var(--primary-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  display: grid;
+  gap: var(--space-md);
+  text-align: center;
+}
+
+.equation-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+}
+
+.eq-chip {
+  background: var(--surface-elevated);
+  border: var(--warm-hairline);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+  display: grid;
+  gap: 2px;
+}
+
+.eq-chip-label {
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  font-weight: 600;
+}
+
+.eq-operator {
+  font-weight: 700;
+  color: var(--secondary);
+  font-size: var(--subhead-size);
+}
+
+.eq-result {
+  background: var(--primary-container);
+  border: 1px solid var(--primary-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md) var(--space-xl);
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.ana-compare-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+
+.status-mini-card {
+  background: var(--surface-elevated);
+  border: var(--warm-hairline);
+  border-radius: var(--rounded);
+  padding: var(--space-md) var(--space-sm);
+  text-align: center;
+  display: grid;
+  gap: var(--space-xs);
+}
+
+/* Select inputs */
+.form-field {
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.styled-select {
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-xl) var(--space-sm) var(--space-md);
+  background: var(--surface-elevated);
+  border: 1px solid var(--outline);
+  border-radius: var(--rounded);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Attachment 3 Pillars */
+.pillar-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: var(--space-lg);
+}
+
+.pillar-card {
+  background: var(--surface-elevated);
+  border: var(--warm-hairline);
+  border-top: 4px solid var(--primary);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  display: grid;
+  gap: var(--space-sm);
+  align-content: start;
+}
+.pillar-card.is-emerald {
+  border-top-color: var(--tertiary);
+}
+.pillar-card.is-brass {
+  border-top-color: var(--secondary);
+}
+
+/* Quranic Verse Interactive Showcase */
+.ayah-banner {
+  background: var(--surface-elevated);
+  border: 1px solid var(--primary-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-xl) var(--space-lg);
+  box-shadow: var(--soft-shadow);
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.ayah-arabic-line {
+  font-family: var(--font-arabic);
+  font-size: clamp(1.625rem, 1.25rem + 1.4vw, 2.35rem);
+  direction: rtl;
+  text-align: center;
+  line-height: 2.1;
+  color: var(--on-surface);
+}
+
+.ayah-word-btn {
+  font-family: var(--font-arabic);
+  font-size: inherit;
+  font-weight: 700;
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  border: 1px solid var(--primary-border);
+  border-radius: var(--rounded);
+  padding: 2px var(--space-sm);
+  cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-in-out), transform var(--dur-micro) var(--ease-out);
+}
+.ayah-word-btn:hover {
+  background: var(--surface-container-high);
+}
+.ayah-word-btn[aria-pressed="true"] {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+
+/* Practice Exercise Studio */
+.quiz-card {
+  background: var(--surface-elevated);
+  border: var(--warm-hairline);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-xl) var(--space-lg);
+  box-shadow: var(--soft-shadow);
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.quiz-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  border-bottom: 1px solid var(--outline-variant);
+  padding-bottom: var(--space-md);
+}
+
+.quiz-options-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  gap: var(--space-md);
+}
+
+.quiz-option-btn {
+  min-height: 54px;
+  padding: var(--space-md);
+  border-radius: var(--rounded);
+  border: 1px solid var(--outline-variant);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  font-weight: 600;
+  cursor: pointer;
+  display: grid;
+  gap: var(--space-xs);
+  text-align: center;
+  align-items: center;
+  justify-items: center;
+  transition: background-color var(--dur-short) var(--ease-in-out), box-shadow var(--dur-short) var(--ease-in-out);
+}
+.quiz-option-btn:hover:not(:disabled) {
+  background: var(--surface-container-high);
+}
+.quiz-option-btn:disabled {
+  cursor: default;
+}
+.quiz-option-btn.is-correct {
+  background: var(--tertiary-container);
+  border-color: var(--tertiary);
+  color: var(--on-tertiary-container);
+}
+.quiz-option-btn.is-wrong {
+  background: var(--error-container);
+  border-color: var(--error);
+  color: var(--on-error-container);
+}
+
+.feedback-banner {
+  border-radius: var(--rounded);
+  padding: var(--space-md) var(--space-lg);
+  display: grid;
+  gap: var(--space-xs);
+}
+.feedback-banner.is-success {
+  background: var(--tertiary-container);
+  border: 1px solid var(--tertiary-border);
+  color: var(--on-tertiary-container);
+}
+.feedback-banner.is-error {
+  background: var(--error-container);
+  border: 1px solid var(--error-border);
+  color: var(--on-error-container);
+}
+
+/* Collapsible Details */
+details.ref-drawer {
+  background: var(--surface-elevated);
+  border: var(--warm-hairline);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+}
+details.ref-drawer summary {
+  font-family: var(--font-headline);
+  font-size: var(--subhead-size);
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  min-height: 44px;
+}
+details.ref-drawer summary::-webkit-details-marker {
+  display: none;
+}
+details.ref-drawer[open] summary {
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--outline-variant);
+  margin-bottom: var(--space-md);
+}
+
+.source-footer {
+  border-top: 1px solid var(--outline-variant);
+  padding-top: var(--space-lg);
+  color: var(--on-surface-variant);
+  font-size: var(--label-size);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+/* Reveal utility */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+}
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Container queries */
+@container (max-width: 580px) {
+  .ana-compare-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Responsive breakpoint */
+@media (max-width: 640px) {
+  .page-grid {
+    padding: var(--space-md) var(--space-sm) var(--space-2xl);
+    gap: var(--space-xl);
+  }
+  .two-col-grid {
+    grid-template-columns: 1fr;
+  }
+  .section-band {
+    padding: var(--space-lg) var(--space-md);
+  }
+  .control-bar {
+    padding: var(--space-md);
+  }
+  .quiz-card {
+    padding: var(--space-lg) var(--space-md);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal-item {
+    opacity: 1;
+    transform: none;
+  }
+}
+</style>
+</head>
+<body>
+<main class="page-grid">
+
+  <!-- HERO & CORE THESIS -->
+  <header class="hero-header">
+    <span class="kicker">আরবি ব্যাকরণ পাঠ • অধ্যায় ৩.২.৫ ও অনুশীলনী ৩.৯</span>
+    <h1 class="hero-title">আরবি <em>সংযুক্ত সর্বনাম</em> — সহজ পাঠ ও অনুশীলন</h1>
+    <div class="hero-subtitle-ar" dir="rtl" lang="ar">الضَّمَائِرُ الْمُتَّصِلَةُ</div>
+    <p class="hero-lede">
+      আরবি ভাষায় ১৪টি সর্বনামের মধ্যে <strong>১৩টি সর্বনামেরই নছব ও জার রূপ হুবহু এক</strong>। এগুলো সাধারণ ইসম, ফি’ল বা হরফের শেষে যুক্ত হয়ে ব্যবহৃত হয় বলেই এদের <em>সংযুক্ত সর্বনাম</em> (<bdi dir="rtl" lang="ar" class="ar">ضَمِيرٌ مُتَّصِلٌ</bdi>) বলা হয়। কেবল <bdi dir="rtl" lang="ar" class="ar">أَنَا</bdi> (আমি)-এর ক্ষেত্রে জার হলো <bdi dir="rtl" lang="ar" class="ar">ـي</bdi> এবং নছব হলো <bdi dir="rtl" lang="ar" class="ar">ـنِي</bdi>।
+    </p>
+
+    <div class="ornament-rule" aria-hidden="true"><span>◆</span><span>সারসংক্ষেপ এক নজরে</span><span>◆</span></div>
+
+    <div class="arch-grid">
+      <div class="arch-card is-featured">
+        <span class="arch-label">মোট সর্বনাম</span>
+        <span class="arch-figure">১৪টি</span>
+        <span class="arch-caption">১৩টিরই নছব ও জার এক</span>
+      </div>
+      <div class="arch-card">
+        <span class="arch-label">একমাত্র ব্যতিক্রম</span>
+        <span class="arch-figure"><bdi dir="rtl" lang="ar" class="ar">أَنَا</bdi></span>
+        <span class="arch-caption">জার <bdi dir="rtl" lang="ar" class="ar">ـي</bdi> • নছব <bdi dir="rtl" lang="ar" class="ar">ـنِي</bdi></span>
+      </div>
+      <div class="arch-card">
+        <span class="arch-label">সংযোগ ক্ষেত্র</span>
+        <span class="arch-figure">৩টি</span>
+        <span class="arch-caption">ইসম • ফি’ল • হরফ</span>
+      </div>
+      <div class="arch-card">
+        <span class="arch-label">স্বরবদল রূপ</span>
+        <span class="arch-figure">৫টি</span>
+        <span class="arch-caption"><bdi dir="rtl" lang="ar" class="ar">ـهَا</bdi> ছাড়া থার্ড পারসন</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- SECTION 1: INTERACTIVE PRONOUN MATRIX -->
+  <section class="section-block reveal-item" aria-labelledby="sec-matrix-title">
+    <div class="section-header">
+      <span class="kicker">ধাপ ১ • ১৪টি সর্বনামের কাঠামো</span>
+      <h2 id="sec-matrix-title" class="section-title">পুরুষ, বচন ও স্ট্যাটাস অনুযায়ী <em>পূর্ণাঙ্গ ও সংক্ষিপ্ত ছক</em></h2>
+      <p class="section-intro">
+        থার্ড ও সেকেন্ড পারসনের দ্বিবচনে পুরুষ ও স্ত্রীবাচকে একই শব্দ ব্যবহৃত হয়। কুরআন মাজিদে দ্বিবচন ও স্ত্রী-বাচক বহুবচনের ব্যবহার তুলনামূলক কম হওয়ায় প্রাথমিক অনুশীলনের জন্য নিচের সংক্ষিপ্ত ফিল্টারটিও ব্যবহার করতে পারেন।
+      </p>
+    </div>
+
+    <div class="control-bar" role="region" aria-label="ছক ফিল্টার ও প্রদর্শনী নিয়ন্ত্রণ">
+      <div class="control-group">
+        <span class="control-label">ছকের পরিসর</span>
+        <div class="pill-row">
+          <button type="button" class="pill-btn" id="btn-scope-all" aria-pressed="true" onclick="setTableScope('all')">পূর্ণাঙ্গ ১৪টি সর্বনাম</button>
+          <button type="button" class="pill-btn" id="btn-scope-compact" aria-pressed="false" onclick="setTableScope('compact')">কুরআনিক সংক্ষিপ্ত ছক (দ্বিবচন বাদে)</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <span class="control-label">উদাহরণ প্রদর্শনী</span>
+        <div class="pill-row">
+          <button type="button" class="pill-btn" id="btn-mode-rabb" aria-pressed="true" onclick="setTableMode('rabb')">“রব” (<bdi dir="rtl" lang="ar" class="ar">رَبّ</bdi>) সহ উচ্চারণ ও অর্থ</button>
+          <button type="button" class="pill-btn" id="btn-mode-shortcut" aria-pressed="false" onclick="setTableMode('shortcut')">সেকেন্ড পারসন শর্টকাট (<bdi dir="rtl" lang="ar" class="ar">ت ← ك</bdi>)</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <span class="control-label">লিঙ্গ অনুযায়ী বাছাই</span>
+        <div class="pill-row">
+          <button type="button" class="pill-btn" id="btn-gender-all" aria-pressed="true" onclick="setGenderFilter('all')">সকল</button>
+          <button type="button" class="pill-btn" id="btn-gender-m" aria-pressed="false" onclick="setGenderFilter('M')">পুরুষ (<bdi dir="rtl" lang="ar" class="ar">مُذَكَّرٌ</bdi>)</button>
+          <button type="button" class="pill-btn" id="btn-gender-f" aria-pressed="false" onclick="setGenderFilter('F')">স্ত্রী (<bdi dir="rtl" lang="ar" class="ar">مُؤَنَّثٌ</bdi>)</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="table-panel">
+      <table class="pronoun-table" aria-describedby="sec-matrix-title">
+        <thead>
+          <tr>
+            <th>পুরুষ ও বচন</th>
+            <th>রফা (স্বাধীন)</th>
+            <th>নছব (কর্ম)</th>
+            <th>জার (মালিকানা)</th>
+            <th id="dynamic-col-head">“রব” (<bdi dir="rtl" lang="ar" class="ar">رَبّ</bdi>) সহ রূপ ও অর্থ</th>
+          </tr>
+        </thead>
+        <tbody id="pronoun-table-body">
+          <!-- Populated by JS -->
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Two Key Recognition Insights from Source Points 5 & 6 -->
+    <div class="equal-grid">
+      <article class="panel-card">
+        <div class="badge-emerald">নজর রাখুন • ৬ নম্বর নিয়ম</div>
+        <h3>সেকেন্ড পারসন রূপান্তরের সহজ শর্টকাট</h3>
+        <p>
+          রফা থেকে নছব/জার বানানোর সহজ প্যাটার্ন: শব্দের শুরু থেকে <strong>“<bdi dir="rtl" lang="ar" class="ar">أَنْـ</bdi>”</strong> অংশটি বাদ দিন এবং পরের <strong>“<bdi dir="rtl" lang="ar" class="ar">ت</bdi>”</strong>-এর হরকত ঠিক রেখে <strong>“<bdi dir="rtl" lang="ar" class="ar">ك</bdi>”</strong>-এ পরিবর্তন করুন।
+        </p>
+        <div class="compare-split">
+          <div class="compare-box">
+            <span class="cell-note">একবচন (পুং ও স্ত্রী)</span>
+            <div><bdi dir="rtl" lang="ar" class="ar ar-md">أَنْـ<span class="highlight-token">تَ</span> ← <span class="highlight-token-emerald">كَ</span></bdi></div>
+            <div><bdi dir="rtl" lang="ar" class="ar ar-md">أَنْـ<span class="highlight-token">تِ</span> ← <span class="highlight-token-emerald">كِ</span></bdi></div>
+          </div>
+          <div class="compare-box">
+            <span class="cell-note">বহুবচন ও দ্বিবচন</span>
+            <div><bdi dir="rtl" lang="ar" class="ar ar-md">أَنْـ<span class="highlight-token">تُمْ</span> ← <span class="highlight-token-emerald">كُمْ</span></bdi></div>
+            <div><bdi dir="rtl" lang="ar" class="ar ar-md">أَنْـ<span class="highlight-token">تُنَّ</span> ← <span class="highlight-token-emerald">كُنَّ</span></bdi></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel-card">
+        <div class="badge-terracotta">নজর রাখুন • ৫ নম্বর নিয়ম</div>
+        <h3>একই রূপে রফা বনাম নছব/জার চেনার উপায়</h3>
+        <p>
+          থার্ড পারসন দ্বিবচন ও বহুবচনে (<bdi dir="rtl" lang="ar" class="ar">هُمَا</bdi>, <bdi dir="rtl" lang="ar" class="ar">هُمْ</bdi>, <bdi dir="rtl" lang="ar" class="ar">هُنَّ</bdi>) রফা, নছব ও জার প্রায় একই। পার্থক্য হলো: রফা অবস্থায় এগুলো অন্য শব্দ থেকে <strong>আলাদাভাবে দাঁড়িয়ে থাকবে</strong> এবং শুরুতে অবশ্যই দাম্মাহ থাকবে; আর নছব/জার হলে শব্দের সাথে <strong>সংযুক্ত থাকবে</strong> (এবং শুরুতে কাসরাও হতে পারে)।
+        </p>
+        <div class="compare-split">
+          <div class="compare-box is-emerald">
+            <span class="cell-note">রফা (স্বাধীনভাবে আলাদা)</span>
+            <div class="ar ar-md" dir="rtl" lang="ar">وَمَا <span class="highlight-token-emerald">هُمْ</span> بِمُؤْمِنِينَ</div>
+            <span class="cell-note">এখানে <bdi dir="rtl" lang="ar" class="ar">هُمْ</bdi> কোনো শব্দের সাথে যুক্ত নয়।</span>
+          </div>
+          <div class="compare-box is-terracotta">
+            <span class="cell-note">নছব/জার (শব্দের শেষে সংযুক্ত)</span>
+            <div class="ar ar-md" dir="rtl" lang="ar">وَمِمَّا رَزَقْنَا<span class="highlight-token">هُمْ</span> يُنفِقُونَ</div>
+            <span class="cell-note">এখানে <bdi dir="rtl" lang="ar" class="ar">هُمْ</bdi> ফি’ল-এর সাথে যুক্ত (নছব)।</span>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <details class="ref-drawer">
+      <summary>
+        <span>সহায়ক রেফারেন্স: সাধারণ ইসম এবং সর্বনামের স্ট্যাটাস বা অবস্থার সারাংশ ছক</span>
+        <span class="badge-brass">খুলে দেখুন</span>
+      </summary>
+      <div class="table-panel">
+        <table class="pronoun-table">
+          <thead>
+            <tr>
+              <th>স্ট্যাটাস</th>
+              <th>সম্পূর্ণ নমনীয়</th>
+              <th>সম্পূর্ণ অনমনীয়</th>
+              <th>আংশিক নমনীয়</th>
+              <th>দ্বিবচন</th>
+              <th>পুরুষবাচক বহুবচন</th>
+              <th>স্ত্রীবাচক বহুবচন</th>
+              <th>সংযুক্ত সর্বনাম</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>রফা (<bdi dir="rtl" lang="ar" class="ar">رَفْع</bdi>)</strong></td>
+              <td class="ar ar-md" dir="rtl" lang="ar">مُسْلِمٌ</td>
+              <td class="ar ar-md" dir="rtl" lang="ar">مُوسَىٰ</td>
+              <td class="ar ar-md" dir="rtl" lang="ar">يُوسُفُ</td>
+              <td class="ar ar-md" dir="rtl" lang="ar">مُسْلِمَانِ</td>
+              <td class="ar ar-md" dir="rtl" lang="ar">مُسْلِمُونَ</td>
+              <td class="ar ar-md" dir="rtl" lang="ar">مُسْلِمَاتٌ</td>
+              <td class="ar ar-md" dir="rtl" lang="ar">هُوَ</td>
+            </tr>
+            <tr>
+              <td><strong>নছব (<bdi dir="rtl" lang="ar" class="ar">نَصْب</bdi>)</strong></td>
+              <td class="ar ar-md" dir="rtl" lang="ar">مُسْلِمًا</td>
+              <td class="ar ar-md" dir="rtl" lang="ar">مُوسَىٰ</td>
+              <td class="ar ar-md" dir="rtl" lang="ar">يُوسُفَ</td>
+              <td class="ar ar-md" dir="rtl" lang="ar">مُسْلِمَيْنِ</td>
+              <td class="ar ar-md" dir="rtl" lang="ar">مُسْلِمِينَ</td>
+              <td class="ar ar-md" dir="rtl" lang="ar">مُسْلِمَاتٍ</td>
+              <td class="ar ar-md" dir="rtl" lang="ar">ـهُ</td>
+            </tr>
+            <tr>
+              <td><strong>জার (<bdi dir="rtl" lang="ar" class="ar">جَرّ</bdi>)</strong></td>
+              <td class="ar ar-md" dir="rtl" lang="ar">مُسْلِمٍ</td>
+              <td class="ar ar-md" dir="rtl" lang="ar">مُوسَىٰ</td>
+              <td class="ar ar-md" dir="rtl" lang="ar">يُوسُفَ</td>
+              <td class="ar ar-md" dir="rtl" lang="ar">مُسْلِمَيْنِ</td>
+              <td class="ar ar-md" dir="rtl" lang="ar">مُسْلِمِينَ</td>
+              <td class="ar ar-md" dir="rtl" lang="ar">مُسْلِمَاتٍ</td>
+              <td class="ar ar-md" dir="rtl" lang="ar">ـهُ</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <!-- SECTION 2: VOWEL SHIFTING LAB -->
+  <section class="section-block section-band reveal-item" aria-labelledby="sec-vowel-title">
+    <div class="section-header">
+      <span class="kicker">ধাপ ২ • স্বরচিহ্ন পরিবর্তনের নিয়ম</span>
+      <h2 id="sec-vowel-title" class="section-title">কখন <bdi dir="rtl" lang="ar" class="ar">ـهُ</bdi> বদলে <bdi dir="rtl" lang="ar" class="ar">ـهِ</bdi> হয়, আর কেন <bdi dir="rtl" lang="ar" class="ar">رَبِّي</bdi> সব স্ট্যাটাসে এক?</h2>
+      <p class="section-intro">
+        থার্ড পারসন স্ত্রীবাচক একবচন (<bdi dir="rtl" lang="ar" class="ar">ـهَا</bdi>) ছাড়া অন্য ৫টি ক্ষেত্রে নছব/জার ভার্সনের দুটি করে রূপ রয়েছে—একটি দাম্মাহ/পেশ দিয়ে (<bdi dir="rtl" lang="ar" class="ar">ـهُ, ـهُمَا, ـهُمْ, ـهُنَّ</bdi>) এবং অন্যটি কাসরা/যের দিয়ে (<bdi dir="rtl" lang="ar" class="ar">ـهِ, ـهِمَا, ـهِمْ, ـهِنَّ</bdi>)। নিচের দুটি পরীক্ষাগারে ক্লিক করে সরাসরি পরিবর্তন দেখুন।
+      </p>
+    </div>
+
+    <div class="two-col-grid">
+      <!-- Lab A: Dammah vs Kasra rule -->
+      <div class="panel-card">
+        <div class="badge-emerald">পরীক্ষাগার ক • হরকত নির্ভর স্বরবদল</div>
+        <h3>দাম্মাহ নাকি কাসরা? (আগের বর্ণের হরকত পরীক্ষা)</h3>
+        <p class="cell-note">
+          নিয়ম: “<bdi dir="rtl" lang="ar" class="ar">ه</bdi>”-এর ঠিক আগের বর্ণে যদি <strong>কাসরা (যের)</strong> অথবা <strong>ইয়ার উপর সুকুন/যজম (<bdi dir="rtl" lang="ar" class="ar">يْ</bdi>)</strong> থাকে, তবে “<bdi dir="rtl" lang="ar" class="ar">ه</bdi>”-এর নিচে <strong>কাসরা</strong> হবে। অন্যথায় <strong>দাম্মাহ</strong> হবে। (<bdi dir="rtl" lang="ar" class="ar">ـهَا</bdi> কখনো বদলায় না।)
+        </p>
+
+        <div class="control-group">
+          <span class="control-label">১. আগের শব্দ বেছে নিন (উৎস থেকে):</span>
+          <div class="pill-row" id="vowel-base-pills">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <div class="control-group">
+          <span class="control-label">২. থার্ড পারসন সর্বনাম বেছে নিন:</span>
+          <div class="pill-row" id="vowel-pron-pills">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <div class="lab-stage" id="vowel-lab-output" aria-live="polite">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Lab B: Special situation for أنا (ـي) -->
+      <div class="panel-card card-wrapper">
+        <div class="badge-terracotta">পরীক্ষাগার খ • তাজবিদের বিশেষ নিয়ম</div>
+        <h3><bdi dir="rtl" lang="ar" class="ar">أَنَا</bdi>-এর জার <bdi dir="rtl" lang="ar" class="ar">ـي</bdi> যুক্ত হলে যা ঘটে</h3>
+        <p class="cell-note">
+          তাজবিদের নিয়ম অনুযায়ী উচ্চারণের সহজতার জন্য “ইয়া যজম/সুকুন”-এর আগে দাম্মাহ বা ফাতহা ব্যবহার করা যায় না। ফলে <bdi dir="rtl" lang="ar" class="ar">ـي</bdi> যে ইসমের সাথে যুক্ত হয়, তার শেষ বর্ণের হরকতকে বাধ্যতামূলক <strong>কাসরা</strong> হতে হয়। এতে রফা, নছব ও জার—তিন অবস্থাতেই শব্দটি দেখতে জার মনে হয়!
+        </p>
+
+        <div class="control-group">
+          <span class="control-label">তুলনার জন্য সর্বনাম বাছাই করুন:</span>
+          <div class="pill-row">
+            <button type="button" class="pill-btn" id="btn-ana-compare-ana" aria-pressed="true" onclick="setAnaComparison('ana')"><bdi dir="rtl" lang="ar" class="ar">رَبّ + أَنَا (ـي)</bdi></button>
+            <button type="button" class="pill-btn" id="btn-ana-compare-huwa" aria-pressed="false" onclick="setAnaComparison('huwa')"><bdi dir="rtl" lang="ar" class="ar">رَبّ + هُوَ (ـهُ / ـهِ)</bdi></button>
+          </div>
+        </div>
+
+        <div class="ana-compare-row" id="ana-compare-stage" aria-live="polite">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="compare-box is-terracotta" id="ana-compare-note">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: ATTACHMENT TARGETS & INTERACTIVE BUILDER -->
+  <section class="section-block reveal-item" aria-labelledby="sec-attach-title">
+    <div class="section-header">
+      <span class="kicker">ধাপ ৩ • ইসম, ফি’ল ও হরফের সাথে সংযোগ</span>
+      <h2 id="sec-attach-title" class="section-title">কার সাথে যুক্ত হলে কোন <em>স্ট্যাটাস</em> হয়?</h2>
+      <p class="section-intro">
+        সংযুক্ত সর্বনামগুলো কখনো ইসম, কখনো ফি’ল এবং কখনো হরফের শেষে যুক্ত হয়। কোনটির সাথে যুক্ত হচ্ছে, তার ওপর ভিত্তি করেই সর্বনামটির স্ট্যাটাস নির্ধারিত হয়।
+      </p>
+    </div>
+
+    <div class="pillar-grid">
+      <article class="pillar-card">
+        <span class="badge-terracotta">১. সাধারণ ইসম + সর্বনাম</span>
+        <h3>স্ট্যাটাস হবে: জার (<bdi dir="rtl" lang="ar" class="ar">جَرّ</bdi>)</h3>
+        <p>
+          ইসমের সাথে সর্বনাম যুক্ত করতে হলে প্রথমে <strong>ইসমটিকে হালকা (Light)</strong> করতে হবে (শেষের তানভীন বা নূন বাদ দিতে হবে), অতঃপর সর্বনামের জার ভার্সন যুক্ত করতে হবে। এতে মালিকানা বোঝায়।
+        </p>
+        <div class="compare-box is-terracotta">
+          <div class="ar ar-md" dir="rtl" lang="ar">رَبٌّ ← رَبُّ + هَا = رَبُّهَا</div>
+          <span class="cell-note">তার (স্ত্রী) রব • রফা: <bdi dir="rtl" lang="ar" class="ar">رَبُّهُ</bdi> / নছব: <bdi dir="rtl" lang="ar" class="ar">رَبَّهُ</bdi> / জার: <bdi dir="rtl" lang="ar" class="ar">رَبِّهِ</bdi></span>
+        </div>
+      </article>
+
+      <article class="pillar-card is-emerald">
+        <span class="badge-emerald">২. ফি’ল (ক্রিয়া) + সর্বনাম</span>
+        <h3>স্ট্যাটাস হবে: নছব (<bdi dir="rtl" lang="ar" class="ar">نَصْب</bdi>)</h3>
+        <p>
+          ফি’ল বা ক্রিয়ার সাথে সংযুক্ত সর্বনামের স্ট্যাটাস হয় নছব (অর্থাৎ কর্ম বা Object)। যেহেতু ১৪টির মধ্যে ১৩টিরই নছব ও জার এক, তাই এই পার্থক্য কেবল <bdi dir="rtl" lang="ar" class="ar">أَنَا</bdi> (<bdi dir="rtl" lang="ar" class="ar">ـنِي</bdi>)-তে স্পষ্ট দেখা যায়।
+        </p>
+        <div class="compare-box is-emerald">
+          <div class="ar ar-md" dir="rtl" lang="ar">رَزَقْنَا + هُمْ = رَزَقْنَاهُمْ</div>
+          <span class="cell-note">আমরা তাদেরকে রিযিক দিয়েছি (সূরা বাকারা ২:৩ থেকে সূত্রে প্রদত্ত উদাহরণ)</span>
+        </div>
+      </article>
+
+      <article class="pillar-card is-brass">
+        <span class="badge-brass">৩. হরফ + সর্বনাম</span>
+        <h3>কিছু ক্ষেত্রে জার, কিছু ক্ষেত্রে নছব</h3>
+        <p>
+          হরফের সাথে যুক্ত হলে এর ভিত্তিতে হরফগুলোকে দুই ভাগে বিভক্ত করা হয়: <strong>হরফে জার</strong> এবং <strong>হরফে নছব</strong> (যার বিস্তারিত পরবর্তী অধ্যায়ে আলোচিত হবে)।
+        </p>
+        <div class="compare-box">
+          <div class="ar ar-md" dir="rtl" lang="ar">عَلَى + هِمْ = عَلَيْهِمْ</div>
+          <span class="cell-note">তাদের উপর (ইয়া সুকুনের পর কাসরা) • <bdi dir="rtl" lang="ar" class="ar">عِندَهُ</bdi> (তাঁর কাছে)</span>
+        </div>
+      </article>
+    </div>
+
+    <!-- Interactive Ism + Pronoun Attachment Builder -->
+    <div class="panel-card">
+      <div class="section-header">
+        <span class="kicker">হাতে-কলমে সংযোগ যন্ত্র</span>
+        <h3>ইসম ও সর্বনাম একসাথে জুড়ে দেখুন</h3>
+        <p class="cell-note">অনুশীলনী ৩.৯ ও পাঠ থেকে নেওয়া যেকোনো ইসম এবং সর্বনাম বেছে নিন—হালকা করার ধাপ ও স্বরবদল নিয়মসহ ফলাফল দেখুন।</p>
+      </div>
+
+      <div class="control-bar">
+        <div class="form-field">
+          <label for="builder-ism-select" class="control-label">সাধারণ ইসম বাছাই করুন</label>
+          <select id="builder-ism-select" class="styled-select" onchange="updateBuilder()">
+            <!-- Populated by JS -->
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="builder-pron-select" class="control-label">সর্বনাম বাছাই করুন</label>
+          <select id="builder-pron-select" class="styled-select" onchange="updateBuilder()">
+            <!-- Populated by JS -->
+          </select>
+        </div>
+      </div>
+
+      <div class="lab-stage" id="builder-result-stage" aria-live="polite">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: QURANIC AYAH ANALYSIS -->
+  <section class="section-block reveal-item" aria-labelledby="sec-ayah-title">
+    <div class="section-header">
+      <span class="kicker">ধাপ ৪ • কুরআনের আয়াত বিশ্লেষণ</span>
+      <h2 id="sec-ayah-title" class="section-title">একটি আয়াতেই তিনটি <em>সংযুক্ত সর্বনাম</em> (সূরা আত-তাগাবুন, ৬৪:১৫)</h2>
+      <p class="section-intro">
+        উৎসে প্রদত্ত আয়াতের রঙিন অংশগুলোতে ক্লিক করে দেখুন কীভাবে ইসম ও হরফ/যরফের সাথে সংযুক্ত সর্বনাম বসে অর্থ তৈরি করেছে।
+      </p>
+    </div>
+
+    <div class="ayah-banner">
+      <div class="ayah-arabic-line" dir="rtl" lang="ar">
+        إِنَّمَا
+        <button type="button" class="ayah-word-btn" id="ayah-btn-amwal" aria-pressed="true" onclick="selectAyahWord('amwal')">أَمْوَالُكُمْ</button>
+        وَ<button type="button" class="ayah-word-btn" id="ayah-btn-awlad" aria-pressed="false" onclick="selectAyahWord('awlad')">أَوْلَادُكُمْ</button>
+        فِتْنَةٌ ۚ وَاللَّـهُ
+        <button type="button" class="ayah-word-btn" id="ayah-btn-indah" aria-pressed="false" onclick="selectAyahWord('indah')">عِندَهُ</button>
+        أَجْرٌ عَظِيمٌ ﴿١٥﴾
+      </div>
+
+      <p style="text-align: center; margin-inline: auto; color: var(--on-surface-variant);">
+        “নিঃসন্দেহে তোমাদের ধনদৌলত ও তোমাদের সন্তানসন্ততি তো এক পরীক্ষা। আর আল্লাহ্‌, তাঁরই কাছে রয়েছে বিরাট প্রতিদান।” (৬৪:১৫)
+      </p>
+
+      <div class="compare-box is-terracotta" id="ayah-word-detail" aria-live="polite">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: INTERACTIVE PRACTICE STUDIO (3.9) -->
+  <section class="section-block reveal-item" aria-labelledby="sec-practice-title">
+    <div class="section-header">
+      <span class="kicker">ধাপ ৫ • অনুশীলন ৩.৯ (সংযুক্তি, পৃথকীকরণ ও অনুবাদ)</span>
+      <h2 id="sec-practice-title" class="section-title">নিজের দক্ষতা যাচাই করুন: <em>সংযুক্ত ও পৃথকীকরণ</em> অনুশীলনী</h2>
+      <p class="section-intro">
+        পাঠ্যবইয়ের ৩.৯ অনুশীলনীর ইসম-সর্বনাম যুক্ত করা, বাক্যাংশ থেকে আলাদা করা এবং স্বরবদল ও অনুবাদ যাচাই করার ৩টি চর্চা।
+      </p>
+    </div>
+
+    <div class="control-bar">
+      <div class="control-group">
+        <span class="control-label">অনুশীলনীর ধরন বাছাই করুন</span>
+        <div class="pill-row">
+          <button type="button" class="pill-btn" id="btn-quiz-join" aria-pressed="true" onclick="setQuizMode('join')">১. ইসম ও সর্বনাম যুক্ত করা</button>
+          <button type="button" class="pill-btn" id="btn-quiz-split" aria-pressed="false" onclick="setQuizMode('split')">২. বাক্যাংশ থেকে আলাদা করা (Parsing)</button>
+          <button type="button" class="pill-btn" id="btn-quiz-rules" aria-pressed="false" onclick="setQuizMode('rules')">৩. স্বরবদল, স্ট্যাটাস ও অনুবাদ</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <span class="control-label">অগ্রগতি</span>
+        <div class="pill-row" style="align-items: center;">
+          <span class="badge-emerald" id="quiz-score-badge">সঠিক: ০ / ০</span>
+          <button type="button" class="secondary-btn" id="quiz-reset-btn" onclick="handleQuizReset(this)">পুনরায় শুরু</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="quiz-card" id="quiz-container" aria-live="polite">
+      <!-- Populated by JS -->
+    </div>
+  </section>
+
+  <footer class="source-footer">
+    <span>উৎস: “আরবি সর্বনাম - সংযুক্ত.pdf” (অধ্যায় ৩.২.৫ সংযুক্ত সর্বনাম ও অনুশীলনী ৩.৯, সূরা আত-তাগাবুন ৬৪:১৫)।</span>
+    <span>আরবি হরকতসহ স্পষ্ট পাঠের জন্য আমিরি (Amiri) ও বাংলা পাঠের জন্য নোটো সেরিফ/স্যান্স বাংলা ফন্ট ব্যবহৃত হয়েছে।</span>
+  </footer>
+
+</main>
+
+<script>
+// 1. Pronoun Matrix Dataset (Strictly from source)
+const PRONOUN_MATRIX = [
+  {
+    id: `huwa`,
+    personBn: `নামপুরুষ (৩য়) • একবচন`,
+    gender: `M`,
+    genderBn: `পুরুষ (مُذَكَّرٌ)`,
+    rafa: `هُوَ`,
+    nasb: `ـهُ / ـهِ`,
+    jarr: `ـهُ / ـهِ`,
+    rabbAr: `رَبُّهُ`,
+    rabbPron: `রব্বুহু`,
+    rabbMeaning: `তার রব`,
+    shortcut: `—`,
+    compact: true,
+    isDual: false,
+    isAna: false
+  },
+  {
+    id: `huma_m`,
+    personBn: `নামপুরুষ (৩য়) • দ্বিবচন`,
+    gender: `M`,
+    genderBn: `পুরুষ (مُذَكَّرٌ)`,
+    rafa: `هُمَا`,
+    nasb: `ـهُمَا / ـهِمَا`,
+    jarr: `ـهُمَا / ـهِمَا`,
+    rabbAr: `رَبُّهُمَا`,
+    rabbPron: `রব্বুহুমা`,
+    rabbMeaning: `তাদের (দু’জনের) রব`,
+    shortcut: `—`,
+    compact: false,
+    isDual: true,
+    isAna: false
+  },
+  {
+    id: `hum`,
+    personBn: `নামপুরুষ (৩য়) • বহুবচন`,
+    gender: `M`,
+    genderBn: `পুরুষ (مُذَكَّرٌ)`,
+    rafa: `هُمْ`,
+    nasb: `ـهُمْ / ـهِمْ`,
+    jarr: `ـهُمْ / ـهِمْ`,
+    rabbAr: `رَبُّهُمْ`,
+    rabbPron: `রব্বুহুম`,
+    rabbMeaning: `তাদের রব`,
+    shortcut: `—`,
+    compact: true,
+    isDual: false,
+    isAna: false
+  },
+  {
+    id: `hiya`,
+    personBn: `নামপুরুষ (৩য়) • একবচন`,
+    gender: `F`,
+    genderBn: `স্ত্রী (مُؤَنَّثٌ)`,
+    rafa: `هِيَ`,
+    nasb: `ـهَا`,
+    jarr: `ـهَا`,
+    rabbAr: `رَبُّهَا`,
+    rabbPron: `রব্বুহা`,
+    rabbMeaning: `তার (স্ত্রী) রব`,
+    shortcut: `স্বরবদল হয় না`,
+    compact: true,
+    isDual: false,
+    isAna: false
+  },
+  {
+    id: `huma_f`,
+    personBn: `নামপুরুষ (৩য়) • দ্বিবচন`,
+    gender: `F`,
+    genderBn: `স্ত্রী (مُؤَنَّثٌ)`,
+    rafa: `هُمَا`,
+    nasb: `ـهُمَا / ـهِمَا`,
+    jarr: `ـهُمَا / ـهِمَا`,
+    rabbAr: `رَبُّهُمَا`,
+    rabbPron: `রব্বুহুমা`,
+    rabbMeaning: `তাদের (দু’জন স্ত্রী) রব`,
+    shortcut: `—`,
+    compact: false,
+    isDual: true,
+    isAna: false
+  },
+  {
+    id: `hunna`,
+    personBn: `নামপুরুষ (৩য়) • বহুবচন`,
+    gender: `F`,
+    genderBn: `স্ত্রী (مُؤَنَّثٌ)`,
+    rafa: `هُنَّ`,
+    nasb: `ـهُنَّ / ـهِنَّ`,
+    jarr: `ـهُنَّ / ـهِنَّ`,
+    rabbAr: `رَبُّهُنَّ`,
+    rabbPron: `রব্বুহুন্না`,
+    rabbMeaning: `তাদের (সকল স্ত্রী) রব`,
+    shortcut: `—`,
+    compact: true,
+    isDual: false,
+    isAna: false
+  },
+  {
+    id: `anta`,
+    personBn: `মধ্যম পুরুষ (২য়) • একবচন`,
+    gender: `M`,
+    genderBn: `পুরুষ (مُذَكَّرٌ)`,
+    rafa: `أَنْتَ`,
+    nasb: `ـكَ`,
+    jarr: `ـكَ`,
+    rabbAr: `رَبُّكَ`,
+    rabbPron: `রব্বুকা`,
+    rabbMeaning: `আপনার / তোমার রব`,
+    shortcut: `أَنْ বাদ + تَ ← كَ`,
+    compact: true,
+    isDual: false,
+    isAna: false
+  },
+  {
+    id: `antuma_m`,
+    personBn: `মধ্যম পুরুষ (২য়) • দ্বিবচন`,
+    gender: `M`,
+    genderBn: `পুরুষ (مُذَكَّرٌ)`,
+    rafa: `أَنْتُمَا`,
+    nasb: `ـكُمَا`,
+    jarr: `ـكُمَا`,
+    rabbAr: `رَبُّكُمَا`,
+    rabbPron: `রব্বুকুমা`,
+    rabbMeaning: `তোমাদের (দু’জনের) রব`,
+    shortcut: `أَنْ বাদ + تُمَا ← كُمَا`,
+    compact: false,
+    isDual: true,
+    isAna: false
+  },
+  {
+    id: `antum`,
+    personBn: `মধ্যম পুরুষ (২য়) • বহুবচন`,
+    gender: `M`,
+    genderBn: `পুরুষ (مُذَكَّرٌ)`,
+    rafa: `أَنْتُمْ`,
+    nasb: `ـكُمْ`,
+    jarr: `ـكُمْ`,
+    rabbAr: `رَبُّكُمْ`,
+    rabbPron: `রব্বুকুম`,
+    rabbMeaning: `আপনাদের / তোমাদের রব`,
+    shortcut: `أَنْ বাদ + تُمْ ← كُمْ`,
+    compact: true,
+    isDual: false,
+    isAna: false
+  },
+  {
+    id: `anti`,
+    personBn: `মধ্যম পুরুষ (২য়) • একবচন`,
+    gender: `F`,
+    genderBn: `স্ত্রী (مُؤَنَّثٌ)`,
+    rafa: `أَنْتِ`,
+    nasb: `ـكِ`,
+    jarr: `ـكِ`,
+    rabbAr: `رَبُّكِ`,
+    rabbPron: `রব্বুকি`,
+    rabbMeaning: `আপনার / তোমার (স্ত্রী) রব`,
+    shortcut: `أَنْ বাদ + تِ ← كِ`,
+    compact: true,
+    isDual: false,
+    isAna: false
+  },
+  {
+    id: `antuma_f`,
+    personBn: `মধ্যম পুরুষ (২য়) • দ্বিবচন`,
+    gender: `F`,
+    genderBn: `স্ত্রী (مُؤَنَّثٌ)`,
+    rafa: `أَنْتُمَا`,
+    nasb: `ـكُمَا`,
+    jarr: `ـكُمَا`,
+    rabbAr: `رَبُّكُمَا`,
+    rabbPron: `রব্বুকুমা`,
+    rabbMeaning: `তোমাদের (দু’জন স্ত্রী) রব`,
+    shortcut: `أَنْ বাদ + تُمَا ← كُمَا`,
+    compact: false,
+    isDual: true,
+    isAna: false
+  },
+  {
+    id: `antunna`,
+    personBn: `মধ্যম পুরুষ (২য়) • বহুবচন`,
+    gender: `F`,
+    genderBn: `স্ত্রী (مُؤَنَّثٌ)`,
+    rafa: `أَنْتُنَّ`,
+    nasb: `ـكُنَّ`,
+    jarr: `ـكُنَّ`,
+    rabbAr: `رَبُّكُنَّ`,
+    rabbPron: `রব্বুকুন্না`,
+    rabbMeaning: `আপনাদের / তোমাদের (স্ত্রী) রব`,
+    shortcut: `أَنْ বাদ + تُنَّ ← كُنَّ`,
+    compact: true,
+    isDual: false,
+    isAna: false
+  },
+  {
+    id: `ana`,
+    personBn: `উত্তম পুরুষ (১ম) • একবচন`,
+    gender: `MF`,
+    genderBn: `পুং ও স্ত্রী উভয়`,
+    rafa: `أَنَا`,
+    nasb: `ـنِي`,
+    jarr: `ـي`,
+    rabbAr: `رَبِّي`,
+    rabbPron: `রব্বী`,
+    rabbMeaning: `আমার রব`,
+    shortcut: `একমাত্র ব্যতিক্রম (নছব ≠ জার)`,
+    compact: true,
+    isDual: false,
+    isAna: true
+  },
+  {
+    id: `nahnu`,
+    personBn: `উত্তম পুরুষ (১ম) • বহুবচন`,
+    gender: `MF`,
+    genderBn: `পুং ও স্ত্রী উভয়`,
+    rafa: `نَحْنُ`,
+    nasb: `ـنَا`,
+    jarr: `ـنَا`,
+    rabbAr: `رَبُّنَا`,
+    rabbPron: `রব্বুনা`,
+    rabbMeaning: `আমাদের রব`,
+    shortcut: `—`,
+    compact: true,
+    isDual: false,
+    isAna: false
+  }
+];
+
+let tableScope = `all`;
+let tableMode = `rabb`;
+let genderFilter = `all`;
+
+function setTableScope(scope) {
+  tableScope = scope;
+  const btnAll = document.getElementById(`btn-scope-all`);
+  const btnCompact = document.getElementById(`btn-scope-compact`);
+  if (btnAll) btnAll.setAttribute(`aria-pressed`, scope === `all` ? `true` : `false`);
+  if (btnCompact) btnCompact.setAttribute(`aria-pressed`, scope === `compact` ? `true` : `false`);
+  renderPronounTable();
+}
+
+function setTableMode(mode) {
+  tableMode = mode;
+  const btnRabb = document.getElementById(`btn-mode-rabb`);
+  const btnShort = document.getElementById(`btn-mode-shortcut`);
+  const colHead = document.getElementById(`dynamic-col-head`);
+  if (btnRabb) btnRabb.setAttribute(`aria-pressed`, mode === `rabb` ? `true` : `false`);
+  if (btnShort) btnShort.setAttribute(`aria-pressed`, mode === `shortcut` ? `true` : `false`);
+  if (colHead) {
+    colHead.innerHTML = mode === `rabb`
+      ? `“রব” (<bdi dir="rtl" lang="ar" class="ar">رَبّ</bdi>) সহ রূপ ও অর্থ`
+      : `রূপান্তর নিয়ম ও বিশেষ বৈশিষ্ট্য`;
+  }
+  renderPronounTable();
+}
+
+function setGenderFilter(g) {
+  genderFilter = g;
+  const btnAll = document.getElementById(`btn-gender-all`);
+  const btnM = document.getElementById(`btn-gender-m`);
+  const btnF = document.getElementById(`btn-gender-f`);
+  if (btnAll) btnAll.setAttribute(`aria-pressed`, g === `all` ? `true` : `false`);
+  if (btnM) btnM.setAttribute(`aria-pressed`, g === `M` ? `true` : `false`);
+  if (btnF) btnF.setAttribute(`aria-pressed`, g === `F` ? `true` : `false`);
+  renderPronounTable();
+}
+
+function renderPronounTable() {
+  const tbody = document.getElementById(`pronoun-table-body`);
+  if (!tbody) return;
+
+  const filtered = PRONOUN_MATRIX.filter(function(item) {
+    if (tableScope === `compact` && !item.compact) return false;
+    if (genderFilter === `M` && item.gender === `F`) return false;
+    if (genderFilter === `F` && item.gender === `M`) return false;
+    return true;
+  });
+
+  tbody.innerHTML = filtered.map(function(row) {
+    const classes = [];
+    if (row.isDual) classes.push(`is-dual`);
+    if (row.isAna) classes.push(`is-ana`);
+    if (tableMode === `shortcut` && row.rafa.indexOf(`أَنْت`) === 0) classes.push(`is-highlighted`);
+
+    const dynamicCell = tableMode === `rabb`
+      ? `<div class="cell-ar-pair">
+           <span class="ar ar-md" dir="rtl" lang="ar">${row.rabbAr}</span>
+           <span class="cell-note">${row.rabbPron} — ${row.rabbMeaning}</span>
+         </div>`
+      : `<div>${row.shortcut !== `—` ? `<span class="shortcut-transform">${row.shortcut}</span>` : `<span class="cell-note">সরাসরি মুখস্থ রূপ</span>`}</div>`;
+
+    return `<tr class="${classes.join(` `)}">
+      <td>
+        <div class="cell-person">
+          <span class="cell-person-main">${row.personBn}</span>
+          <span class="cell-person-sub">${row.genderBn}</span>
+        </div>
+      </td>
+      <td><span class="ar ar-md" dir="rtl" lang="ar">${row.rafa}</span></td>
+      <td><span class="ar ar-md" dir="rtl" lang="ar">${row.nasb}</span></td>
+      <td><span class="ar ar-md" dir="rtl" lang="ar">${row.jarr}</span></td>
+      <td>${dynamicCell}</td>
+    </tr>`;
+  }).join(``);
+}
+
+// 2. Lab A: Vowel Shifting Rules
+const VOWEL_BASES = [
+  {
+    id: `inda`,
+    label: `عِنْدَ (কাছে)`,
+    stem: `عِنْدَ`,
+    endingType: `fatha`,
+    endingDesc: `শেষ বর্ণে ফাতহা (যবর)`,
+    meaning: `কাছে`
+  },
+  {
+    id: `rabbu`,
+    label: `رَبُّ (রব — রফা)`,
+    stem: `رَبُّ`,
+    endingType: `damma`,
+    endingDesc: `শেষ বর্ণে দাম্মাহ (পেশ)`,
+    meaning: `রব`
+  },
+  {
+    id: `hamdi`,
+    label: `حَمْدِ (প্রশংসা — জার)`,
+    stem: `حَمْدِ`,
+    endingType: `kasra`,
+    endingDesc: `শেষ বর্ণে কাসরা (যের)`,
+    meaning: `প্রশংসা`
+  },
+  {
+    id: `qawmi`,
+    label: `قَوْمِ (জাতি — জার)`,
+    stem: `قَوْمِ`,
+    endingType: `kasra`,
+    endingDesc: `শেষ বর্ণে কাসরা (যের)`,
+    meaning: `জাতি`
+  },
+  {
+    id: `bayti`,
+    label: `بَيْتِ (ঘর — জার)`,
+    stem: `بَيْتِ`,
+    endingType: `kasra`,
+    endingDesc: `শেষ বর্ণে কাসরা (যের)`,
+    meaning: `ঘর`
+  },
+  {
+    id: `alay`,
+    label: `عَلَيْ (উপর — ইয়া সুকুন)`,
+    stem: `عَلَيْ`,
+    endingType: `ya_sukun`,
+    endingDesc: `আগে ইয়া-এর উপর সুকুন (يْ)`,
+    meaning: `উপর`
+  }
+];
+
+const VOWEL_PRONS = [
+  { id: `hu`, label: `هُوَ`, dammaForm: `هُ`, kasraForm: `هِ`, fixed: false, meaning: `তার` },
+  { id: `huma`, label: `هُمَا`, dammaForm: `هُمَا`, kasraForm: `هِمَا`, fixed: false, meaning: `তাদের দু’জনের` },
+  { id: `hum`, label: `هُمْ`, dammaForm: `هُمْ`, kasraForm: `هِمْ`, fixed: false, meaning: `তাদের` },
+  { id: `hunna`, label: `هُنَّ`, dammaForm: `هُنَّ`, kasraForm: `هِنَّ`, fixed: false, meaning: `তাদের (স্ত্রী)` },
+  { id: `ha`, label: `هِيَ (ـهَا)`, dammaForm: `هَا`, kasraForm: `هَا`, fixed: true, meaning: `তার (স্ত্রী)` }
+];
+
+let selectedVowelBase = `hamdi`;
+let selectedVowelPron = `hu`;
+
+function selectVowelBase(id) {
+  selectedVowelBase = id;
+  renderVowelLab();
+}
+
+function selectVowelPron(id) {
+  selectedVowelPron = id;
+  renderVowelLab();
+}
+
+function joinArabicStem(stem, suffix) {
+  if (stem === `عَلَيْ`) {
+    return `عَلَيْ` + suffix;
+  }
+  return stem + suffix;
+}
+
+function renderVowelLab() {
+  const basePills = document.getElementById(`vowel-base-pills`);
+  const pronPills = document.getElementById(`vowel-pron-pills`);
+  const stage = document.getElementById(`vowel-lab-output`);
+  if (!basePills || !pronPills || !stage) return;
+
+  basePills.innerHTML = VOWEL_BASES.map(function(b) {
+    const active = b.id === selectedVowelBase;
+    return `<button type="button" class="pill-btn" aria-pressed="${active}" onclick="selectVowelBase('${b.id}')"><bdi dir="rtl" lang="ar" class="ar">${b.stem}</bdi></button>`;
+  }).join(``);
+
+  pronPills.innerHTML = VOWEL_PRONS.map(function(p) {
+    const active = p.id === selectedVowelPron;
+    return `<button type="button" class="pill-btn" aria-pressed="${active}" onclick="selectVowelPron('${p.id}')"><bdi dir="rtl" lang="ar" class="ar">${p.label}</bdi></button>`;
+  }).join(``);
+
+  const base = VOWEL_BASES.find(function(b) { return b.id === selectedVowelBase; });
+  const pron = VOWEL_PRONS.find(function(p) { return p.id === selectedVowelPron; });
+  if (!base || !pron) return;
+
+  const triggersKasra = base.endingType === `kasra` || base.endingType === `ya_sukun`;
+  const chosenSuffix = pron.fixed ? pron.dammaForm : (triggersKasra ? pron.kasraForm : pron.dammaForm);
+  const combined = joinArabicStem(base.stem, chosenSuffix);
+
+  let reasonHtml = ``;
+  if (pron.fixed) {
+    reasonHtml = `<span class="badge-brass">ব্যতিক্রম ছাড়াই অপরিবর্তিত</span><span>থার্ড পারসন স্ত্রী একবচন <bdi dir="rtl" lang="ar" class="ar">ـهَا</bdi> কখনো পরিবর্তিত হয় না।</span>`;
+  } else if (triggersKasra) {
+    reasonHtml = `<span class="badge-emerald">কাসরা (যের) কার্যকর হয়েছে</span><span>যেহেতু <strong>${base.endingDesc}</strong> রয়েছে, তাই <bdi dir="rtl" lang="ar" class="ar">ـ${pron.dammaForm}</bdi> পরিবর্তিত হয়ে <bdi dir="rtl" lang="ar" class="ar">ـ${pron.kasraForm}</bdi> হয়েছে।</span>`;
+  } else {
+    reasonHtml = `<span class="badge-terracotta">দাম্মাহ (পেশ) বহাল রয়েছে</span><span>যেহেতু আগে কাসরা বা <bdi dir="rtl" lang="ar" class="ar">يْ</bdi> নেই (${base.endingDesc}), তাই মূল <bdi dir="rtl" lang="ar" class="ar">ـ${pron.dammaForm}</bdi> বহাল থাকে।</span>`;
+  }
+
+  stage.innerHTML = `
+    <div class="equation-row">
+      <div class="eq-chip">
+        <span class="eq-chip-label">${base.endingDesc}</span>
+        <span class="ar ar-lg" dir="rtl" lang="ar">${base.stem}</span>
+      </div>
+      <span class="eq-operator">+</span>
+      <div class="eq-chip">
+        <span class="eq-chip-label">সংযুক্ত সর্বনাম</span>
+        <span class="ar ar-lg" dir="rtl" lang="ar">ـ${chosenSuffix}</span>
+      </div>
+      <span class="eq-operator">=</span>
+      <div class="eq-result">
+        <span class="eq-chip-label">${pron.meaning} ${base.meaning}</span>
+        <span class="ar ar-display" dir="rtl" lang="ar">${combined}</span>
+      </div>
+    </div>
+    <div style="display: grid; gap: var(--space-xs); justify-items: center;">
+      ${reasonHtml}
+    </div>
+  `;
+}
+
+// 3. Lab B: Ana vs Huwa Comparison
+let anaCompareMode = `ana`;
+
+function setAnaComparison(mode) {
+  anaCompareMode = mode;
+  const btnAna = document.getElementById(`btn-ana-compare-ana`);
+  const btnHuwa = document.getElementById(`btn-ana-compare-huwa`);
+  if (btnAna) btnAna.setAttribute(`aria-pressed`, mode === `ana` ? `true` : `false`);
+  if (btnHuwa) btnHuwa.setAttribute(`aria-pressed`, mode === `huwa` ? `true` : `false`);
+  renderAnaComparison();
+}
+
+function renderAnaComparison() {
+  const stage = document.getElementById(`ana-compare-stage`);
+  const note = document.getElementById(`ana-compare-note`);
+  if (!stage || !note) return;
+
+  if (anaCompareMode === `ana`) {
+    stage.innerHTML = `
+      <div class="status-mini-card">
+        <span class="badge-terracotta">রফা অবস্থায়</span>
+        <span class="ar ar-lg" dir="rtl" lang="ar">رَبٌّ + أَنَا</span>
+        <span class="ar ar-display" dir="rtl" lang="ar">رَبِّي</span>
+        <span class="cell-note">শেষ হরকত বাধ্যতামূলক কাসরা</span>
+      </div>
+      <div class="status-mini-card">
+        <span class="badge-terracotta">নছব অবস্থায়</span>
+        <span class="ar ar-lg" dir="rtl" lang="ar">رَبًّا + أَنَا</span>
+        <span class="ar ar-display" dir="rtl" lang="ar">رَبِّي</span>
+        <span class="cell-note">দেখতে জার-এর মতোই</span>
+      </div>
+      <div class="status-mini-card">
+        <span class="badge-terracotta">জার অবস্থায়</span>
+        <span class="ar ar-lg" dir="rtl" lang="ar">رَبٍّ + أَنَا</span>
+        <span class="ar ar-display" dir="rtl" lang="ar">رَبِّي</span>
+        <span class="cell-note">তিন স্ট্যাটাসেই রূপ এক</span>
+      </div>
+    `;
+    note.innerHTML = `<strong>বাক্যে চেনার উপায়:</strong> <bdi dir="rtl" lang="ar" class="ar">رَبِّي</bdi> দেখতে সবসময় জার-এর মতো মনে হলেও বাক্যে এর অবস্থান ও ব্যবহার বলে দেবে ইসমটি রফা, নছব নাকি জার।`;
+  } else {
+    stage.innerHTML = `
+      <div class="status-mini-card">
+        <span class="badge-emerald">রফা অবস্থায়</span>
+        <span class="ar ar-lg" dir="rtl" lang="ar">رَبٌّ + هُوَ</span>
+        <span class="ar ar-display" dir="rtl" lang="ar">رَبُّهُ</span>
+        <span class="cell-note">ব-এ দাম্মাহ, হ-তে দাম্মাহ</span>
+      </div>
+      <div class="status-mini-card">
+        <span class="badge-emerald">নছব অবস্থায়</span>
+        <span class="ar ar-lg" dir="rtl" lang="ar">رَبًّا + هُوَ</span>
+        <span class="ar ar-display" dir="rtl" lang="ar">رَبَّهُ</span>
+        <span class="cell-note">ব-এ ফাতহা, হ-তে দাম্মাহ</span>
+      </div>
+      <div class="status-mini-card">
+        <span class="badge-emerald">জার অবস্থায়</span>
+        <span class="ar ar-lg" dir="rtl" lang="ar">رَبٍّ + هُوَ</span>
+        <span class="ar ar-display" dir="rtl" lang="ar">رَبِّهِ</span>
+        <span class="cell-note">ব-এ কাসরা, তাই হ-তেও কাসরা!</span>
+      </div>
+    `;
+    note.innerHTML = `<strong>লক্ষণীয় পার্থক্য:</strong> <bdi dir="rtl" lang="ar" class="ar">هُوَ</bdi> যুক্ত হলে ইসমটির রফা (<bdi dir="rtl" lang="ar" class="ar">رَبُّهُ</bdi>), নছব (<bdi dir="rtl" lang="ar" class="ar">رَبَّهُ</bdi>) ও জার (<bdi dir="rtl" lang="ar" class="ar">رَبِّهِ</bdi>) স্পষ্টভাবে আলাদা থাকে।`;
+  }
+}
+
+// 4. Interactive Ism + Pronoun Builder (Using exact Section 3.9 words)
+const BUILDER_ISMS = [
+  { id: `qulub`, full: `قُلُوبٌ`, light: `قُلُوبُ`, kasraBase: `قُلُوبِ`, ending: `damma`, meaningBn: `অন্তরসমূহ` },
+  { id: `rasul_u`, full: `رَسُولٌ`, light: `رَسُولُ`, kasraBase: `رَسُولِ`, ending: `damma`, meaningBn: `রাসূল` },
+  { id: `rasul_i`, full: `رَسُولٍ`, light: `رَسُولِ`, kasraBase: `رَسُولِ`, ending: `kasra`, meaningBn: `রাসূল (জার)` },
+  { id: `bayt_i`, full: `بَيْتٍ`, light: `بَيْتِ`, kasraBase: `بَيْتِ`, ending: `kasra`, meaningBn: `ঘর (জার)` },
+  { id: `hamd_i`, full: `حَمْدٍ`, light: `حَمْدِ`, kasraBase: `حَمْدِ`, ending: `kasra`, meaningBn: `প্রশংসা (জার)` },
+  { id: `qawm_i`, full: `قَوْمٍ`, light: `قَوْمِ`, kasraBase: `قَوْمِ`, ending: `kasra`, meaningBn: `জাতি (জার)` },
+  { id: `rabb_u`, full: `رَبٌّ`, light: `رَبُّ`, kasraBase: `رَبِّ`, ending: `damma`, meaningBn: `রব` },
+  { id: `nar_u`, full: `نَارٌ`, light: `نَارُ`, kasraBase: `نَارِ`, ending: `damma`, meaningBn: `আগুন` },
+  { id: `ayman_u`, full: `أَيْمَانٌ`, light: `أَيْمَانُ`, kasraBase: `أَيْمَانِ`, ending: `damma`, meaningBn: `শপথসমূহ` }
+];
+
+const BUILDER_PRONS = [
+  { id: `huwa`, label: `هُوَ (তার)`, suffixD: `هُ`, suffixK: `هِ`, isAna: false, meaningBn: `তার` },
+  { id: `hiya`, label: `هِيَ (তার - স্ত্রী)`, suffixD: `هَا`, suffixK: `هَا`, isAna: false, meaningBn: `তার (স্ত্রী)` },
+  { id: `huma`, label: `هُمَا (তাদের দু’জনের)`, suffixD: `هُمَا`, suffixK: `هِمَا`, isAna: false, meaningBn: `তাদের দু’জনের` },
+  { id: `hum`, label: `هُمْ (তাদের)`, suffixD: `هُمْ`, suffixK: `هِمْ`, isAna: false, meaningBn: `তাদের` },
+  { id: `hunna`, label: `هُنَّ (তাদের - স্ত্রী)`, suffixD: `هُنَّ`, suffixK: `هِنَّ`, isAna: false, meaningBn: `তাদের (স্ত্রী)` },
+  { id: `anta`, label: `أَنْتَ (তোমার)`, suffixD: `كَ`, suffixK: `كَ`, isAna: false, meaningBn: `তোমার` },
+  { id: `antuma`, label: `أَنْتُمَا (তোমাদের দু’জনের)`, suffixD: `كُمَا`, suffixK: `كُمَا`, isAna: false, meaningBn: `তোমাদের দু’জনের` },
+  { id: `antum`, label: `أَنْتُمْ (তোমাদের)`, suffixD: `كُمْ`, suffixK: `كُمْ`, isAna: false, meaningBn: `তোমাদের` },
+  { id: `antunna`, label: `أَنْتُنَّ (তোমাদের - স্ত্রী)`, suffixD: `كُنَّ`, suffixK: `كُنَّ`, isAna: false, meaningBn: `তোমাদের (স্ত্রী)` },
+  { id: `ana`, label: `أَنَا (আমার)`, suffixD: `ي`, suffixK: `ي`, isAna: true, meaningBn: `আমার` },
+  { id: `nahnu`, label: `نَحْنُ (আমাদের)`, suffixD: `نَا`, suffixK: `نَا`, isAna: false, meaningBn: `আমাদের` }
+];
+
+function initBuilderSelects() {
+  const ismSel = document.getElementById(`builder-ism-select`);
+  const pronSel = document.getElementById(`builder-pron-select`);
+  if (!ismSel || !pronSel) return;
+
+  ismSel.innerHTML = BUILDER_ISMS.map(function(item) {
+    return `<option value="${item.id}">${item.full} — ${item.meaningBn}</option>`;
+  }).join(``);
+
+  pronSel.innerHTML = BUILDER_PRONS.map(function(p) {
+    return `<option value="${p.id}">${p.label}</option>`;
+  }).join(``);
+
+  ismSel.value = `qulub`;
+  pronSel.value = `hum`;
+  updateBuilder();
+}
+
+function updateBuilder() {
+  const ismSel = document.getElementById(`builder-ism-select`);
+  const pronSel = document.getElementById(`builder-pron-select`);
+  const stage = document.getElementById(`builder-result-stage`);
+  if (!ismSel || !pronSel || !stage) return;
+
+  const ism = BUILDER_ISMS.find(function(x) { return x.id === ismSel.value; });
+  const pron = BUILDER_PRONS.find(function(x) { return x.id === pronSel.value; });
+  if (!ism || !pron) return;
+
+  let baseStep = ism.light;
+  let suffix = ism.ending === `kasra` ? pron.suffixK : pron.suffixD;
+  let noteText = `প্রথমে ${ism.full}-কে হালকা করে ${ism.light} করা হয়েছে, এরপর সর্বনামের জার রূপ যুক্ত হয়েছে।`;
+
+  if (pron.isAna) {
+    baseStep = ism.kasraBase;
+    suffix = `ي`;
+    noteText = `তাজবিদের নিয়মে “ইয়া সুকুন” (يْ)-এর আগে দাম্মাহ বা ফাতহা বসে না; তাই শেষ বর্ণে বাধ্যতামূলক কাসরা (${ism.kasraBase}) বসেছে।`;
+  } else if (ism.ending === `kasra` && pron.suffixD !== pron.suffixK) {
+    noteText = `ইসমের শেষ বর্ণে কাসরা থাকায় থার্ড পারসন সর্বনামটিও দাম্মাহ থেকে কাসরায় (ـ${pron.suffixK}) পরিবর্তিত হয়েছে।`;
+  }
+
+  const finalWord = baseStep + suffix;
+
+  stage.innerHTML = `
+    <div class="equation-row">
+      <div class="eq-chip">
+        <span class="eq-chip-label">১. মূল রূপ</span>
+        <span class="ar ar-lg" dir="rtl" lang="ar">${ism.full} + ${pron.label.split(` `)[0]}</span>
+      </div>
+      <span class="eq-operator">→</span>
+      <div class="eq-chip">
+        <span class="eq-chip-label">২. হালকা + জার সর্বনাম</span>
+        <span class="ar ar-lg" dir="rtl" lang="ar">${baseStep} + ـ${suffix}</span>
+      </div>
+      <span class="eq-operator">=</span>
+      <div class="eq-result">
+        <span class="eq-chip-label">${pron.meaningBn} ${ism.meaningBn}</span>
+        <span class="ar ar-display" dir="rtl" lang="ar">${finalWord}</span>
+      </div>
+    </div>
+    <p class="cell-note" style="margin-inline: auto;">${noteText}</p>
+  `;
+}
+
+// 5. Quranic Ayah Interactive Breakdown (64:15)
+const AYAH_WORDS = {
+  amwal: {
+    word: `أَمْوَالُكُمْ`,
+    split: `أَمْوَالٌ + أَنْتُمْ (ـكُمْ)`,
+    type: `সাধারণ ইসম + সংযুক্ত সর্বনাম`,
+    status: `জার (মালিকানা)`,
+    meaning: `তোমাদের ধনদৌলত`,
+    note: `এখানে “أَمْوَالٌ” (ধনসম্পদ) ইসমটিকে হালকা করে “أَمْوَالُ” করা হয়েছে এবং সেকেন্ড পারসন বহুবচনের জার রূপ “ـكُمْ” যুক্ত হয়েছে।`
+  },
+  awlad: {
+    word: `أَوْلَادُكُمْ`,
+    split: `أَوْلَادٌ + أَنْتُمْ (ـكُمْ)`,
+    type: `সাধারণ ইসম + সংযুক্ত সর্বনাম`,
+    status: `জার (মালিকানা)`,
+    meaning: `তোমাদের সন্তানসন্ততি`,
+    note: `“أَوْلَادٌ” (সন্তানগণ) হালকা হয়ে “أَوْلَادُ” হয়েছে এবং শেষে “ـكُمْ” যুক্ত হয়ে “তোমাদের সন্তানসন্ততি” অর্থ দিয়েছে।`
+  },
+  indah: {
+    word: `عِندَهُ`,
+    split: `عِنْدَ + هُوَ (ـهُ)`,
+    type: `যরফ/হরফ + সংযুক্ত সর্বনাম`,
+    status: `জার`,
+    meaning: `তাঁরই কাছে`,
+    note: `“عِنْدَ”-এর শেষ বর্ণে ফাতহা (যবর) থাকায় থার্ড পারসন পুং একবচন সর্বনাম “ـهُ” দাম্মাহসহ যুক্ত হয়েছে।`
+  }
+};
+
+function selectAyahWord(key) {
+  const keys = [`amwal`, `awlad`, `indah`];
+  keys.forEach(function(k) {
+    const btn = document.getElementById(`ayah-btn-` + k);
+    if (btn) btn.setAttribute(`aria-pressed`, k === key ? `true` : `false`);
+  });
+
+  const detail = document.getElementById(`ayah-word-detail`);
+  const data = AYAH_WORDS[key];
+  if (!detail || !data) return;
+
+  detail.innerHTML = `
+    <div style="display: flex; flex-wrap: wrap; gap: var(--space-md); align-items: center; justify-content: space-between;">
+      <div>
+        <span class="badge-terracotta">${data.type} • স্ট্যাটাস: ${data.status}</span>
+        <div style="margin-top: var(--space-xs); font-weight: 700;">অর্থ: ${data.meaning}</div>
+      </div>
+      <div class="ar ar-lg" dir="rtl" lang="ar">${data.word} = ${data.split}</div>
+    </div>
+    <p class="cell-note">${data.note}</p>
+  `;
+}
+
+// 6. Practice Exercise Studio (Strictly from 3.9 & Source Rules)
+const QUIZ_BANK = {
+  join: [
+    {
+      prompt: `নিচের ইসম ও সর্বনামটি যুক্ত করলে সঠিক রূপ কোনটি হবে?`,
+      stemAr: `قُلُوبٌ + هُمْ`,
+      stemBn: `অন্তরসমূহ + তাদের`,
+      options: [
+        { ar: `قُلُوبُهُمْ`, bn: `তাদের অন্তরসমূহ` },
+        { ar: `قُلُوبِهِمْ`, bn: `তাদের অন্তরসমূহ (কাসরাসহ)` },
+        { ar: `قُلُوبٌهُمْ`, bn: `তানভীনসহ যুক্ত` },
+        { ar: `قُلُوبُكُمْ`, bn: `তোমাদের অন্তরসমূহ` }
+      ],
+      correct: 0,
+      explanation: `“قُلُوبٌ” হালকা হয়ে “قُلُوبُ” হয়। দাম্মাহ-এর পর “هُمْ”-এ দাম্মাহ বহাল থাকে, তাই সঠিক উত্তর قُلُوبُهُمْ।`
+    },
+    {
+      prompt: `স্বরবদলের নিয়ম খেয়াল রেখে যুক্ত করুন:`,
+      stemAr: `بَيْتٍ + هُنَّ`,
+      stemBn: `ঘর (জার) + তাদের (স্ত্রী)`,
+      options: [
+        { ar: `بَيْتُهُنَّ`, bn: `দাম্মাহ দিয়ে` },
+        { ar: `بَيْتِهِنَّ`, bn: `কাসরা দিয়ে` },
+        { ar: `بَيْتِهُنَّ`, bn: `দাম্মাহ অপরিবর্তিত` },
+        { ar: `بَيْتِكُنَّ`, bn: `তোমাদের (স্ত্রী)` }
+      ],
+      correct: 1,
+      explanation: `“بَيْتِ”-এর শেষ বর্ণে কাসরা থাকায় থার্ড পারসন সর্বনাম “هُنَّ” বদলে “هِنَّ” হবে → بَيْتِهِنَّ।`
+    },
+    {
+      prompt: `তাজবিদের নিয়ম অনুসারে নিচের কোনটি সঠিক হবে?`,
+      stemAr: `نَارٌ + أَنَا`,
+      stemBn: `আগুন + আমার`,
+      options: [
+        { ar: `نَارُي`, bn: `দাম্মাহ রেখে` },
+        { ar: `نَارَنِي`, bn: `নছব রূপে` },
+        { ar: `نَارِي`, bn: `কাসরাসহ` },
+        { ar: `نَارُنَا`, bn: `আমাদের` }
+      ],
+      correct: 2,
+      explanation: `“ـي” (ইয়া সুকুন)-এর আগে দাম্মাহ বা ফাতহা বসে না; তাই শেষ বর্ণ র-এ কাসরা হয়ে نَارِي হয়।`
+    },
+    {
+      prompt: `ইসম ও সর্বনামটি যুক্ত করুন:`,
+      stemAr: `حَمْدٍ + هُوَ`,
+      stemBn: `প্রশংসা (জার) + তাঁর`,
+      options: [
+        { ar: `حَمْدُهُ`, bn: `হ-তে দাম্মাহ` },
+        { ar: `حَمْدِهِ`, bn: `হ-তে কাসরা` },
+        { ar: `حَمْدِهُ`, bn: `দাম্মাহ বহাল` },
+        { ar: `حَمْدُهَا`, bn: `স্ত্রীবাচক` }
+      ],
+      correct: 1,
+      explanation: `দাল-এর নিচে কাসরা থাকায় “هُوَ”-এর জার রূপ “ـهِ” হবে → حَمْدِهِ।`
+    },
+    {
+      prompt: `দ্বিবচনের সাথে যুক্ত করে সঠিক রূপ বাছাই করুন:`,
+      stemAr: `قَوْمٍ + هُمَا`,
+      stemBn: `জাতি (জার) + তাদের দু’জনের`,
+      options: [
+        { ar: `قَوْمِهُمَا`, bn: `হ-তে দাম্মাহ` },
+        { ar: `قَوْمِهِمَا`, bn: `হ-তে কাসরা` },
+        { ar: `قَوْمُهُمَا`, bn: `মীম-এ দাম্মাহ` },
+        { ar: `قَوْمِكُمَا`, bn: `তোমাদের দু’জনের` }
+      ],
+      correct: 1,
+      explanation: `“قَوْمِ”-এর মীম-এ কাসরা থাকায় “هُمَا” বদলে “هِمَا” হবে → قَوْمِهِمَا।`
+    },
+    {
+      prompt: `সেকেন্ড পারসনের সঠিক সংযুক্ত রূপ কোনটি?`,
+      stemAr: `أَيْمَانٌ + أَنْتُمْ`,
+      stemBn: `শপথসমূহ + তোমাদের`,
+      options: [
+        { ar: `أَيْمَانُكُمْ`, bn: `তোমাদের শপথসমূহ` },
+        { ar: `أَيْمَانُهُمْ`, bn: `তাদের শপথসমূহ` },
+        { ar: `أَيْمَانٌكُمْ`, bn: `তানভীনসহ` },
+        { ar: `أَيْمَانُكُنَّ`, bn: `তোমাদের (স্ত্রী)` }
+      ],
+      correct: 0,
+      explanation: `“أَيْمَانٌ” হালকা হয়ে “أَيْمَانُ” এবং “أَنْتُمْ” থেকে “كَ/كُمْ” শর্টকাটে “ـكُمْ” যুক্ত হয়ে أَيْمَانُكُمْ গঠিত হয়।`
+    }
+  ],
+  split: [
+    {
+      prompt: `বাক্যাংশটি থেকে ইসম ও সর্বনাম আলাদা করুন (Parsing):`,
+      stemAr: `قَلْبِي`,
+      stemBn: `আমার অন্তর`,
+      options: [
+        { ar: `قَلْبٌ + أَنَا`, bn: `অন্তর + আমি` },
+        { ar: `قَلْبٌ + هِيَ`, bn: `অন্তর + সে (স্ত্রী)` },
+        { ar: `قَلْبٌ + نَحْنُ`, bn: `অন্তর + আমরা` },
+        { ar: `قَلْبٌ + أَنْتِ`, bn: `অন্তর + তুমি (স্ত্রী)` }
+      ],
+      correct: 0,
+      explanation: `শেষে “ـي” থাকায় এটি উত্তম পুরুষ একবচন “أَنَا”-এর জার ভার্সন; মূল ইসম হলো قَلْبٌ।`
+    },
+    {
+      prompt: `বাক্যাংশটি বিশ্লেষণ করে আলাদা করুন:`,
+      stemAr: `أَمْوَالُهُمْ`,
+      stemBn: `তাদের ধনসম্পদ`,
+      options: [
+        { ar: `أَمْوَالٌ + أَنْتُمْ`, bn: `ধনসম্পদ + তোমরা` },
+        { ar: `أَمْوَالٌ + هُمْ`, bn: `ধনসম্পদ + তারা (পুং)` },
+        { ar: `أَمْوَالٌ + هُنَّ`, bn: `ধনসম্পদ + তারা (স্ত্রী)` },
+        { ar: `أَمْوَالٌ + هُمَا`, bn: `ধনসম্পদ + তারা দু’জন` }
+      ],
+      correct: 1,
+      explanation: `শেষে যুক্ত “ـهُمْ” হলো থার্ড পারসন পুরুষ বহুবচন “هُمْ”-এর জার রূপ এবং মূল ইসম হলো أَمْوَالٌ।`
+    },
+    {
+      prompt: `নিচের বাক্যাংশটির মূল ইসম ও সর্বনাম কোনটি?`,
+      stemAr: `صُدُورُكُمْ`,
+      stemBn: `তোমাদের বক্ষসমূহ`,
+      options: [
+        { ar: `صُدُورٌ + هُمْ`, bn: `বক্ষসমূহ + তারা` },
+        { ar: `صُدُورٌ + أَنْتُنَّ`, bn: `বক্ষসমূহ + তোমরা (স্ত্রী)` },
+        { ar: `صُدُورٌ + أَنْتُمْ`, bn: `বক্ষসমূহ + তোমরা (পুং)` },
+        { ar: `صُدُورٌ + نَحْنُ`, bn: `বক্ষসমূহ + আমরা` }
+      ],
+      correct: 2,
+      explanation: `“ـكُمْ” হলো সেকেন্ড পারসন পুরুষ বহুবচন “أَنْتُمْ”-এর সংযুক্ত রূপ; আর ইসমটি হলো صُدُورٌ।`
+    },
+    {
+      prompt: `সংযুক্ত শব্দটি ভেঙে দেখান:`,
+      stemAr: `وَالِدِهِ`,
+      stemBn: `তার পিতা (জার অবস্থায়)`,
+      options: [
+        { ar: `وَالِدٍ + هُوَ`, bn: `পিতা + সে (পুং)` },
+        { ar: `وَالِدٍ + هِيَ`, bn: `পিতা + সে (স্ত্রী)` },
+        { ar: `وَالِدٍ + أَنَا`, bn: `পিতা + আমি` },
+        { ar: `وَالِدٍ + أَنْتَ`, bn: `পিতা + তুমি` }
+      ],
+      correct: 0,
+      explanation: `“وَالِدِ”-এর শেষ বর্ণে কাসরা থাকায় “هُوَ”-এর “ـهُ” বদলে “ـهِ” হয়েছে। তাই মূল অংশ وَالِدٍ + هُوَ।`
+    },
+    {
+      prompt: `বাক্যাংশটি থেকে ইসম ও সর্বনাম আলাদা করুন:`,
+      stemAr: `أَزْوَاجَهُنَّ`,
+      stemBn: `তাদের (স্ত্রী) স্বামী/সঙ্গীগণ`,
+      options: [
+        { ar: `أَزْوَاجًا + هُمْ`, bn: `সঙ্গীগণ + তারা (পুং)` },
+        { ar: `أَزْوَاجًا + أَنْتُنَّ`, bn: `সঙ্গীগণ + তোমরা (স্ত্রী)` },
+        { ar: `أَزْوَاجًا + هُنَّ`, bn: `সঙ্গীগণ + তারা (স্ত্রী)` },
+        { ar: `أَزْوَاجًا + هِيَ`, bn: `সঙ্গীগণ + সে (স্ত্রী)` }
+      ],
+      correct: 2,
+      explanation: `শেষে “ـهُنَّ” থাকায় সর্বনামটি থার্ড পারসন স্ত্রী বহুবচন “هُنَّ” এবং ফাতহাসহ হালকা ইসমটি أَزْوَاجًا।`
+    },
+    {
+      prompt: `বাক্যাংশটি আলাদা করুন:`,
+      stemAr: `إِخْوَانُهُمْ`,
+      stemBn: `তাদের ভাইয়েরা`,
+      options: [
+        { ar: `إِخْوَانٌ + هُمْ`, bn: `ভাইয়েরা + তারা (পুং)` },
+        { ar: `إِخْوَانٌ + أَنْتُمْ`, bn: `ভাইয়েরা + তোমরা` },
+        { ar: `إِخْوَانٌ + هُمَا`, bn: `ভাইয়েরা + তারা দু’জন` },
+        { ar: `إِخْوَانٌ + نَحْنُ`, bn: `ভাইয়েরা + আমরা` }
+      ],
+      correct: 0,
+      explanation: `এখানে “إِخْوَانٌ” হালকা হয়ে “إِخْوَانُ” এবং তার সাথে “هُمْ” যুক্ত হয়ে إِخْوَانُهُمْ গঠিত হয়েছে।`
+    }
+  ],
+  rules: [
+    {
+      prompt: `“وَمَا هُمْ بِمُؤْمِنِينَ” — এখানে “هُمْ” কোন স্ট্যাটাসে আছে এবং কীভাবে বুঝলেন?`,
+      stemAr: `وَمَا هُمْ بِمُؤْمِنِينَ`,
+      stemBn: `আর তারা মুমিন নয়`,
+      options: [
+        { ar: `রফা`, bn: `স্বাধীনভাবে আলাদা দাঁড়িয়ে আছে` },
+        { ar: `নছব`, bn: `ফি’ল-এর সাথে যুক্ত আছে` },
+        { ar: `জার`, bn: `ইসমের সাথে যুক্ত আছে` },
+        { ar: `হরফ`, bn: `কাসরা দিয়ে শুরু হয়েছে` }
+      ],
+      correct: 0,
+      explanation: `পয়েন্ট ৫ অনুসারে, রফা অবস্থায় “هُمْ” কোনো শব্দের সাথে যুক্ত না হয়ে স্বাধীনভাবে আলাদা দাঁড়িয়ে থাকে এবং শুরুতে দাম্মাহ থাকে।`
+    },
+    {
+      prompt: `১৪টি সর্বনামের মধ্যে কোন সর্বনামটির ক্ষেত্রে নছব ও জার রূপ আলাদা?`,
+      stemAr: `نَصْب ≠ جَرّ`,
+      stemBn: `একমাত্র ব্যতিক্রম`,
+      options: [
+        { ar: `هُوَ`, bn: `ـهُ / ـهِ` },
+        { ar: `أَنْتَ`, bn: `ـكَ` },
+        { ar: `أَنَا`, bn: `নছব ـنِي ও জার ـي` },
+        { ar: `نَحْنُ`, bn: `ـنَا` }
+      ],
+      correct: 2,
+      explanation: `১৪টির মধ্যে ১৩টিরই নছব ও জার এক। কেবল أَنَا-তে জার হলো ـي এবং নছব হলো ـنِي।`
+    },
+    {
+      prompt: `“وَمِمَّا رَزَقْنَاهُمْ يُنفِقُونَ” — “رَزَقْنَاهُمْ”-এ যুক্ত “هُمْ”-এর স্ট্যাটাস কী?`,
+      stemAr: `رَزَقْنَاهُمْ`,
+      stemBn: `আমরা তাদেরকে রিযিক দিয়েছি`,
+      options: [
+        { ar: `রফা`, bn: `স্বাধীন সর্বনাম` },
+        { ar: `নছব`, bn: `ফি’ল (ক্রিয়া)-এর সাথে সংযুক্ত` },
+        { ar: `জার`, bn: `ইসম (নাম)-এর সাথে সংযুক্ত` },
+        { ar: `অনমনীয়`, bn: `কোনো স্ট্যাটাস নেই` }
+      ],
+      correct: 1,
+      explanation: `নিয়ম ৩.২.৫ অনুসারে, ফি’ল বা ক্রিয়ার সাথে সংযুক্ত সর্বনামের স্ট্যাটাস হয় নছব (কর্ম/Object)।`
+    },
+    {
+      prompt: `“عَلَيْهِمْ” শব্দটিতে “هُمْ” বদলে “هِمْ” কেন হলো?`,
+      stemAr: `عَلَيْهِمْ`,
+      stemBn: `তাদের উপর`,
+      options: [
+        { ar: `يْ (ইয়া সুকুন)`, bn: `আগে ইয়ার উপর সুকুন/যজম থাকায়` },
+        { ar: `ফাতহা`, bn: `আগের বর্ণে ফাতহা থাকায়` },
+        { ar: `স্ত্রীবাচক`, bn: `স্ত্রীবাচক শব্দ হওয়ায়` },
+        { ar: `বহুবচন`, bn: `সকল বহুবচনেই কাসরা হয়` }
+      ],
+      correct: 0,
+      explanation: `পয়েন্ট ৪ অনুসারে, আগের বর্ণের হরকত কাসরা বা ইয়ার উপর সুকুন/যজম (يْ) হলে “ه”-এর নিচে কাসরা হয়।`
+    }
+  ]
+};
+
+let quizMode = `join`;
+let quizIndex = 0;
+let quizAnswered = false;
+let quizCorrectCount = 0;
+let quizAttemptedCount = 0;
+
+function setQuizMode(mode) {
+  quizMode = mode;
+  quizIndex = 0;
+  quizAnswered = false;
+  const modes = [`join`, `split`, `rules`];
+  modes.forEach(function(m) {
+    const btn = document.getElementById(`btn-quiz-` + m);
+    if (btn) btn.setAttribute(`aria-pressed`, m === mode ? `true` : `false`);
+  });
+  renderQuiz();
+}
+
+function updateScoreBadge() {
+  const badge = document.getElementById(`quiz-score-badge`);
+  if (badge) {
+    badge.textContent = `সঠিক: ${toBanglaDigits(quizCorrectCount)} / ${toBanglaDigits(quizAttemptedCount)}`;
+  }
+}
+
+function toBanglaDigits(num) {
+  const map = [`০`, `১`, `২`, `৩`, `৪`, `৫`, `৬`, `৭`, `৮`, `৯`];
+  return String(num).replace(/\d/g, function(d) {
+    return map[Number(d)];
+  });
+}
+
+function renderQuiz() {
+  const container = document.getElementById(`quiz-container`);
+  if (!container) return;
+
+  const list = QUIZ_BANK[quizMode];
+  const q = list[quizIndex];
+  if (!q) return;
+
+  const optionsHtml = q.options.map(function(opt, idx) {
+    return `<button type="button" class="quiz-option-btn" id="quiz-opt-${idx}" onclick="submitQuizAnswer(${idx})">
+      <span class="ar ar-lg" dir="rtl" lang="ar">${opt.ar}</span>
+      <span class="cell-note">${opt.bn}</span>
+    </button>`;
+  }).join(``);
+
+  container.innerHTML = `
+    <div class="quiz-header-row">
+      <span class="badge-brass">প্রশ্ন ${toBanglaDigits(quizIndex + 1)} / ${toBanglaDigits(list.length)}</span>
+      <span class="cell-note">${q.prompt}</span>
+    </div>
+
+    <div style="text-align: center; display: grid; gap: var(--space-xs); justify-items: center;">
+      <div class="ar ar-display" dir="rtl" lang="ar">${q.stemAr}</div>
+      <div style="font-weight: 600; color: var(--on-surface-variant);">অর্থ: ${q.stemBn}</div>
+    </div>
+
+    <div class="quiz-options-grid">
+      ${optionsHtml}
+    </div>
+
+    <div id="quiz-feedback-area"></div>
+  `;
+}
+
+function submitQuizAnswer(selectedIdx) {
+  if (quizAnswered) return;
+  quizAnswered = true;
+  quizAttemptedCount += 1;
+
+  const list = QUIZ_BANK[quizMode];
+  const q = list[quizIndex];
+  const isCorrect = selectedIdx === q.correct;
+  if (isCorrect) quizCorrectCount += 1;
+
+  updateScoreBadge();
+
+  q.options.forEach(function(_, idx) {
+    const btn = document.getElementById(`quiz-opt-` + idx);
+    if (!btn) return;
+    btn.disabled = true;
+    if (idx === q.correct) btn.classList.add(`is-correct`);
+    if (idx === selectedIdx && !isCorrect) btn.classList.add(`is-wrong`);
+  });
+
+  const feedback = document.getElementById(`quiz-feedback-area`);
+  if (!feedback) return;
+
+  const hasNext = quizIndex < list.length - 1;
+  const nextLabel = hasNext ? `পরবর্তী প্রশ্ন` : `এই সেটটি পুনরায় দেখুন`;
+
+  feedback.innerHTML = `
+    <div class="feedback-banner ${isCorrect ? `is-success` : `is-error`}">
+      <div style="font-weight: 700;">
+        ${isCorrect ? `সঠিক উত্তর!` : `ভুল হয়েছে — সঠিক উত্তর: <bdi dir="rtl" lang="ar" class="ar">${q.options[q.correct].ar}</bdi>`}
+      </div>
+      <div>${q.explanation}</div>
+      <div style="margin-top: var(--space-sm);">
+        <button type="button" class="primary-btn" onclick="nextQuizQuestion()">${nextLabel}</button>
+      </div>
+    </div>
+  `;
+}
+
+function nextQuizQuestion() {
+  const list = QUIZ_BANK[quizMode];
+  quizIndex = (quizIndex + 1) % list.length;
+  quizAnswered = false;
+  renderQuiz();
+}
+
+function handleQuizReset(btn) {
+  if (!btn) return;
+  if (btn.dataset.armed !== `true`) {
+    btn.dataset.armed = `true`;
+    btn.textContent = `নিশ্চিত করতে আবার ক্লিক করুন`;
+    return;
+  }
+  btn.dataset.armed = `false`;
+  btn.textContent = `পুনরায় শুরু`;
+  quizIndex = 0;
+  quizAnswered = false;
+  quizCorrectCount = 0;
+  quizAttemptedCount = 0;
+  updateScoreBadge();
+  renderQuiz();
+}
+
+// 7. Scroll reveal observer
+function initRevealObserver() {
+  const items = document.querySelectorAll(`.reveal-item`);
+  if (!(`IntersectionObserver` in window)) {
+    items.forEach(function(el) { el.classList.add(`is-visible`); });
+    return;
+  }
+  const obs = new IntersectionObserver(function(entries, observer) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add(`is-visible`);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  items.forEach(function(el) { obs.observe(el); });
+}
+
+document.addEventListener(`DOMContentLoaded`, function() {
+  renderPronounTable();
+  renderVowelLab();
+  renderAnaComparison();
+  initBuilderSelects();
+  selectAyahWord(`amwal`);
+  updateScoreBadge();
+  renderQuiz();
+  initRevealObserver();
+});
+</script>
+</body>
+</html>
