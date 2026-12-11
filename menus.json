@@ -62,12 +62,32 @@
         "id": "1-arabic-words",
         "title": "তিন ধরনের আরবি শব্দ: ইসম, ফি'ল ও হরফ",
         "file": "lessons/1-arabic-words.html"
+      },
+      {
+        "id": "12-three-word",
+        "title": "ইসমের অবস্থা ও ওজন নির্ণয় — স্বশিক্ষা গাইড (অনুশীলনী ৩.৫ ও ৩.৭)",
+        "file": "lessons/12-three-word.html"
+      },
+      {
+        "id": "13-pronoun-part1",
+        "title": "আরবি সর্বনাম (ضَمَائِر): বাংলা থেকে আরবির সহজ মানচিত্র",
+        "file": "lessons/13-pronoun-part1.html"
+      },
+      {
+        "id": "14-pronoun-part2",
+        "title": "আরবি সংযুক্ত সর্বনাম (الضَّمَائِرُ الْمُتَّصِلَةُ) — সহজ পাঠ ও অনুশীলনী",
+        "file": "lessons/14-pronoun-part2.html"
+      },
+      {
+        "id": "15-pronoun-part4",
+        "title": "আরবি সর্বনাম — রিভিউ ও অনুশীলনী (সূরা ইউসুফ ৭–১৪)",
+        "file": "lessons/15-pronoun-part4.html"
       }
     ]
   },
   {
-    "menuId": "menu-1796913564979",
-    "menuTitle": "হরফ",
+    "menuId": "menu-unassigned",
+    "menuTitle": "নতুন যুক্ত পাঠসমূহ",
     "lessons": []
   }
 ]
