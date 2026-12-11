@@ -1,0 +1,2238 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="terracotta">
+  <title>ইদাফাহ বাক্যাংশ চেইন এবং অনুশীলনী — সহজ আরবি ব্যাকরণ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Terracotta) */
+      --background: #f9f3eb;
+      --surface-container-low: #f3e9dc;
+      --surface-container: #ede0d0;
+      --surface-container-high: #e4d4c0;
+      --surface-elevated: #fcf8f2;
+
+      /* Ink */
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+
+      /* Borders & rules */
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+      --outline-button: #c4b29e;
+      --primary-border: #c98a6b;
+      --tertiary-border: #b5d6c9;
+      --error-container: #fae8e6;
+      --error-border: #e2a8a4;
+      --on-error-container: #7c1b1b;
+
+      /* Accents */
+      --primary: #b84a24;
+      --on-primary: #ffffff;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+      --secondary: #8f6524;
+      --secondary-container: #f4ebd8;
+      --tertiary: #1d6356;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+      --error: #b82929;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #b84a24;
+      --data-2: #1d6356;
+      --data-3: #b5893e;
+      --data-4: #8c3838;
+      --data-context: #a39384;
+
+      /* Fonts (Non-Latin Bengali + Arabic + Terracotta pair) */
+      --font-headline: 'Noto Serif Bengali', 'Cormorant Garamond', serif;
+      --font-body: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif;
+      --font-arabic: 'Amiri', serif;
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-arch: 28px 28px 6px 6px;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.04);
+      --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.07);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-gradient: linear-gradient(90deg, #d8c3b0, #b5893e, #d8c3b0);
+
+      /* Shared tokens */
+      --positive: #1d6356;
+      --warning: #8f6524;
+      --focus: #b84a24;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.15rem, 1.4rem + 2.8vw, 3.35rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.2rem);
+      --subhead-size: clamp(1.18rem, 1.05rem + 0.5vw, 1.4rem);
+      --body-size: clamp(1.03rem, 0.98rem + 0.22vw, 1.15rem);
+      --label-size: clamp(0.8125rem, 0.78rem + 0.12vw, 0.875rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Layout shell */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography helpers */
+    .ar-text {
+      font-family: var(--font-arabic);
+      direction: rtl;
+      unicode-bidi: isolate;
+      line-height: 1.7;
+      font-weight: 700;
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0;
+      text-transform: none;
+      margin: 0 0 var(--space-sm);
+    }
+
+    .hero {
+      padding: var(--space-xl) 0 var(--space-md);
+      text-align: center;
+      max-width: 78ch;
+      margin: 0 auto;
+    }
+
+    .hero-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      border-bottom: var(--warm-hairline);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md);
+    }
+
+    .title em {
+      font-style: normal;
+      color: var(--primary);
+      border-bottom: 2px solid var(--primary-border);
+      padding-bottom: var(--space-xs);
+    }
+
+    .lede {
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      margin: 0 auto var(--space-lg);
+      line-height: 1.58;
+    }
+
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-block: var(--space-md);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    /* Quick jump nav */
+    .chapter-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: var(--label-size);
+      transition: background-color var(--dur-short) var(--ease-out),
+                  transform var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .nav-pill:hover {
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+      transform: translateY(-1px);
+    }
+
+    /* Riad arch metric & summary cards */
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .arch-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      transition: box-shadow var(--dur-short) var(--ease-out),
+                  transform var(--dur-short) var(--ease-out);
+    }
+    .arch-card:hover {
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .arch-card.is-featured {
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+    }
+
+    .arch-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-xs);
+    }
+    .arch-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.35rem);
+      font-weight: 700;
+      color: var(--on-surface);
+      line-height: 1.15;
+      margin: 0 0 var(--space-xs);
+    }
+    .arch-caption {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+      margin: 0;
+    }
+
+    /* Sections & tonal bands */
+    .section-block {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-xl);
+      background: var(--surface-elevated);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .section-block.is-tonal {
+      background: var(--surface-container-low);
+    }
+
+    .section-header {
+      display: grid;
+      gap: var(--space-xs);
+      border-bottom: var(--warm-hairline);
+      padding-bottom: var(--space-md);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.22;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .section-intro {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+    }
+
+    /* Badges & buttons */
+    .badge-emerald {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--tertiary-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    .badge-terracotta {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--primary-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    .badge-brass {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--secondary-container);
+      color: var(--secondary);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--on-primary-container);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--on-surface);
+      border-color: var(--outline-button);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+    }
+
+    .btn-tertiary {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .btn-tertiary:hover {
+      background: var(--on-tertiary-container);
+    }
+
+    .btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    /* Section 1: Bangla bridge intuition & Arabic chain explorer */
+    .bridge-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .bangla-chain-visual {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-elevated);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+    }
+
+    .phrase-bracket {
+      display: grid;
+      gap: var(--space-xs);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      text-align: center;
+      min-width: 190px;
+    }
+
+    .phrase-bracket.is-left {
+      border-color: var(--primary-border);
+      background: var(--primary-container);
+    }
+
+    .phrase-bracket.is-right {
+      border-color: var(--tertiary-border);
+      background: var(--tertiary-container);
+    }
+
+    .common-node {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-arch);
+      background: var(--secondary-container);
+      border: 2px solid var(--secondary);
+      color: var(--on-surface);
+      font-weight: 700;
+    }
+
+    .chain-selector {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .chain-stage {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .chain-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      border-bottom: var(--warm-hairline);
+      padding-bottom: var(--space-sm);
+    }
+
+    .chain-words-row {
+      display: flex;
+      flex-direction: row-reverse;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: stretch;
+      gap: var(--space-md);
+    }
+
+    .chain-word-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-width: 132px;
+      min-height: 98px;
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded-lg);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-elevated);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+
+    .chain-word-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--soft-shadow-raised);
+    }
+
+    .chain-word-btn.role-mudaf {
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+    }
+
+    .chain-word-btn.role-bridge {
+      background: var(--primary-container);
+      border-color: var(--secondary);
+      box-shadow: inset 0 -4px 0 var(--tertiary);
+    }
+
+    .chain-word-btn.role-ilayhi {
+      background: var(--surface-elevated);
+      border-color: var(--tertiary-border);
+      box-shadow: inset 0 -4px 0 var(--tertiary);
+    }
+
+    .chain-word-btn.is-selected {
+      outline: 3px solid var(--primary);
+      outline-offset: 2px;
+      box-shadow: var(--soft-shadow-raised);
+    }
+
+    .chain-ar-word {
+      font-family: var(--font-arabic);
+      font-size: clamp(1.9rem, 1.5rem + 1.2vw, 2.5rem);
+      line-height: 1.45;
+      font-weight: 700;
+      direction: rtl;
+    }
+
+    .chain-role-tag {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .chain-inspector {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      border: var(--warm-hairline);
+    }
+
+    .inspector-checklist {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .inspector-checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-xs);
+      font-size: var(--label-size);
+    }
+
+    .legend-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .swatch-mudaf {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: var(--rounded);
+      background: var(--primary-container);
+      border: 1px solid var(--primary-border);
+      color: var(--on-primary-container);
+      font-weight: 700;
+    }
+
+    .swatch-ilayhi {
+      display: inline-block;
+      padding: 2px 10px;
+      border-bottom: 3px solid var(--tertiary);
+      color: var(--tertiary);
+      font-weight: 700;
+    }
+
+    .swatch-bridge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: var(--rounded);
+      background: var(--primary-container);
+      border: 1px solid var(--secondary);
+      border-bottom: 3px solid var(--tertiary);
+      color: var(--on-surface);
+      font-weight: 700;
+    }
+
+    /* Section 2: 3-Question Litmus Test */
+    .litmus-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .litmus-controls {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .toggle-question {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-elevated);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+    }
+
+    .toggle-btn-group {
+      display: inline-flex;
+      gap: var(--space-xs);
+      flex-shrink: 0;
+    }
+
+    .mini-choice {
+      min-height: 44px;
+      min-width: 56px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-button);
+      background: var(--background);
+      color: var(--on-surface);
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+
+    .mini-choice.is-yes {
+      background: var(--tertiary);
+      border-color: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    .mini-choice.is-no {
+      background: var(--error);
+      border-color: var(--error);
+      color: var(--on-error);
+    }
+
+    .litmus-verdict {
+      background: var(--surface-elevated);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .litmus-verdict.is-pass {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary-border);
+    }
+
+    .litmus-verdict.is-fail {
+      background: var(--error-container);
+      border-color: var(--error-border);
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .preset-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      color: var(--on-surface);
+      cursor: pointer;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .preset-chip:hover {
+      background: var(--surface-container-high);
+    }
+
+    .preset-chip.is-active {
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+      color: var(--on-primary-container);
+    }
+
+    /* Section 3: 3 Special Rules */
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .rule-card {
+      background: var(--surface-elevated);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+
+    .rule-num {
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0;
+    }
+
+    .rule-example-box {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      border: var(--warm-hairline);
+      text-align: center;
+    }
+
+    /* Section 4: Exercise 4.1 Studio */
+    .exercise-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      border: var(--warm-hairline);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .action-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .progress-bar-track {
+      height: 10px;
+      width: 100%;
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    .exercise-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .ex-card {
+      container-type: inline-size;
+      background: var(--surface-elevated);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+      align-content: space-between;
+      box-shadow: var(--soft-shadow);
+      transition: box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .ex-card.is-correct {
+      border-color: var(--tertiary-border);
+      background: var(--surface-elevated);
+    }
+
+    .ex-card.is-wrong {
+      border-color: var(--error-border);
+    }
+
+    .ex-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .ex-index {
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    .ex-phrase-stage {
+      display: flex;
+      flex-direction: row-reverse;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      border: var(--warm-hairline);
+      min-height: 92px;
+    }
+
+    .ex-word-token {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--on-surface);
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .ex-word-token:hover {
+      background: var(--surface-container);
+    }
+
+    .ex-word-token.mark-mudaf {
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+    }
+
+    .ex-word-token.mark-ilayhi {
+      border-bottom: 3px solid var(--tertiary);
+    }
+
+    .ex-word-token.mark-bridge {
+      background: var(--primary-container);
+      border-color: var(--secondary);
+      border-bottom: 3px solid var(--tertiary);
+    }
+
+    .ex-word-ar {
+      font-family: var(--font-arabic);
+      font-size: clamp(1.55rem, 1.3rem + 0.8vw, 1.95rem);
+      line-height: 1.45;
+      font-weight: 700;
+      direction: rtl;
+    }
+
+    .ex-word-hint {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .ex-controls {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .ex-yn-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+
+    .yn-btn {
+      min-height: 44px;
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-button);
+      background: var(--background);
+      color: var(--on-surface);
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+
+    .yn-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .yn-btn.selected-yes {
+      background: var(--tertiary);
+      border-color: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    .yn-btn.selected-no {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .ex-mark-helper {
+      font-size: 0.8rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      text-align: center;
+    }
+
+    .ex-feedback {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.92rem;
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .ex-feedback.is-idafah {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--tertiary-border);
+    }
+
+    .ex-feedback.is-not-idafah {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: var(--warm-hairline);
+    }
+
+    .ex-feedback.is-error-note {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      border: 1px solid var(--error-border);
+    }
+
+    .footer-note {
+      border-top: var(--warm-hairline);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      text-align: center;
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+    }
+
+    .status-banner {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--secondary-container);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 600;
+      display: none;
+    }
+    .status-banner.is-visible {
+      display: block;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 780px) {
+      .chain-inspector,
+      .litmus-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .section-block {
+        padding: var(--space-lg);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: minmax(0, 1fr);
+        padding: var(--space-sm);
+        gap: var(--space-lg);
+      }
+      .section-block {
+        padding: var(--space-md);
+      }
+      .chain-word-btn {
+        min-width: 105px;
+        padding: var(--space-sm) var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- Hero -->
+    <header class="hero">
+      <div class="hero-meta-row">
+        <span>অধ্যায় ৪.২.৩ · ক্লাসিক্যাল আরবির মৌলিক বিশ্লেষণ</span>
+        <span>সহজ ইন্টারেক্টিভ পাঠ ও অনুশীলনী ৪.১</span>
+      </div>
+      <p class="kicker">বাইয়্যিনাহ ড্রীম বাংলা পাঠ সহায়িকা</p>
+      <h1 class="title"><em>ইদাফাহ</em> বাক্যাংশ চেইন ও অনুশীলনী</h1>
+      <p class="lede">
+        দুই বা ততোধিক ইদাফাহ পাশাপাশি বসে কীভাবে একটি দীর্ঘ অর্থবোধক শৃঙ্খল তৈরি করে, ৩টি সহজ প্রশ্নে কীভাবে যেকোনো ইদাফাহ চিনে নেওয়া যায় এবং কুরআনিক ২১টি উদাহরণে তা কীভাবে প্রয়োগ করবেন—সবকিছু হাতে-কলমে শিখুন।
+      </p>
+
+      <div class="ornament-rule">◆ সহজ থেকে গভীর — ধাপে ধাপে ◆</div>
+
+      <nav class="chapter-nav" aria-label="পাঠের ধাপসমূহ">
+        <a class="nav-pill" href="#sec-chain">১. ইদাফাহ চেইন কী?</a>
+        <a class="nav-pill" href="#sec-litmus">২. ৩-প্রশ্নের পরীক্ষা</a>
+        <a class="nav-pill" href="#sec-rules">৩. বিশেষ ৩টি নিয়ম</a>
+        <a class="nav-pill" href="#sec-practice">৪. অনুশীলনী ৪.১ (২১টি)</a>
+      </nav>
+    </header>
+
+    <!-- Overview Riad Arch Metrics -->
+    <section aria-label="পাঠের সারসংক্ষেপ" class="arch-grid">
+      <article class="arch-card is-featured">
+        <p class="arch-label">যাচাইয়ের সূত্র</p>
+        <p class="arch-value">৩টি প্রশ্ন</p>
+        <p class="arch-caption">সব উত্তর হ্যাঁ হলেই ইদাফাহ</p>
+      </article>
+      <article class="arch-card">
+        <p class="arch-label">চেইনের মূল চাবিকাঠি</p>
+        <p class="arch-value">সেতু শব্দ</p>
+        <p class="arch-caption">একইসাথে মুদাফ ইলাইহি ও মুদাফ</p>
+      </article>
+      <article class="arch-card">
+        <p class="arch-label">অনুশীলনী ৪.১</p>
+        <p class="arch-value" id="hero-score-value">০ / ২১</p>
+        <p class="arch-caption" id="hero-score-caption">আপনার যাচাইকৃত সঠিক উত্তর</p>
+      </article>
+    </section>
+
+    <!-- Section 1: Idafah Chain Intuition & Interactive Explorer -->
+    <section id="sec-chain" class="section-block">
+      <div class="section-header">
+        <p class="kicker">ধাপ ১ · মূল ধারণা</p>
+        <h2 class="section-title">একই শব্দ কীভাবে দুই ইদাফাহর সেতুবন্ধন হয়ে চেইন তৈরি করে</h2>
+        <p class="section-intro">
+          বাংলা বাক্যাংশ <strong>“আমার মায়ের খাবার”</strong> লক্ষ্য করুন। এখানে দুটি সম্পর্ক লুকিয়ে আছে—প্রথমে “আমার মা”, তারপর “মায়ের খাবার”। মাঝের <strong>“মা”</strong> শব্দটিই দুটি অংশের কমন ফ্যাক্টর। আরবিতেও মাঝের শব্দটি আগের শব্দের <strong>মুদাফ ইলাইহি</strong> এবং পরের শব্দের <strong>মুদাফ</strong> হয়ে এভাবেই ইদাফাহ চেইন তৈরি করে।
+        </p>
+      </div>
+
+      <div class="bridge-card">
+        <div class="bangla-chain-visual" aria-label="আমার মায়ের খাবার চেইন চিত্র">
+          <div class="phrase-bracket is-left">
+            <span class="badge-terracotta">প্রথম সম্পর্ক</span>
+            <strong>“আমার মা”</strong>
+            <small>মা (মুদাফ) + আমার (মুদাফ ইলাইহি)</small>
+          </div>
+          <div class="common-node">
+            <span>কমন ফ্যাক্টর (সেতু)</span>
+            <strong>“মা”</strong>
+          </div>
+          <div class="phrase-bracket is-right">
+            <span class="badge-emerald">দ্বিতীয় সম্পর্ক</span>
+            <strong>“মায়ের খাবার”</strong>
+            <small>খাবার (মুদাফ) + মায়ের (মুদাফ ইলাইহি)</small>
+          </div>
+        </div>
+        <p style="margin:0; color:var(--on-surface-variant);">
+          আরবি ইদাফাহ চেইনে মাঝের শব্দটিকে একইসাথে দুটি শর্ত পূরণ করতে হয়: <strong>জার স্ট্যাটাস</strong> নিতে হয় (যাতে সে আগের শব্দের মুদাফ ইলাইহি হতে পারে) এবং <strong>“আল” ছাড়া হালকা</strong> থাকতে হয় (যাতে সে পরের শব্দের মুদাফ হিসেবে কাজ করতে পারে)।
+        </p>
+      </div>
+
+      <div>
+        <p style="margin:0 0 var(--space-sm); font-weight:700;">উৎসের ৩টি আরবি চেইন উদাহরণ নির্বাচন করে প্রতিটি শব্দে ক্লিক করুন:</p>
+        <div class="chain-selector" id="chain-selector">
+          <button type="button" class="btn btn-secondary is-active" onclick="selectChainExample(0)">
+            ১. <span class="ar-text">مَالِكِ يَوْمِ الدِّينِ</span>
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="selectChainExample(1)">
+            ২. <span class="ar-text">أَمْرَ رَبِّهِ</span>
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="selectChainExample(2)">
+            ৩. <span class="ar-text">ذِكْرُ رَحْمَتِ رَبِّكَ</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="chain-stage" id="chain-stage">
+        <div class="chain-header-bar">
+          <div>
+            <strong id="chain-meaning-bn">বিচারের দিনের অধিপতি</strong>
+            <span style="color:var(--on-surface-variant);" id="chain-meaning-en">(the Master of the Day of Judgement)</span>
+          </div>
+          <span class="badge-brass" id="chain-length-badge">৩ শব্দের চেইন</span>
+        </div>
+
+        <div class="legend-strip">
+          <span>প্রতীক নির্দেশিকা:</span>
+          <span class="swatch-mudaf">মুদাফ (শেড)</span>
+          <span class="swatch-bridge">সেতু: মুদাফ ইলাইহি + মুদাফ (শেড ও নিচে দাগ)</span>
+          <span class="swatch-ilayhi">মুদাফ ইলাইহি (নিচে ১ দাগ)</span>
+        </div>
+
+        <div class="chain-words-row" id="chain-words-row" aria-live="polite"></div>
+
+        <div class="chain-inspector" id="chain-inspector">
+          <div>
+            <p class="kicker" id="inspector-role-label">শব্দ বিশ্লেষণ</p>
+            <h3 style="margin:0 0 var(--space-xs); font-family:var(--font-headline);" id="inspector-word-title">—</h3>
+            <p style="margin:0; color:var(--on-surface-variant);" id="inspector-explanation">—</p>
+          </div>
+          <div>
+            <p class="kicker">ব্যাকরণগত প্রমাণ</p>
+            <ul class="inspector-checklist" id="inspector-checklist"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: 3-Question Litmus Test -->
+    <section id="sec-litmus" class="section-block is-tonal">
+      <div class="section-header">
+        <p class="kicker">ধাপ ২ · যাচাই করার পদ্ধতি</p>
+        <h2 class="section-title">ইদাফাহ নির্ণয় করার ৩টি পরীক্ষার প্রশ্ন</h2>
+        <p class="section-intro">
+          যেকোনো দুটি পাশাপাশি শব্দের ওপর নিচের ৩টি প্রশ্ন প্রয়োগ করুন। তিনটি প্রশ্নের উত্তরই যদি <strong>“হ্যাঁ”</strong> হয়, তবেই এটি ইদাফাহ; একটিও <strong>“না”</strong> হলে এটি ইদাফাহ নয়।
+        </p>
+      </div>
+
+      <div>
+        <p style="margin:0 0 var(--space-sm); font-weight:700;">তাৎক্ষণিক উদাহরণ লোড করে পরীক্ষা করুন অথবা নিজে উত্তর বদলান:</p>
+        <div class="preset-row" id="litmus-presets">
+          <button type="button" class="preset-chip is-active" onclick="loadLitmusPreset(0)">
+            <span class="ar-text">كِتَابُ اللَّهِ</span> (আল্লাহর কিতাব)
+          </button>
+          <button type="button" class="preset-chip" onclick="loadLitmusPreset(1)">
+            <span class="ar-text">عَصْفٍ مَّأْكُولٍ</span> (ভক্ষিত শস্যপত্র)
+          </button>
+          <button type="button" class="preset-chip" onclick="loadLitmusPreset(2)">
+            <span class="ar-text">مُرْسِلُو النَّاقَةِ</span> (উটনীর প্রেরণকারী)
+          </button>
+          <button type="button" class="preset-chip" onclick="loadLitmusPreset(3)">
+            <span class="ar-text">جَاءَ الْحَقُّ</span> (সত্য এসেছে)
+          </button>
+        </div>
+      </div>
+
+      <div class="litmus-layout">
+        <div class="litmus-controls">
+          <div class="toggle-question">
+            <div>
+              <strong>(১) প্রথম শব্দটি কি হালকা?</strong>
+              <div style="font-size:var(--label-size); color:var(--on-surface-variant);">তানবীন বা শেষের অতিরিক্ত নূন (ن) বাদ পড়েছে কি?</div>
+            </div>
+            <div class="toggle-btn-group">
+              <button type="button" class="mini-choice" id="q1-yes" onclick="setLitmusAnswer(0, true)">হ্যাঁ</button>
+              <button type="button" class="mini-choice" id="q1-no" onclick="setLitmusAnswer(0, false)">না</button>
+            </div>
+          </div>
+
+          <div class="toggle-question">
+            <div>
+              <strong>(২) প্রথম শব্দটি কি “আল” (ال) ছাড়া?</strong>
+              <div style="font-size:var(--label-size); color:var(--on-surface-variant);">মুদাফের শুরুতে কখনো “আল” থাকতে পারবে না।</div>
+            </div>
+            <div class="toggle-btn-group">
+              <button type="button" class="mini-choice" id="q2-yes" onclick="setLitmusAnswer(1, true)">হ্যাঁ</button>
+              <button type="button" class="mini-choice" id="q2-no" onclick="setLitmusAnswer(1, false)">না</button>
+            </div>
+          </div>
+
+          <div class="toggle-question">
+            <div>
+              <strong>(৩) ঠিক পরের শব্দটি কি মাজরূর?</strong>
+              <div style="font-size:var(--label-size); color:var(--on-surface-variant);">দ্বিতীয় শব্দটির স্ট্যাটাস জার হতে হবে।</div>
+            </div>
+            <div class="toggle-btn-group">
+              <button type="button" class="mini-choice" id="q3-yes" onclick="setLitmusAnswer(2, true)">হ্যাঁ</button>
+              <button type="button" class="mini-choice" id="q3-no" onclick="setLitmusAnswer(2, false)">না</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="litmus-verdict is-pass" id="litmus-verdict" aria-live="polite">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+            <span class="badge-emerald" id="litmus-badge">ফলাফল: এটি ইদাফাহ</span>
+            <span class="ar-text" style="font-size:1.85rem;" id="litmus-arabic">كِتَابُ اللَّهِ</span>
+          </div>
+          <h3 style="margin:0; font-family:var(--font-headline);" id="litmus-title">তিনটি শর্তই পূরণ হয়েছে!</h3>
+          <p style="margin:0;" id="litmus-detail">
+            প্রথম শব্দ كِتَابُ হালকা (তানবীন নেই) ও “আল” ছাড়া, এবং পরের শব্দ اللَّهِ মাজরূর (কাসরাহ নিয়ে জার)। তাই এটি নিঃসন্দেহে একটি ইদাফাহ।
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: 3 Essential Remembering Rules -->
+    <section id="sec-rules" class="section-block">
+      <div class="section-header">
+        <p class="kicker">ধাপ ৩ · সূক্ষ্ম নিয়মসমূহ</p>
+        <h2 class="section-title">অনুশীলনীর আগে মনে রাখার ৩টি জরুরি নিয়ম</h2>
+        <p class="section-intro">
+          কিছু শব্দে জার স্ট্যাটাস সরাসরি কাসরাহ (যের) দিয়ে দেখা যায় না। এই ৩টি নিয়ম জানলে অনুশীলনীর কঠিন প্রশ্নগুলোও খুব সহজে ধরে ফেলতে পারবেন।
+        </p>
+      </div>
+
+      <div class="rules-grid">
+        <article class="rule-card">
+          <p class="rule-num">নিয়ম ০১</p>
+          <h3 style="margin:0; font-family:var(--font-headline);">মুদাফের স্ট্যাটাসই ইদাফাহর স্ট্যাটাস</h3>
+          <p style="margin:0; color:var(--on-surface-variant);">
+            একটি ইদাফাহ বাক্যের প্রয়োজনে রাফা, নাসব বা জার—যেকোনো স্ট্যাটাসে থাকতে পারে। মুদাফ ইলাইহি সবসময় জার থাকবে, তবে পুরো ইদাফাহর স্ট্যাটাস নির্ধারিত হয় <strong>প্রথম মুদাফের স্ট্যাটাস</strong> দেখে।
+          </p>
+          <div class="rule-example-box">
+            <div class="ar-text" style="font-size:1.5rem;">أَحْسَنَ الْقَصَصِ</div>
+            <small>এখানে মুদাফ <span class="ar-text">أَحْسَنَ</span> নাসব; তাই পুরো ইদাফাহটিই নাসব</small>
+          </div>
+        </article>
+
+        <article class="rule-card">
+          <p class="rule-num">নিয়ম ০২</p>
+          <h3 style="margin:0; font-family:var(--font-headline);">আংশিক নমনীয় ইসম ফাতহা নিয়ে জার হয়</h3>
+          <p style="margin:0; color:var(--on-surface-variant);">
+            যেসব ইসম আংশিক নমনীয় (গাইরু মুনসারিফ, যেমন অনেক নবীর নাম), সেগুলোতে কখনো কাসরাহ বা তানবীন বসে না। এগুলো জার বোঝাতে <strong>ফাতহা (জবর)</strong> গ্রহণ করে।
+          </p>
+          <div class="rule-example-box">
+            <div class="ar-text" style="font-size:1.5rem;">قَوْمَ يُونُسَ</div>
+            <small><span class="ar-text">يُونُسَ</span> ফাতহা নিয়ে মাজরূর হয়েছে</small>
+          </div>
+        </article>
+
+        <article class="rule-card">
+          <p class="rule-num">নিয়ম ০৩</p>
+          <h3 style="margin:0; font-family:var(--font-headline);">অনমনীয় ইসম জার দেখাতে পারে না</h3>
+          <p style="margin:0; color:var(--on-surface-variant);">
+            অনমনীয় ইসম (যেমন সর্বনাম <span class="ar-text">ـهِ / ـكَ</span> বা আলিফ মাকসূরাহযুক্ত শব্দ <span class="ar-text">مُوسَىٰ</span>) শেষ হরকত বদলায় না। প্রথম শব্দ হালকা ও “আল” ছাড়া মনে হলে এবং পরেরটি অনমনীয় হলে তাকে <strong>জার ধরে নিয়ে ইদাফাহ</strong> গণ্য করতে হবে।
+          </p>
+          <div class="rule-example-box">
+            <div class="ar-text" style="font-size:1.5rem;">قَوْمِ مُوسَىٰ</div>
+            <small><span class="ar-text">مُوسَىٰ</span> অনমনীয়—তাই জার হিসেবে গণ্য</small>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 4: Interactive Exercise 4.1 -->
+    <section id="sec-practice" class="section-block is-tonal">
+      <div class="section-header">
+        <p class="kicker">ধাপ ৪ · অনুশীলনী ৪.১</p>
+        <h2 class="section-title">নিচের ২১টি বাক্যাংশ কি ইদাফাহ? নিজে যাচাই করুন</h2>
+        <p class="section-intro">
+          প্রতিটি কার্ডে প্রথমে ঠিক করুন এটি ইদাফাহ কি না (<strong>হ্যাঁ / না</strong>)। যদি ইদাফাহ মনে হয়, তাহলে আরবি শব্দের ওপর ক্লিক করে চিহ্নিত করুন—কোনটি <strong>মুদাফ (শেড)</strong> আর কোনটি <strong>মুদাফ ইলাইহি (নিচে ১ দাগ)</strong>; একাধিকবার ক্লিক করলে <strong>সেতু (শেড + দাগ)</strong> চিহ্নও দেওয়া যাবে। এরপর <strong>“উত্তর যাচাই”</strong> চাপুন।
+        </p>
+      </div>
+
+      <div class="exercise-toolbar">
+        <div class="filter-group" role="group" aria-label="অনুশীলনী ফিল্টার">
+          <button type="button" class="btn btn-secondary is-active" data-filter="all" onclick="setExerciseFilter('all')">সবগুলো (২১)</button>
+          <button type="button" class="btn btn-secondary" data-filter="idafah" onclick="setExerciseFilter('idafah')">শুধু ইদাফাহ (১২)</button>
+          <button type="button" class="btn btn-secondary" data-filter="not" onclick="setExerciseFilter('not')">ইদাফাহ নয় (৯)</button>
+          <button type="button" class="btn btn-secondary" data-filter="unanswered" onclick="setExerciseFilter('unanswered')">বাকি আছে</button>
+        </div>
+        <div class="action-group">
+          <button type="button" class="btn btn-tertiary" id="toggle-all-btn" onclick="toggleRevealAll()">সব উত্তর দেখুন</button>
+          <button type="button" class="btn btn-secondary" id="reset-btn" onclick="handleResetProgress(this)">অনুশীলন রিসেট</button>
+        </div>
+      </div>
+
+      <div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-xs); font-size:var(--label-size); font-weight:700;">
+          <span id="progress-label">অগ্রগতি: ০ / ২১টি যাচাইকৃত</span>
+          <span id="accuracy-label">সঠিক উত্তর: ০টি</span>
+        </div>
+        <div class="progress-bar-track" aria-hidden="true">
+          <div class="progress-bar-fill" id="progress-bar-fill"></div>
+        </div>
+      </div>
+
+      <div class="status-banner" id="exercise-status-banner" role="status" aria-live="polite"></div>
+
+      <div class="exercise-grid" id="exercise-grid"></div>
+    </section>
+
+    <footer class="footer-note">
+      <p style="margin:0 0 var(--space-xs);">
+        <strong>উৎস:</strong> “বাইয়্যিনাহ ড্রীম বাঙলা প্রথম পর্ব — ক্লাসিক্যাল আরবির মৌলিক বিশ্লেষণ” (অধ্যায় ৪.২.৩ ইদাফাহ চেইন ও অনুশীলনী ৪.১); মূল: বাইয়্যিনাহ ইনস্টিটিউট, যুক্তরাষ্ট্র ও আল বালাগুল মুবিন, ঢাকা।
+      </p>
+      <p style="margin:0;">
+        আপনার অনুশীলনীর অগ্রগতি স্বয়ংক্রিয়ভাবে সংরক্ষিত হয় যাতে পরবর্তীতে ফিরে এসেও চালিয়ে যেতে পারেন।
+      </p>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const CHAIN_EXAMPLES = [
+      {
+        id: `maliki`,
+        meaningBn: `বিচারের দিনের অধিপতি`,
+        meaningEn: `(the Master of the Day of Judgement)`,
+        lengthLabel: `৩ শব্দের ইদাফাহ চেইন`,
+        words: [
+          {
+            ar: `مَالِكِ`,
+            translit: `মালিকি`,
+            role: `mudaf`,
+            roleLabel: `মুদাফ`,
+            explanation: `এই চেইনের শুরুতে مَالِكِ শব্দটি প্রথম মুদাফ। এটি হালকা (তানবীন নেই) এবং এতে “আল” (ال) নেই। (পূর্ববর্তী বাক্যের কারণে مَالِكِ নিজেও জার স্ট্যাটাসে আছে, এবং পরের শব্দগুলোকেও জার করছে।)`,
+            checks: [
+              `হালকা হয়েছে (তানবীন নেই)`,
+              `শুরুতে “আল” (ال) নেই`,
+              `পরের শব্দ يَوْمِ-কে জার করেছে`
+            ]
+          },
+          {
+            ar: `يَوْمِ`,
+            translit: `ইয়ওমি`,
+            role: `bridge`,
+            roleLabel: `সেতু (মুদাফ ইলাইহি + মুদাফ)`,
+            explanation: `يَوْمِ শব্দটি দুই ইদাফাহর কমন ফ্যাক্টর। স্ট্যাটাস জার হওয়ায় এটি আগের শব্দ مَالِكِ-এর মুদাফ ইলাইহি; আবার “আল” ছাড়া ও হালকা হওয়ায় পরের শব্দ الدِّينِ-এর জন্য মুদাফ হিসেবে কাজ করছে।`,
+            checks: [
+              `মাজরূর (কাসরাহ নিয়ে জার) → আগের শব্দের মুদাফ ইলাইহি`,
+              `হালকা হয়েছে (তানবীন নেই) → পরের শব্দের জন্য প্রস্তুত`,
+              `“আল” নেই → পরের শব্দ الدِّينِ-এর মুদাফ`
+            ]
+          },
+          {
+            ar: `الدِّينِ`,
+            translit: `আদ-দীনি`,
+            role: `ilayhi`,
+            roleLabel: `মুদাফ ইলাইহি`,
+            explanation: `চেইনের শেষ শব্দ الدِّينِ কেবল মুদাফ ইলাইহি। এর স্ট্যাটাস মাজরূর (জার), এবং এর পরে আর কোনো মুদাফ-সম্পর্ক নেই বলে এখানে “আল” রয়েছে।`,
+            checks: [
+              `স্ট্যাটাস মাজরূর (জার)`,
+              `আগের শব্দ يَوْمِ-এর মুদাফ ইলাইহি`,
+              `চেইনের শেষ শব্দ হওয়ায় এখানে “আল” থাকতে পারে`
+            ]
+          }
+        ]
+      },
+      {
+        id: `amra`,
+        meaningBn: `তার রবের আদেশ`,
+        meaningEn: `(His Master’s command)`,
+        lengthLabel: `সর্বনামযুক্ত ৩-অংশের চেইন`,
+        words: [
+          {
+            ar: `أَمْرَ`,
+            translit: `আম্রা`,
+            role: `mudaf`,
+            roleLabel: `মুদাফ`,
+            explanation: `أَمْرَ হলো প্রথম মুদাফ। এটি হালকা (তানবীন নেই) এবং “আল” ছাড়া রয়েছে। এটি নাসব স্ট্যাটাসে থাকায় পুরো ইদাফাহর স্ট্যাটাসও নাসব।`,
+            checks: [
+              `হালকা হয়েছে (তানবীন নেই)`,
+              `“আল” (ال) নেই`,
+              `পরের শব্দ رَبِّ-কে জার করেছে`
+            ]
+          },
+          {
+            ar: `رَبِّ`,
+            translit: `রাব্বি`,
+            role: `bridge`,
+            roleLabel: `সেতু (মুদাফ ইলাইহি + মুদাফ)`,
+            explanation: `رَبِّ মাঝের সেতু শব্দ। মাজরূর হওয়ায় এটি أَمْرَ-এর মুদাফ ইলাইহি; আবার হালকা ও “আল” ছাড়া হওয়ায় পরের সংযুক্ত সর্বনাম ـهِ-এর মুদাফ হিসেবে কাজ করছে।`,
+            checks: [
+              `মাজরূর (জার) → أَمْرَ-এর মুদাফ ইলাইহি`,
+              `হালকা হয়েছে ও “আল” নেই`,
+              `পরের সর্বনাম ـهِ-এর মুদাফ`
+            ]
+          },
+          {
+            ar: `ـهِ`,
+            translit: `হি (তার)`,
+            role: `ilayhi`,
+            roleLabel: `মুদাফ ইলাইহি (সংযুক্ত সর্বনাম)`,
+            explanation: `এটি একটি সংযুক্ত সর্বনাম (Attached Pronoun)। সর্বনাম অনমনীয় ইসম হওয়ায় আলাদা হরকত পরিবর্তনের বদলে অবস্থানগতভাবে জার স্ট্যাটাসে থেকে মুদাফ ইলাইহি হয়।`,
+            checks: [
+              `সংযুক্ত সর্বনাম যার স্ট্যাটাস জার`,
+              `আগের শব্দ رَبِّ-এর মুদাফ ইলাইহি`,
+              `অনমনীয় ইসমের নিয়ম প্রযোজ্য`
+            ]
+          }
+        ]
+      },
+      {
+        id: `dhikru`,
+        meaningBn: `তোমার রবের রহমতের উল্লেখ`,
+        meaningEn: `(The mention of the mercy of Master of yours)`,
+        lengthLabel: `৪-অংশের দীর্ঘ চেইন`,
+        words: [
+          {
+            ar: `ذِكْرُ`,
+            translit: `যিকরু`,
+            role: `mudaf`,
+            roleLabel: `মুদাফ`,
+            explanation: `চেইনের প্রথম শব্দ ذِكْرُ। এটি হালকা (ذِكْرٌ থেকে ذِكْرُ হয়েছে) এবং এতে “আল” নেই।`,
+            checks: [
+              `হালকা হয়েছে (তানবীন নেই)`,
+              `“আল” (ال) নেই`,
+              `পরের শব্দ رَحْمَتِ-এর মুদাফ`
+            ]
+          },
+          {
+            ar: `رَحْمَتِ`,
+            translit: `রহমাতি`,
+            role: `bridge`,
+            roleLabel: `সেতু ১ (মুদাফ ইলাইহি + মুদাফ)`,
+            explanation: `رَحْمَتِ একইসাথে ذِكْرُ-এর মুদাফ ইলাইহি (মাজরূর) এবং পরের শব্দ رَبِّ-এর মুদাফ (হালকা ও “আল” ছাড়া)।`,
+            checks: [
+              `মাজরূর (জার) → ذِكْرُ-এর মুদাফ ইলাইহি`,
+              `হালকা হয়েছে ও “আল” নেই`,
+              `পরের শব্দ رَبِّ-এর মুদাফ`
+            ]
+          },
+          {
+            ar: `رَبِّ`,
+            translit: `রাব্বি`,
+            role: `bridge`,
+            roleLabel: `সেতু ২ (মুদাফ ইলাইহি + মুদাফ)`,
+            explanation: `رَبِّ হলো দ্বিতীয় সেতু শব্দ! মাজরূর হওয়ায় এটি رَحْمَتِ-এর মুদাফ ইলাইহি এবং হালকা ও “আল” ছাড়া হওয়ায় সর্বনাম ـكَ-এর মুদাফ।`,
+            checks: [
+              `মাজরূর (জার) → رَحْمَتِ-এর মুদাফ ইলাইহি`,
+              `হালকা হয়েছে ও “আল” নেই`,
+              `পরের সর্বনাম ـكَ-এর মুদাফ`
+            ]
+          },
+          {
+            ar: `ـكَ`,
+            translit: `কা (তোমার)`,
+            role: `ilayhi`,
+            roleLabel: `মুদাফ ইলাইহি (সংযুক্ত সর্বনাম)`,
+            explanation: `ـكَ হলো সংযুক্ত সর্বনাম, যার স্ট্যাটাস জার। এটি رَبِّ শব্দের মুদাফ ইলাইহি হয়ে পুরো ৪-অংশের চেইন সম্পন্ন করেছে।`,
+            checks: [
+              `সংযুক্ত সর্বনাম যার স্ট্যাটাস জার`,
+              `আগের শব্দ رَبِّ-এর মুদাফ ইলাইহি`,
+              `চেইন এখানে সমাপ্ত হয়েছে`
+            ]
+          }
+        ]
+      }
+    ];
+
+    const LITMUS_PRESETS = [
+      {
+        ar: `كِتَابُ اللَّهِ`,
+        answers: [true, true, true],
+        passTitle: `তিনটি শর্তই পূরণ হয়েছে!`,
+        passDetail: `প্রথম শব্দ كِتَابُ হালকা (তানবীন নেই) ও “আল” ছাড়া, এবং পরের শব্দ اللَّهِ মাজরূর (কাসরাহ নিয়ে জার)। তাই এটি নিঃসন্দেহে একটি ইদাফাহ।`,
+        failDetail: ``
+      },
+      {
+        ar: `عَصْفٍ مَّأْكُولٍ`,
+        answers: [false, true, true],
+        passTitle: ``,
+        passDetail: ``,
+        failDetail: `প্রথম শব্দ عَصْفٍ-এ তানবীন (ـٍ) থাকায় এটি হালকা নয় (প্রশ্ন ১ = না)। দুটি শব্দই মাজরূর ও নাকিরাহ হওয়ায় এটি মাওসূফ-সিফাহ, ইদাফাহ নয়।`
+      },
+      {
+        ar: `مُرْسِلُو النَّاقَةِ`,
+        answers: [true, true, true],
+        passTitle: `তিনটি শর্তই পূরণ হয়েছে!`,
+        passDetail: `বহুবচন مُرْسِلُونَ থেকে শেষের নূন (ن) বাদ পড়ে مُرْسِلُو হালকা হয়েছে, “আল” নেই, এবং النَّاقَةِ মাজরূর। তাই এটি ইদাফাহ।`,
+        failDetail: ``
+      },
+      {
+        ar: `جَاءَ الْحَقُّ`,
+        answers: [false, true, false],
+        passTitle: ``,
+        passDetail: ``,
+        failDetail: `جَاءَ কোনো ইসমই নয়—এটি একটি ফি'ল (ক্রিয়া), আর পরের শব্দ الْحَقُّ-ও মাজরূর নয় (বরং মারফূ)। তাই এটি ইদাফাহ নয়।`
+      }
+    ];
+
+    const EXERCISES = [
+      {
+        id: 1,
+        isIdafah: true,
+        meaning: `আল্লাহর কিতাব`,
+        words: [
+          { ar: `كِتَابُ`, role: `mudaf` },
+          { ar: `اللَّهِ`, role: `ilayhi` }
+        ],
+        explanation: `كِتَابُ হালকা (তানবীন নেই) ও “আল” ছাড়া, এবং পরের শব্দ اللَّهِ মাজরূর। ৩টি শর্তই পূরণ হওয়ায় এটি ইদাফাহ।`
+      },
+      {
+        id: 2,
+        isIdafah: false,
+        meaning: `ভক্ষিত শস্যপত্র`,
+        words: [
+          { ar: `عَصْفٍ`, role: `none` },
+          { ar: `مَّأْكُولٍ`, role: `none` }
+        ],
+        explanation: `প্রথম শব্দ عَصْفٍ হালকা নয় (তানবীন আছে)। তাই এটি ইদাফাহ নয়—এটি বিশেষ্য-বিশেষণ (মাওসূফ-সিফাহ)।`
+      },
+      {
+        id: 3,
+        isIdafah: true,
+        meaning: `উটনীর প্রেরণকারীগণ`,
+        words: [
+          { ar: `مُرْسِلُو`, role: `mudaf` },
+          { ar: `النَّاقَةِ`, role: `ilayhi` }
+        ],
+        explanation: `مُرْسِلُونَ থেকে শেষের নূন বাদ পড়ে مُرْسِلُو হালকা হয়েছে এবং “আল” নেই; পরের শব্দ النَّاقَةِ মাজরূর। তাই এটি ইদাফাহ।`
+      },
+      {
+        id: 4,
+        isIdafah: false,
+        meaning: `পাহাড়ের মতো ঢেউ`,
+        words: [
+          { ar: `مَوْجٌ`, role: `none` },
+          { ar: `كَالْجِبَالِ`, role: `none` }
+        ],
+        explanation: `প্রথম শব্দ مَوْجٌ হালকা নয় (তানবীন আছে), এবং পরের শব্দটিতে হারফে জার كَـ যুক্ত হয়েছে। তাই এটি ইদাফাহ নয়।`
+      },
+      {
+        id: 5,
+        isIdafah: true,
+        meaning: `তাদের রবের নিকট`,
+        words: [
+          { ar: `عِندَ`, role: `mudaf` },
+          { ar: `رَبِّ`, role: `bridge` },
+          { ar: `ـهِمْ`, role: `ilayhi` }
+        ],
+        explanation: `এটি একটি ইদাফাহ চেইন! عِندَ (মুদাফ) → رَبِّ (সেতু: মাজরূর মুদাফ ইলাইহি + হালকা ও “আল” ছাড়া মুদাফ) → ـهِمْ (অনমনীয় সংযুক্ত সর্বনাম, মুদাফ ইলাইহি)।`
+      },
+      {
+        id: 6,
+        isIdafah: true,
+        meaning: `ইউনুস (আ.)-এর সম্প্রদায়`,
+        words: [
+          { ar: `قَوْمَ`, role: `mudaf` },
+          { ar: `يُونُسَ`, role: `ilayhi` }
+        ],
+        explanation: `قَوْمَ হালকা ও “আল” ছাড়া (মুদাফ)। يُونُسَ আংশিক নমনীয় ইসম হওয়ায় নিয়ম ২ অনুযায়ী ফাতহা নিয়েই জার হয়েছে (মুদাফ ইলাইহি)।`
+      },
+      {
+        id: 7,
+        isIdafah: true,
+        meaning: `মূসা (আ.)-এর সম্প্রদায় থেকে`,
+        words: [
+          { ar: `مِن`, role: `none` },
+          { ar: `قَوْمِ`, role: `mudaf` },
+          { ar: `مُوسَىٰ`, role: `ilayhi` }
+        ],
+        explanation: `مِن একটি হারফে জার; এর পরের قَوْمِ مُوسَىٰ অংশটি ইদাফাহ। قَوْمِ হালকা ও “আল” ছাড়া (মুদাফ), আর مُوسَىٰ অনমনীয় ইসম হওয়ায় নিয়ম ৩ অনুযায়ী জার হিসেবে গণ্য (মুদাফ ইলাইহি)।`
+      },
+      {
+        id: 8,
+        isIdafah: false,
+        meaning: `সত্য এসেছে`,
+        words: [
+          { ar: `جَاءَ`, role: `none` },
+          { ar: `الْحَقُّ`, role: `none` }
+        ],
+        explanation: `جَاءَ একটি ফি'ল (ক্রিয়া), ইসম নয়; তাছাড়া الْحَقُّ মারফূ (মাজরূর নয়)। তাই এটি ইদাফাহ নয়।`
+      },
+      {
+        id: 9,
+        isIdafah: true,
+        meaning: `তার রবের আদেশ`,
+        words: [
+          { ar: `أَمْرِ`, role: `mudaf` },
+          { ar: `رَبِّ`, role: `bridge` },
+          { ar: `ـهِ`, role: `ilayhi` }
+        ],
+        explanation: `ইদাফাহ চেইন: أَمْرِ (মুদাফ) → رَبِّ (সেতু: মুদাফ ইলাইহি ও পরের মুদাফ) → ـهِ (সংযুক্ত সর্বনাম, মুদাফ ইলাইহি)।`
+      },
+      {
+        id: 10,
+        isIdafah: true,
+        meaning: `আসমানসমূহের গায়েব (অদৃশ্য জ্ঞান)`,
+        words: [
+          { ar: `غَيْبُ`, role: `mudaf` },
+          { ar: `السَّمَاوَاتِ`, role: `ilayhi` }
+        ],
+        explanation: `غَيْبُ হালকা ও “আল” ছাড়া (মুদাফ), এবং السَّمَاوَاتِ স্ত্রীবাচক বহুবচন কাসরাহ নিয়ে মাজরূর (মুদাফ ইলাইহি)।`
+      },
+      {
+        id: 11,
+        isIdafah: true,
+        meaning: `উপদেশের পর`,
+        words: [
+          { ar: `بَعْدَ`, role: `mudaf` },
+          { ar: `الذِّكْرَىٰ`, role: `ilayhi` }
+        ],
+        explanation: `بَعْدَ (যারফ) হালকা ও “আল” ছাড়া (মুদাফ)। الذِّكْرَىٰ অনমনীয় (আলিফ মাকসূরাহ) হওয়ায় বাহ্যিক কাসরাহ দেখা না গেলেও নিয়ম ৩ অনুযায়ী জার হিসেবে মুদাফ ইলাইহি।`
+      },
+      {
+        id: 12,
+        isIdafah: false,
+        meaning: `লিপিবদ্ধ কিতাব`,
+        words: [
+          { ar: `كِتَابٌ`, role: `none` },
+          { ar: `مَّرْقُومٌ`, role: `none` }
+        ],
+        explanation: `প্রথম শব্দ كِتَابٌ হালকা নয় (তানবীন আছে) এবং পরের শব্দ মাজরূরও নয়। এটি মাওসূফ-সিফাহ।`
+      },
+      {
+        id: 13,
+        isIdafah: false,
+        meaning: `এগারো (সংখ্যা)`,
+        words: [
+          { ar: `أَحَدَ`, role: `none` },
+          { ar: `عَشَرَ`, role: `none` }
+        ],
+        explanation: `এটি ১১ বোঝাতে ব্যবহৃত যৌগিক সংখ্যা (মুরাক্কাব আদাদ), ইদাফাহ নয়। এখানে عَشَرَ জার স্ট্যাটাসে নেই (আরবি ১১–১৯ সংখ্যা সর্বদা স্থির ফাতহায় থাকে)।`
+      },
+      {
+        id: 14,
+        isIdafah: true,
+        meaning: `সর্বোত্তম কাহিনী`,
+        words: [
+          { ar: `أَحْسَنَ`, role: `mudaf` },
+          { ar: `الْقَصَصِ`, role: `ilayhi` }
+        ],
+        explanation: `أَحْسَنَ হালকা ও “আল” ছাড়া (মুদাফ; নাসব স্ট্যাটাস), এবং الْقَصَصِ মাজরূর (মুদাফ ইলাইহি)।`
+      },
+      {
+        id: 15,
+        isIdafah: true,
+        meaning: `কিতাবের আয়াতসমূহ`,
+        words: [
+          { ar: `آيَاتُ`, role: `mudaf` },
+          { ar: `الْكِتَابِ`, role: `ilayhi` }
+        ],
+        explanation: `آيَاتُ হালকা ও “আল” ছাড়া (মুদাফ), এবং الْكِتَابِ মাজরূর (মুদাফ ইলাইহি)।`
+      },
+      {
+        id: 16,
+        isIdafah: true,
+        meaning: `আমার থাকার উত্তম ব্যবস্থা`,
+        words: [
+          { ar: `أَحْسَنَ`, role: `mudaf` },
+          { ar: `مَثْوَا`, role: `bridge` },
+          { ar: `يَ`, role: `ilayhi` }
+        ],
+        explanation: `৩-অংশের ইদাফাহ চেইন! أَحْسَنَ (মুদাফ) → مَثْوَا (অনমনীয় শব্দ যা নিয়ম ৩ অনুযায়ী মুদাফ ইলাইহি এবং পরের সর্বনামের মুদাফ) → يَ (আমার — সংযুক্ত সর্বনাম, মুদাফ ইলাইহি)।`
+      },
+      {
+        id: 17,
+        isIdafah: true,
+        meaning: `আল্লাহর আশ্রয়`,
+        words: [
+          { ar: `مَعَاذَ`, role: `mudaf` },
+          { ar: `اللَّهِ`, role: `ilayhi` }
+        ],
+        explanation: `مَعَاذَ হালকা ও “আল” ছাড়া (মুদাফ), এবং اللَّهِ মাজরূর (মুদাফ ইলাইহি)।`
+      },
+      {
+        id: 18,
+        isIdafah: false,
+        meaning: `তোমরা যদি কর্মসম্পাদনকারী হও`,
+        words: [
+          { ar: `كُنتُمْ`, role: `none` },
+          { ar: `فَاعِلِينَ`, role: `none` }
+        ],
+        explanation: `كُنتُمْ হলো ফি'ল (কানা + তোমরা), আর فَاعِلِينَ হলো নাসব অবস্থায় থাকা কানা-এর খবর। এটি ইদাফাহ নয়।`
+      },
+      {
+        id: 19,
+        isIdafah: true,
+        meaning: `এক সম্প্রদায়ের আদর্শ/ধর্ম`,
+        words: [
+          { ar: `مِلَّةَ`, role: `mudaf` },
+          { ar: `قَوْمٍ`, role: `ilayhi` }
+        ],
+        explanation: `مِلَّةَ হালকা ও “আল” ছাড়া (মুদাফ), এবং قَوْمٍ তানবীন কাসরাহ নিয়ে মাজরূর (মুদাফ ইলাইহি)।`
+      },
+      {
+        id: 20,
+        isIdafah: false,
+        meaning: `একজন সাক্ষী সাক্ষ্য দিল`,
+        words: [
+          { ar: `شَهِدَ`, role: `none` },
+          { ar: `شَاهِدٌ`, role: `none` }
+        ],
+        explanation: `প্রথম শব্দ شَهِدَ একটি ফি'ল (ক্রিয়া), এবং পরের শব্দ شَاهِدٌ মারফূ (মাজরূর নয়)। তাই এটি ইদাফাহ নয়।`
+      },
+      {
+        id: 21,
+        isIdafah: false,
+        meaning: `আমি মদ/আঙুর নিংড়াচ্ছি`,
+        words: [
+          { ar: `أَعْصِرُ`, role: `none` },
+          { ar: `خَمْرًا`, role: `none` }
+        ],
+        explanation: `أَعْصِرُ একটি মুদারি ফি'ল (ক্রিয়া) এবং خَمْرًا নাসব অবস্থায় থাকা কর্ম (মাফউল বিহি), মাজরূর নয়। তাই এটি ইদাফাহ নয়।`
+      }
+    ];
+
+    const MARK_CYCLE = [`none`, `mudaf`, `ilayhi`, `bridge`];
+    const MARK_LABELS = {
+      none: ``,
+      mudaf: `মুদাফ`,
+      ilayhi: `মুদাফ ইলাইহি`,
+      bridge: `সেতু (উভয়)`
+    };
+
+    let appState = {
+      activeChainIndex: 0,
+      activeWordIndex: 1,
+      litmusAnswers: [true, true, true],
+      activeLitmusPreset: 0,
+      exerciseFilter: `all`,
+      revealAll: false,
+      userResponses: {}
+    };
+
+    function getUserResponse(exId) {
+      const key = String(exId);
+      if (!appState.userResponses[key]) {
+        appState.userResponses[key] = {
+          yn: null,
+          wordMarks: {},
+          checked: false
+        };
+      }
+      return appState.userResponses[key];
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Non-fatal in preview environments
+      }
+    }
+
+    function selectChainExample(idx) {
+      if (idx < 0 || idx >= CHAIN_EXAMPLES.length) return;
+      appState.activeChainIndex = idx;
+      appState.activeWordIndex = Math.min(1, CHAIN_EXAMPLES[idx].words.length - 1);
+      renderChainExplorer();
+      persistState();
+    }
+
+    function selectChainWord(wIdx) {
+      appState.activeWordIndex = wIdx;
+      renderChainExplorer();
+      persistState();
+    }
+
+    function renderChainExplorer() {
+      const example = CHAIN_EXAMPLES[appState.activeChainIndex];
+      if (!example) return;
+
+      const selector = document.getElementById(`chain-selector`);
+      if (selector) {
+        const btns = selector.querySelectorAll(`button`);
+        btns.forEach(function (b, i) {
+          b.classList.toggle(`is-active`, i === appState.activeChainIndex);
+        });
+      }
+
+      const bnEl = document.getElementById(`chain-meaning-bn`);
+      const enEl = document.getElementById(`chain-meaning-en`);
+      const lenEl = document.getElementById(`chain-length-badge`);
+      if (bnEl) bnEl.textContent = example.meaningBn;
+      if (enEl) enEl.textContent = example.meaningEn;
+      if (lenEl) lenEl.textContent = example.lengthLabel;
+
+      const row = document.getElementById(`chain-words-row`);
+      if (row) {
+        row.innerHTML = ``;
+        example.words.forEach(function (w, idx) {
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.className = `chain-word-btn role-${w.role}` + (idx === appState.activeWordIndex ? ` is-selected` : ``);
+          btn.setAttribute(`aria-pressed`, idx === appState.activeWordIndex ? `true` : `false`);
+          btn.onclick = function () { selectChainWord(idx); };
+
+          const arSpan = document.createElement(`span`);
+          arSpan.className = `chain-ar-word`;
+          arSpan.textContent = w.ar;
+
+          const roleSpan = document.createElement(`span`);
+          roleSpan.className = `chain-role-tag`;
+          roleSpan.textContent = w.roleLabel;
+
+          btn.appendChild(arSpan);
+          btn.appendChild(roleSpan);
+          row.appendChild(btn);
+        });
+      }
+
+      const word = example.words[appState.activeWordIndex] || example.words[0];
+      const roleLabelEl = document.getElementById(`inspector-role-label`);
+      const titleEl = document.getElementById(`inspector-word-title`);
+      const expEl = document.getElementById(`inspector-explanation`);
+      const listEl = document.getElementById(`inspector-checklist`);
+
+      if (roleLabelEl) roleLabelEl.textContent = `ভূমিকা: ${word.roleLabel}`;
+      if (titleEl) titleEl.innerHTML = `<span class="ar-text">${word.ar}</span> (${word.translit})`;
+      if (expEl) expEl.textContent = word.explanation;
+      if (listEl) {
+        listEl.innerHTML = ``;
+        word.checks.forEach(function (c) {
+          const li = document.createElement(`li`);
+          li.innerHTML = `<span style="color:var(--tertiary); font-weight:700;">✓</span><span>${c}</span>`;
+          listEl.appendChild(li);
+        });
+      }
+    }
+
+    function loadLitmusPreset(idx) {
+      const preset = LITMUS_PRESETS[idx];
+      if (!preset) return;
+      appState.activeLitmusPreset = idx;
+      appState.litmusAnswers = preset.answers.slice();
+      renderLitmus();
+      persistState();
+    }
+
+    function setLitmusAnswer(qIdx, val) {
+      appState.activeLitmusPreset = -1;
+      appState.litmusAnswers[qIdx] = val;
+      renderLitmus();
+      persistState();
+    }
+
+    function renderLitmus() {
+      const presetsEl = document.getElementById(`litmus-presets`);
+      if (presetsEl) {
+        const chips = presetsEl.querySelectorAll(`button`);
+        chips.forEach(function (c, i) {
+          c.classList.toggle(`is-active`, i === appState.activeLitmusPreset);
+        });
+      }
+
+      for (let i = 0; i < 3; i++) {
+        const yesBtn = document.getElementById(`q${i + 1}-yes`);
+        const noBtn = document.getElementById(`q${i + 1}-no`);
+        const ans = appState.litmusAnswers[i];
+        if (yesBtn) yesBtn.classList.toggle(`is-yes`, ans === true);
+        if (noBtn) noBtn.classList.toggle(`is-no`, ans === false);
+      }
+
+      const allYes = appState.litmusAnswers.every(function (v) { return v === true; });
+      const verdictBox = document.getElementById(`litmus-verdict`);
+      const badgeEl = document.getElementById(`litmus-badge`);
+      const arabicEl = document.getElementById(`litmus-arabic`);
+      const titleEl = document.getElementById(`litmus-title`);
+      const detailEl = document.getElementById(`litmus-detail`);
+
+      if (verdictBox) {
+        verdictBox.classList.toggle(`is-pass`, allYes);
+        verdictBox.classList.toggle(`is-fail`, !allYes);
+      }
+
+      const preset = appState.activeLitmusPreset >= 0 ? LITMUS_PRESETS[appState.activeLitmusPreset] : null;
+      if (arabicEl) {
+        arabicEl.textContent = preset ? preset.ar : `নিজস্ব পরীক্ষা`;
+      }
+
+      if (allYes) {
+        if (badgeEl) {
+          badgeEl.className = `badge-emerald`;
+          badgeEl.textContent = `ফলাফল: এটি ইদাফাহ`;
+        }
+        if (titleEl) titleEl.textContent = preset ? preset.passTitle : `তিনটি শর্তই পূরণ হয়েছে!`;
+        if (detailEl) {
+          detailEl.textContent = preset
+            ? preset.passDetail
+            : `প্রথম শব্দ হালকা ও “আল” ছাড়া এবং দ্বিতীয় শব্দ মাজরূর। সব উত্তর “হ্যাঁ” হওয়ায় এটি একটি বৈধ ইদাফাহ।`;
+        }
+      } else {
+        if (badgeEl) {
+          badgeEl.className = `badge-terracotta`;
+          badgeEl.textContent = `ফলাফল: ইদাফাহ নয়`;
+        }
+        const failedNums = [];
+        if (!appState.litmusAnswers[0]) failedNums.push(`(১) হালকা নয়`);
+        if (!appState.litmusAnswers[1]) failedNums.push(`(২) “আল” আছে`);
+        if (!appState.litmusAnswers[2]) failedNums.push(`(৩) মাজরূর নয়`);
+        if (titleEl) titleEl.textContent = `শর্ত ভঙ্গ হয়েছে: ${failedNums.join(` · `)}`;
+        if (detailEl) {
+          detailEl.textContent = (preset && preset.failDetail)
+            ? preset.failDetail
+            : `ইদাফাহ গঠিত হতে হলে তিনটি প্রশ্নেরই উত্তর “হ্যাঁ” হতে হবে। একটিও “না” হলে এটি ইদাফাহ হতে পারে না।`;
+        }
+      }
+    }
+
+    function setExerciseFilter(filter) {
+      appState.exerciseFilter = filter;
+      renderExercises();
+      persistState();
+    }
+
+    function toggleRevealAll() {
+      appState.revealAll = !appState.revealAll;
+      renderExercises();
+      persistState();
+    }
+
+    function setExerciseYN(exId, val) {
+      const resp = getUserResponse(exId);
+      resp.yn = val;
+      if (val === false) {
+        resp.checked = true;
+      }
+      renderExercises();
+      persistState();
+    }
+
+    function cycleWordMark(exId, wordIdx) {
+      const resp = getUserResponse(exId);
+      const current = resp.wordMarks[wordIdx] || `none`;
+      const nextIdx = (MARK_CYCLE.indexOf(current) + 1) % MARK_CYCLE.length;
+      resp.wordMarks[wordIdx] = MARK_CYCLE[nextIdx];
+      renderExercises();
+      persistState();
+    }
+
+    function checkSingleExercise(exId) {
+      const resp = getUserResponse(exId);
+      if (resp.yn === null) {
+        const banner = document.getElementById(`exercise-status-banner`);
+        if (banner) {
+          banner.textContent = `প্রশ্ন #${exId} যাচাই করার আগে “হ্যাঁ” বা “না” নির্বাচন করুন।`;
+          banner.classList.add(`is-visible`);
+        }
+        return;
+      }
+      const banner = document.getElementById(`exercise-status-banner`);
+      if (banner) banner.classList.remove(`is-visible`);
+      resp.checked = true;
+      renderExercises();
+      persistState();
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `নিশ্চিত করতে আবার ক্লিক করুন`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `অনুশীলন রিসেট`;
+      appState.userResponses = {};
+      appState.revealAll = false;
+      const banner = document.getElementById(`exercise-status-banner`);
+      if (banner) {
+        banner.textContent = `সব অনুশীলনীর উত্তর নতুন করে শুরু করার জন্য রিসেট করা হয়েছে।`;
+        banner.classList.add(`is-visible`);
+      }
+      renderExercises();
+      persistState();
+    }
+
+    function toBanglaDigits(num) {
+      const map = [`০`, `১`, `২`, `৩`, `৪`, `৫`, `৬`, `৭`, `৮`, `৯`];
+      return String(num).replace(/\d/g, function (d) { return map[Number(d)]; });
+    }
+
+    function renderExercises() {
+      const filterBtns = document.querySelectorAll(`[data-filter]`);
+      filterBtns.forEach(function (btn) {
+        btn.classList.toggle(`is-active`, btn.dataset.filter === appState.exerciseFilter);
+      });
+
+      const toggleAllBtn = document.getElementById(`toggle-all-btn`);
+      if (toggleAllBtn) {
+        toggleAllBtn.textContent = appState.revealAll ? `উত্তর লুকান` : `সব উত্তর দেখুন`;
+      }
+
+      let checkedCount = 0;
+      let correctCount = 0;
+      EXERCISES.forEach(function (ex) {
+        const r = getUserResponse(ex.id);
+        if (r.checked && r.yn !== null) {
+          checkedCount++;
+          if (r.yn === ex.isIdafah) {
+            correctCount++;
+          }
+        }
+      });
+
+      const heroScore = document.getElementById(`hero-score-value`);
+      if (heroScore) heroScore.textContent = `${toBanglaDigits(correctCount)} / ২১`;
+
+      const progressLabel = document.getElementById(`progress-label`);
+      const accuracyLabel = document.getElementById(`accuracy-label`);
+      const progressFill = document.getElementById(`progress-bar-fill`);
+      if (progressLabel) progressLabel.textContent = `অগ্রগতি: ${toBanglaDigits(checkedCount)} / ২১টি যাচাইকৃত`;
+      if (accuracyLabel) accuracyLabel.textContent = `সঠিক উত্তর: ${toBanglaDigits(correctCount)}টি`;
+      if (progressFill) progressFill.style.width = `${Math.round((checkedCount / EXERCISES.length) * 100)}%`;
+
+      const grid = document.getElementById(`exercise-grid`);
+      if (!grid) return;
+      grid.innerHTML = ``;
+
+      const filtered = EXERCISES.filter(function (ex) {
+        if (appState.exerciseFilter === `idafah`) return ex.isIdafah;
+        if (appState.exerciseFilter === `not`) return !ex.isIdafah;
+        if (appState.exerciseFilter === `unanswered`) {
+          const r = getUserResponse(ex.id);
+          return !r.checked;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        const empty = document.createElement(`div`);
+        empty.style.gridColumn = `1 / -1`;
+        empty.style.padding = `var(--space-lg)`;
+        empty.style.textAlign = `center`;
+        empty.style.background = `var(--surface-elevated)`;
+        empty.style.borderRadius = `var(--rounded-lg)`;
+        empty.innerHTML = `<strong>এই ফিল্টারে কোনো প্রশ্ন বাকি নেই!</strong><p style="margin:var(--space-xs) 0 0; color:var(--on-surface-variant);">সব প্রশ্ন দেখতে “সবগুলো (২১)” বাটনে ক্লিক করুন।</p>`;
+        grid.appendChild(empty);
+        return;
+      }
+
+      filtered.forEach(function (ex) {
+        const resp = getUserResponse(ex.id);
+        const showAnswer = appState.revealAll || resp.checked;
+        const userCorrect = resp.checked && resp.yn === ex.isIdafah;
+        const userWrong = resp.checked && resp.yn !== null && resp.yn !== ex.isIdafah;
+
+        const card = document.createElement(`article`);
+        card.className = `ex-card` + (userCorrect ? ` is-correct` : ``) + (userWrong ? ` is-wrong` : ``);
+
+        // Top row
+        const top = document.createElement(`div`);
+        top.className = `ex-top-row`;
+        const idxSpan = document.createElement(`span`);
+        idxSpan.className = `ex-index`;
+        idxSpan.textContent = `প্রশ্ন ${toBanglaDigits(ex.id)}`;
+        top.appendChild(idxSpan);
+
+        if (showAnswer) {
+          const badge = document.createElement(`span`);
+          if (userWrong) {
+            badge.className = `badge-terracotta`;
+            badge.textContent = ex.isIdafah ? `সঠিক উত্তর: হ্যাঁ (ইদাফাহ)` : `সঠিক উত্তর: না`;
+          } else if (ex.isIdafah) {
+            badge.className = `badge-emerald`;
+            badge.textContent = `হ্যাঁ · ইদাফাহ`;
+          } else {
+            badge.className = `badge-brass`;
+            badge.textContent = `না · ইদাফাহ নয়`;
+          }
+          top.appendChild(badge);
+        }
+        card.appendChild(top);
+
+        // Arabic interactive phrase stage
+        const stage = document.createElement(`div`);
+        stage.className = `ex-phrase-stage`;
+        ex.words.forEach(function (w, wIdx) {
+          const wordBtn = document.createElement(`button`);
+          wordBtn.type = `button`;
+
+          const activeMark = showAnswer ? w.role : (resp.wordMarks[wIdx] || `none`);
+          wordBtn.className = `ex-word-token` + (activeMark !== `none` ? ` mark-${activeMark}` : ``);
+          wordBtn.title = `শব্দ চিহ্ন পরিবর্তন করতে ক্লিক করুন`;
+          wordBtn.onclick = function () { cycleWordMark(ex.id, wIdx); };
+
+          const arEl = document.createElement(`span`);
+          arEl.className = `ex-word-ar`;
+          arEl.textContent = w.ar;
+
+          const hintEl = document.createElement(`span`);
+          hintEl.className = `ex-word-hint`;
+          hintEl.textContent = MARK_LABELS[activeMark] || ``;
+
+          wordBtn.appendChild(arEl);
+          if (hintEl.textContent) {
+            wordBtn.appendChild(hintEl);
+          }
+          stage.appendChild(wordBtn);
+        });
+        card.appendChild(stage);
+
+        // Controls
+        const controls = document.createElement(`div`);
+        controls.className = `ex-controls`;
+
+        const ynRow = document.createElement(`div`);
+        ynRow.className = `ex-yn-row`;
+
+        const yesBtn = document.createElement(`button`);
+        yesBtn.type = `button`;
+        yesBtn.className = `yn-btn` + (resp.yn === true ? ` selected-yes` : ``);
+        yesBtn.textContent = `হ্যাঁ (ইদাফাহ)`;
+        yesBtn.onclick = function () { setExerciseYN(ex.id, true); };
+
+        const noBtn = document.createElement(`button`);
+        noBtn.type = `button`;
+        noBtn.className = `yn-btn` + (resp.yn === false ? ` selected-no` : ``);
+        noBtn.textContent = `না (নয়)`;
+        noBtn.onclick = function () { setExerciseYN(ex.id, false); };
+
+        ynRow.appendChild(yesBtn);
+        ynRow.appendChild(noBtn);
+        controls.appendChild(ynRow);
+
+        if (resp.yn === true && !showAnswer) {
+          const helper = document.createElement(`p`);
+          helper.className = `ex-mark-helper`;
+          helper.textContent = `আরবি শব্দে ক্লিক করে মুদাফ (শেড) ও মুদাফ ইলাইহি (দাগ) চিহ্নিত করুন, তারপর যাচাই করুন।`;
+          controls.appendChild(helper);
+
+          const checkBtn = document.createElement(`button`);
+          checkBtn.type = `button`;
+          checkBtn.className = `btn btn-primary`;
+          checkBtn.textContent = `উত্তর যাচাই করুন`;
+          checkBtn.onclick = function () { checkSingleExercise(ex.id); };
+          controls.appendChild(checkBtn);
+        } else if (!showAnswer && resp.yn === null) {
+          const helper = document.createElement(`p`);
+          helper.className = `ex-mark-helper`;
+          helper.textContent = `প্রথমে “হ্যাঁ” অথবা “না” বেছে নিন`;
+          controls.appendChild(helper);
+        }
+
+        card.appendChild(controls);
+
+        // Feedback block
+        if (showAnswer) {
+          const fb = document.createElement(`div`);
+          if (userWrong) {
+            fb.className = `ex-feedback is-error-note`;
+          } else {
+            fb.className = `ex-feedback ` + (ex.isIdafah ? `is-idafah` : `is-not-idafah`);
+          }
+          fb.innerHTML = `<strong>অর্থ: ${ex.meaning}</strong><span>${ex.explanation}</span>`;
+          card.appendChild(fb);
+        }
+
+        grid.appendChild(card);
+      });
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (typeof saved.activeChainIndex === `number`) appState.activeChainIndex = saved.activeChainIndex;
+            if (typeof saved.activeWordIndex === `number`) appState.activeWordIndex = saved.activeWordIndex;
+            if (Array.isArray(saved.litmusAnswers) && saved.litmusAnswers.length === 3) appState.litmusAnswers = saved.litmusAnswers;
+            if (typeof saved.activeLitmusPreset === `number`) appState.activeLitmusPreset = saved.activeLitmusPreset;
+            if (typeof saved.exerciseFilter === `string`) appState.exerciseFilter = saved.exerciseFilter;
+            if (typeof saved.revealAll === `boolean`) appState.revealAll = saved.revealAll;
+            if (saved.userResponses && typeof saved.userResponses === `object`) appState.userResponses = saved.userResponses;
+          }
+        }
+      } catch (e) {
+        // Ignore storage read failure in offline fallback
+      }
+
+      renderChainExplorer();
+      renderLitmus();
+      renderExercises();
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } catch (e) {
+        // Ignore if host shim is absent
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
