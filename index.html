@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>বাইয়্যানা ড্রিম বাঙলা — ইন্টারঅ্যাকটিভ স্টাডি পোর্টাল</title>
+  <title>বাইয়্যানা ড্রিম বাঙলা — হোম ও স্টুডেন্ট লগইন</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet">
+  <script src="auth.js"></script>
   <style>
     :root {
       --bg: #f9f3eb;
@@ -17,1328 +18,1053 @@
       --ink-muted: #57483f;
       --border: #dfd0be;
       --primary: #b84a24;
+      --primary-hover: #9c3b19;
       --primary-container: #f7ebe0;
       --primary-border: #c98a6b;
       --secondary: #8f6524;
       --tertiary: #1d6356;
       --tertiary-light: #e6f2ef;
-      --sidebar-width: 320px;
+      --danger: #b42318;
+      --danger-bg: #fef3f2;
+      --danger-border: #fecdca;
+      --shadow-lg: 0 20px 50px rgba(38, 27, 21, 0.1);
+      --shadow-sm: 0 4px 14px rgba(38, 27, 21, 0.05);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
       font-family: 'Noto Sans Bengali', sans-serif;
-      background: var(--bg);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 14%, rgba(184, 74, 36, 0.09), transparent 42%),
+        radial-gradient(circle at 88% 82%, rgba(29, 99, 86, 0.09), transparent 44%);
       color: var(--ink);
-      height: 100vh;
-      display: flex;
-      overflow: hidden;
-    }
-
-    /* Sidebar */
-    .sidebar {
-      width: var(--sidebar-width);
-      background: var(--surface-low);
-      border-right: 1px solid var(--border);
+      min-height: 100vh;
       display: flex;
       flex-direction: column;
-      height: 100%;
-      flex-shrink: 0;
-      z-index: 30;
-      transition: margin-left 0.25s ease, transform 0.25s ease;
-    }
-    .sidebar.collapsed {
-      margin-left: calc(var(--sidebar-width) * -1);
+      line-height: 1.6;
     }
 
-    .sidebar-header {
-      padding: 16px 16px 12px;
+    a { color: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    /* Top Header */
+    .site-header {
+      background: rgba(252, 248, 243, 0.9);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
-      background: var(--surface-card);
+      position: sticky;
+      top: 0;
+      z-index: 20;
     }
 
-    .portal-kicker {
-      display: inline-block;
-      font-size: 11px;
+    .header-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), #8c3314);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-family: 'Amiri', serif;
+      font-size: 22px;
+      font-weight: 700;
+      box-shadow: var(--shadow-sm);
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-family: 'Noto Serif Bengali', serif;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .header-pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface-low);
+      color: var(--ink);
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .header-pill:hover {
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+
+    .header-pill.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .header-pill.primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+      color: #fff;
+    }
+
+    /* Main Hero & Auth Layout */
+    .main-container {
+      flex: 1;
+      max-width: 1140px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 36px 20px 44px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+      gap: 36px;
+      align-items: center;
+    }
+
+    /* Left Column: Hero */
+    .hero-section {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .arabic-bismillah {
+      font-family: 'Amiri', serif;
+      font-size: 24px;
+      color: var(--tertiary);
+      letter-spacing: 0.02em;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      align-self: flex-start;
+      font-size: 12.5px;
       font-weight: 700;
       color: var(--primary);
       background: var(--primary-container);
       border: 1px solid var(--primary-border);
-      padding: 2px 10px;
+      padding: 4px 12px;
       border-radius: 999px;
+    }
+
+    .hero-title {
+      font-family: 'Noto Serif Bengali', serif;
+      font-size: clamp(28px, 3.6vw, 42px);
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .hero-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .hero-subtitle {
+      font-size: 15.5px;
+      color: var(--ink-muted);
+      max-width: 56ch;
+    }
+
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .stat-chip {
+      background: var(--surface-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 16px;
+      box-shadow: var(--shadow-sm);
+      min-width: 130px;
+    }
+
+    .stat-value {
+      font-family: 'Noto Serif Bengali', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    .feature-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .feature-icon {
+      font-size: 20px;
       margin-bottom: 6px;
+      display: block;
+    }
+
+    .feature-card h2 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .feature-card p {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    /* Right Column: Auth Card */
+    .auth-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--surface-low);
+      border-bottom: 1px solid var(--border);
+      padding: 6px;
+      gap: 6px;
+    }
+
+    .auth-tab {
+      border: 1px solid transparent;
+      background: transparent;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .auth-tab:hover {
+      color: var(--ink);
+    }
+
+    .auth-tab[aria-selected="true"] {
+      background: var(--surface-card);
+      border-color: var(--border);
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .auth-body {
+      padding: 24px 24px 26px;
+    }
+
+    .auth-heading {
+      font-family: 'Noto Serif Bengali', serif;
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .auth-subtext {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      margin-bottom: 18px;
+    }
+
+    .feedback-banner {
+      display: none;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      border: 1px solid transparent;
+    }
+
+    .feedback-banner.visible {
+      display: block;
+    }
+
+    .feedback-banner.error {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+
+    .feedback-banner.success {
+      background: var(--tertiary-light);
+      border-color: #b5d6ce;
+      color: var(--tertiary);
+    }
+
+    .form-panel[hidden] {
+      display: none;
+    }
+
+    .field-group {
+      margin-bottom: 14px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14.5px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .text-input.with-toggle {
+      padding-right: 44px;
+    }
+
+    .text-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(184, 74, 36, 0.14);
+    }
+
+    .toggle-pw-btn {
+      position: absolute;
+      right: 8px;
+      background: transparent;
+      border: none;
+      border-radius: 7px;
+      padding: 6px 8px;
+      font-size: 14px;
+      cursor: pointer;
+      color: var(--ink-muted);
+      line-height: 1;
+    }
+
+    .toggle-pw-btn:hover {
+      background: var(--surface-low);
+      color: var(--ink);
+    }
+
+    .field-hint {
+      display: block;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    .form-options {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 6px 0 18px;
+      font-size: 13px;
+    }
+
+    .checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      color: var(--ink-muted);
       user-select: none;
     }
 
-    .portal-title {
-      font-family: 'Noto Serif Bengali', serif;
-      font-size: 19px;
-      font-weight: 700;
-      color: var(--ink);
-      line-height: 1.3;
-    }
-
-    .lesson-count {
-      font-size: 12px;
-      color: var(--ink-muted);
-      margin: 4px 0 10px;
-    }
-
-    .search-box {
-      width: 100%;
-      padding: 9px 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 14px;
-      outline: none;
-      background: var(--bg);
-      color: var(--ink);
-    }
-    .search-box:focus {
-      border-color: var(--primary);
-      background: #fff;
-    }
-
-    .sync-status {
-      margin-top: 8px;
-      font-size: 11px;
-      color: var(--tertiary);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 4px;
-    }
-    .sync-actions {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-    .sync-btn {
-      background: var(--surface-card);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 3px 7px;
-      font-family: inherit;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--ink-muted);
+    .checkbox-label input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary);
       cursor: pointer;
     }
-    .sync-btn:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-    }
-    /* ডিফল্টভাবে মেনু সাজান বাটন সবার জন্য হাইড থাকবে */
-    .sync-btn.builder-btn {
-      display: none;
-      background: var(--primary-container);
-      border-color: var(--primary-border);
-      color: var(--primary);
-    }
-    body.admin-unlocked .sync-btn.builder-btn {
-      display: inline-block;
-    }
 
-    .lesson-list {
-      flex: 1;
-      overflow-y: auto;
-      padding: 10px;
-    }
-
-    /* Collapsible Menu & Sub-menu */
-    .menu-group {
-      margin-bottom: 10px;
-      border: 1px solid var(--border);
+    .submit-btn {
+      width: 100%;
+      border: none;
       border-radius: 10px;
-      background: var(--surface-card);
-      overflow: hidden;
-    }
-    .menu-group.has-active {
-      border-color: var(--primary-border);
-    }
-
-    .menu-header {
-      width: 100%;
-      background: var(--surface-mid);
-      border: none;
-      padding: 10px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      cursor: pointer;
-      text-align: left;
-      font-family: inherit;
-      color: var(--ink);
-      transition: background 0.15s ease;
-    }
-    .menu-header:hover {
-      background: #e4d3be;
-    }
-    .menu-group.has-active .menu-header {
-      background: var(--primary-container);
-      color: #7d2e12;
-    }
-
-    .menu-title-wrap {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-      flex: 1;
-    }
-    .menu-folder-icon {
-      font-size: 14px;
-      flex-shrink: 0;
-    }
-    .menu-title {
-      font-size: 13.5px;
-      font-weight: 700;
-      line-height: 1.35;
-    }
-
-    .menu-meta {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-    .menu-badge {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 1px 7px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.75);
-      color: var(--ink-muted);
-      border: 1px solid var(--border);
-    }
-    .menu-chevron {
-      font-size: 11px;
-      color: var(--ink-muted);
-      transition: transform 0.2s ease;
-      display: inline-block;
-    }
-    .menu-group.open .menu-chevron {
-      transform: rotate(180deg);
-    }
-
-    .submenu-list {
-      display: none;
-      padding: 6px;
-      background: var(--surface-card);
-      border-top: 1px solid var(--border);
-    }
-    .menu-group.open .submenu-list {
-      display: block;
-    }
-
-    .lesson-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 9px;
-      padding: 9px 10px;
-      border-radius: 8px;
-      cursor: pointer;
-      margin-bottom: 4px;
-      transition: background 0.15s, border-color 0.15s;
-      border: 1px solid transparent;
-    }
-    .lesson-item:last-child {
-      margin-bottom: 0;
-    }
-    .lesson-item:hover {
-      background: var(--surface-low);
-    }
-    .lesson-item.active {
-      background: var(--primary-container);
-      border-color: var(--primary-border);
-    }
-
-    .lesson-num {
-      font-size: 11.5px;
-      font-weight: 700;
-      min-width: 25px;
-      height: 24px;
-      border-radius: 7px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--ink-muted);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      margin-top: 1px;
-    }
-    .lesson-item.active .lesson-num {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-    }
-
-    .lesson-info { flex: 1; min-width: 0; }
-    .lesson-title {
-      font-size: 13.5px;
-      font-weight: 600;
-      line-height: 1.4;
-      color: var(--ink);
-    }
-    .lesson-item.active .lesson-title {
-      color: #7d2e12;
-    }
-
-    /* Main Content Area */
-    .main {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      height: 100%;
-      min-width: 0;
-    }
-
-    .topbar {
-      height: 54px;
-      background: var(--surface-card);
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 16px;
-      gap: 12px;
-    }
-
-    .topbar-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .icon-btn {
-      background: var(--surface-low);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 15px;
-      cursor: pointer;
-      color: var(--ink);
-    }
-    .icon-btn:hover { background: var(--surface-mid); }
-
-    .current-title {
-      font-family: 'Noto Serif Bengali', serif;
-      font-size: 15px;
-      font-weight: 700;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      color: var(--ink);
-    }
-
-    .nav-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .nav-btn {
-      padding: 6px 14px;
-      border: 1px solid #c4b29e;
-      background: var(--surface-low);
-      border-radius: 999px;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      color: var(--ink);
-      text-decoration: none;
-    }
-    .nav-btn:hover:not(:disabled) {
-      background: var(--primary-container);
-      border-color: var(--primary-border);
-      color: var(--primary);
-    }
-    .nav-btn:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-    }
-
-    .viewer-wrapper {
-      flex: 1;
-      position: relative;
-      background: var(--bg);
-    }
-
-    iframe#studyViewer {
-      width: 100%;
-      height: 100%;
-      border: none;
-      display: block;
-    }
-
-    .loader {
-      position: absolute;
-      inset: 0;
-      background: rgba(249, 243, 235, 0.95);
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      font-size: 15px;
-      color: var(--primary);
-      font-weight: 600;
-      z-index: 5;
-      padding: 20px;
-      text-align: center;
-    }
-
-    .overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(38, 27, 21, 0.45);
-      z-index: 20;
-    }
-
-    /* Admin Visual Menu Manager Modal */
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(38, 27, 21, 0.6);
-      z-index: 100;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-    .modal-backdrop.open {
-      display: flex;
-    }
-    .modal-box {
-      background: var(--surface-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      width: 100%;
-      max-width: 740px;
-      max-height: 92vh;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 20px 45px rgba(0,0,0,0.25);
-      overflow: hidden;
-    }
-    .modal-header {
-      padding: 14px 20px;
-      background: var(--surface-low);
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .modal-header h2 {
-      font-family: 'Noto Serif Bengali', serif;
-      font-size: 18px;
-      color: var(--ink);
-    }
-    .modal-close {
-      background: none;
-      border: none;
-      font-size: 20px;
-      cursor: pointer;
-      color: var(--ink-muted);
-    }
-    .modal-body {
-      padding: 16px 20px;
-      overflow-y: auto;
-      flex: 1;
-    }
-    .token-box {
-      background: var(--tertiary-light);
-      border: 1px solid #b5d6ce;
-      border-radius: 10px;
-      padding: 12px 14px;
-      margin-bottom: 16px;
-      font-size: 12.5px;
-      color: var(--ink);
-    }
-    .token-box-title {
-      font-weight: 700;
-      color: var(--tertiary);
-      margin-bottom: 6px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .token-box a {
-      color: var(--primary);
-      font-weight: 600;
-      text-decoration: underline;
-    }
-    .token-input-row {
-      display: flex;
-      gap: 8px;
-      margin-top: 8px;
-    }
-    .token-input-row input {
-      flex: 1;
-      padding: 7px 10px;
-      border: 1px solid #a3c9c0;
-      border-radius: 7px;
-      font-size: 13px;
-      background: #fff;
-    }
-    .add-menu-bar {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-    .add-menu-bar input {
-      flex: 1;
-      padding: 9px 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 14px;
-      background: #fff;
-    }
-    .btn-primary {
+      padding: 12px 18px;
       background: var(--primary);
       color: #fff;
-      border: none;
-      border-radius: 8px;
-      padding: 9px 14px;
       font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
+      font-size: 15px;
+      font-weight: 700;
       cursor: pointer;
-      white-space: nowrap;
+      transition: background 0.15s ease, transform 0.1s ease;
     }
-    .btn-primary:hover:not(:disabled) {
-      background: #9c3b19;
+
+    .submit-btn:hover:not(:disabled) {
+      background: var(--primary-hover);
     }
-    .btn-primary:disabled {
-      opacity: 0.6;
+
+    .submit-btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.65;
       cursor: wait;
     }
-    .btn-secondary {
+
+    .switch-hint {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .text-link-btn {
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-family: inherit;
+      font-size: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline;
+      padding: 0 2px;
+    }
+
+    /* Logged-in Summary State */
+    .session-card-view {
+      display: none;
+      padding: 26px 24px;
+    }
+
+    .session-card-view.active {
+      display: block;
+    }
+
+    .session-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--tertiary-light);
+      border: 1px solid #b5d6ce;
+      color: var(--tertiary);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .session-user-box {
+      background: var(--surface-low);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin: 14px 0 18px;
+      font-size: 13.5px;
+    }
+
+    .session-user-box div + div {
+      margin-top: 5px;
+    }
+
+    .session-actions-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .secondary-btn {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 16px;
       background: var(--surface-low);
       color: var(--ink);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 12px;
       font-family: inherit;
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 600;
       cursor: pointer;
     }
-    .btn-secondary:hover {
+
+    .secondary-btn:hover {
       background: var(--surface-mid);
     }
-    .builder-menu-card {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: var(--bg);
-      margin-bottom: 12px;
-      overflow: hidden;
-    }
-    .builder-menu-top {
-      background: var(--surface-mid);
-      padding: 8px 12px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .builder-menu-top input {
-      flex: 1;
-      padding: 6px 10px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 700;
-      background: #fff;
-      color: var(--ink);
-    }
-    .mini-btn {
-      background: var(--surface-card);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 4px 8px;
-      font-size: 12px;
-      cursor: pointer;
-      color: var(--ink);
-    }
-    .mini-btn:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-    }
-    .mini-btn.danger:hover {
-      border-color: #c92a2a;
-      color: #c92a2a;
-    }
-    .builder-lesson-list {
-      padding: 8px;
-    }
-    .builder-lesson-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 8px;
-      background: var(--surface-card);
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      margin-bottom: 6px;
-      font-size: 13px;
-    }
-    .builder-lesson-row:last-child {
-      margin-bottom: 0;
-    }
-    .builder-lesson-name {
-      flex: 1;
-      min-width: 0;
-      font-weight: 500;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .builder-move-select {
-      padding: 4px 6px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      font-family: inherit;
-      font-size: 12px;
-      background: var(--bg);
-      max-width: 190px;
-    }
-    .modal-footer {
-      padding: 12px 20px;
-      background: var(--surface-low);
+
+    /* Footer */
+    .site-footer {
       border-top: 1px solid var(--border);
+      background: rgba(243, 233, 220, 0.75);
+      padding: 16px 20px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .footer-inner {
+      max-width: 1140px;
+      margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
     }
-    .save-feedback {
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--tertiary);
-    }
-    .save-feedback.error {
-      color: #c92a2a;
+
+    @media (max-width: 920px) {
+      .main-container {
+        grid-template-columns: 1fr;
+        padding-top: 24px;
+        gap: 28px;
+      }
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
-    @media (max-width: 768px) {
-      .sidebar {
-        position: fixed;
-        top: 0;
-        bottom: 0;
-        left: 0;
-        margin-left: 0 !important;
-        transform: translateX(-100%);
+    @media (max-width: 520px) {
+      .header-actions .hide-sm {
+        display: none;
       }
-      .sidebar.open { transform: translateX(0); }
-      .overlay.open { display: block; }
-      .hide-mobile { display: none; }
-      .builder-lesson-row { flex-wrap: wrap; }
+      .auth-body {
+        padding: 20px 18px 22px;
+      }
     }
   </style>
 </head>
 <body>
 
-  <div class="overlay" id="overlay" onclick="toggleSidebar(false)"></div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-mark" aria-hidden="true">ع</div>
+        <div class="brand-text">
+          <h1>বাইয়্যানা ড্রিম বাঙলা</h1>
+          <span>আরবি ব্যাকরণ ও ভাষা শিক্ষা পোর্টাল</span>
+        </div>
+      </a>
+      <nav class="header-actions" aria-label="নেভিগেশন">
+        <button type="button" class="header-pill hide-sm" id="navLoginBtn" onclick="switchAuthTab('login')">লগইন</button>
+        <button type="button" class="header-pill primary hide-sm" id="navRegisterBtn" onclick="switchAuthTab('register')">নতুন অ্যাকাউন্ট</button>
+        <a href="portal.html" class="header-pill primary" id="navPortalBtn" hidden>পোর্টালে যান →</a>
+        <button type="button" class="header-pill" id="navLogoutBtn" onclick="handleLogout()" hidden>লগআউট</button>
+      </nav>
+    </div>
+  </header>
 
-  <aside class="sidebar" id="sidebar">
-    <div class="sidebar-header">
-      <span class="portal-kicker" id="portalKicker">স্ব-শিক্ষণ সহায়িকা</span>
-      <div class="portal-title">আরবি ব্যাকরণ ও ভাষা শিক্ষা</div>
-      <div class="lesson-count" id="lessonCount">মোট পাঠ: লোড হচ্ছে...</div>
-      <input type="text" class="search-box" id="searchInput" placeholder="অধ্যায় বা টপিক খুঁজুন..." />
-      <div class="sync-status">
-        <span id="syncText">প্রস্তুত</span>
-        <div class="sync-actions">
-          <button type="button" class="sync-btn builder-btn" onclick="openMenuBuilder()" title="পেইজ থেকেই মেনু ও সাব-মেনু সাজান">⚙️ মেনু সাজান</button>
-          <button type="button" class="sync-btn" onclick="toggleAllMenus()" title="সব মেনু খুলুন বা বন্ধ করুন">↕</button>
-          <button type="button" class="sync-btn" onclick="syncLessons(true)" title="রিফ্রেশ করুন">↻</button>
+  <main class="main-container">
+    <section class="hero-section" aria-labelledby="heroHeading">
+      <div class="arabic-bismillah" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+      <span class="hero-kicker">✨ স্ব-শিক্ষণ ইন্টারঅ্যাকটিভ স্টাডি পোর্টাল</span>
+      <h2 class="hero-title" id="heroHeading">
+        কুরআনের ভাষা <em>আরবি ব্যাকরণ</em> শিখুন সহজ ও সুশৃঙ্খলভাবে
+      </h2>
+      <p class="hero-subtitle">
+        ইসম, ফি'ল ও হরফ থেকে শুরু করে মুসলিমুন ছক, সর্বনাম এবং ইদাফা—প্রতিটি পাঠ বাংলায় সহজ ব্যাখ্যা ও ইন্টারঅ্যাকটিভ অনুশীলনীসহ সাজানো। আপনার অ্যাকাউন্ট দিয়ে প্রবেশ করে পড়াশোনা শুরু করুন।
+      </p>
+
+      <div class="stats-row" aria-label="পাঠ্যক্রম পরিসংখ্যান">
+        <div class="stat-chip">
+          <div class="stat-value" id="statLessons">...</div>
+          <div class="stat-label">ইন্টারঅ্যাকটিভ পাঠ</div>
+        </div>
+        <div class="stat-chip">
+          <div class="stat-value" id="statMenus">...</div>
+          <div class="stat-label">সুশৃঙ্খল অধ্যায়</div>
+        </div>
+        <div class="stat-chip">
+          <div class="stat-value">১০০%</div>
+          <div class="stat-label">বাংলায় স্ব-শিক্ষণ</div>
         </div>
       </div>
-    </div>
-    <div class="lesson-list" id="lessonList"></div>
-  </aside>
 
-  <main class="main">
-    <header class="topbar">
-      <div class="topbar-left">
-        <button type="button" class="icon-btn" onclick="toggleSidebar()" title="মেনু চালু/বন্ধ করুন">☰</button>
-        <div class="current-title" id="currentTitle">লোড হচ্ছে...</div>
+      <div class="features-grid">
+        <article class="feature-card">
+          <span class="feature-icon" aria-hidden="true">📖</span>
+          <h3>ধাপে ধাপে পাঠ</h3>
+          <p>অধ্যায়ভিত্তিক মেনু ও সহজ বাংলা উদাহরণের মাধ্যমে ব্যাকরণ শেখা।</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-icon" aria-hidden="true">🧩</span>
+          <h3>ইন্টারঅ্যাকটিভ চর্চা</h3>
+          <p>প্রতিটি অধ্যায়ের সাথে রয়েছে কুইজ, ছক ও হাতে-কলমে অনুশীলনী।</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-icon" aria-hidden="true">💾</span>
+          <h3>অগ্রগতি সংরক্ষণ</h3>
+          <p>আপনার অনুশীলনীর অগ্রগতি ও পাঠের অবস্থান স্বয়ংক্রিয়ভাবে সেভ থাকে।</p>
+        </article>
       </div>
-      <div class="nav-controls">
-        <button type="button" class="nav-btn" id="prevBtn" onclick="navigateLesson(-1)" disabled>← আগেরটি</button>
-        <button type="button" class="nav-btn" id="nextBtn" onclick="navigateLesson(1)" disabled>পরবর্তী →</button>
-        <a class="nav-btn hide-mobile" id="newTabBtn" href="#" target="_blank" title="নতুন ট্যাবে খুলুন">↗</a>
-      </div>
-    </header>
+    </section>
 
-    <div class="viewer-wrapper">
-      <div class="loader" id="loader">স্টাডি গাইড লোড হচ্ছে...</div>
-      <iframe id="studyViewer" title="Interactive Study Content"></iframe>
-    </div>
+    <section class="auth-card" aria-label="ব্যবহারকারী প্রবেশ ও নিবন্ধন">
+      <!-- Active Session Card (shown when already logged in) -->
+      <div class="session-card-view" id="sessionCardView">
+        <span class="session-badge">● সক্রিয় সেশন</span>
+        <h2 class="auth-heading">স্বাগতম, <span id="activeUserFullName">শিক্ষার্থী</span>!</h2>
+        <p class="auth-subtext">আপনি ইতোমধ্যে পোর্টালে লগইন অবস্থায় আছেন।</p>
+
+        <div class="session-user-box">
+          <div><strong>Username:</strong> <span id="activeUserName"></span></div>
+          <div><strong>Mobile No:</strong> <span id="activeUserMobile"></span></div>
+        </div>
+
+        <div class="session-actions-stack">
+          <a href="portal.html" class="submit-btn" id="continuePortalLink" style="text-align:center;text-decoration:none;">
+            স্টাডি পোর্টালে প্রবেশ করুন →
+          </a>
+          <button type="button" class="secondary-btn" onclick="handleLogout()">
+            লগআউট করে অন্য অ্যাকাউন্টে প্রবেশ করুন
+          </button>
+        </div>
+      </div>
+
+      <!-- Auth Tabs & Forms (shown when logged out) -->
+      <div id="authFormsWrapper">
+        <div class="auth-tabs" role="tablist" aria-label="প্রবেশের ধরন">
+          <button
+            type="button"
+            class="auth-tab"
+            id="tabLogin"
+            role="tab"
+            aria-selected="true"
+            aria-controls="panelLogin"
+            onclick="switchAuthTab('login')"
+          >
+            প্রবেশ করুন (Login)
+          </button>
+          <button
+            type="button"
+            class="auth-tab"
+            id="tabRegister"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panelRegister"
+            onclick="switchAuthTab('register')"
+          >
+            নতুন অ্যাকাউন্ট
+          </button>
+        </div>
+
+        <div class="auth-body">
+          <div class="feedback-banner" id="authFeedback" role="alert" aria-live="polite"></div>
+
+          <!-- Login Panel -->
+          <div class="form-panel" id="panelLogin" role="tabpanel" aria-labelledby="tabLogin">
+            <h2 class="auth-heading">পোর্টালে প্রবেশ করুন</h2>
+            <p class="auth-subtext">আপনার Username অথবা Mobile No এবং Password দিন।</p>
+
+            <form id="loginForm" novalidate>
+              <div class="field-group">
+                <label class="field-label" for="loginIdentifier">Username অথবা Mobile No</label>
+                <input
+                  type="text"
+                  id="loginIdentifier"
+                  name="identifier"
+                  class="text-input"
+                  autocomplete="username"
+                  placeholder="যেমন: rahim_bd অথবা 017XXXXXXXX"
+                  required
+                />
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="loginPassword">Password</label>
+                <div class="input-wrap">
+                  <input
+                    type="password"
+                    id="loginPassword"
+                    name="password"
+                    class="text-input with-toggle"
+                    autocomplete="current-password"
+                    placeholder="আপনার পাসওয়ার্ড লিখুন"
+                    required
+                  />
+                  <button
+                    type="button"
+                    class="toggle-pw-btn"
+                    aria-label="পাসওয়ার্ড দেখুন"
+                    aria-pressed="false"
+                    onclick="togglePassword('loginPassword', this)"
+                  >👁️</button>
+                </div>
+              </div>
+
+              <div class="form-options">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="loginRemember" checked />
+                  <span>আমাকে মনে রাখুন</span>
+                </label>
+              </div>
+
+              <button type="submit" class="submit-btn" id="loginSubmitBtn">
+                পোর্টালে প্রবেশ করুন →
+              </button>
+            </form>
+
+            <p class="switch-hint">
+              অ্যাকাউন্ট নেই?
+              <button type="button" class="text-link-btn" onclick="switchAuthTab('register')">নতুন অ্যাকাউন্ট তৈরি করুন</button>
+            </p>
+          </div>
+
+          <!-- Register Panel -->
+          <div class="form-panel" id="panelRegister" role="tabpanel" aria-labelledby="tabRegister" hidden>
+            <h2 class="auth-heading">নতুন অ্যাকাউন্ট তৈরি করুন</h2>
+            <p class="auth-subtext">তথ্য পূরণ করলে Username বা Mobile No যেকোনোটি দিয়ে লগইন করতে পারবেন।</p>
+
+            <form id="registerForm" novalidate>
+              <div class="field-group">
+                <label class="field-label" for="regFullName">পূর্ণ নাম</label>
+                <input
+                  type="text"
+                  id="regFullName"
+                  name="fullName"
+                  class="text-input"
+                  autocomplete="name"
+                  placeholder="আপনার নাম লিখুন"
+                  required
+                />
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="regUsername">Username</label>
+                <input
+                  type="text"
+                  id="regUsername"
+                  name="username"
+                  class="text-input"
+                  autocomplete="username"
+                  placeholder="যেমন: rahim_bd"
+                  required
+                />
+                <span class="field-hint">ইংরেজি অক্ষর, সংখ্যা, '.', '_' বা '-' (৩–৩০ অক্ষর)</span>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="regMobile">Mobile No</label>
+                <input
+                  type="tel"
+                  id="regMobile"
+                  name="mobile"
+                  class="text-input"
+                  inputmode="tel"
+                  autocomplete="tel"
+                  placeholder="যেমন: 017XXXXXXXX"
+                  required
+                />
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="regPassword">Password</label>
+                <div class="input-wrap">
+                  <input
+                    type="password"
+                    id="regPassword"
+                    name="password"
+                    class="text-input with-toggle"
+                    autocomplete="new-password"
+                    placeholder="কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড"
+                    minlength="6"
+                    required
+                  />
+                  <button
+                    type="button"
+                    class="toggle-pw-btn"
+                    aria-label="পাসওয়ার্ড দেখুন"
+                    aria-pressed="false"
+                    onclick="togglePassword('regPassword', this)"
+                  >👁️</button>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="regConfirmPassword">পুনরায় Password দিন</label>
+                <div class="input-wrap">
+                  <input
+                    type="password"
+                    id="regConfirmPassword"
+                    name="confirmPassword"
+                    class="text-input with-toggle"
+                    autocomplete="new-password"
+                    placeholder="পাসওয়ার্ডটি আবার লিখুন"
+                    minlength="6"
+                    required
+                  />
+                  <button
+                    type="button"
+                    class="toggle-pw-btn"
+                    aria-label="পাসওয়ার্ড দেখুন"
+                    aria-pressed="false"
+                    onclick="togglePassword('regConfirmPassword', this)"
+                  >👁️</button>
+                </div>
+              </div>
+
+              <button type="submit" class="submit-btn" id="registerSubmitBtn">
+                অ্যাকাউন্ট তৈরি ও প্রবেশ করুন →
+              </button>
+            </form>
+
+            <p class="switch-hint">
+              ইতোমধ্যে অ্যাকাউন্ট আছে?
+              <button type="button" class="text-link-btn" onclick="switchAuthTab('login')">লগইন করুন</button>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- Admin Visual Menu Manager Modal -->
-  <div class="modal-backdrop" id="menuManagerModal">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h2>⚙️ মেনু ও সাব-মেনু সাজান (অ্যাডমিন প্যানেল)</h2>
-        <button type="button" class="modal-close" onclick="closeMenuBuilder()">✕</button>
-      </div>
-      <div class="modal-body">
-        <div class="token-box">
-          <div class="token-box-title">
-            <span>🔐 অ্যাডমিন কন্ট্রোল ও GitHub টোকেন</span>
-            <a href="https://github.com/settings/tokens/new?description=StudyPortalMenu&scopes=public_repo" target="_blank">টোকেন তৈরি করুন ↗</a>
-          </div>
-          <div>এই বাটনটি সাধারণ ভিজিটরদের জন্য লুকানো থাকে। শুধু আপনার টোকেন সেভ থাকলেই <strong>“💾 সেভ ও পাবলিশ করুন”</strong> কাজ করবে।</div>
-          <div class="token-input-row">
-            <input type="password" id="ghTokenInput" placeholder="ghp_xxxxxxxxxxxx... (GitHub টোকেন এখানে পেস্ট করুন)" />
-            <button type="button" class="btn-secondary" onclick="saveGitHubToken()">টোকেন সেভ</button>
-            <button type="button" class="btn-secondary" onclick="lockAdminMode()" title="এই ব্রাউজার থেকে অ্যাডমিন বাটন লুকান">🔒 লক করুন</button>
-          </div>
-        </div>
-
-        <div class="add-menu-bar">
-          <input type="text" id="newMenuInput" placeholder="নতুন মেনুর নাম লিখুন (যেমন: অধ্যায় ১: ইসমের পরিচয়)..." />
-          <button type="button" class="btn-primary" onclick="addNewMenu()">+ মেনু যোগ করুন</button>
-        </div>
-
-        <div id="builderContainer"></div>
-      </div>
-      <div class="modal-footer">
-        <span class="save-feedback" id="saveFeedback"></span>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" class="btn-secondary" onclick="closeMenuBuilder()">বন্ধ করুন</button>
-          <button type="button" class="btn-primary" id="publishBtn" onclick="saveAndPublishMenus()">💾 সেভ ও পাবলিশ করুন</button>
-        </div>
-      </div>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© বাইয়্যানা ড্রিম বাঙলা — আরবি ব্যাকরণ ও ভাষা শিক্ষা</span>
+      <span>তথ্য আপনার ব্রাউজারে নিরাপদভাবে সংরক্ষিত থাকে (পরবর্তীতে সার্ভার সংযোগযোগ্য)</span>
     </div>
-  </div>
+  </footer>
 
   <script>
-    const GITHUB_USER = "mrahmangemini-create";
-    const GITHUB_REPO = "arabic-study";
-    const LESSONS_FOLDER = "lessons";
-    const CACHE_KEY = "auto_lessons_cache_v12";
-    const TOKEN_KEY = "study_portal_gh_token";
-
-    const DEFAULT_LESSONS = [
-      {
-        id: "1-arabic-words",
-        title: "তিন ধরনের আরবি শব্দ: ইসম, ফি'ল ও হরফ",
-        file: "lessons/1-arabic-words.html"
-      }
-    ];
-
-    let MENUS = [];
-    let FLAT_LESSONS = [];
-    let searchQuery = "";
-    let currentIndex = 0;
-    let openMenuIds = new Set();
-
-    const sidebarEl = document.getElementById("sidebar");
-    const overlayEl = document.getElementById("overlay");
-    const lessonListEl = document.getElementById("lessonList");
-    const searchInputEl = document.getElementById("searchInput");
-    const viewerEl = document.getElementById("studyViewer");
-    const loaderEl = document.getElementById("loader");
-    const currentTitleEl = document.getElementById("currentTitle");
-    const prevBtn = document.getElementById("prevBtn");
-    const nextBtn = document.getElementById("nextBtn");
-    const newTabBtn = document.getElementById("newTabBtn");
-    const syncTextEl = document.getElementById("syncText");
-
-    // অ্যাডমিন বাটন কন্ট্রোল (শুধুমাত্র টোকেন সেভ থাকলে বা #admin দিলে বা ৫ বার ট্যাপ করলে দেখাবে)
-    function checkAdminAccess() {
-      const hasToken = !!localStorage.getItem(TOKEN_KEY);
-      const isAdminHash = window.location.hash.toLowerCase().includes("admin");
-      if (hasToken || isAdminHash) {
-        document.body.classList.add("admin-unlocked");
-        if (isAdminHash) {
-          try {
-            window.history.replaceState(null, "", window.location.pathname);
-          } catch (e) {}
-        }
-      }
-    }
-
-    function setupSecretAdminTap() {
-      let tapCount = 0;
-      let tapTimer = null;
-      const kicker = document.getElementById("portalKicker");
-      if (!kicker) return;
-      kicker.addEventListener("click", () => {
-        tapCount++;
-        clearTimeout(tapTimer);
-        if (tapCount >= 5) {
-          tapCount = 0;
-          document.body.classList.add("admin-unlocked");
-          openMenuBuilder();
-        } else {
-          tapTimer = setTimeout(() => { tapCount = 0; }, 2000);
-        }
-      });
-    }
-
-    function lockAdminMode() {
-      localStorage.removeItem(TOKEN_KEY);
-      document.body.classList.remove("admin-unlocked");
-      closeMenuBuilder();
-    }
-
     function toBanglaDigits(n) {
       const digits = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
-      return String(n).replace(/\d/g, d => digits[Number(d)]);
+      return String(n).replace(/\d/g, (d) => digits[Number(d)]);
     }
 
-    function escapeHTML(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+    function showFeedback(message, type = "error") {
+      const el = document.getElementById("authFeedback");
+      el.textContent = message;
+      el.className = `feedback-banner visible ${type}`;
     }
 
-    function getCleanHashId() {
-      const rawHash = window.location.hash.replace(/^#/, "").split("?")[0].trim();
-      if (!rawHash || rawHash.toLowerCase() === "admin") return "";
-      try {
-        return decodeURIComponent(rawHash);
-      } catch (e) {
-        return rawHash;
-      }
+    function clearFeedback() {
+      const el = document.getElementById("authFeedback");
+      el.textContent = "";
+      el.className = "feedback-banner";
     }
 
-    function rebuildFlatLessons() {
-      FLAT_LESSONS = [];
-      MENUS.forEach(menu => {
-        (menu.lessons || []).forEach(lesson => {
-          FLAT_LESSONS.push({
-            ...lesson,
-            menuId: menu.menuId,
-            menuTitle: menu.menuTitle
-          });
-        });
-      });
-      document.getElementById("lessonCount").textContent = `মোট পাঠ: ${toBanglaDigits(FLAT_LESSONS.length)}টি`;
+    function switchAuthTab(tabName) {
+      clearFeedback();
+      const isLogin = tabName === "login";
+
+      const tabLogin = document.getElementById("tabLogin");
+      const tabRegister = document.getElementById("tabRegister");
+      const panelLogin = document.getElementById("panelLogin");
+      const panelRegister = document.getElementById("panelRegister");
+
+      tabLogin.setAttribute("aria-selected", String(isLogin));
+      tabRegister.setAttribute("aria-selected", String(!isLogin));
+
+      panelLogin.hidden = !isLogin;
+      panelRegister.hidden = isLogin;
+
+      const focusTarget = isLogin
+        ? document.getElementById("loginIdentifier")
+        : document.getElementById("regFullName");
+      if (focusTarget) focusTarget.focus();
     }
 
-    function toggleMenu(menuId) {
-      if (openMenuIds.has(menuId)) {
-        openMenuIds.delete(menuId);
+    function togglePassword(inputId, btn) {
+      const input = document.getElementById(inputId);
+      if (!input) return;
+      const showing = input.type === "text";
+      input.type = showing ? "password" : "text";
+      btn.setAttribute("aria-pressed", String(!showing));
+      btn.setAttribute("aria-label", showing ? "পাসওয়ার্ড দেখুন" : "পাসওয়ার্ড লুকান");
+      btn.textContent = showing ? "👁️" : "🙈";
+    }
+
+    function renderSessionUI() {
+      const session = window.AuthService ? window.AuthService.getSession() : null;
+      const sessionView = document.getElementById("sessionCardView");
+      const formsWrapper = document.getElementById("authFormsWrapper");
+      const navLoginBtn = document.getElementById("navLoginBtn");
+      const navRegisterBtn = document.getElementById("navRegisterBtn");
+      const navPortalBtn = document.getElementById("navPortalBtn");
+      const navLogoutBtn = document.getElementById("navLogoutBtn");
+
+      if (session) {
+        sessionView.classList.add("active");
+        formsWrapper.hidden = true;
+        navLoginBtn.hidden = true;
+        navRegisterBtn.hidden = true;
+        navPortalBtn.hidden = false;
+        navLogoutBtn.hidden = false;
+
+        const targetUrl = window.AuthService.getSafeRedirectUrl("portal.html");
+        document.getElementById("continuePortalLink").href = targetUrl;
+        navPortalBtn.href = targetUrl;
+
+        document.getElementById("activeUserFullName").textContent = session.fullName || session.username;
+        document.getElementById("activeUserName").textContent = session.username;
+        document.getElementById("activeUserMobile").textContent = session.mobile;
       } else {
-        openMenuIds.add(menuId);
+        sessionView.classList.remove("active");
+        formsWrapper.hidden = false;
+        navLoginBtn.hidden = false;
+        navRegisterBtn.hidden = false;
+        navPortalBtn.hidden = true;
+        navLogoutBtn.hidden = true;
       }
-      renderList();
     }
 
-    function toggleAllMenus() {
-      const anyOpen = MENUS.some(g => openMenuIds.has(g.menuId));
-      if (anyOpen) {
-        openMenuIds.clear();
-      } else {
-        MENUS.forEach(g => openMenuIds.add(g.menuId));
+    function handleLogout() {
+      if (window.AuthService) {
+        window.AuthService.logout();
       }
-      renderList();
+      clearFeedback();
+      renderSessionUI();
+      switchAuthTab("login");
     }
 
-    function attachProgressBridge(lessonId) {
+    async function loadCurriculumStats() {
+      const lessonsEl = document.getElementById("statLessons");
+      const menusEl = document.getElementById("statMenus");
       try {
-        const win = viewerEl.contentWindow;
-        if (!win) return;
-        const storageKey = `study_progress_${lessonId}`;
-        win.notebookAppApi = {
-          getAppState: async () => {
-            const raw = localStorage.getItem(storageKey);
-            return raw ? JSON.parse(raw) : null;
-          },
-          setAppState: async (state) => {
-            localStorage.setItem(storageKey, JSON.stringify(state));
-          },
-          notifyAppReady: () => {}
-        };
-      } catch (e) {}
-    }
-
-    async function fetchAutoLessons() {
-      try {
-        const res = await fetch(`lessons.json?t=${Date.now()}`, { cache: "no-store" });
-        if (!res.ok) return null;
-        const data = await res.json();
-        if (!Array.isArray(data) || data.length === 0) return null;
-        return data.filter(item => item && item.file && /\.html$/i.test(item.file));
-      } catch (e) {
-        return null;
-      }
-    }
-
-    async function fetchCustomMenus() {
-      try {
-        const res = await fetch(`menus.json?t=${Date.now()}`, { cache: "no-store" });
-        if (!res.ok) return null;
-        const data = await res.json();
-        return Array.isArray(data) && data.length > 0 ? data : null;
-      } catch (e) {
-        return null;
-      }
-    }
-
-    function mergeMenusWithLessons(allLessons, customMenus) {
-      const lessonsList = (allLessons && allLessons.length > 0) ? allLessons : [...DEFAULT_LESSONS];
-      const lessonByFile = new Map();
-      lessonsList.forEach(l => lessonByFile.set(decodeURIComponent(l.file), l));
-
-      if (!customMenus || customMenus.length === 0) {
-        return [{
-          menuId: "menu-1",
-          menuTitle: "সকল পাঠসমূহ",
-          lessons: lessonsList
-        }];
-      }
-
-      const usedFiles = new Set();
-      const resultMenus = [];
-
-      customMenus.forEach((m, idx) => {
-        const matched = [];
-        (m.lessons || []).forEach(savedL => {
-          const key = decodeURIComponent(savedL.file || "");
-          const liveLesson = lessonByFile.get(key) || savedL;
-          if (liveLesson && liveLesson.file && !usedFiles.has(key)) {
-            usedFiles.add(key);
-            matched.push(liveLesson);
+        const [lessonsRes, menusRes] = await Promise.all([
+          fetch(`lessons.json?t=${Date.now()}`, { cache: "no-store" }),
+          fetch(`menus.json?t=${Date.now()}`, { cache: "no-store" })
+        ]);
+        if (lessonsRes.ok) {
+          const lessons = await lessonsRes.json();
+          if (Array.isArray(lessons)) {
+            lessonsEl.textContent = `${toBanglaDigits(lessons.length)}টি`;
           }
-        });
-        resultMenus.push({
-          menuId: m.menuId || `menu-${idx + 1}`,
-          menuTitle: m.menuTitle || `অধ্যায় ${toBanglaDigits(idx + 1)}`,
-          lessons: matched
-        });
-      });
-
-      const unassigned = lessonsList.filter(l => !usedFiles.has(decodeURIComponent(l.file)));
-      if (unassigned.length > 0) {
-        let newMenu = resultMenus.find(m => m.menuId === "menu-unassigned");
-        if (!newMenu) {
-          newMenu = {
-            menuId: "menu-unassigned",
-            menuTitle: "নতুন যুক্ত পাঠসমূহ",
-            lessons: []
-          };
-          resultMenus.push(newMenu);
         }
-        newMenu.lessons.push(...unassigned);
-      }
-
-      return resultMenus;
-    }
-
-    async function syncLessons(forceRefresh = false) {
-      if (forceRefresh) {
-        localStorage.removeItem(CACHE_KEY);
-      }
-      if (syncTextEl) syncTextEl.textContent = "পাঠ লোড হচ্ছে...";
-
-      const [autoLessons, customMenus] = await Promise.all([
-        fetchAutoLessons(),
-        fetchCustomMenus()
-      ]);
-
-      if (autoLessons || customMenus) {
-        const activeFile = FLAT_LESSONS[currentIndex]?.file;
-        MENUS = mergeMenusWithLessons(autoLessons, customMenus);
-        localStorage.setItem(CACHE_KEY, JSON.stringify(MENUS));
-        rebuildFlatLessons();
-
-        const hashId = getCleanHashId();
-        let targetIdx = FLAT_LESSONS.findIndex(l => l.id === hashId);
-        if (targetIdx < 0 && activeFile) {
-          targetIdx = FLAT_LESSONS.findIndex(l => l.file === activeFile);
-        }
-        if (targetIdx < 0) targetIdx = 0;
-
-        if (FLAT_LESSONS[targetIdx]) {
-          openMenuIds.add(FLAT_LESSONS[targetIdx].menuId);
-        }
-
-        if (FLAT_LESSONS[targetIdx] && (FLAT_LESSONS[targetIdx].file !== activeFile || forceRefresh)) {
-          loadLesson(targetIdx, false);
-        } else {
-          currentIndex = targetIdx;
-          if (FLAT_LESSONS[targetIdx]) {
-            currentTitleEl.textContent = `${toBanglaDigits(targetIdx + 1)}. ${FLAT_LESSONS[targetIdx].title}`;
-          }
-          prevBtn.disabled = targetIdx === 0;
-          nextBtn.disabled = targetIdx >= FLAT_LESSONS.length - 1;
-          renderList();
-        }
-        if (syncTextEl) syncTextEl.textContent = `${toBanglaDigits(FLAT_LESSONS.length)}টি পাঠ প্রস্তুত`;
-      } else if (syncTextEl) {
-        syncTextEl.textContent = `${toBanglaDigits(FLAT_LESSONS.length)}টি পাঠ প্রস্তুত`;
-      }
-    }
-
-    function init() {
-      checkAdminAccess();
-      setupSecretAdminTap();
-
-      for (let i = 1; i <= 11; i++) {
-        try { localStorage.removeItem(`auto_lessons_cache_v${i}`); } catch (e) {}
-      }
-
-      try {
-        const cached = localStorage.getItem(CACHE_KEY);
-        if (cached) {
-          const parsed = JSON.parse(cached);
-          if (Array.isArray(parsed) && parsed.length > 0) {
-            MENUS = parsed;
+        if (menusRes.ok) {
+          const menus = await menusRes.json();
+          if (Array.isArray(menus)) {
+            menusEl.textContent = `${toBanglaDigits(menus.length)}টি`;
           }
         }
       } catch (e) {}
 
-      if (MENUS.length === 0) {
-        MENUS = mergeMenusWithLessons(DEFAULT_LESSONS, null);
-      }
-
-      rebuildFlatLessons();
-
-      const hashId = getCleanHashId();
-      const foundIdx = FLAT_LESSONS.findIndex(item => item.id === hashId);
-      const startIdx = foundIdx >= 0 ? foundIdx : 0;
-
-      openMenuIds.clear();
-      if (FLAT_LESSONS[startIdx]) {
-        openMenuIds.add(FLAT_LESSONS[startIdx].menuId);
-      }
-
-      loadLesson(startIdx, false);
-
-      searchInputEl.addEventListener("input", (e) => {
-        searchQuery = e.target.value.toLowerCase().trim();
-        renderList();
-      });
-
-      viewerEl.addEventListener("load", () => {
-        loaderEl.style.display = "none";
-        if (FLAT_LESSONS[currentIndex]) {
-          attachProgressBridge(FLAT_LESSONS[currentIndex].id);
-        }
-      });
-
-      syncLessons(false);
+      if (lessonsEl.textContent === "...") lessonsEl.textContent = "২০+";
+      if (menusEl.textContent === "...") menusEl.textContent = "২+";
     }
 
-    function renderList() {
-      let globalCounter = 0;
-      let totalMatches = 0;
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      clearFeedback();
+      const btn = document.getElementById("loginSubmitBtn");
+      const identifier = document.getElementById("loginIdentifier").value;
+      const password = document.getElementById("loginPassword").value;
+      const remember = document.getElementById("loginRemember").checked;
 
-      const htmlParts = MENUS.map(menu => {
-        const itemsWithIdx = (menu.lessons || []).map(item => {
-          const idx = globalCounter++;
-          return { ...item, originalIndex: idx };
-        });
-
-        const menuMatches = searchQuery && menu.menuTitle.toLowerCase().includes(searchQuery);
-        const visibleItems = searchQuery && !menuMatches
-          ? itemsWithIdx.filter(item => item.title.toLowerCase().includes(searchQuery))
-          : itemsWithIdx;
-
-        if (visibleItems.length === 0) return "";
-        totalMatches += visibleItems.length;
-
-        const hasActiveLesson = itemsWithIdx.some(item => item.originalIndex === currentIndex);
-        const isOpen = searchQuery ? true : openMenuIds.has(menu.menuId);
-
-        const subItemsHtml = visibleItems.map(item => `
-          <div class="lesson-item ${item.originalIndex === currentIndex ? 'active' : ''}" onclick="loadLesson(${item.originalIndex})">
-            <div class="lesson-num">${toBanglaDigits(item.originalIndex + 1)}</div>
-            <div class="lesson-info">
-              <div class="lesson-title">${escapeHTML(item.title)}</div>
-            </div>
-          </div>
-        `).join("");
-
-        return `
-          <div class="menu-group ${isOpen ? 'open' : ''} ${hasActiveLesson ? 'has-active' : ''}">
-            <button type="button" class="menu-header" onclick="toggleMenu('${escapeHTML(menu.menuId)}')" aria-expanded="${isOpen}">
-              <div class="menu-title-wrap">
-                <span class="menu-folder-icon">${isOpen ? '📂' : '📁'}</span>
-                <span class="menu-title">${escapeHTML(menu.menuTitle)}</span>
-              </div>
-              <div class="menu-meta">
-                <span class="menu-badge">${toBanglaDigits(visibleItems.length)}</span>
-                <span class="menu-chevron">▼</span>
-              </div>
-            </button>
-            <div class="submenu-list">
-              ${subItemsHtml}
-            </div>
-          </div>
-        `;
-      }).filter(Boolean);
-
-      if (totalMatches === 0) {
-        lessonListEl.innerHTML = `<div style="padding:20px;text-align:center;color:#57483f;font-size:13px;">কোনো পাঠ পাওয়া যায়নি</div>`;
-        return;
-      }
-
-      lessonListEl.innerHTML = htmlParts.join("");
-    }
-
-    function loadLesson(index, closeMobileMenu = true) {
-      if (index < 0 || index >= FLAT_LESSONS.length) return;
-      currentIndex = index;
-      const lesson = FLAT_LESSONS[index];
-
-      openMenuIds.add(lesson.menuId);
-
-      loaderEl.style.display = "flex";
-      viewerEl.src = lesson.file;
-      newTabBtn.href = lesson.file;
-      currentTitleEl.textContent = `${toBanglaDigits(index + 1)}. ${lesson.title}`;
-
+      btn.disabled = true;
       try {
-        window.history.replaceState(null, "", `${window.location.pathname}#${lesson.id}`);
-      } catch (e) {}
-
-      prevBtn.disabled = index === 0;
-      nextBtn.disabled = index === FLAT_LESSONS.length - 1;
-
-      renderList();
-      if (closeMobileMenu && window.innerWidth <= 768) {
-        toggleSidebar(false);
-      }
-    }
-
-    function navigateLesson(step) {
-      loadLesson(currentIndex + step);
-    }
-
-    function toggleSidebar(forceState) {
-      if (window.innerWidth <= 768) {
-        const shouldOpen = typeof forceState === "boolean" ? forceState : !sidebarEl.classList.contains("open");
-        sidebarEl.classList.toggle("open", shouldOpen);
-        overlayEl.classList.toggle("open", shouldOpen);
-      } else {
-        sidebarEl.classList.toggle("collapsed");
-      }
-    }
-
-    /* ================= ADMIN VISUAL MENU BUILDER & AUTO-PUBLISH ================= */
-    let draftMenus = [];
-
-    function setFeedback(msg, isError = false) {
-      const el = document.getElementById("saveFeedback");
-      el.textContent = msg;
-      el.className = isError ? "save-feedback error" : "save-feedback";
-    }
-
-    function openMenuBuilder() {
-      draftMenus = JSON.parse(JSON.stringify(MENUS));
-      const savedToken = localStorage.getItem(TOKEN_KEY) || "";
-      document.getElementById("ghTokenInput").value = savedToken;
-      setFeedback("");
-      renderBuilder();
-      document.getElementById("menuManagerModal").classList.add("open");
-    }
-
-    function closeMenuBuilder() {
-      document.getElementById("menuManagerModal").classList.remove("open");
-    }
-
-    function saveGitHubToken() {
-      const val = document.getElementById("ghTokenInput").value.trim();
-      if (!val) {
-        localStorage.removeItem(TOKEN_KEY);
-        setFeedback("টোকেন মুছে ফেলা হয়েছে।", true);
-        return;
-      }
-      localStorage.setItem(TOKEN_KEY, val);
-      document.body.classList.add("admin-unlocked");
-      setFeedback("✅ টোকেন ব্রাউজারে সেভ হয়েছে! এখন মেনু সাজিয়ে 'সেভ ও পাবলিশ করুন' চাপুন।");
-    }
-
-    function addNewMenu() {
-      const input = document.getElementById("newMenuInput");
-      const title = input.value.trim();
-      if (!title) return;
-      draftMenus.push({
-        menuId: "menu-" + Date.now(),
-        menuTitle: title,
-        lessons: []
-      });
-      input.value = "";
-      renderBuilder();
-    }
-
-    function renameDraftMenu(mIdx, newTitle) {
-      if (draftMenus[mIdx]) {
-        draftMenus[mIdx].menuTitle = newTitle;
-      }
-    }
-
-    function moveDraftMenu(mIdx, dir) {
-      const target = mIdx + dir;
-      if (target < 0 || target >= draftMenus.length) return;
-      const temp = draftMenus[mIdx];
-      draftMenus[mIdx] = draftMenus[target];
-      draftMenus[target] = temp;
-      renderBuilder();
-    }
-
-    function deleteDraftMenu(mIdx) {
-      const menu = draftMenus[mIdx];
-      if (!menu) return;
-      if (menu.lessons && menu.lessons.length > 0) {
-        if (draftMenus.length === 1) {
-          alert("সবশেষ মেনুটি মুছে ফেলা যাবে না। আগে আরেকটি মেনু তৈরি করুন।");
-          return;
-        }
-        const fallbackIdx = mIdx === 0 ? 1 : 0;
-        draftMenus[fallbackIdx].lessons.push(...menu.lessons);
-      }
-      draftMenus.splice(mIdx, 1);
-      renderBuilder();
-    }
-
-    function moveLessonToMenu(fromMenuIdx, lessonIdx, toMenuIdx) {
-      toMenuIdx = Number(toMenuIdx);
-      if (fromMenuIdx === toMenuIdx) return;
-      const [moved] = draftMenus[fromMenuIdx].lessons.splice(lessonIdx, 1);
-      draftMenus[toMenuIdx].lessons.push(moved);
-      renderBuilder();
-    }
-
-    function reorderLessonInMenu(menuIdx, lessonIdx, dir) {
-      const list = draftMenus[menuIdx].lessons;
-      const target = lessonIdx + dir;
-      if (target < 0 || target >= list.length) return;
-      const temp = list[lessonIdx];
-      list[lessonIdx] = list[target];
-      list[target] = temp;
-      renderBuilder();
-    }
-
-    function renderBuilder() {
-      const container = document.getElementById("builderContainer");
-      container.innerHTML = draftMenus.map((menu, mIdx) => {
-        const menuOptions = draftMenus.map((optM, optIdx) =>
-          `<option value="${optIdx}" ${optIdx === mIdx ? 'selected' : ''}>${escapeHTML(optM.menuTitle)}</option>`
-        ).join("");
-
-        const lessonsHtml = (menu.lessons || []).length === 0
-          ? `<div style="font-size:12px;color:#57483f;padding:6px;">এই মেনুতে কোনো ক্লাস নেই। নিচের যেকোনো ক্লাসের ড্রপডাউন থেকে এখানে আনুন।</div>`
-          : menu.lessons.map((lesson, lIdx) => `
-              <div class="builder-lesson-row">
-                <span class="builder-lesson-name" title="${escapeHTML(lesson.title)}">${escapeHTML(lesson.title)}</span>
-                <select class="builder-move-select" onchange="moveLessonToMenu(${mIdx}, ${lIdx}, this.value)" title="মেনু পরিবর্তন করুন">
-                  ${menuOptions}
-                </select>
-                <button type="button" class="mini-btn" onclick="reorderLessonInMenu(${mIdx}, ${lIdx}, -1)" title="উপরে নিন">↑</button>
-                <button type="button" class="mini-btn" onclick="reorderLessonInMenu(${mIdx}, ${lIdx}, 1)" title="নিচে নিন">↓</button>
-              </div>
-            `).join("");
-
-        return `
-          <div class="builder-menu-card">
-            <div class="builder-menu-top">
-              <span>📁</span>
-              <input type="text" value="${escapeHTML(menu.menuTitle)}" onchange="renameDraftMenu(${mIdx}, this.value)" placeholder="মেনুর নাম লিখুন..." />
-              <button type="button" class="mini-btn" onclick="moveDraftMenu(${mIdx}, -1)" title="মেনু উপরে নিন">↑</button>
-              <button type="button" class="mini-btn" onclick="moveDraftMenu(${mIdx}, 1)" title="মেনু নিচে নিন">↓</button>
-              <button type="button" class="mini-btn danger" onclick="deleteDraftMenu(${mIdx})" title="মেনু মুছুন">🗑️</button>
-            </div>
-            <div class="builder-lesson-list">
-              ${lessonsHtml}
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function utf8ToBase64(str) {
-      return btoa(unescape(encodeURIComponent(str)));
-    }
-
-    async function saveAndPublishMenus() {
-      const cleanMenus = draftMenus.filter(m => m.menuTitle && m.menuTitle.trim());
-      MENUS = JSON.parse(JSON.stringify(cleanMenus));
-      localStorage.setItem(CACHE_KEY, JSON.stringify(MENUS));
-      rebuildFlatLessons();
-      renderList();
-
-      const token = (document.getElementById("ghTokenInput").value.trim()) || localStorage.getItem(TOKEN_KEY);
-      if (!token) {
-        setFeedback("⚠️ আপনার ব্রাউজারে সেভ হয়েছে, তবে সবার জন্য লাইভ করতে উপরে GitHub টোকেন দিন।", true);
-        return;
-      }
-      localStorage.setItem(TOKEN_KEY, token);
-      document.body.classList.add("admin-unlocked");
-
-      const publishBtn = document.getElementById("publishBtn");
-      publishBtn.disabled = true;
-      setFeedback("⏳ GitHub-এ অটোমেটিক সেভ ও পাবলিশ হচ্ছে...");
-
-      const apiUrl = `https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/menus.json`;
-
-      try {
-        let existingSha = null;
-        const getRes = await fetch(apiUrl, {
-          headers: {
-            "Authorization": `Bearer ${token}`,
-            "Accept": "application/vnd.github+json"
-          }
-        });
-        if (getRes.ok) {
-          const fileData = await getRes.json();
-          existingSha = fileData.sha;
-        }
-
-        const bodyPayload = {
-          message: "Update menus from study portal UI",
-          content: utf8ToBase64(JSON.stringify(cleanMenus, null, 2)),
-          branch: "main"
-        };
-        if (existingSha) {
-          bodyPayload.sha = existingSha;
-        }
-
-        const putRes = await fetch(apiUrl, {
-          method: "PUT",
-          headers: {
-            "Authorization": `Bearer ${token}`,
-            "Accept": "application/vnd.github+json",
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify(bodyPayload)
-        });
-
-        if (!putRes.ok) {
-          const errData = await putRes.json().catch(() => ({}));
-          throw new Error(errData.message || `Error ${putRes.status}`);
-        }
-
-        setFeedback("✅ সফলভাবে পাবলিশ হয়েছে! ১-২ মিনিটের মধ্যে সবার পেইজে আপডেট হয়ে যাবে।");
+        await window.AuthService.login({ identifier, password, remember });
+        showFeedback("সফলভাবে প্রবেশ হয়েছে! স্টাডি পোর্টালে নিয়ে যাওয়া হচ্ছে...", "success");
+        const nextUrl = window.AuthService.getSafeRedirectUrl("portal.html");
+        window.location.href = nextUrl;
       } catch (err) {
-        setFeedback(`❌ পাবলিশ ব্যর্থ হয়েছে: ${err.message} (টোকেনটি সঠিক কিনা দেখুন)`, true);
-      } finally {
-        publishBtn.disabled = false;
+        showFeedback(err.message || "লগইন করা যায়নি।", "error");
+        btn.disabled = false;
       }
-    }
+    });
 
-    init();
+    document.getElementById("registerForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      clearFeedback();
+      const btn = document.getElementById("registerSubmitBtn");
+      const fullName = document.getElementById("regFullName").value;
+      const username = document.getElementById("regUsername").value;
+      const mobile = document.getElementById("regMobile").value;
+      const password = document.getElementById("regPassword").value;
+      const confirmPassword = document.getElementById("regConfirmPassword").value;
+
+      if (password !== confirmPassword) {
+        showFeedback("দুইটি পাসওয়ার্ড এক নয়। অনুগ্রহ করে একই পাসওয়ার্ড দিন।", "error");
+        return;
+      }
+
+      btn.disabled = true;
+      try {
+        await window.AuthService.register({
+          fullName,
+          username,
+          mobile,
+          password,
+          remember: true
+        });
+        showFeedback("অ্যাকাউন্ট তৈরি হয়েছে! স্টাডি পোর্টালে প্রবেশ হচ্ছে...", "success");
+        const nextUrl = window.AuthService.getSafeRedirectUrl("portal.html");
+        window.location.href = nextUrl;
+      } catch (err) {
+        showFeedback(err.message || "অ্যাকাউন্ট তৈরি করা যায়নি।", "error");
+        btn.disabled = false;
+      }
+    });
+
+    renderSessionUI();
+    loadCurriculumStats();
   </script>
 </body>
 </html>
