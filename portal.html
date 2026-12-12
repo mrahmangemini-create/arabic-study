@@ -723,7 +723,22 @@
       <span class="portal-kicker" id="portalKicker">স্ব-শিক্ষণ সহায়িকা</span>
       <div class="portal-title">আরবি ব্যাকরণ ও ভাষা শিক্ষা</div>
       <div class="lesson-count" id="lessonCount">মোট পাঠ: লোড হচ্ছে...</div>
-      <input type="text" class="search-box" id="searchInput" placeholder="অধ্যায় বা টপিক খুঁজুন..." />
+      <input
+        type="search"
+        class="search-box"
+        id="searchInput"
+        name="lesson_filter"
+        placeholder="অধ্যায় বা টপিক খুঁজুন..."
+        autocomplete="off"
+        autocapitalize="off"
+        autocorrect="off"
+        spellcheck="false"
+        data-lpignore="true"
+        data-1p-ignore="true"
+        data-form-type="other"
+        aria-label="অধ্যায় বা টপিক খুঁজুন"
+        readonly
+      />
       <div class="sync-status">
         <span id="syncText">প্রস্তুত</span>
         <div class="sync-actions">
@@ -771,14 +786,14 @@
           </div>
           <div>এই বাটনটি সাধারণ ভিজিটরদের জন্য লুকানো থাকে। শুধু আপনার টোকেন সেভ থাকলেই <strong>“💾 সেভ ও পাবলিশ করুন”</strong> কাজ করবে।</div>
           <div class="token-input-row">
-            <input type="password" id="ghTokenInput" placeholder="ghp_xxxxxxxxxxxx... (GitHub টোকেন এখানে পেস্ট করুন)" />
+            <input type="password" id="ghTokenInput" autocomplete="new-password" data-lpignore="true" data-1p-ignore="true" placeholder="ghp_xxxxxxxxxxxx... (GitHub টোকেন এখানে পেস্ট করুন)" />
             <button type="button" class="btn-secondary" onclick="saveGitHubToken()">টোকেন সেভ</button>
             <button type="button" class="btn-secondary" onclick="lockAdminMode()" title="এই ব্রাউজার থেকে অ্যাডমিন বাটন লুকান">🔒 লক করুন</button>
           </div>
         </div>
 
         <div class="add-menu-bar">
-          <input type="text" id="newMenuInput" placeholder="নতুন মেনুর নাম লিখুন (যেমন: অধ্যায় ১: ইসমের পরিচয়)..." />
+          <input type="text" id="newMenuInput" autocomplete="off" data-lpignore="true" placeholder="নতুন মেনুর নাম লিখুন (যেমন: অধ্যায় ১: ইসমের পরিচয়)..." />
           <button type="button" class="btn-primary" onclick="addNewMenu()">+ মেনু যোগ করুন</button>
         </div>
 
@@ -1108,7 +1123,33 @@
 
       loadLesson(startIdx, false);
 
+      // ব্রাউজারের পাসওয়ার্ড ম্যানেজার যেন সার্চ বক্সে ইউজারনেম অটোফিল না করে
+      searchInputEl.value = "";
+      searchQuery = "";
+      const unlockSearchBox = () => {
+        if (searchInputEl.hasAttribute("readonly")) {
+          searchInputEl.removeAttribute("readonly");
+        }
+      };
+      searchInputEl.addEventListener("pointerdown", unlockSearchBox);
+      searchInputEl.addEventListener("focus", unlockSearchBox);
+
+      [150, 600].forEach((delay) => {
+        setTimeout(() => {
+          if (searchInputEl.hasAttribute("readonly") && searchInputEl.value) {
+            searchInputEl.value = "";
+            searchQuery = "";
+            renderList();
+          }
+        }, delay);
+      });
+
       searchInputEl.addEventListener("input", (e) => {
+        if (searchInputEl.hasAttribute("readonly")) {
+          searchInputEl.value = "";
+          searchQuery = "";
+          return;
+        }
         searchQuery = e.target.value.toLowerCase().trim();
         renderList();
       });
