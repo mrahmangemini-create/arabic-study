@@ -1040,6 +1040,7 @@
                       <input type="checkbox" id="loginRemember" checked />
                       <span>আমাকে মনে রাখুন</span>
                     </label>
+                    <button type="button" class="text-link-btn" onclick="openResetPanel()">পাসওয়ার্ড ভুলে গেছেন?</button>
                   </div>
 
                   <button type="submit" class="submit-btn" id="loginSubmitBtn">
@@ -1166,6 +1167,106 @@
                   <button type="button" class="text-link-btn" onclick="switchAuthTab('login')">লগইন করুন</button>
                 </p>
               </div>
+
+              <!-- Reset Password Panel -->
+              <div class="form-panel" id="panelReset" role="region" aria-labelledby="resetHeading" hidden>
+                <h2 class="auth-heading" id="resetHeading">নতুন পাসওয়ার্ড সেট করুন</h2>
+                <p class="auth-subtext">আপনার অ্যাকাউন্টের Username ও Mobile No যাচাই করে নতুন পাসওয়ার্ড দিন।</p>
+
+                <form id="resetForm" novalidate>
+                  <div class="field-group">
+                    <label class="field-label" for="resetUsername">নিবন্ধিত Username</label>
+                    <input
+                      type="text"
+                      id="resetUsername"
+                      name="username"
+                      class="text-input"
+                      autocomplete="username"
+                      placeholder="যেমন: rahim_bd"
+                      required
+                    />
+                  </div>
+
+                  <div class="field-group">
+                    <label class="field-label" for="resetMobile">নিবন্ধিত Mobile No</label>
+                    <input
+                      type="tel"
+                      id="resetMobile"
+                      name="mobile"
+                      class="text-input"
+                      inputmode="tel"
+                      autocomplete="tel"
+                      placeholder="যেমন: 017XXXXXXXX"
+                      required
+                    />
+                  </div>
+
+                  <div class="field-group">
+                    <label class="field-label" for="resetNewPassword">নতুন Password</label>
+                    <div class="input-wrap">
+                      <input
+                        type="password"
+                        id="resetNewPassword"
+                        name="newPassword"
+                        class="text-input with-toggle"
+                        autocomplete="new-password"
+                        placeholder="কমপক্ষে ৬ অক্ষরের নতুন পাসওয়ার্ড"
+                        minlength="6"
+                        required
+                      />
+                      <button
+                        type="button"
+                        class="toggle-pw-btn"
+                        aria-label="পাসওয়ার্ড দেখুন"
+                        aria-pressed="false"
+                        onclick="togglePassword('resetNewPassword', this)"
+                      >
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+                          <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="field-group">
+                    <label class="field-label" for="resetConfirmPassword">পুনরায় নতুন Password দিন</label>
+                    <div class="input-wrap">
+                      <input
+                        type="password"
+                        id="resetConfirmPassword"
+                        name="confirmNewPassword"
+                        class="text-input with-toggle"
+                        autocomplete="new-password"
+                        placeholder="নতুন পাসওয়ার্ডটি আবার লিখুন"
+                        minlength="6"
+                        required
+                      />
+                      <button
+                        type="button"
+                        class="toggle-pw-btn"
+                        aria-label="পাসওয়ার্ড দেখুন"
+                        aria-pressed="false"
+                        onclick="togglePassword('resetConfirmPassword', this)"
+                      >
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+                          <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  <button type="submit" class="submit-btn" id="resetSubmitBtn">
+                    নতুন পাসওয়ার্ড সেভ করুন
+                  </button>
+                </form>
+
+                <p class="switch-hint">
+                  পাসওয়ার্ড মনে আছে?
+                  <button type="button" class="text-link-btn" onclick="switchAuthTab('login')">← লগইনে ফিরে যান</button>
+                </p>
+              </div>
             </div>
           </div>
         </section>
@@ -1290,17 +1391,44 @@
       const tabRegister = document.getElementById("tabRegister");
       const panelLogin = document.getElementById("panelLogin");
       const panelRegister = document.getElementById("panelRegister");
+      const panelReset = document.getElementById("panelReset");
 
       tabLogin.setAttribute("aria-selected", String(isLogin));
       tabRegister.setAttribute("aria-selected", String(!isLogin));
 
       panelLogin.hidden = !isLogin;
       panelRegister.hidden = isLogin;
+      if (panelReset) panelReset.hidden = true;
 
       const focusTarget = isLogin
         ? document.getElementById("loginIdentifier")
         : document.getElementById("regFullName");
       if (focusTarget) focusTarget.focus();
+    }
+
+    function openResetPanel() {
+      clearFeedback();
+      document.getElementById("tabLogin").setAttribute("aria-selected", "true");
+      document.getElementById("tabRegister").setAttribute("aria-selected", "false");
+      document.getElementById("panelLogin").hidden = true;
+      document.getElementById("panelRegister").hidden = true;
+      document.getElementById("panelReset").hidden = false;
+
+      const currentId = (document.getElementById("loginIdentifier").value || "").trim();
+      const resetUserEl = document.getElementById("resetUsername");
+      const resetMobileEl = document.getElementById("resetMobile");
+      if (currentId) {
+        const engDigits = window.AuthService ? window.AuthService.toEnglishDigits(currentId) : currentId;
+        if (/^[+\d\s\-().]+$/.test(engDigits)) {
+          resetMobileEl.value = currentId;
+          resetUserEl.focus();
+        } else {
+          resetUserEl.value = currentId;
+          resetMobileEl.focus();
+        }
+      } else {
+        resetUserEl.focus();
+      }
     }
 
     function focusAuthForm(tabName) {
@@ -1520,6 +1648,40 @@
         window.location.href = nextUrl;
       } catch (err) {
         showFeedback(err.message || "অ্যাকাউন্ট তৈরি করা যায়নি।", "error");
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById("resetForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      clearFeedback();
+      const btn = document.getElementById("resetSubmitBtn");
+      const username = document.getElementById("resetUsername").value;
+      const mobile = document.getElementById("resetMobile").value;
+      const newPassword = document.getElementById("resetNewPassword").value;
+      const confirmPassword = document.getElementById("resetConfirmPassword").value;
+
+      if (newPassword !== confirmPassword) {
+        showFeedback("দুইটি নতুন পাসওয়ার্ড এক নয়। অনুগ্রহ করে একই পাসওয়ার্ড দিন।", "error");
+        return;
+      }
+
+      btn.disabled = true;
+      try {
+        const result = await window.AuthService.resetPassword({
+          username,
+          mobile,
+          newPassword
+        });
+        document.getElementById("resetForm").reset();
+        switchAuthTab("login");
+        document.getElementById("loginIdentifier").value = result.username;
+        document.getElementById("loginPassword").value = "";
+        document.getElementById("loginPassword").focus();
+        showFeedback("নতুন পাসওয়ার্ড সফলভাবে সেভ হয়েছে! এখন নতুন পাসওয়ার্ড দিয়ে লগইন করুন।", "success");
+      } catch (err) {
+        showFeedback(err.message || "পাসওয়ার্ড পরিবর্তন করা যায়নি।", "error");
+      } finally {
         btn.disabled = false;
       }
     });

@@ -207,6 +207,46 @@
     return saveSession(matched, remember);
   }
 
+  async function resetPassword({ username, mobile, newPassword }) {
+    const cleanUser = normalizeUsername(username);
+    const cleanMobile = normalizeMobile(mobile);
+    const rawPassword = String(newPassword || "");
+
+    if (!isValidUsername(cleanUser)) {
+      throw new Error("অনুগ্রহ করে আপনার সঠিক Username লিখুন।");
+    }
+    if (!isValidMobile(cleanMobile)) {
+      throw new Error("অনুগ্রহ করে আপনার সঠিক Mobile No লিখুন (যেমন: 017XXXXXXXX)।");
+    }
+    if (rawPassword.length < 6) {
+      throw new Error("নতুন পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।");
+    }
+
+    const users = readUsers();
+    const userIndex = users.findIndex(
+      (u) => u.username === cleanUser && u.mobile === cleanMobile
+    );
+
+    if (userIndex === -1) {
+      throw new Error("এই ব্রাউজারে সংরক্ষিত অ্যাকাউন্টের সাথে Username ও Mobile No মিলেনি।");
+    }
+
+    const salt = generateSalt();
+    const passwordHash = await hashPassword(rawPassword, salt);
+    users[userIndex] = {
+      ...users[userIndex],
+      salt,
+      passwordHash,
+      updatedAt: new Date().toISOString()
+    };
+    writeUsers(users);
+
+    return {
+      username: users[userIndex].username,
+      fullName: users[userIndex].fullName
+    };
+  }
+
   function getSafeRedirectUrl(fallback = "portal.html") {
     try {
       const params = new URLSearchParams(global.location.search);
@@ -234,6 +274,7 @@
     normalizeMobile,
     register,
     login,
+    resetPassword,
     logout,
     getSession,
     getSafeRedirectUrl,
