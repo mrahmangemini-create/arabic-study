@@ -1,0 +1,222 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model (Database: arabic-study-db, Edition: Enterprise)
+// ===============================================================
+//
+// This security rules file assumes the following data structures
+// used by auth.js with Firebase Anonymous Authentication:
+//
+// Collection: portalUsers
+// Document ID: {username} (lowercase string, 3-30 chars: ^[a-z0-9._-]{3,30}$)
+// Fields:
+//   - id: string (required, immutable, 1-64 chars) - generated user ID (e.g. usr_...)
+//   - fullName: string (required, immutable, 2-80 chars) - user's full name
+//   - username: string (required, immutable, matches doc ID, ^[a-z0-9._-]{3,30}$)
+//   - mobile: string (required, immutable, ^[0-9]{10,15}$) - normalized mobile number
+//   - salt: string (required, mutable on password reset, 32 hex chars)
+//   - passwordHash: string (required, mutable on password reset, 64 hex chars)
+//   - ownerAuthUid: string (required, immutable, 1-128 chars, == request.auth.uid on create)
+//   - createdAt: string (required, immutable, 20-40 chars, ISO 8601 date string)
+//   - updatedAt: string (required, mutable on password reset, 20-40 chars, ISO 8601 date string)
+//
+// Collection: mobileLookups
+// Document ID: {mobile} (string, 10-15 digits: ^[0-9]{10,15}$)
+// Fields:
+//   - username: string (required, immutable, ^[a-z0-9._-]{3,30}$) - linked portalUsers doc ID
+//   - mobile: string (required, immutable, matches doc ID, ^[0-9]{10,15}$)
+//   - ownerAuthUid: string (required, immutable, 1-128 chars, == request.auth.uid on create)
+//   - createdAt: string (required, immutable, 20-40 chars, ISO 8601 date string)
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Check if the user is authenticated (including Firebase Anonymous Auth)
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Check if user owns the resource by UID parameter
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Verify ownerAuthUid matches the caller's Firebase Auth UID on create
+    function uidUnchanged() {
+      return ('ownerAuthUid' in request.resource.data) &&
+             request.resource.data.ownerAuthUid is string &&
+             request.resource.data.ownerAuthUid.size() >= 1 &&
+             request.resource.data.ownerAuthUid.size() <= 128 &&
+             request.resource.data.ownerAuthUid == request.auth.uid;
+    }
+
+    // Ensure ownerAuthUid is not modified on update
+    function uidNotModified() {
+      return ('ownerAuthUid' in request.resource.data) &&
+             request.resource.data.ownerAuthUid == resource.data.ownerAuthUid;
+    }
+
+    // Validate required fields exist on the resulting document
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    // Validate that the document contains only the allowed fields
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    // Validate that immutable fields have not changed on update
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    // Validate string length bounds
+    function validStringLength(value, minLen, maxLen) {
+      return value is string &&
+             value.size() >= minLen &&
+             value.size() <= maxLen;
+    }
+
+    // Validate ISO 8601 date string format with strict length bounds
+    function isValidDateString(dateStr) {
+      return dateStr is string &&
+             dateStr.size() >= 20 &&
+             dateStr.size() <= 40 &&
+             dateStr.matches("^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?(Z|[+-][0-9]{2}:[0-9]{2})?$");
+    }
+
+    // Validate normalized username format (3-30 lowercase alphanumeric, dot, underscore, hyphen)
+    function isValidUsernameFormat(username) {
+      return username is string &&
+             username.size() >= 3 &&
+             username.size() <= 30 &&
+             username.matches("^[a-z0-9._-]{3,30}$");
+    }
+
+    // Validate normalized mobile number format (10-15 ASCII digits)
+    function isValidMobileFormat(mobile) {
+      return mobile is string &&
+             mobile.size() >= 10 &&
+             mobile.size() <= 15 &&
+             mobile.matches("^[0-9]{10,15}$");
+    }
+
+    // Validate 32-char hexadecimal salt
+    function isValidSalt(salt) {
+      return salt is string &&
+             salt.size() == 32 &&
+             salt.matches("^[0-9a-fA-F]{32}$");
+    }
+
+    // Validate 64-char hexadecimal SHA-256 password hash
+    function isValidPasswordHash(passwordHash) {
+      return passwordHash is string &&
+             passwordHash.size() == 64 &&
+             passwordHash.matches("^[0-9a-fA-F]{64}$");
+    }
+
+    // ===============================================================
+    // Domain Validators (Called in both create and update rules)
+    // ===============================================================
+
+    function isValidPortalUser(data, usernameDocId) {
+      let allowedFields = [
+        'id',
+        'fullName',
+        'username',
+        'mobile',
+        'salt',
+        'passwordHash',
+        'ownerAuthUid',
+        'createdAt',
+        'updatedAt'
+      ];
+      return hasOnlyAllowedFields(allowedFields) &&
+             hasRequiredFields(allowedFields) &&
+             validStringLength(data.id, 1, 64) &&
+             validStringLength(data.fullName, 2, 80) &&
+             isValidUsernameFormat(data.username) &&
+             data.username == usernameDocId &&
+             isValidMobileFormat(data.mobile) &&
+             isValidSalt(data.salt) &&
+             isValidPasswordHash(data.passwordHash) &&
+             validStringLength(data.ownerAuthUid, 1, 128) &&
+             isValidDateString(data.createdAt) &&
+             isValidDateString(data.updatedAt);
+    }
+
+    function isValidMobileLookup(data, mobileDocId) {
+      let allowedFields = [
+        'username',
+        'mobile',
+        'ownerAuthUid',
+        'createdAt'
+      ];
+      return hasOnlyAllowedFields(allowedFields) &&
+             hasRequiredFields(allowedFields) &&
+             isValidUsernameFormat(data.username) &&
+             isValidMobileFormat(data.mobile) &&
+             data.mobile == mobileDocId &&
+             validStringLength(data.ownerAuthUid, 1, 128) &&
+             isValidDateString(data.createdAt);
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // Portal user records keyed by normalized username
+    match /portalUsers/{username} {
+      // Single-document lookup allowed for authenticated sessions (cross-device login/reset);
+      // collection listing is strictly denied to prevent user enumeration.
+      allow get: if isAuthenticated();
+      allow list: if false;
+
+      // Registration: must be authenticated, document must not already exist,
+      // caller UID must match ownerAuthUid, and full schema must be valid.
+      allow create: if isAuthenticated() &&
+                       !exists(/databases/$(database)/documents/portalUsers/$(username)) &&
+                       uidUnchanged() &&
+                       isValidPortalUser(request.resource.data, username);
+
+      // Password reset only: must be authenticated, only salt/passwordHash/updatedAt may change,
+      // all identity/metadata fields must remain unchanged, and resulting document must be valid.
+      allow update: if isAuthenticated() &&
+                       uidNotModified() &&
+                       request.resource.data.diff(resource.data).affectedKeys().hasOnly(['salt', 'passwordHash', 'updatedAt']) &&
+                       areImmutableFieldsUnchanged(['id', 'fullName', 'username', 'mobile', 'ownerAuthUid', 'createdAt']) &&
+                       isValidPortalUser(request.resource.data, username);
+
+      allow delete: if false;
+    }
+
+    // Mobile-to-username lookup index keyed by normalized mobile number
+    match /mobileLookups/{mobile} {
+      // Single-document lookup allowed for authenticated sessions;
+      // collection listing is strictly denied to prevent phone number enumeration.
+      allow get: if isAuthenticated();
+      allow list: if false;
+
+      // Registration: must be authenticated, document must not already exist,
+      // caller UID must match ownerAuthUid, and full schema must be valid.
+      allow create: if isAuthenticated() &&
+                       !exists(/databases/$(database)/documents/mobileLookups/$(mobile)) &&
+                       uidUnchanged() &&
+                       isValidMobileLookup(request.resource.data, mobile);
+
+      allow update, delete: if false;
+    }
+
+    // Default deny all other collections and paths
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

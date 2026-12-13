@@ -1,53 +1,74 @@
 /**
- * Authentication Service for বাইয়্যানা ড্রিম বাংলা স্টাডি পোর্টাল
+ * Firebase Authentication & Firestore Service for বাইয়্যানা ড্রিম বাংলা স্টাডি পোর্টাল
  *
- * Set APPS_SCRIPT_URL to your deployed Google Apps Script Web App URL
- * (from google-apps-script.gs) to enable cross-device login & registration
- * across PC and Mobile using your Google Sheet.
- * When APPS_SCRIPT_URL is empty, it falls back to browser localStorage.
+ * Syncs accounts across PC and Mobile using Firebase Auth (Anonymous session)
+ * and Cloud Firestore (project: arabic-study-auth, database: arabic-study-db).
  */
 (function (global) {
   "use strict";
 
-  const APPS_SCRIPT_URL = "";
-  const USERS_KEY = "bayyinah_study_users_v1";
+  const FIREBASE_CONFIG = {
+    apiKey: "AIzaSyC2z4EoYn2LFaNRIFpLQTHxS623fB-h8Ig",
+    authDomain: "arabic-study-auth.firebaseapp.com",
+    projectId: "arabic-study-auth",
+    storageBucket: "arabic-study-auth.firebasestorage.app",
+    messagingSenderId: "913494766561",
+    appId: "1:913494766561:web:5887f159df145e1c6dd8a0"
+  };
+
+  const FIRESTORE_DATABASE_ID = "arabic-study-db";
+  const USERS_COLLECTION = "portalUsers";
+  const MOBILE_LOOKUPS_COLLECTION = "mobileLookups";
   const SESSION_KEY = "bayyinah_study_session_v1";
 
+  let firebaseClientPromise = null;
+
   function isCloudEnabled() {
-    return Boolean(APPS_SCRIPT_URL && APPS_SCRIPT_URL.trim());
+    return Boolean(FIREBASE_CONFIG.projectId && FIREBASE_CONFIG.apiKey);
   }
 
-  async function callAppsScript(payload) {
-    let response;
-    try {
-      response = await global.fetch(APPS_SCRIPT_URL.trim(), {
-        method: "POST",
-        mode: "cors",
-        redirect: "follow",
-        headers: {
-          "Content-Type": "text/plain;charset=utf-8"
-        },
-        body: JSON.stringify(payload)
+  async function getFirebaseClients() {
+    if (!firebaseClientPromise) {
+      firebaseClientPromise = (async () => {
+        const [appMod, authMod, fsMod] = await Promise.all([
+          import("https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js"),
+          import("https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js"),
+          import("https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js")
+        ]);
+
+        const existingApps = appMod.getApps();
+        const app = existingApps.length > 0 ? existingApps[0] : appMod.initializeApp(FIREBASE_CONFIG);
+        const auth = authMod.getAuth(app);
+        const db = fsMod.getFirestore(app, FIRESTORE_DATABASE_ID);
+
+        if (!auth.currentUser) {
+          await authMod.signInAnonymously(auth);
+        }
+
+        return { app, auth, db, fsMod, authMod };
+      })().catch((err) => {
+        firebaseClientPromise = null;
+        throw err;
       });
-    } catch (networkErr) {
-      throw new Error("সার্ভারের সাথে সংযোগ করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।");
     }
 
-    if (!response.ok) {
-      throw new Error(`সার্ভার ত্রুটি (${response.status})। একটু পর আবার চেষ্টা করুন।`);
+    const clients = await firebaseClientPromise;
+    if (!clients.auth.currentUser) {
+      await clients.authMod.signInAnonymously(clients.auth);
     }
+    return clients;
+  }
 
-    let data;
-    try {
-      data = await response.json();
-    } catch (parseErr) {
-      throw new Error("সার্ভার থেকে সঠিক উত্তর পাওয়া যায়নি। Apps Script ডিপ্লয়মেন্ট ('Anyone') যাচাই করুন।");
+  function mapFirebaseError(err, fallbackMsg) {
+    if (!err) return fallbackMsg;
+    const code = String(err.code || "");
+    if (code === "unavailable" || code === "network-request-failed") {
+      return "সার্ভারের সাথে সংযোগ করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।";
     }
-
-    if (!data || !data.ok) {
-      throw new Error((data && data.error) || "অনুরোধ সম্পন্ন করা যায়নি।");
+    if (code === "permission-denied") {
+      return "ডেটাবেস অনুমতি পাওয়া যায়নি।";
     }
-    return data;
+    return err.message || fallbackMsg;
   }
 
   function toEnglishDigits(str) {
@@ -69,7 +90,6 @@
   function normalizeMobile(raw) {
     const cleaned = toEnglishDigits(raw).replace(/[\s\-().]/g, "").trim();
     if (!cleaned) return "";
-    // Normalize Bangladesh country code (+8801XXXXXXXXX or 8801XXXXXXXXX -> 01XXXXXXXXX)
     const bdMatch = cleaned.match(/^(?:\+?88)(01\d{9})$/);
     if (bdMatch) return bdMatch[1];
     const bdShortMatch = cleaned.match(/^\+?88(1\d{9})$/);
@@ -91,7 +111,11 @@
       global.crypto.getRandomValues(bytes);
       return Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
     }
-    return Math.random().toString(36).slice(2) + Date.now().toString(36);
+    let hex = "";
+    for (let i = 0; i < 32; i++) {
+      hex += Math.floor(Math.random() * 16).toString(16);
+    }
+    return hex;
   }
 
   async function hashPassword(password, salt) {
@@ -101,7 +125,7 @@
       const digest = await global.crypto.subtle.digest("SHA-256", data);
       return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("");
     }
-    // Fallback only if crypto.subtle is unavailable (e.g., insecure file:// context)
+    // Fallback only if crypto.subtle is unavailable (insecure file:// context)
     let h1 = 0xdeadbeef ^ payload.length;
     let h2 = 0x41c6ce57 ^ payload.length;
     for (let i = 0; i < payload.length; i++) {
@@ -111,21 +135,7 @@
     }
     h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
     h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
-    return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16);
-  }
-
-  function readUsers() {
-    try {
-      const raw = global.localStorage.getItem(USERS_KEY);
-      const parsed = raw ? JSON.parse(raw) : [];
-      return Array.isArray(parsed) ? parsed : [];
-    } catch (e) {
-      return [];
-    }
-  }
-
-  function writeUsers(users) {
-    global.localStorage.setItem(USERS_KEY, JSON.stringify(users));
+    return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16).padStart(64, "0");
   }
 
   function saveSession(user, remember) {
@@ -175,8 +185,8 @@
     const cleanMobile = normalizeMobile(mobile);
     const rawPassword = String(password || "");
 
-    if (cleanName.length < 2) {
-      throw new Error("অনুগ্রহ করে আপনার পূর্ণ নাম লিখুন (কমপক্ষে ২ অক্ষর)।");
+    if (cleanName.length < 2 || cleanName.length > 80) {
+      throw new Error("অনুগ্রহ করে আপনার পূর্ণ নাম লিখুন (২–৮০ অক্ষর)।");
     }
     if (!isValidUsername(cleanUser)) {
       throw new Error("ইউজারনেম ৩–৩০ অক্ষরের হতে হবে (ইংরেজি অক্ষর, সংখ্যা, '.', '_' বা '-' ব্যবহার করুন)।");
@@ -188,40 +198,59 @@
       throw new Error("পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।");
     }
 
-    if (isCloudEnabled()) {
-      const res = await callAppsScript({
-        action: "register",
+    try {
+      const { db, auth, fsMod } = await getFirebaseClients();
+      const userRef = fsMod.doc(db, USERS_COLLECTION, cleanUser);
+      const mobileRef = fsMod.doc(db, MOBILE_LOOKUPS_COLLECTION, cleanMobile);
+
+      const [existingUser, existingMobile] = await Promise.all([
+        fsMod.getDoc(userRef),
+        fsMod.getDoc(mobileRef)
+      ]);
+
+      if (existingUser.exists()) {
+        throw new Error("এই ইউজারনেমটি ইতোমধ্যে ব্যবহৃত হয়েছে। অন্য ইউজারনেম দিন।");
+      }
+      if (existingMobile.exists()) {
+        throw new Error("এই মোবাইল নম্বরটি দিয়ে ইতোমধ্যে অ্যাকাউন্ট তৈরি করা আছে।");
+      }
+
+      const salt = generateSalt();
+      const passwordHash = await hashPassword(rawPassword, salt);
+      const now = new Date().toISOString();
+      const userId = "usr_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 7);
+      const ownerAuthUid = auth.currentUser.uid;
+
+      const batch = fsMod.writeBatch(db);
+      batch.set(userRef, {
+        id: userId,
         fullName: cleanName,
         username: cleanUser,
         mobile: cleanMobile,
-        password: rawPassword
+        salt,
+        passwordHash,
+        ownerAuthUid,
+        createdAt: now,
+        updatedAt: now
       });
-      return saveSession(res.user, remember);
-    }
+      batch.set(mobileRef, {
+        username: cleanUser,
+        mobile: cleanMobile,
+        ownerAuthUid,
+        createdAt: now
+      });
 
-    const users = readUsers();
-    if (users.some((u) => u.username === cleanUser)) {
-      throw new Error("এই ইউজারনেমটি ইতোমধ্যে ব্যবহৃত হয়েছে। অন্য ইউজারনেম দিন।");
-    }
-    if (users.some((u) => u.mobile === cleanMobile)) {
-      throw new Error("এই মোবাইল নম্বরটি দিয়ে ইতোমধ্যে অ্যাকাউন্ট তৈরি করা আছে।");
-    }
+      await batch.commit();
 
-    const salt = generateSalt();
-    const passwordHash = await hashPassword(rawPassword, salt);
-    const newUser = {
-      id: "usr_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 7),
-      fullName: cleanName,
-      username: cleanUser,
-      mobile: cleanMobile,
-      salt,
-      passwordHash,
-      createdAt: new Date().toISOString()
-    };
-
-    users.push(newUser);
-    writeUsers(users);
-    return saveSession(newUser, remember);
+      return saveSession({
+        id: userId,
+        fullName: cleanName,
+        username: cleanUser,
+        mobile: cleanMobile
+      }, remember);
+    } catch (err) {
+      throw new Error(mapFirebaseError(err, "অ্যাকাউন্ট তৈরি করা যায়নি।"));
+    }
   }
 
   async function login({ identifier, password, remember = true }) {
@@ -235,35 +264,52 @@
       throw new Error("অনুগ্রহ করে পাসওয়ার্ড লিখুন।");
     }
 
-    if (isCloudEnabled()) {
-      const res = await callAppsScript({
-        action: "login",
-        identifier: rawId,
-        password: rawPassword
-      });
-      return saveSession(res.user, remember);
-    }
-
     const normUser = normalizeUsername(rawId);
     const normMobile = normalizeMobile(rawId);
-    const users = readUsers();
 
-    const matched = users.find((u) => {
-      if (u.username === normUser) return true;
-      if (isValidMobile(normMobile) && u.mobile === normMobile) return true;
-      return false;
-    });
+    try {
+      const { db, fsMod } = await getFirebaseClients();
+      let userSnap = null;
 
-    if (!matched) {
-      throw new Error("এই Username বা Mobile No-এর কোনো অ্যাকাউন্ট পাওয়া যায়নি।");
+      if (isValidUsername(normUser)) {
+        const directSnap = await fsMod.getDoc(fsMod.doc(db, USERS_COLLECTION, normUser));
+        if (directSnap.exists()) {
+          userSnap = directSnap;
+        }
+      }
+
+      if (!userSnap && isValidMobile(normMobile)) {
+        const lookupSnap = await fsMod.getDoc(fsMod.doc(db, MOBILE_LOOKUPS_COLLECTION, normMobile));
+        if (lookupSnap.exists()) {
+          const targetUsername = lookupSnap.data().username;
+          if (targetUsername) {
+            const byMobileSnap = await fsMod.getDoc(fsMod.doc(db, USERS_COLLECTION, targetUsername));
+            if (byMobileSnap.exists()) {
+              userSnap = byMobileSnap;
+            }
+          }
+        }
+      }
+
+      if (!userSnap || !userSnap.exists()) {
+        throw new Error("এই Username বা Mobile No-এর কোনো অ্যাকাউন্ট পাওয়া যায়নি।");
+      }
+
+      const userData = userSnap.data();
+      const computedHash = await hashPassword(rawPassword, userData.salt);
+      if (computedHash !== userData.passwordHash) {
+        throw new Error("পাসওয়ার্ডটি সঠিক নয়। আবার চেষ্টা করুন।");
+      }
+
+      return saveSession({
+        id: userData.id,
+        fullName: userData.fullName,
+        username: userData.username,
+        mobile: userData.mobile
+      }, remember);
+    } catch (err) {
+      throw new Error(mapFirebaseError(err, "লগইন করা যায়নি।"));
     }
-
-    const computedHash = await hashPassword(rawPassword, matched.salt);
-    if (computedHash !== matched.passwordHash) {
-      throw new Error("পাসওয়ার্ডটি সঠিক নয়। আবার চেষ্টা করুন।");
-    }
-
-    return saveSession(matched, remember);
   }
 
   async function resetPassword({ username, mobile, newPassword }) {
@@ -281,39 +327,32 @@
       throw new Error("নতুন পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।");
     }
 
-    if (isCloudEnabled()) {
-      const res = await callAppsScript({
-        action: "resetPassword",
-        username: cleanUser,
-        mobile: cleanMobile,
-        newPassword: rawPassword
+    try {
+      const { db, fsMod } = await getFirebaseClients();
+      const userRef = fsMod.doc(db, USERS_COLLECTION, cleanUser);
+      const userSnap = await fsMod.getDoc(userRef);
+
+      if (!userSnap.exists() || userSnap.data().mobile !== cleanMobile) {
+        throw new Error("সংরক্ষিত অ্যাকাউন্টের সাথে Username ও Mobile No মিলেনি।");
+      }
+
+      const salt = generateSalt();
+      const passwordHash = await hashPassword(rawPassword, salt);
+      const now = new Date().toISOString();
+
+      await fsMod.updateDoc(userRef, {
+        salt,
+        passwordHash,
+        updatedAt: now
       });
-      return res.user;
+
+      return {
+        username: cleanUser,
+        fullName: userSnap.data().fullName
+      };
+    } catch (err) {
+      throw new Error(mapFirebaseError(err, "পাসওয়ার্ড পরিবর্তন করা যায়নি।"));
     }
-
-    const users = readUsers();
-    const userIndex = users.findIndex(
-      (u) => u.username === cleanUser && u.mobile === cleanMobile
-    );
-
-    if (userIndex === -1) {
-      throw new Error("এই ব্রাউজারে সংরক্ষিত অ্যাকাউন্টের সাথে Username ও Mobile No মিলেনি।");
-    }
-
-    const salt = generateSalt();
-    const passwordHash = await hashPassword(rawPassword, salt);
-    users[userIndex] = {
-      ...users[userIndex],
-      salt,
-      passwordHash,
-      updatedAt: new Date().toISOString()
-    };
-    writeUsers(users);
-
-    return {
-      username: users[userIndex].username,
-      fullName: users[userIndex].fullName
-    };
   }
 
   function getSafeRedirectUrl(fallback = "portal.html") {
