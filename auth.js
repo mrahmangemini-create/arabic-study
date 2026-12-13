@@ -1,15 +1,54 @@
 /**
- * Client-side Authentication Service for বায়য়ানা ড্রিম বাংলা স্টাডি পোর্টাল
+ * Authentication Service for বাইয়্যানা ড্রিম বাংলা স্টাডি পোর্টাল
  *
- * Uses browser localStorage/sessionStorage so it works seamlessly on GitHub Pages.
- * To connect a real backend (Firebase, Supabase, or custom REST API) later,
- * replace the storage read/write calls inside AuthService methods.
+ * Set APPS_SCRIPT_URL to your deployed Google Apps Script Web App URL
+ * (from google-apps-script.gs) to enable cross-device login & registration
+ * across PC and Mobile using your Google Sheet.
+ * When APPS_SCRIPT_URL is empty, it falls back to browser localStorage.
  */
 (function (global) {
   "use strict";
 
+  const APPS_SCRIPT_URL = "";
   const USERS_KEY = "bayyinah_study_users_v1";
   const SESSION_KEY = "bayyinah_study_session_v1";
+
+  function isCloudEnabled() {
+    return Boolean(APPS_SCRIPT_URL && APPS_SCRIPT_URL.trim());
+  }
+
+  async function callAppsScript(payload) {
+    let response;
+    try {
+      response = await global.fetch(APPS_SCRIPT_URL.trim(), {
+        method: "POST",
+        mode: "cors",
+        redirect: "follow",
+        headers: {
+          "Content-Type": "text/plain;charset=utf-8"
+        },
+        body: JSON.stringify(payload)
+      });
+    } catch (networkErr) {
+      throw new Error("সার্ভারের সাথে সংযোগ করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।");
+    }
+
+    if (!response.ok) {
+      throw new Error(`সার্ভার ত্রুটি (${response.status})। একটু পর আবার চেষ্টা করুন।`);
+    }
+
+    let data;
+    try {
+      data = await response.json();
+    } catch (parseErr) {
+      throw new Error("সার্ভার থেকে সঠিক উত্তর পাওয়া যায়নি। Apps Script ডিপ্লয়মেন্ট ('Anyone') যাচাই করুন।");
+    }
+
+    if (!data || !data.ok) {
+      throw new Error((data && data.error) || "অনুরোধ সম্পন্ন করা যায়নি।");
+    }
+    return data;
+  }
 
   function toEnglishDigits(str) {
     const bn = "০১২৩৪৫৬৭৮৯";
@@ -149,6 +188,17 @@
       throw new Error("পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।");
     }
 
+    if (isCloudEnabled()) {
+      const res = await callAppsScript({
+        action: "register",
+        fullName: cleanName,
+        username: cleanUser,
+        mobile: cleanMobile,
+        password: rawPassword
+      });
+      return saveSession(res.user, remember);
+    }
+
     const users = readUsers();
     if (users.some((u) => u.username === cleanUser)) {
       throw new Error("এই ইউজারনেমটি ইতোমধ্যে ব্যবহৃত হয়েছে। অন্য ইউজারনেম দিন।");
@@ -183,6 +233,15 @@
     }
     if (!rawPassword) {
       throw new Error("অনুগ্রহ করে পাসওয়ার্ড লিখুন।");
+    }
+
+    if (isCloudEnabled()) {
+      const res = await callAppsScript({
+        action: "login",
+        identifier: rawId,
+        password: rawPassword
+      });
+      return saveSession(res.user, remember);
     }
 
     const normUser = normalizeUsername(rawId);
@@ -220,6 +279,16 @@
     }
     if (rawPassword.length < 6) {
       throw new Error("নতুন পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।");
+    }
+
+    if (isCloudEnabled()) {
+      const res = await callAppsScript({
+        action: "resetPassword",
+        username: cleanUser,
+        mobile: cleanMobile,
+        newPassword: rawPassword
+      });
+      return res.user;
     }
 
     const users = readUsers();
@@ -269,6 +338,7 @@
   }
 
   global.AuthService = {
+    isCloudEnabled,
     toEnglishDigits,
     normalizeUsername,
     normalizeMobile,

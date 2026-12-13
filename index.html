@@ -891,7 +891,7 @@
           <button type="button" class="header-pill hide-sm" id="navLoginBtn" onclick="focusAuthForm('login')">লগইন</button>
           <button type="button" class="header-pill primary hide-sm" id="navRegisterBtn" onclick="focusAuthForm('register')">নতুন অ্যাকাউন্ট</button>
           <a href="portal.html" class="header-pill primary" id="navPortalBtn" hidden>পোর্টালে যান →</a>
-          <button type="button" class="header-pill" id="navLogoutBtn" onclick="handleLogout()" hidden>লগআউট</button>
+          <button type="button" class="header-pill hide-sm" id="navLogoutBtn" onclick="handleLogout()" hidden>লগআউট</button>
         </div>
       </div>
     </div>
@@ -1003,6 +1003,9 @@
                       name="identifier"
                       class="text-input"
                       autocomplete="username"
+                      autocapitalize="none"
+                      autocorrect="off"
+                      spellcheck="false"
                       placeholder="যেমন: rahim_bd অথবা 017XXXXXXXX"
                       required
                     />
@@ -1081,6 +1084,9 @@
                       name="username"
                       class="text-input"
                       autocomplete="username"
+                      autocapitalize="none"
+                      autocorrect="off"
+                      spellcheck="false"
                       placeholder="যেমন: rahim_bd"
                       required
                     />
@@ -1182,6 +1188,9 @@
                       name="username"
                       class="text-input"
                       autocomplete="username"
+                      autocapitalize="none"
+                      autocorrect="off"
+                      spellcheck="false"
                       placeholder="যেমন: rahim_bd"
                       required
                     />
@@ -1350,7 +1359,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <span>© বাইয়্যানা ড্রিম বাঙলা — আরবি ব্যাকরণ ও ভাষা শিক্ষা পোর্টাল</span>
-      <span>study.deepayah.com • অ্যাকাউন্ট তথ্য ব্রাউজারে নিরাপদভাবে সংরক্ষিত থাকে</span>
+      <span id="authStorageModeNote">study.deepayah.com • সব ডিভাইসে নিরাপদ লগইন</span>
     </div>
   </footer>
 
@@ -1688,6 +1697,12 @@
 
     renderSessionUI();
     loadCurriculumStats();
+    const modeNoteEl = document.getElementById("authStorageModeNote");
+    if (modeNoteEl && window.AuthService) {
+      modeNoteEl.textContent = window.AuthService.isCloudEnabled()
+        ? "study.deepayah.com • Google Sheet ক্লাউড সিঙ্ক সক্রিয় (PC ও মোবাইল)"
+        : "study.deepayah.com • লোকাল মোড (সব ডিভাইসে সিঙ্ক করতে auth.js-এ Apps Script URL দিন)";
+    }
   </script>
 </body>
 </html>
