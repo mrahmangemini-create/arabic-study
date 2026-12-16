@@ -1,0 +1,2450 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="terracotta">
+  <title>অধ্যায় ৫: আরবি হরফ জার ও মাজরুর — সহজ বাংলা পাঠ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Terracotta) */
+      --background: #f9f3eb;
+      --surface-container-low: #f3e9dc;
+      --surface-container: #ede0d0;
+      --surface-container-high: #e4d4c0;
+      --surface-elevated: #fcf8f2;
+
+      /* Ink */
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+
+      /* Borders */
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+      --button-secondary-border: #c4b29e;
+      --primary-border: #c98a6b;
+      --tertiary-border: #b5d6c9;
+      --error-border: #e3b2b2;
+
+      /* Accents */
+      --primary: #b84a24;
+      --on-primary: #ffffff;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+      --secondary: #8f6524;
+      --secondary-container: #f4ead6;
+      --tertiary: #1d6356;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+      --error: #b82929;
+      --error-container: #fae8e8;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #1d6356;
+      --warning: #8f6524;
+      --focus: #b84a24;
+
+      /* Data series */
+      --data-1: #b84a24;
+      --data-2: #1d6356;
+      --data-3: #b5893e;
+      --data-4: #8c3838;
+      --data-context: #a39384;
+
+      /* Fonts */
+      --font-headline: 'Noto Serif Bengali', 'Cormorant Garamond', serif;
+      --font-body: 'Noto Sans Bengali', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Noto Sans Bengali', 'Plus Jakarta Sans', sans-serif;
+      --font-numeral: 'Cormorant Garamond', 'Noto Serif Bengali', serif;
+      --font-arabic: 'Amiri', serif;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.15rem, 1.4rem + 2.8vw, 3.35rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.15rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.22vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.84375rem);
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-arch: 28px 28px 6px 6px;
+      --rounded-full: 9999px;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Effects */
+      --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.04);
+      --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.07);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-gradient: linear-gradient(90deg, #d8c3b0, #b5893e, #d8c3b0);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Non-Latin Typography Rules */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      letter-spacing: 0;
+    }
+    p {
+      margin: 0;
+      max-width: 68ch;
+      color: var(--on-surface);
+    }
+    .ar {
+      font-family: var(--font-arabic);
+      direction: rtl;
+      unicode-bidi: isolate;
+      letter-spacing: 0;
+      line-height: 1.95;
+      font-weight: 700;
+      display: inline-block;
+    }
+    .ar-lg { font-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.5rem); }
+    .ar-md { font-size: clamp(1.35rem, 1.15rem + 0.7vw, 1.75rem); }
+    .ar-sm { font-size: 1.25rem; }
+
+    .harf-hl {
+      color: var(--primary);
+      background: var(--primary-container);
+      padding: 0 var(--space-xs);
+      border-radius: var(--rounded);
+    }
+    .majrur-hl {
+      color: var(--tertiary);
+      background: var(--tertiary-container);
+      padding: 0 var(--space-xs);
+      border-radius: var(--rounded);
+    }
+
+    /* Hero */
+    .hero {
+      padding-top: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0;
+    }
+    .badge-emerald {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--tertiary-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+    .badge-brass {
+      display: inline-flex;
+      align-items: center;
+      background: var(--secondary-container);
+      color: var(--secondary);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+    .badge-terracotta {
+      display: inline-flex;
+      align-items: center;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--primary-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+    .title em {
+      font-style: normal;
+      color: var(--primary);
+      text-decoration: underline;
+      text-decoration-color: var(--primary-border);
+      text-underline-offset: 6px;
+      text-decoration-thickness: 2px;
+    }
+    .lede {
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      color: var(--on-surface-variant);
+      max-width: 66ch;
+      line-height: 1.75;
+    }
+
+    /* Brass ornament rule */
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-block: var(--space-sm);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    /* Arch Cards Row */
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .arch-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .arch-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .arch-card.is-featured {
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+    }
+    .arch-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .arch-value {
+      font-family: var(--font-numeral);
+      font-weight: 700;
+      font-size: clamp(1.9rem, 1.5rem + 1.2vw, 2.5rem);
+      line-height: 1.1;
+      color: var(--on-surface);
+    }
+    .arch-card.is-featured .arch-value {
+      color: var(--primary);
+    }
+    .arch-caption {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+
+    /* Progress Bar Strip */
+    .progress-strip {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      box-shadow: var(--soft-shadow);
+    }
+    .progress-info {
+      display: grid;
+      gap: var(--space-xs);
+      flex: 1 1 260px;
+    }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .progress-track {
+      height: 10px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-in-out),
+                  color var(--dur-micro) var(--ease-in-out),
+                  border-color var(--dur-micro) var(--ease-in-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover { background: var(--on-primary-container); }
+    .btn-secondary {
+      background: transparent;
+      color: var(--on-surface);
+      border-color: var(--button-secondary-border);
+    }
+    .btn-secondary:hover { background: var(--surface-container-low); }
+    .btn-secondary[aria-pressed="true"],
+    .btn-filter.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+    }
+    .btn-danger-arm {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+
+    /* Section Architecture */
+    .section-band {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+    .section-band.is-tonal {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+    .section-header {
+      display: grid;
+      gap: var(--space-xs);
+      border-bottom: var(--warm-hairline);
+      padding-bottom: var(--space-md);
+    }
+    .section-num {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+    }
+    .section-title {
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .section-subtitle {
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+
+    /* Act 1: Bangla vs Arabic Order Flipper */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .panel {
+      background: var(--surface-elevated);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .panel-soft {
+      background: var(--surface-container);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .order-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .order-stage {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .order-blocks {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: center;
+    }
+    .word-box {
+      background: var(--surface-elevated);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      text-align: center;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .word-box.is-harf {
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+    }
+    .word-box.is-ism {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary-border);
+    }
+    .word-role {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .word-box.is-harf .word-role { color: var(--on-primary-container); }
+    .word-box.is-ism .word-role { color: var(--on-tertiary-container); }
+    .order-arrow {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--secondary);
+      text-align: center;
+    }
+
+    /* Harf Taxonomy Map */
+    .taxonomy-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .tax-group {
+      background: var(--surface-elevated);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .tax-item {
+      border-top: var(--warm-hairline);
+      padding-top: var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .tax-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+    }
+    .tax-arabic {
+      font-family: var(--font-arabic);
+      direction: rtl;
+      unicode-bidi: isolate;
+      font-size: 1.15rem;
+      color: var(--primary);
+      font-weight: 700;
+      line-height: 1.9;
+    }
+
+    /* Act 2: Rules + Interactive Builder */
+    .rules-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .rule-tile {
+      background: var(--surface-elevated);
+      border: var(--warm-hairline);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .rule-tile.is-emerald { border-left-color: var(--tertiary); }
+    .rule-tile.is-brass { border-left-color: var(--secondary); }
+    .rule-tile h3 {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+    }
+
+    .builder-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .select-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .select-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .chip-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-elevated);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      color: var(--on-surface);
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-in-out), border-color var(--dur-micro) var(--ease-in-out);
+    }
+    .chip-btn:hover { background: var(--surface-container); }
+    .chip-btn[aria-pressed="true"] {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+    .chip-btn.is-trap[aria-pressed="true"] {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .builder-result {
+      background: var(--surface-elevated);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+    }
+    .builder-result.is-error {
+      background: var(--error-container);
+      border-color: var(--error-border);
+    }
+
+    /* Act 3: 17/11 Harf Jarr Explorer */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .explorer-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .harf-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(130px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .harf-tile {
+      min-height: 92px;
+      padding: var(--space-sm);
+      background: var(--surface-elevated);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      align-content: center;
+      text-align: center;
+      position: relative;
+      transition: transform var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-in-out),
+                  border-color var(--dur-micro) var(--ease-in-out);
+    }
+    .harf-tile:hover {
+      background: var(--surface-container-low);
+      transform: translateY(-2px);
+    }
+    .harf-tile.is-selected {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .harf-tile.is-non-quran {
+      background: var(--surface-container);
+    }
+    .harf-tile.is-seen::after {
+      content: "✓";
+      position: absolute;
+      top: 6px;
+      left: 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--tertiary);
+    }
+    .harf-tile-ar {
+      font-family: var(--font-arabic);
+      font-size: 1.75rem;
+      line-height: 1.6;
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .harf-tile-meaning {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    .spotlight-panel {
+      background: var(--surface-elevated);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow-raised);
+      display: grid;
+      gap: var(--space-md);
+      position: sticky;
+      top: var(--space-lg);
+    }
+    .spotlight-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      border-bottom: var(--warm-hairline);
+      padding-bottom: var(--space-md);
+    }
+    .verse-box {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      text-align: center;
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Full Quranic Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-elevated);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--soft-shadow);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    thead th {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--warm-hairline);
+      vertical-align: middle;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: var(--surface-container-low); }
+
+    /* Act 4: 5 Special Notes */
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .note-card {
+      background: var(--surface-elevated);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+      box-shadow: var(--soft-shadow);
+    }
+    .note-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      background: var(--secondary-container);
+      color: var(--secondary);
+      font-weight: 700;
+      font-size: var(--label-size);
+    }
+    .compare-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+    .compare-cell {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      text-align: center;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .compare-cell.is-jarr {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary-border);
+    }
+    .compare-cell.is-not-jarr {
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+    }
+
+    /* Act 5: Exercise 5.1 Lab */
+    .quiz-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      background: var(--surface-elevated);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .quiz-card {
+      background: var(--surface-elevated);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+      box-shadow: var(--soft-shadow);
+    }
+    .quiz-card.is-correct {
+      border-color: var(--tertiary);
+      background: var(--surface-elevated);
+    }
+    .quiz-card.is-wrong {
+      border-color: var(--error);
+    }
+    .quiz-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .quiz-num {
+      font-family: var(--font-numeral);
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--secondary);
+    }
+    .quiz-phrase-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      direction: rtl;
+      gap: var(--space-xs);
+      padding: var(--space-sm) 0;
+    }
+    .token-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-family: var(--font-arabic);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      cursor: pointer;
+      line-height: 1.7;
+      transition: background-color var(--dur-micro) var(--ease-in-out),
+                  border-color var(--dur-micro) var(--ease-in-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+    .token-btn:hover {
+      background: var(--surface-container);
+      transform: translateY(-1px);
+    }
+    .token-btn.is-picked-ok {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary);
+      color: var(--on-tertiary-container);
+    }
+    .token-btn.is-picked-bad {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .none-btn {
+      min-height: 44px;
+      width: 100%;
+      padding: var(--space-xs) var(--space-md);
+      background: transparent;
+      border: 1px dashed var(--outline);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-in-out);
+    }
+    .none-btn:hover { background: var(--surface-container-low); }
+    .none-btn.is-picked-ok {
+      background: var(--tertiary-container);
+      border: 1px solid var(--tertiary);
+      color: var(--on-tertiary-container);
+    }
+    .none-btn.is-picked-bad {
+      background: var(--error-container);
+      border: 1px solid var(--error);
+      color: var(--error);
+    }
+    .quiz-feedback {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .quiz-feedback.is-ok {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .quiz-feedback.is-bad {
+      background: var(--error-container);
+      color: var(--error);
+    }
+
+    /* Footer */
+    .source-footer {
+      border-top: var(--warm-hairline);
+      padding-block: var(--space-lg) var(--space-2xl);
+      display: grid;
+      gap: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+    }
+
+    /* Collapsible details */
+    details.inline-drawer {
+      background: var(--surface-elevated);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    details.inline-drawer summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--primary);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      list-style: none;
+    }
+    details.inline-drawer summary::-webkit-details-marker { display: none; }
+    details.inline-drawer[open] summary {
+      border-bottom: var(--warm-hairline);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    /* Container & Responsive rules */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 440px) {
+      .order-blocks { grid-template-columns: 1fr; }
+      .compare-pair { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 860px) {
+      .split-grid,
+      .builder-grid,
+      .explorer-layout {
+        grid-template-columns: 1fr;
+      }
+      .spotlight-panel { position: static; }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .section-band.is-tonal {
+        padding: var(--space-lg) var(--space-md);
+      }
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- HERO -->
+    <header class="hero">
+      <div class="kicker-row">
+        <span class="kicker">বাইয়্যিনাহ ড্রিম বাঙলা · প্রথম পর্ব — ক্লাসিকাল আরবির মৌলিক বিশ্লেষণ</span>
+        <span class="badge-emerald">অধ্যায় ৫ · ৫.১ ও ৫.২</span>
+      </div>
+      <h1 class="title">আরবি <em>হরফ জার</em> ও মাজরুর — সহজ পাঠ ও অনুশীলনী</h1>
+      <p class="lede">
+        আরবিতে ‘হরফ’ একা কোনো পূর্ণ অর্থ দেয় না; কিন্তু পরের ইসমটির আগে বসে পুরো বাক্যাংশের স্ট্যাটাস ও অর্থ পাল্টে দেয়। এই পাঠে জানুন কুরআনে ব্যবহৃত ১১টি হরফ জার, জার-মাজরুর গঠনের নিয়ম, সূক্ষ্ম ৫টি ব্যতিক্রম এবং ১৬টি বাক্যাংশের সরাসরি অনুশীলনী।
+      </p>
+
+      <div class="ornament-rule" aria-hidden="true">◆ মূল সংখ্যা ও পাঠ-কাঠামো ◆</div>
+
+      <div class="arch-grid">
+        <div class="arch-card">
+          <span class="arch-label">আরবি ভাষায় মোট</span>
+          <span class="arch-value">১৭টি</span>
+          <span class="arch-caption">সর্বমোট হরফ জার</span>
+        </div>
+        <div class="arch-card is-featured">
+          <span class="arch-label">পবিত্র কুরআনে ব্যবহৃত</span>
+          <span class="arch-value">১১টি</span>
+          <span class="arch-caption">সবচেয়ে বেশি পরিচিত হরফ জার</span>
+        </div>
+        <div class="arch-card">
+          <span class="arch-label">বাক্যাংশের গঠন</span>
+          <span class="arch-value">২ অংশ</span>
+          <span class="arch-caption">হরফ জার + মাজরুর ইসম</span>
+        </div>
+        <div class="arch-card">
+          <span class="arch-label">অনুশীলনী ৫.১</span>
+          <span class="arch-value">১৬টি</span>
+          <span class="arch-caption">সত্যিকার ও ফাঁদ বাক্যাংশ</span>
+        </div>
+      </div>
+
+      <!-- Progress & Quick Jump -->
+      <div class="progress-strip" aria-label="শেখার অগ্রগতি">
+        <div class="progress-info">
+          <div class="progress-meta">
+            <span id="progress-label">আপনার অগ্রগতি: শুরু করতে প্রস্তুত</span>
+            <span id="progress-pct">০%</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-role">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+        <div class="quick-nav">
+          <a href="#sec-explorer" class="btn btn-secondary btn-sm">১১টি হরফ জার দেখুন</a>
+          <a href="#sec-exercise" class="btn btn-primary btn-sm">অনুশীলনী ৫.১ শুরু করুন</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- ACT 1: INTRO & WORD ORDER -->
+    <section class="section-band reveal" id="sec-intro">
+      <div class="section-header">
+        <span class="section-num">ধাপ ১ · ৫.১ ভূমিকা</span>
+        <h2 class="section-title">বাংলায় হরফ বসে শব্দের পরে, আরবিতে শব্দের ঠিক আগে</h2>
+        <p class="section-subtitle">
+          হরফ হলো এমন একটি শব্দ যা নিজে কোনো সম্পূর্ণ অর্থ প্রকাশ করে না যতক্ষণ না তার সাথে আরেকটি শব্দ যুক্ত হয়। বাংলা ও আরবির অবস্থানগত এই পার্থক্যটি ধরতে পারলেই অর্ধেক ভয় কেটে যায়।
+        </p>
+      </div>
+
+      <div class="split-grid">
+        <div class="panel card-wrapper">
+          <div class="kicker-row">
+            <span class="kicker">তুলনামূলক চিত্র: অবস্থান বদল</span>
+            <span class="badge-brass" id="order-mode-badge">বাংলা বনাম আরবি</span>
+          </div>
+          <div class="order-controls" role="group" aria-label="উদাহরণ নির্বাচন করুন">
+            <button type="button" class="chip-btn" id="ord-ex-0" aria-pressed="true" onclick="selectOrderExample(0)">মসজিদের দিকে</button>
+            <button type="button" class="chip-btn" id="ord-ex-1" aria-pressed="false" onclick="selectOrderExample(1)">আল্লাহর নামে</button>
+            <button type="button" class="chip-btn" id="ord-ex-2" aria-pressed="false" onclick="selectOrderExample(2)">আল্লাহর দ্বীনের মধ্যে</button>
+          </div>
+
+          <div class="order-stage">
+            <div class="order-blocks">
+              <div class="word-box is-ism">
+                <span class="word-role">১. বাংলায় ইসম (নাম) আগে</span>
+                <strong id="ord-bn-ism">মসজিদের</strong>
+              </div>
+              <div class="order-arrow" aria-hidden="true">+</div>
+              <div class="word-box is-harf">
+                <span class="word-role">২. বাংলায় হরফ (অব্যয়) পরে</span>
+                <strong id="ord-bn-harf">দিকে</strong>
+              </div>
+            </div>
+
+            <div class="ornament-rule" aria-hidden="true">আরবিতে ঠিক উল্টো ক্রম (ডান থেকে বামে পড়ুন)</div>
+
+            <div class="order-blocks" style="direction: rtl;">
+              <div class="word-box is-harf">
+                <span class="word-role">১. আরবিতে হরফ আগে</span>
+                <bdi lang="ar" dir="rtl" class="ar ar-md" id="ord-ar-harf">إِلَىٰ</bdi>
+              </div>
+              <div class="order-arrow" aria-hidden="true">←</div>
+              <div class="word-box is-ism">
+                <span class="word-role">২. পরেই মাজরুর ইসম (যের)</span>
+                <bdi lang="ar" dir="rtl" class="ar ar-md" id="ord-ar-ism">الْمَسْجِدِ</bdi>
+              </div>
+            </div>
+            <p id="ord-explain" style="font-size: 0.95rem; color: var(--on-surface-variant);">
+              বাংলায় ‘দিকে’ শব্দটি ‘মসজিদ’-এর পরে বসেছে; কিন্তু আরবিতে <bdi lang="ar" dir="rtl" class="ar ar-sm">إِلَىٰ</bdi> (দিকে) বসেছে <bdi lang="ar" dir="rtl" class="ar ar-sm">الْمَسْجِدِ</bdi>-এর ঠিক আগে এবং শেষ অক্ষরে যের (জার) দিয়েছে।
+            </p>
+          </div>
+        </div>
+
+        <div class="panel-soft">
+          <h3 style="font-size: var(--subhead-size);">হরফের দুটি প্রধান জগৎ</h3>
+          <p style="font-size: 0.95rem;">
+            আরবিতে কিছু হরফ শুধুমাত্র <strong>ইসম (বিশেষ্য)</strong>-এর সাথে ব্যবহৃত হয়, আর কিছু হরফ শুধুমাত্র <strong>ফি’ল (ক্রিয়া)</strong>-এর সাথে ব্যবহৃত হয়।
+          </p>
+          <div class="tax-group">
+            <span class="badge-terracotta">ইসমের সাথে ব্যবহৃত (২ প্রকার)</span>
+            <div class="tax-item">
+              <span class="tax-name">১. হরফ জার (১১টি কুরআনে)</span>
+              <bdi lang="ar" dir="rtl" class="tax-arabic">ب ت ك ل و مِنْ فِي عَنْ حَتَّىٰ عَلَىٰ إِلَىٰ</bdi>
+            </div>
+            <p style="font-size: 0.875rem; color: var(--on-surface-variant);">সাথের ইসমকে <strong>জার</strong> করে দেয় — এটিই এই পাঠের মূল বিষয়।</p>
+            <div class="tax-item">
+              <span class="tax-name">২. হরফ নসব (৬টি)</span>
+              <bdi lang="ar" dir="rtl" class="tax-arabic">إِنَّ أَنَّ كَأَنَّ لَٰكِنَّ لَعَلَّ لَيْتَ</bdi>
+            </div>
+            <p style="font-size: 0.875rem; color: var(--on-surface-variant);">সাথের ইসমকে <strong>নসব</strong> স্ট্যাটাসে নিয়ে যায়।</p>
+          </div>
+
+          <details class="inline-drawer">
+            <summary>
+              <span>ফি’ল (ক্রিয়া)-এর সাথে ব্যবহৃত ৬ শ্রেণির হরফ দেখুন</span>
+              <span class="badge-brass">৬টি দল</span>
+            </summary>
+            <div style="display: grid; gap: var(--space-xs);">
+              <div class="tax-item">
+                <span class="tax-name">মানসুব (হালকাকরণ)</span>
+                <bdi lang="ar" dir="rtl" class="tax-arabic">أَنْ لَنْ كَيْ (لِـ / لِكَيْ) إِذًا حَتَّىٰ</bdi>
+              </div>
+              <div class="tax-item">
+                <span class="tax-name">মাজযুম (হালকাতমকরণ)</span>
+                <bdi lang="ar" dir="rtl" class="tax-arabic">إِنْ لَمْ لَمَّا لِـ (لْـ / فَلْـ)</bdi>
+              </div>
+              <div class="tax-item">
+                <span class="tax-name">প্রশ্নবোধক হরফ</span>
+                <bdi lang="ar" dir="rtl" class="tax-arabic">أَ هَلْ</bdi>
+              </div>
+              <div class="tax-item">
+                <span class="tax-name">সংযুক্তির হরফ</span>
+                <bdi lang="ar" dir="rtl" class="tax-arabic">وَ ثُمَّ فَـ أَوْ أَمْ</bdi>
+              </div>
+              <div class="tax-item">
+                <span class="tax-name">শর্তের হরফ</span>
+                <bdi lang="ar" dir="rtl" class="tax-arabic">إِنْ مَنْ مَا إِذَا لَوْ</bdi>
+              </div>
+              <div class="tax-item">
+                <span class="tax-name">নিরপেক্ষ হরফ</span>
+                <bdi lang="ar" dir="rtl" class="tax-arabic">إِنَّمَا لَٰكِنْ</bdi>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 2: JARR-MAJRUR RULES & INTERACTIVE LAB -->
+    <section class="section-band is-tonal reveal" id="sec-rules">
+      <div class="section-header">
+        <span class="section-num">ধাপ ২ · ৫.২ জার-মাজরুরের নিয়ম</span>
+        <h2 class="section-title">জার-মাজরুর [<bdi lang="ar" dir="rtl" class="ar ar-sm">الْجَارُّ وَالْمَجْرُورُ</bdi>] গঠনের ৩টি অটল নিয়ম</h2>
+        <p class="section-subtitle">
+          হরফ জার ও তার পরের ইসম মিলে যে বাক্যাংশ তৈরি হয় তাকে ‘জার-মাজরুর’ বলে। আরবি ভাষায় এই বাক্যাংশ গঠনের নিয়ম একদম সুনির্দিষ্ট।
+        </p>
+      </div>
+
+      <div class="rules-row">
+        <article class="rule-tile">
+          <span class="badge-terracotta">নিয়ম ১</span>
+          <h3>ঠিক পরের ইসমের সাথে জুড়ে থাকে</h3>
+          <p style="font-size: 0.95rem;">হরফ জারের সাথে সম্পর্কিত ইসম এর ঠিক পরেই অবস্থান করবে। দূরের কোনো ইসমের সাথে এ বাক্যাংশ গঠন করে না।</p>
+        </article>
+        <article class="rule-tile is-emerald">
+          <span class="badge-emerald">নিয়ম ২</span>
+          <h3>ইসমের স্ট্যাটাস জার হয়</h3>
+          <p style="font-size: 0.95rem;">হরফ জারের পরের ইসমটির স্ট্যাটাস অবশ্যই ‘জার’ হবে। তখন সেই ইসমটিকে <strong>মাজরুর (<bdi lang="ar" dir="rtl" class="ar ar-sm">مَجْرُور</bdi>)</strong> বলা হয়।</p>
+        </article>
+        <article class="rule-tile is-brass">
+          <span class="badge-brass">নিয়ম ৩</span>
+          <h3>ফি’ল বা হরফের আগে বসে না</h3>
+          <p style="font-size: 0.95rem;">এই হরফগুলো কখনোই কোনো ফি’ল (ক্রিয়া) বা অন্য কোনো হরফের আগে বসে না — এদের সঙ্গী কেবলই ইসম।</p>
+        </article>
+      </div>
+
+      <div class="panel">
+        <div class="kicker-row">
+          <span class="kicker">হাতে-কলমে পরীক্ষাগার: স্ট্যাটাস পরিবর্তন দেখুন</span>
+          <span class="badge-emerald">যেকোনো হরফ ও শব্দ বেছে নিন</span>
+        </div>
+        <div class="builder-grid">
+          <div style="display: grid; gap: var(--space-md);">
+            <div class="select-group">
+              <span class="select-label">১. একটি হরফ জার বাছুন:</span>
+              <div class="chip-row" id="builder-harf-row">
+                <button type="button" class="chip-btn" aria-pressed="true" onclick="setBuilderHarf('في')">فِي (মধ্যে)</button>
+                <button type="button" class="chip-btn" aria-pressed="false" onclick="setBuilderHarf('من')">مِنْ (হতে)</button>
+                <button type="button" class="chip-btn" aria-pressed="false" onclick="setBuilderHarf('ب')">بِـ (সাথে/নামে)</button>
+                <button type="button" class="chip-btn" aria-pressed="false" onclick="setBuilderHarf('على')">عَلَىٰ (উপরে)</button>
+                <button type="button" class="chip-btn" aria-pressed="false" onclick="setBuilderHarf('ل')">لِـ (জন্য)</button>
+              </div>
+            </div>
+            <div class="select-group">
+              <span class="select-label">২. পরের শব্দটি বাছুন (সতর্কতা: শেষেরটি ফি’ল!):</span>
+              <div class="chip-row" id="builder-word-row">
+                <button type="button" class="chip-btn" aria-pressed="true" onclick="setBuilderWord('deen')">دِينُ اللَّـهِ (ইসম)</button>
+                <button type="button" class="chip-btn" aria-pressed="false" onclick="setBuilderWord('khawf')">خَوْفٌ (ইসম)</button>
+                <button type="button" class="chip-btn" aria-pressed="false" onclick="setBuilderWord('allah')">اللَّـهُ (ইসম)</button>
+                <button type="button" class="chip-btn is-trap" aria-pressed="false" onclick="setBuilderWord('fiel')">يَذْهَبُ (ফি’ল / ক্রিয়া)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="builder-result" id="builder-result-box">
+            <span class="badge-emerald" id="builder-status-badge" style="justify-self: center;">সঠিক জার-মাজরুর বাক্যাংশ</span>
+            <div class="ar ar-lg" id="builder-arabic-output" lang="ar" dir="rtl">
+              <span class="harf-hl">فِي</span> <span class="majrur-hl">دِينِ</span> اللَّـهِ
+            </div>
+            <div id="builder-bangla-meaning" style="font-weight: 700;">আল্লাহর দ্বীনের মধ্যে</div>
+            <p id="builder-note" style="font-size: 0.9rem; color: var(--on-surface-variant); margin: 0 auto;">
+              মূল ইসম <bdi lang="ar" dir="rtl" class="ar ar-sm">دِينُ</bdi> (রফা) হরফ জার <bdi lang="ar" dir="rtl" class="ar ar-sm">فِي</bdi>-এর পরে বসে <bdi lang="ar" dir="rtl" class="ar ar-sm">دِينِ</bdi> (জার/মাজরুর) হয়ে গেছে।
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 3: 17 / 11 HARF JARR EXPLORER -->
+    <section class="section-band reveal" id="sec-explorer">
+      <div class="section-header">
+        <span class="section-num">ধাপ ৩ · ১৭টি বনাম ১১টি হরফ জার</span>
+        <h2 class="section-title">কুরআনের ১১টি হরফ জার ও অর্থসহ উদাহরণ</h2>
+        <p class="section-subtitle">
+          আরবি ভাষায় মোট ১৭টি হরফ জার থাকলেও পবিত্র কুরআনে ব্যবহৃত হয়েছে ১১টি। যেকোনো হরফে ক্লিক করে তার অর্থ, সংযুক্তির ধরন ও কুরআনিক উদাহরণ দেখুন।
+        </p>
+      </div>
+
+      <div class="filter-bar">
+        <div class="chip-row" role="group" aria-label="হরফ জার ফিল্টার করুন">
+          <button type="button" class="btn btn-secondary btn-sm btn-filter is-active" id="flt-quran" onclick="filterHarfGrid('quran')">কুরআনের ১১টি</button>
+          <button type="button" class="btn btn-secondary btn-sm btn-filter" id="flt-attached" onclick="filterHarfGrid('attached')">শব্দের সাথে জুড়ে বসে (৫টি)</button>
+          <button type="button" class="btn btn-secondary btn-sm btn-filter" id="flt-standalone" onclick="filterHarfGrid('standalone')">পৃথক বসে (৬টি)</button>
+          <button type="button" class="btn btn-secondary btn-sm btn-filter" id="flt-all17" onclick="filterHarfGrid('all17')">মোট ১৭টির সবগুলো</button>
+        </div>
+        <span class="badge-emerald" id="seen-counter">দেখা হয়েছে: ১ / ১১টি</span>
+      </div>
+
+      <div class="explorer-layout">
+        <div class="harf-cards" id="harf-grid" role="list" aria-label="হরফ জার তালিকা"></div>
+
+        <aside class="spotlight-panel" id="harf-spotlight" aria-live="polite">
+          <div class="spotlight-head">
+            <div>
+              <span class="kicker" id="spot-category">কুরআনের হরফ জার · সংযুক্ত</span>
+              <h3 style="font-size: var(--headline-size); margin-top: var(--space-xs);" id="spot-title">ব (بـَ) — সাথে, দ্বারা, মধ্যে</h3>
+            </div>
+            <bdi lang="ar" dir="rtl" class="ar ar-lg harf-hl" id="spot-ar">بِـ</bdi>
+          </div>
+          <p id="spot-desc" style="font-size: 0.95rem;">
+            প্রথম সারির এই হরফটি এর ঠিক পরের ইসমের সাথে সরাসরি সংযুক্ত হয়ে বসে এবং সাথে, দ্বারা বা মধ্যে অর্থ প্রকাশ করে।
+          </p>
+          <div class="verse-box" id="spot-verse-box">
+            <span class="badge-brass" style="justify-self: center;" id="spot-verse-label">পবিত্র কুরআন থেকে উদাহরণ</span>
+            <div lang="ar" dir="rtl" class="ar ar-lg" id="spot-verse-ar"></div>
+            <div id="spot-verse-bn" style="font-weight: 700; color: var(--on-surface);"></div>
+            <p id="spot-verse-note" style="font-size: 0.875rem; color: var(--on-surface-variant); margin: 0 auto;"></p>
+          </div>
+        </aside>
+      </div>
+
+      <details class="inline-drawer">
+        <summary>
+          <span>কুরআনের ১১টি হরফ জারের পূর্ণ সারণি একনজরে দেখুন</span>
+          <span class="badge-terracotta">১১টি উদাহরণ</span>
+        </summary>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>হরফ</th>
+                <th>অর্থ</th>
+                <th>ধরন</th>
+                <th>কুরআনের উদাহরণ</th>
+                <th>বিশ্লেষণ</th>
+              </tr>
+            </thead>
+            <tbody id="quran-table-body"></tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <!-- ACT 4: 5 SPECIAL NOTES & TRAPS -->
+    <section class="section-band is-tonal reveal" id="sec-notes">
+      <div class="section-header">
+        <span class="section-num">ধাপ ৪ · বিশেষ নোট ও সতর্কতা</span>
+        <h2 class="section-title">দেখতে এক, কাজ ভিন্ন — ৫টি সূক্ষ্ম নিয়ম ও ফাঁদ</h2>
+        <p class="section-subtitle">
+          কুরআন পড়ার সময় কিছু হরফ দেখতে হরফ জারের মতো হলেও আসলে তা হরফ জার নয়, আবার কিছু হরফ সর্বনামের সাথে যুক্ত হলে রূপ বদলে ফেলে। এই ৫টি নোট মুখস্থ রাখলে আর বিভ্রান্ত হবেন না।
+        </p>
+      </div>
+
+      <div class="notes-grid">
+        <!-- Note 1 -->
+        <article class="note-card">
+          <div class="kicker-row">
+            <span class="note-num">১</span>
+            <span class="badge-brass">উচ্চারণ পরিবর্তন</span>
+          </div>
+          <h3><bdi lang="ar" dir="rtl" class="ar ar-sm">لِ</bdi> বনাম <bdi lang="ar" dir="rtl" class="ar ar-sm">لَ</bdi> (সর্বনামের সাথে)</h3>
+          <p style="font-size: 0.9375rem;">
+            সাধারণত হরফ জার <bdi lang="ar" dir="rtl" class="ar ar-sm">لِ</bdi> যের দিয়ে উচ্চারিত হয়; কিন্তু যখন এটি কোনো <strong>সর্বনামের (Pronoun)</strong> সাথে যুক্ত হয় তখন যবর দিয়ে <bdi lang="ar" dir="rtl" class="ar ar-sm">لَ</bdi> উচ্চারিত হয়।
+          </p>
+          <div class="compare-pair">
+            <div class="compare-cell">
+              <span class="word-role">সাধারণ ইসম</span>
+              <bdi lang="ar" dir="rtl" class="ar ar-md">لِرَسُولٍ</bdi>
+              <span style="font-size: var(--label-size);">একজন রাসূলের জন্য</span>
+            </div>
+            <div class="compare-cell is-jarr">
+              <span class="word-role">সর্বনামের সাথে</span>
+              <bdi lang="ar" dir="rtl" class="ar ar-md">لَكُمْ</bdi>
+              <span style="font-size: var(--label-size);">তোমাদের জন্য</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Note 2 -->
+        <article class="note-card">
+          <div class="kicker-row">
+            <span class="note-num">২</span>
+            <span class="badge-terracotta">ফাঁদ সতর্কতা</span>
+          </div>
+          <h3>দুই ধরনের <bdi lang="ar" dir="rtl" class="ar ar-sm">لَ</bdi>-কে গুলিয়ে ফেলবেন না</h3>
+          <p style="font-size: 0.9375rem;">
+            হরফ জার <bdi lang="ar" dir="rtl" class="ar ar-sm">لَ/لِ</bdi>-এর সাথে জোর দেওয়ার (বা শপথের) <bdi lang="ar" dir="rtl" class="ar ar-sm">لَ</bdi>-কে বিভ্রান্ত করা যাবে না। জোর দানের <bdi lang="ar" dir="rtl" class="ar ar-sm">لَ</bdi>-এর পরের ইসম জার হয় না।
+          </p>
+          <div class="compare-pair">
+            <div class="compare-cell is-jarr">
+              <span class="word-role">হরফ জার</span>
+              <bdi lang="ar" dir="rtl" class="ar ar-md">لَنَا</bdi>
+              <span style="font-size: var(--label-size);">আমাদের জন্য</span>
+            </div>
+            <div class="compare-cell is-not-jarr">
+              <span class="word-role">জোর দেওয়ার لَ</span>
+              <bdi lang="ar" dir="rtl" class="ar ar-md">لَنَحْنُ</bdi>
+              <span style="font-size: var(--label-size);">অবশ্যই আমরা...</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Note 3 -->
+        <article class="note-card">
+          <div class="kicker-row">
+            <span class="note-num">৩</span>
+            <span class="badge-terracotta">ফাঁদ সতর্কতা</span>
+          </div>
+          <h3>শপথের <bdi lang="ar" dir="rtl" class="ar ar-sm">وَ</bdi> বনাম সংযুক্তির <bdi lang="ar" dir="rtl" class="ar ar-sm">وَ</bdi></h3>
+          <p style="font-size: 0.9375rem;">
+            কুরআনে দুটি <bdi lang="ar" dir="rtl" class="ar ar-sm">وَ</bdi> খুব বেশি আসে। কেবল শপথ করার <bdi lang="ar" dir="rtl" class="ar ar-sm">وَ</bdi> পরের ইসমকে জার করে; সংযুক্তির (“এবং”) <bdi lang="ar" dir="rtl" class="ar ar-sm">وَ</bdi> কখনো জার করে না।
+          </p>
+          <div class="compare-pair">
+            <div class="compare-cell is-jarr">
+              <span class="word-role">শপথের وَ (হরফ জার)</span>
+              <bdi lang="ar" dir="rtl" class="ar ar-md">وَالْعَصْرِ</bdi>
+              <span style="font-size: var(--label-size);">সময়ের শপথ (জার)</span>
+            </div>
+            <div class="compare-cell is-not-jarr">
+              <span class="word-role">সংযোজক وَ (‘এবং’)</span>
+              <bdi lang="ar" dir="rtl" class="ar ar-md">وَرَضُوا</bdi>
+              <span style="font-size: var(--label-size);">এবং তারা সন্তুষ্ট</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Note 4 (Interactive Toggle) -->
+        <article class="note-card">
+          <div class="kicker-row">
+            <span class="note-num">৪</span>
+            <span class="badge-emerald">আলিফ মাদ বিলোপ</span>
+          </div>
+          <h3><bdi lang="ar" dir="rtl" class="ar ar-sm">مِنْ</bdi> ও <bdi lang="ar" dir="rtl" class="ar ar-sm">عَنْ</bdi> + <bdi lang="ar" dir="rtl" class="ar ar-sm">مَا</bdi> যুক্ত হলে</h3>
+          <p style="font-size: 0.9375rem;">
+            সাধারণত <bdi lang="ar" dir="rtl" class="ar ar-sm">مِمَّا</bdi> এবং <bdi lang="ar" dir="rtl" class="ar ar-sm">عَمَّا</bdi> লেখা হয়; কিন্তু <bdi lang="ar" dir="rtl" class="ar ar-sm">مَا</bdi> প্রশ্নবোধক (“কী?”) হলে আলিফ মাদ থাকে না!
+          </p>
+          <div class="chip-row" role="group" aria-label="মা-এর অর্থ বাছুন">
+            <button type="button" class="chip-btn" id="ma-btn-rel" aria-pressed="false" onclick="toggleMaMode('rel')">সাধারণ مَا (“যা”)</button>
+            <button type="button" class="chip-btn" id="ma-btn-q" aria-pressed="true" onclick="toggleMaMode('q')">প্রশ্নবোধক مَا (“কী?”)</button>
+          </div>
+          <div class="compare-cell is-jarr" id="ma-demo-box">
+            <bdi lang="ar" dir="rtl" class="ar ar-md" id="ma-demo-ar">عَمَّ يَتَسَاءَلُونَ ﴿١﴾ · فَلْيَنظُرِ الْإِنسَانُ مِمَّ خُلِقَ ﴿٥﴾</bdi>
+            <span id="ma-demo-note" style="font-size: var(--label-size);">আলিফ নেই: عَمَّ (৭৮:১) এবং مِمَّ (৮৬:৫) — কারণ মَا এখানে প্রশ্নবোধক (“কী”)।</span>
+          </div>
+        </article>
+
+        <!-- Note 5 -->
+        <article class="note-card">
+          <div class="kicker-row">
+            <span class="note-num">৫</span>
+            <span class="badge-brass">আলিফ মাকসুরার রূপান্তর</span>
+          </div>
+          <h3><bdi lang="ar" dir="rtl" class="ar ar-sm">عَلَىٰ</bdi> ও <bdi lang="ar" dir="rtl" class="ar ar-sm">إِلَىٰ</bdi> সর্বনামের সাথে</h3>
+          <p style="font-size: 0.9375rem;">
+            যখন <bdi lang="ar" dir="rtl" class="ar ar-sm">عَلَىٰ</bdi> এবং <bdi lang="ar" dir="rtl" class="ar ar-sm">إِلَىٰ</bdi> সর্বনামের সাথে যুক্ত হয়, তখন তাদের শেষের আলিফ মাকসুরা (<bdi lang="ar" dir="rtl" class="ar ar-sm">ىٰ</bdi>) বদলে <bdi lang="ar" dir="rtl" class="ar ar-sm">يْ</bdi> হয়ে উচ্চারিত হয়।
+          </p>
+          <div class="compare-pair">
+            <div class="compare-cell is-jarr">
+              <span class="word-role">عَلَىٰ + هُمْ</span>
+              <bdi lang="ar" dir="rtl" class="ar ar-md">عَلَيْهِمْ</bdi>
+              <span style="font-size: var(--label-size);">তাদের উপরে</span>
+            </div>
+            <div class="compare-cell is-jarr">
+              <span class="word-role">إِلَىٰ + هُمْ</span>
+              <bdi lang="ar" dir="rtl" class="ar ar-md">إِلَيْهِمْ</bdi>
+              <span style="font-size: var(--label-size);">তাদের দিকে</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ACT 5: EXERCISE 5.1 INTERACTIVE LAB -->
+    <section class="section-band reveal" id="sec-exercise">
+      <div class="section-header">
+        <span class="section-num">ধাপ ৫ · অনুশীলনী ৫.১</span>
+        <h2 class="section-title">কুরআনের ১৬টি বাক্যাংশে হরফ জার শনাক্ত করুন</h2>
+        <p class="section-subtitle">
+          প্রতিটি বাক্যাংশের সঠিক <strong>হরফ জার</strong> শব্দটিতে ক্লিক করুন। সাবধান — ১৬টির মধ্যে ২টি সূক্ষ্ম ফাঁদ আছে যেখানে কোনো হরফ জারই নেই! মনে হলে “এতে কোনো হরফ জার নেই” বাটনে চাপ দিন।
+        </p>
+      </div>
+
+      <div class="quiz-controls">
+        <div style="display: grid; gap: var(--space-xs);">
+          <strong id="quiz-score-text">স্কোর: ০ / ১৬টি সম্পন্ন</strong>
+          <span style="font-size: var(--label-size); color: var(--on-surface-variant);" id="quiz-hint-text">যেকোনো বাক্যাংশের হরফ জার অংশটিতে ট্যাপ করুন</span>
+        </div>
+        <div class="chip-row">
+          <button type="button" class="btn btn-secondary btn-sm btn-filter is-active" id="qflt-all" onclick="filterQuiz('all')">সবগুলো (১৬)</button>
+          <button type="button" class="btn btn-secondary btn-sm btn-filter" id="qflt-todo" onclick="filterQuiz('todo')">বাকি আছে</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="quiz-reset-btn" onclick="handleResetQuiz(this)">অনুশীলনী রিসেট</button>
+        </div>
+      </div>
+
+      <div class="quiz-grid" id="quiz-grid"></div>
+    </section>
+
+    <!-- FOOTER / TAKEAWAY -->
+    <footer class="source-footer">
+      <div class="ornament-rule" aria-hidden="true">◆ মূল পাঠের সারকথা ◆</div>
+      <p style="max-width: 75ch;">
+        মনে রাখার ৩টি সূত্র: (১) আরবিতে হরফ জার সবসময় তার <strong>ঠিক পরের ইসমটির আগে</strong> বসে এবং তাকে <strong>মাজরুর (জার)</strong> বানায়; (২) কুরআনে সবচেয়ে বেশি ব্যবহৃত হরফ জার মাত্র <strong>১১টি</strong>; (৩) <bdi lang="ar" dir="rtl" class="ar ar-sm">مَنْ</bdi> (যবর) এবং <bdi lang="ar" dir="rtl" class="ar ar-sm">مَعَ</bdi> দেখতে পরিচিত হলেও এগুলো হরফ জার নয়।
+      </p>
+      <p>
+        উৎস: “বাইয়্যিনাহ ড্রিম বাঙলা প্রথম পর্ব — ক্লাসিকাল আরবির মৌলিক বিশ্লেষণ” (অধ্যায় ৫: আরবি হরফ — ৫.১ ভূমিকা ও ৫.২ হরফ জার এবং অনুশীলনী ৫.১)।
+      </p>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // DATA (Grounded strictly in source PDF text)
+    // =========================================================================
+    const ORDER_EXAMPLES = [
+      {
+        bnIsm: `মসজিদের`,
+        bnHarf: `দিকে`,
+        arHarf: `إِلَىٰ`,
+        arIsm: `الْمَسْجِدِ`,
+        explain: `বাংলায় ‘দিকে’ শব্দটি ‘মসজিদ’-এর পরে বসেছে; কিন্তু আরবিতে <bdi lang="ar" dir="rtl" class="ar ar-sm">إِلَىٰ</bdi> (দিকে) বসেছে <bdi lang="ar" dir="rtl" class="ar ar-sm">الْمَسْجِدِ</bdi>-এর ঠিক আগে এবং শেষ অক্ষরে যের (জার) দিয়েছে।`
+      },
+      {
+        bnIsm: `আল্লাহর নাম`,
+        bnHarf: `দিয়ে / সাথে`,
+        arHarf: `بِـ`,
+        arIsm: `اسْمِ اللَّـهِ`,
+        explain: `বাংলায় ‘সাথে/দিয়ে’ পরে এলেও আরবিতে সংযুক্ত হরফ জার <bdi lang="ar" dir="rtl" class="ar ar-sm">بِـ</bdi> শুরুতে বসে <bdi lang="ar" dir="rtl" class="ar ar-sm">بِسْمِ اللَّـهِ</bdi> গঠন করেছে (মাজরুর: <bdi lang="ar" dir="rtl" class="ar ar-sm">اسْمِ</bdi>)।`
+      },
+      {
+        bnIsm: `আল্লাহর দ্বীনের`,
+        bnHarf: `মধ্যে`,
+        arHarf: `فِي`,
+        arIsm: `دِينِ اللَّـهِ`,
+        explain: `বাংলায় ‘মধ্যে’ শেষে, আর আরবিতে <bdi lang="ar" dir="rtl" class="ar ar-sm">فِي</bdi> (মধ্যে) বসেছে <bdi lang="ar" dir="rtl" class="ar ar-sm">دِينِ</bdi>-এর ঠিক আগে এবং তাকে জার (<bdi lang="ar" dir="rtl" class="ar ar-sm">دِينِ</bdi>) করেছে।`
+      }
+    ];
+
+    const BUILDER_HARFS = {
+      'في': { ar: `فِي`, bn: `মধ্যে` },
+      'من': { ar: `مِنْ`, bn: `হতে/থেকে` },
+      'ب':  { ar: `بِـ`, bn: `সাথে/দ্বারা` },
+      'على': { ar: `عَلَىٰ`, bn: `উপরে` },
+      'ل':  { ar: `لِـ`, bn: `জন্য` }
+    };
+
+    const BUILDER_WORDS = {
+      'deen': {
+        isIsm: true,
+        base: `دِينُ اللَّـهِ`,
+        majrur: `دِينِ اللَّـهِ`,
+        bnNoun: `আল্লাহর দ্বীন`,
+        notePrefix: `মূল ইসম <bdi lang="ar" dir="rtl" class="ar ar-sm">دِينُ</bdi> (রফা) হরফ জারের পরে বসে <bdi lang="ar" dir="rtl" class="ar ar-sm">دِينِ</bdi> (জার) হয়ে গেছে।`
+      },
+      'khawf': {
+        isIsm: true,
+        base: `خَوْفٌ`,
+        majrur: `خَوْفٍ`,
+        bnNoun: `ভয়`,
+        notePrefix: `মূল ইসম <bdi lang="ar" dir="rtl" class="ar ar-sm">خَوْفٌ</bdi> (দুই পেশ/রফা) হরফ জারের প্রভাবে <bdi lang="ar" dir="rtl" class="ar ar-sm">خَوْفٍ</bdi> (দুই যের/জার) হয়েছে।`
+      },
+      'allah': {
+        isIsm: true,
+        base: `اللَّـهُ`,
+        majrur: `اللَّـهِ`,
+        bnNoun: `আল্লাহ`,
+        notePrefix: `‘আল্লাহ’ শব্দের শেষের পেশ (<bdi lang="ar" dir="rtl" class="ar ar-sm">اللَّـهُ</bdi>) হরফ জারের কারণে যের (<bdi lang="ar" dir="rtl" class="ar ar-sm">اللَّـهِ</bdi>) হয়েছে।`
+      },
+      'fiel': {
+        isIsm: false,
+        base: `يَذْهَبُ`,
+        majrur: `يَذْهَبُ`,
+        bnNoun: `সে যায় (ক্রিয়া)`
+      }
+    };
+
+    const HARF_JARR_DATA = [
+      {
+        id: `ba`,
+        ar: `بـَ`,
+        displayAr: `بِـ`,
+        meaning: `সাথে, দ্বারা, মধ্যে`,
+        en: `With / In`,
+        group: `attached`,
+        quran: true,
+        desc: `প্রথম সারির এই হরফটি পরের ইসমের সাথে সংযুক্ত হয়ে বসে এবং সাথে, দ্বারা বা মধ্যে অর্থ প্রকাশ করে।`,
+        verseHtml: `<span class="harf-hl">بِـ</span><span class="majrur-hl">اسْمِ</span> اللَّـهِ (<span class="harf-hl">بِ</span>سْمِ اللَّـهِ)`,
+        verseBn: `আল্লাহর নামে (সাথে)`,
+        verseNote: `এখানে <bdi lang="ar" dir="rtl" class="ar ar-sm">بِ</bdi> হলো হরফ জার এবং <bdi lang="ar" dir="rtl" class="ar ar-sm">اسْمِ</bdi> হলো মাজরুর ইসম।`
+      },
+      {
+        id: `ta`,
+        ar: `تـَ`,
+        displayAr: `تَـ`,
+        meaning: `শপথ (কেবল আল্লাহর)`,
+        en: `I swear by Allah only`,
+        group: `attached`,
+        quran: true,
+        desc: `পরের ইসমের সাথে জুড়ে বসে। কুরআনে এটি কেবল আল্লাহ তাআলার নামে শপথ করার জন্য ব্যবহৃত হয়েছে।`,
+        verseHtml: `قَالُوا <span class="harf-hl">تَ</span><span class="majrur-hl">اللَّـهِ</span>`,
+        verseBn: `তারা বলল, আল্লাহর শপথ`,
+        verseNote: `শপথের হরফ <bdi lang="ar" dir="rtl" class="ar ar-sm">تَ</bdi> বসেছে <bdi lang="ar" dir="rtl" class="ar ar-sm">اللَّـهِ</bdi>-এর আগে এবং শেষে যের দিয়েছে।`
+      },
+      {
+        id: `ka`,
+        ar: `كـَ`,
+        displayAr: `كَـ`,
+        meaning: `মতো (তুলনা)`,
+        en: `Like (comparison)`,
+        group: `attached`,
+        quran: true,
+        desc: `তুলনা বোঝাতে পরের ইসমের সাথে সংযুক্ত হয়ে বসে।`,
+        verseHtml: `<span class="harf-hl">كَ</span><span class="majrur-hl">عَصْفٍ</span> مَّأْكُولٍ`,
+        verseBn: `ভক্ষিত তুষের মতো`,
+        verseNote: `<bdi lang="ar" dir="rtl" class="ar ar-sm">كَ</bdi> হরফ জার হয়ে <bdi lang="ar" dir="rtl" class="ar ar-sm">عَصْفٍ</bdi> ইসমটিকে জার (দুই যের) করেছে।`
+      },
+      {
+        id: `lam`,
+        ar: `لـَ`,
+        displayAr: `لِـ / لَـ`,
+        meaning: `জন্য, মালিকানা`,
+        en: `For / Possession`,
+        group: `attached`,
+        quran: true,
+        desc: `সাধারণত <bdi lang="ar" dir="rtl" class="ar ar-sm">لِـ</bdi> উচ্চারিত হয়; তবে সর্বনামের সাথে যুক্ত হলে <bdi lang="ar" dir="rtl" class="ar ar-sm">لَـ</bdi> (<bdi lang="ar" dir="rtl" class="ar ar-sm">لَكُمْ</bdi>) হয়ে যায়।`,
+        verseHtml: `<span class="harf-hl">لِ</span><span class="majrur-hl">كُلِّ</span> هُمَزَةٍ`,
+        verseBn: `প্রত্যেক পরনিন্দাকারীর জন্য`,
+        verseNote: `<bdi lang="ar" dir="rtl" class="ar ar-sm">لِ</bdi> হরফ জার হয়ে <bdi lang="ar" dir="rtl" class="ar ar-sm">كُلِّ</bdi>-কে মাজরুর করেছে।`
+      },
+      {
+        id: `waw`,
+        ar: `وَ`,
+        displayAr: `وَ`,
+        meaning: `শপথ`,
+        en: `I swear by`,
+        group: `attached`,
+        quran: true,
+        desc: `শপথ করার জন্য ব্যবহৃত হয় (সংযোজক ‘এবং’ ওয়াও থেকে আলাদা)।`,
+        verseHtml: `<span class="harf-hl">وَ</span><span class="majrur-hl">الْعَصْرِ</span> ﴿١﴾`,
+        verseBn: `সময়ের শপথ`,
+        verseNote: `শপথের <bdi lang="ar" dir="rtl" class="ar ar-sm">وَ</bdi> বসেছে <bdi lang="ar" dir="rtl" class="ar ar-sm">الْعَصْرِ</bdi>-এর আগে, তাই শেষে যের হয়েছে।`
+      },
+      {
+        id: `min`,
+        ar: `مِنْ`,
+        displayAr: `مِنْ`,
+        meaning: `হতে, থেকে`,
+        en: `From`,
+        group: `standalone`,
+        quran: true,
+        desc: `স্বতন্ত্রভাবে ইসমের আগে বসে কোনো কিছুর উৎস বা শুরু বোঝায়।`,
+        verseHtml: `تَرْمِيهِم بِحِجَارَةٍ <span class="harf-hl">مِّن</span> <span class="majrur-hl">سِجِّيلٍ</span> ﴿٤﴾`,
+        verseBn: `তাদের উপর নিক্ষেপ করছিল পোড়ামাটির পাথর (থেকে)`,
+        verseNote: `এই আয়াতে <bdi lang="ar" dir="rtl" class="ar ar-sm">بِ</bdi> এবং <bdi lang="ar" dir="rtl" class="ar ar-sm">مِّن</bdi> দুটিই হরফ জার!`
+      },
+      {
+        id: `fi`,
+        ar: `فِي`,
+        displayAr: `فِي`,
+        meaning: `মধ্যে`,
+        en: `In`,
+        group: `standalone`,
+        quran: true,
+        desc: `কোনো স্থান, সময় বা অবস্থার মধ্যে বোঝাতে ইসমের আগে বসে।`,
+        verseHtml: `<span class="harf-hl">فِي</span> <span class="majrur-hl">دِينِ</span> اللَّـهِ أَفْوَاجًا`,
+        verseBn: `আল্লাহর দ্বীনের মধ্যে দলে দলে`,
+        verseNote: `<bdi lang="ar" dir="rtl" class="ar ar-sm">فِي</bdi>-এর কারণে ঠিক পরের ইসম <bdi lang="ar" dir="rtl" class="ar ar-sm">دِينِ</bdi> জার হয়েছে।`
+      },
+      {
+        id: `an`,
+        ar: `عَنْ`,
+        displayAr: `عَنْ`,
+        meaning: `সম্পর্কে, দূরে`,
+        en: `About / Away from`,
+        group: `standalone`,
+        quran: true,
+        desc: `কারো সম্পর্কে বা কোনো কিছু থেকে দূরে থাকা বোঝাতে ব্যবহৃত হয়।`,
+        verseHtml: `رَّضِيَ اللَّـهُ <span class="harf-hl">عَنْ</span><span class="majrur-hl">هُمْ</span> وَرَضُوا <span class="harf-hl">عَنْ</span><span class="majrur-hl">هُ</span>`,
+        verseBn: `আল্লাহ তাদের প্রতি (সম্পর্কে) সন্তুষ্ট এবং তারাও তাঁর প্রতি সন্তুষ্ট`,
+        verseNote: `সর্বনাম <bdi lang="ar" dir="rtl" class="ar ar-sm">هُمْ</bdi> ও <bdi lang="ar" dir="rtl" class="ar ar-sm">هُ</bdi> এখানে মাজরুর অবস্থায় আছে।`
+      },
+      {
+        id: `hatta`,
+        ar: `حَتَّىٰ`,
+        displayAr: `حَتَّىٰ`,
+        meaning: `যতক্ষণ, পর্যন্ত`,
+        en: `Until`,
+        group: `standalone`,
+        quran: true,
+        desc: `কোনো সময় বা সীমা পর্যন্ত বোঝাতে ইসমের আগে বসে।`,
+        verseHtml: `<span class="harf-hl">حَتَّىٰ</span> <span class="majrur-hl">حِينٍ</span>`,
+        verseBn: `একটি সময় পর্যন্ত (যতক্ষণ)`,
+        verseNote: `<bdi lang="ar" dir="rtl" class="ar ar-sm">حَتَّىٰ</bdi> পরের ইসম <bdi lang="ar" dir="rtl" class="ar ar-sm">حِينٍ</bdi>-কে জার করেছে।`
+      },
+      {
+        id: `ala`,
+        ar: `عَلَىٰ`,
+        displayAr: `عَلَىٰ`,
+        meaning: `উপরে, বিরুদ্ধে`,
+        en: `On / Upon / Against`,
+        group: `standalone`,
+        quran: true,
+        desc: `উপরে, দায়িত্বে বা বিরুদ্ধে বোঝাতে ব্যবহৃত হয়। সর্বনাম জুড়লে <bdi lang="ar" dir="rtl" class="ar ar-sm">عَلَيْـ</bdi> হয়ে যায়।`,
+        verseHtml: `<span class="harf-hl">عَلَى</span> <span class="majrur-hl">اللَّـهِ</span> فَلْيَتَوَكَّلِ الْمُؤْمِنُونَ`,
+        verseBn: `আল্লাহর উপরেই মুমিনদের ভরসা করা উচিত`,
+        verseNote: `<bdi lang="ar" dir="rtl" class="ar ar-sm">عَلَى</bdi> বসেছে <bdi lang="ar" dir="rtl" class="ar ar-sm">اللَّـهِ</bdi>-এর ঠিক আগে।`
+      },
+      {
+        id: `ila`,
+        ar: `إِلَىٰ`,
+        displayAr: `إِلَىٰ`,
+        meaning: `দিকে, প্রতি`,
+        en: `To / Towards`,
+        group: `standalone`,
+        quran: true,
+        desc: `গন্তব্য বা দিক বোঝাতে বসে। সর্বনাম যুক্ত হলে <bdi lang="ar" dir="rtl" class="ar ar-sm">إِلَيْـ</bdi> হয়ে যায়।`,
+        verseHtml: `إِنَّا لِلَّـهِ وَإِنَّا <span class="harf-hl">إِلَيْ</span><span class="majrur-hl">هِ</span> رَاجِعُونَ`,
+        verseBn: `নিশ্চয়ই আমরা আল্লাহর জন্য এবং তাঁরই দিকে প্রত্যাবর্তনকারী`,
+        verseNote: `এখানে <bdi lang="ar" dir="rtl" class="ar ar-sm">إِلَىٰ</bdi> + <bdi lang="ar" dir="rtl" class="ar ar-sm">هِ</bdi> যুক্ত হয়ে <bdi lang="ar" dir="rtl" class="ar ar-sm">إِلَيْهِ</bdi> হয়েছে, এবং একই আয়াতে <bdi lang="ar" dir="rtl" class="ar ar-sm">لِلَّـهِ</bdi>-ও জার-মাজরুর!`
+      },
+      // Non-Quranic 6 (to complete 17)
+      {
+        id: `mundhu`,
+        ar: `مُنْذُ`,
+        displayAr: `مُنْذُ`,
+        meaning: `হতে, ধরে`,
+        en: `Since / For`,
+        group: `nonquran`,
+        quran: false,
+        desc: `সময়ের শুরু বোঝাতে ব্যবহৃত আরবি হরফ জার (১৭টির তালিকাভুক্ত, কুরআনের ১১টির মধ্যে নয়)।`,
+        verseHtml: `<span class="harf-hl">مُنْذُ</span> <span class="majrur-hl">يَوْمٍ</span>`,
+        verseBn: `একদিন ধরে / একদিন হতে`,
+        verseNote: `কুরআনের প্রধান ১১টি হরফ জারের বাইরে অতিরিক্ত ৬টির একটি।`
+      },
+      {
+        id: `mudh`,
+        ar: `مُذْ`,
+        displayAr: `مُذْ`,
+        meaning: `হতে (সময়)`,
+        en: `Since`,
+        group: `nonquran`,
+        quran: false,
+        desc: `সময় বোঝাতে <bdi lang="ar" dir="rtl" class="ar ar-sm">مُنْذُ</bdi>-এর সংক্ষিপ্ত রূপ হিসেবে ব্যবহৃত হরফ জার।`,
+        verseHtml: `<span class="harf-hl">مُذْ</span> <span class="majrur-hl">أَمْسِ</span>`,
+        verseBn: `গতকাল হতে`,
+        verseNote: `আরবি ভাষার ১৭টি হরফ জারের অন্তর্ভুক্ত।`
+      },
+      {
+        id: `khala`,
+        ar: `خَلَا`,
+        displayAr: `خَلَا`,
+        meaning: `ব্যতীত`,
+        en: `Except`,
+        group: `nonquran`,
+        quran: false,
+        desc: `কোনো কিছু বাদ দেওয়া বা ব্যতীত বোঝাতে ব্যবহৃত হয় (১৭টির তালিকাভুক্ত)।`,
+        verseHtml: `<span class="harf-hl">خَلَا</span> <span class="majrur-hl">وَاحِدٍ</span>`,
+        verseBn: `একজন ব্যতীত`,
+        verseNote: `ব্যতিক্রম প্রকাশকারী হরফ জার।`
+      },
+      {
+        id: `rubba`,
+        ar: `رُبَّ`,
+        displayAr: `رُبَّ`,
+        meaning: `হয়তো, অনেক সময়`,
+        en: `May be`,
+        group: `nonquran`,
+        quran: false,
+        desc: `সম্ভাবনা বা স্বল্পতা/আধিক্য বোঝাতে ব্যবহৃত ক্লাসিকাল হরফ জার।`,
+        verseHtml: `<span class="harf-hl">رُبَّ</span> <span class="majrur-hl">رَجُلٍ</span>`,
+        verseBn: `অনেক সময় / হয়তো কোনো ব্যক্তি`,
+        verseNote: `১৭টি হরফ জারের তালিকাভুক্ত।`
+      },
+      {
+        id: `hasha`,
+        ar: `حَاشَا`,
+        displayAr: `حَاشَا`,
+        meaning: `ব্যতীত`,
+        en: `Except`,
+        group: `nonquran`,
+        quran: false,
+        desc: `পবিত্রতা বা ব্যতিক্রম বোঝাতে ব্যবহৃত হরফ জার।`,
+        verseHtml: `<span class="harf-hl">حَاشَا</span> <span class="majrur-hl">زَيْدٍ</span>`,
+        verseBn: `যায়েদ ব্যতীত`,
+        verseNote: `১৭টি হরফ জারের অন্তর্ভুক্ত।`
+      },
+      {
+        id: `ada`,
+        ar: `عَدَا`,
+        displayAr: `عَدَا`,
+        meaning: `ব্যতীত`,
+        en: `Except`,
+        group: `nonquran`,
+        quran: false,
+        desc: `ব্যতিক্রম বোঝাতে ব্যবহৃত আরেকটি হরফ জার।`,
+        verseHtml: `<span class="harf-hl">عَدَا</span> <span class="majrur-hl">وَاحِدٍ</span>`,
+        verseBn: `একজন ব্যতীত`,
+        verseNote: `১৭টি হরফ জারের অন্তর্ভুক্ত।`
+      }
+    ];
+
+    // Exercise 5.1 (All 16 items from source)
+    const QUIZ_ITEMS = [
+      {
+        num: 1,
+        fullAr: `بِالْحَقِّ`,
+        tokens: [
+          { id: `t1`, text: `بِـ`, isHarf: true },
+          { id: `t2`, text: `الْحَقِّ`, isHarf: false }
+        ],
+        hasHarf: true,
+        okMsg: `সঠিক! এখানে সংযুক্ত হরফ জার <bdi lang="ar" dir="rtl" class="ar ar-sm">بِـ</bdi> এবং তার মাজরুর ইসম <bdi lang="ar" dir="rtl" class="ar ar-sm">الْحَقِّ</bdi> (সত্যের সাথে)।`,
+        badMsg: `ভালো করে দেখুন: <bdi lang="ar" dir="rtl" class="ar ar-sm">بِالْحَقِّ</bdi>-এর শুরুতে সংযুক্ত হরফ জার <bdi lang="ar" dir="rtl" class="ar ar-sm">بِـ</bdi> রয়েছে, যার কারণে <bdi lang="ar" dir="rtl" class="ar ar-sm">الْحَقِّ</bdi> জার হয়েছে।`
+      },
+      {
+        num: 2,
+        fullAr: `كَعَصْفٍ مَّأْكُولٍ`,
+        tokens: [
+          { id: `t1`, text: `كَـ`, isHarf: true },
+          { id: `t2`, text: `عَصْفٍ`, isHarf: false },
+          { id: `t3`, text: `مَّأْكُولٍ`, isHarf: false }
+        ],
+        hasHarf: true,
+        okMsg: `চমৎকার! <bdi lang="ar" dir="rtl" class="ar ar-sm">كَـ</bdi> (মতো) হলো হরফ জার এবং <bdi lang="ar" dir="rtl" class="ar ar-sm">عَصْفٍ</bdi> মাজরুর ইসম।`,
+        badMsg: `শুরুতেই সংযুক্ত হরফ জার <bdi lang="ar" dir="rtl" class="ar ar-sm">كَـ</bdi> (মতো) রয়েছে — তাই পরের শব্দ <bdi lang="ar" dir="rtl" class="ar ar-sm">عَصْفٍ</bdi> জার হয়েছে।`
+      },
+      {
+        num: 3,
+        fullAr: `بِحَمْدِ رَبِّكَ`,
+        tokens: [
+          { id: `t1`, text: `بِـ`, isHarf: true },
+          { id: `t2`, text: `حَمْدِ`, isHarf: false },
+          { id: `t3`, text: `رَبِّكَ`, isHarf: false }
+        ],
+        hasHarf: true,
+        okMsg: `সঠিক! <bdi lang="ar" dir="rtl" class="ar ar-sm">بِـ</bdi> হরফ জার এবং ঠিক পরের ইসম <bdi lang="ar" dir="rtl" class="ar ar-sm">حَمْدِ</bdi> মাজরুর।`,
+        badMsg: `এখানে <bdi lang="ar" dir="rtl" class="ar ar-sm">بِـ</bdi> হলো হরফ জার যা ঠিক পরের ইসম <bdi lang="ar" dir="rtl" class="ar ar-sm">حَمْدِ</bdi>-কে জার করেছে।`
+      },
+      {
+        num: 4,
+        fullAr: `بِحِجَارَةٍ مِّن سِجِّيلٍ`,
+        tokens: [
+          { id: `t1`, text: `بِـ`, isHarf: true },
+          { id: `t2`, text: `حِجَارَةٍ`, isHarf: false },
+          { id: `t3`, text: `مِّن`, isHarf: true },
+          { id: `t4`, text: `سِجِّيلٍ`, isHarf: false }
+        ],
+        hasHarf: true,
+        okMsg: `দারুণ! এই বাক্যাংশে দুটি হরফ জার রয়েছে: <bdi lang="ar" dir="rtl" class="ar ar-sm">بِـ</bdi> (+ <bdi lang="ar" dir="rtl" class="ar ar-sm">حِجَارَةٍ</bdi>) এবং <bdi lang="ar" dir="rtl" class="ar ar-sm">مِّن</bdi> (+ <bdi lang="ar" dir="rtl" class="ar ar-sm">سِجِّيلٍ</bdi>)!`,
+        badMsg: `এখানে আসলে দুটি হরফ জার আছে: <bdi lang="ar" dir="rtl" class="ar ar-sm">بِـ</bdi> এবং <bdi lang="ar" dir="rtl" class="ar ar-sm">مِّن</bdi> — দুটোই পরের ইসমকে জার করেছে।`
+      },
+      {
+        num: 5,
+        fullAr: `لِكُلِّ هُمَزَةٍ`,
+        tokens: [
+          { id: `t1`, text: `لِـ`, isHarf: true },
+          { id: `t2`, text: `كُلِّ`, isHarf: false },
+          { id: `t3`, text: `هُمَزَةٍ`, isHarf: false }
+        ],
+        hasHarf: true,
+        okMsg: `একদম ঠিক! <bdi lang="ar" dir="rtl" class="ar ar-sm">لِـ</bdi> (জন্য) হরফ জার, আর মাজরুর হলো <bdi lang="ar" dir="rtl" class="ar ar-sm">كُلِّ</bdi>।`,
+        badMsg: `<bdi lang="ar" dir="rtl" class="ar ar-sm">لِـ</bdi> হলো হরফ জার যা <bdi lang="ar" dir="rtl" class="ar ar-sm">كُلِّ</bdi>-কে জার করেছে।`
+      },
+      {
+        num: 6,
+        fullAr: `مِنْ خَوْفٍ`,
+        tokens: [
+          { id: `t1`, text: `مِنْ`, isHarf: true },
+          { id: `t2`, text: `خَوْفٍ`, isHarf: false }
+        ],
+        hasHarf: true,
+        okMsg: `সঠিক! <bdi lang="ar" dir="rtl" class="ar ar-sm">مِنْ</bdi> (হতে/থেকে) হরফ জার এবং <bdi lang="ar" dir="rtl" class="ar ar-sm">خَوْفٍ</bdi> মাজরুর ইসম।`,
+        badMsg: `প্রথম শব্দ <bdi lang="ar" dir="rtl" class="ar ar-sm">مِنْ</bdi> (যের দিয়ে) হলো হরফ জার, এবং <bdi lang="ar" dir="rtl" class="ar ar-sm">خَوْفٍ</bdi> হলো মাজরুর।`
+      },
+      {
+        num: 7,
+        fullAr: `فِي جِيدِهَا`,
+        tokens: [
+          { id: `t1`, text: `فِي`, isHarf: true },
+          { id: `t2`, text: `جِيدِهَا`, isHarf: false }
+        ],
+        hasHarf: true,
+        okMsg: `সঠিক! <bdi lang="ar" dir="rtl" class="ar ar-sm">فِي</bdi> (মধ্যে) হরফ জার, যা <bdi lang="ar" dir="rtl" class="ar ar-sm">جِيدِ</bdi>-কে মাজরুর করেছে।`,
+        badMsg: `এখানে <bdi lang="ar" dir="rtl" class="ar ar-sm">فِي</bdi> হলো হরফ জার; তার পরের ইসম <bdi lang="ar" dir="rtl" class="ar ar-sm">جِيدِ</bdi>-এর শেষে যের দেখুন।`
+      },
+      {
+        num: 8,
+        fullAr: `فِي دِينِ اللَّـهِ`,
+        tokens: [
+          { id: `t1`, text: `فِي`, isHarf: true },
+          { id: `t2`, text: `دِينِ`, isHarf: false },
+          { id: `t3`, text: `اللَّـهِ`, isHarf: false }
+        ],
+        hasHarf: true,
+        okMsg: `সঠিক! <bdi lang="ar" dir="rtl" class="ar ar-sm">فِي</bdi> হরফ জার এবং ঠিক পরের <bdi lang="ar" dir="rtl" class="ar ar-sm">دِينِ</bdi> মাজরুর।`,
+        badMsg: `<bdi lang="ar" dir="rtl" class="ar ar-sm">فِي</bdi> হলো হরফ জার — এটি ঠিক পরের ইসম <bdi lang="ar" dir="rtl" class="ar ar-sm">دِينِ</bdi>-এর সাথে বাক্যাংশ গড়েছে।`
+      },
+      {
+        num: 9,
+        fullAr: `فِي عَمَدٍ مُّمَدَّدَةٍ`,
+        tokens: [
+          { id: `t1`, text: `فِي`, isHarf: true },
+          { id: `t2`, text: `عَمَدٍ`, isHarf: false },
+          { id: `t3`, text: `مُّمَدَّدَةٍ`, isHarf: false }
+        ],
+        hasHarf: true,
+        okMsg: `সঠিক! <bdi lang="ar" dir="rtl" class="ar ar-sm">فِي</bdi> হরফ জার এবং <bdi lang="ar" dir="rtl" class="ar ar-sm">عَمَدٍ</bdi> মাজরুর।`,
+        badMsg: `শুরুর <bdi lang="ar" dir="rtl" class="ar ar-sm">فِي</bdi> হলো হরফ জার, যার প্রভাবে <bdi lang="ar" dir="rtl" class="ar ar-sm">عَمَدٍ</bdi> জার হয়েছে।`
+      },
+      {
+        num: 10,
+        fullAr: `عَلَىٰ طَعَامِ الْمِسْكِينِ`,
+        tokens: [
+          { id: `t1`, text: `عَلَىٰ`, isHarf: true },
+          { id: `t2`, text: `طَعَامِ`, isHarf: false },
+          { id: `t3`, text: `الْمِسْكِينِ`, isHarf: false }
+        ],
+        hasHarf: true,
+        okMsg: `চমৎকার! <bdi lang="ar" dir="rtl" class="ar ar-sm">عَلَىٰ</bdi> হরফ জার এবং <bdi lang="ar" dir="rtl" class="ar ar-sm">طَعَامِ</bdi> মাজরুর ইসম।`,
+        badMsg: `<bdi lang="ar" dir="rtl" class="ar ar-sm">عَلَىٰ</bdi> (উপরে) কুরআনের ১১টি হরফ জারের একটি; এটি <bdi lang="ar" dir="rtl" class="ar ar-sm">طَعَامِ</bdi>-কে জার করেছে।`
+      },
+      {
+        num: 11,
+        fullAr: `مِن شَرِّ`,
+        tokens: [
+          { id: `t1`, text: `مِن`, isHarf: true },
+          { id: `t2`, text: `شَرِّ`, isHarf: false }
+        ],
+        hasHarf: true,
+        okMsg: `সঠিক! <bdi lang="ar" dir="rtl" class="ar ar-sm">مِن</bdi> হরফ জার এবং <bdi lang="ar" dir="rtl" class="ar ar-sm">شَرِّ</bdi> মাজরুর।`,
+        badMsg: `<bdi lang="ar" dir="rtl" class="ar ar-sm">مِن</bdi> হলো হরফ জার (অনিষ্ট থেকে), এবং <bdi lang="ar" dir="rtl" class="ar ar-sm">شَرِّ</bdi> হলো মাজরুর।`
+      },
+      {
+        num: 12,
+        fullAr: `مَعَ الْعُسْرِ`,
+        tokens: [
+          { id: `t1`, text: `مَعَ`, isHarf: false },
+          { id: `t2`, text: `الْعُسْرِ`, isHarf: false }
+        ],
+        hasHarf: false,
+        okMsg: `অসাধারণ! আপনি ফাঁদটি ধরে ফেলেছেন! <bdi lang="ar" dir="rtl" class="ar ar-sm">مَعَ</bdi> (সাথে) আরবি ভাষার ১৭টি হরফ জারের তালিকাভুক্ত নয় (এটি যরফ/ইসম)। তাই এটি হরফ জার বাক্যাংশ নয়।`,
+        badMsg: `সতর্কতা — এটি একটি ফাঁদ! <bdi lang="ar" dir="rtl" class="ar ar-sm">مَعَ</bdi> (সাথে) দেখতে প্রিপোজিশনের মতো হলেও ১৭টি হরফ জারের তালিকায় এটি নেই।`
+      },
+      {
+        num: 13,
+        fullAr: `بِأَصْحَابِ الْفِيلِ`,
+        tokens: [
+          { id: `t1`, text: `بِـ`, isHarf: true },
+          { id: `t2`, text: `أَصْحَابِ`, isHarf: false },
+          { id: `t3`, text: `الْفِيلِ`, isHarf: false }
+        ],
+        hasHarf: true,
+        okMsg: `সঠিক! <bdi lang="ar" dir="rtl" class="ar ar-sm">بِـ</bdi> হরফ জার এবং <bdi lang="ar" dir="rtl" class="ar ar-sm">أَصْحَابِ</bdi> মাজরুর।`,
+        badMsg: `শুরুতে সংযুক্ত <bdi lang="ar" dir="rtl" class="ar ar-sm">بِـ</bdi> রয়েছে — এটিই হরফ জার এবং <bdi lang="ar" dir="rtl" class="ar ar-sm">أَصْحَابِ</bdi>-কে জার করেছে।`
+      },
+      {
+        num: 14,
+        fullAr: `لِرَبِّكَ`,
+        tokens: [
+          { id: `t1`, text: `لِـ`, isHarf: true },
+          { id: `t2`, text: `رَبِّكَ`, isHarf: false }
+        ],
+        hasHarf: true,
+        okMsg: `সঠিক! <bdi lang="ar" dir="rtl" class="ar ar-sm">لِـ</bdi> (জন্য) হরফ জার এবং <bdi lang="ar" dir="rtl" class="ar ar-sm">رَبِّ</bdi> মাজরুর।`,
+        badMsg: `শুরুর সংযুক্ত <bdi lang="ar" dir="rtl" class="ar ar-sm">لِـ</bdi> হলো হরফ জার, যা <bdi lang="ar" dir="rtl" class="ar ar-sm">رَبِّ</bdi>-কে জার করেছে।`
+      },
+      {
+        num: 15,
+        fullAr: `حَتَّىٰ مَطْلَعِ الْفَجْرِ`,
+        tokens: [
+          { id: `t1`, text: `حَتَّىٰ`, isHarf: true },
+          { id: `t2`, text: `مَطْلَعِ`, isHarf: false },
+          { id: `t3`, text: `الْفَجْرِ`, isHarf: false }
+        ],
+        hasHarf: true,
+        okMsg: `সঠিক! <bdi lang="ar" dir="rtl" class="ar ar-sm">حَتَّىٰ</bdi> (পর্যন্ত) হরফ জার এবং <bdi lang="ar" dir="rtl" class="ar ar-sm">مَطْلَعِ</bdi> মাজরুর।`,
+        badMsg: `<bdi lang="ar" dir="rtl" class="ar ar-sm">حَتَّىٰ</bdi> কুরআনের ১১টি হরফ জারের একটি; এটি <bdi lang="ar" dir="rtl" class="ar ar-sm">مَطْلَعِ</bdi>-কে জার করেছে।`
+      },
+      {
+        num: 16,
+        fullAr: `مَنْ أَعْطَىٰ`,
+        tokens: [
+          { id: `t1`, text: `مَنْ`, isHarf: false },
+          { id: `t2`, text: `أَعْطَىٰ`, isHarf: false }
+        ],
+        hasHarf: false,
+        okMsg: `দারুণ সূক্ষ্ম দৃষ্টি! এটি <bdi lang="ar" dir="rtl" class="ar ar-sm">مَنْ</bdi> (যবর দিয়ে — অর্থ ‘যে’), হরফ জার <bdi lang="ar" dir="rtl" class="ar ar-sm">مِنْ</bdi> (যের দিয়ে) নয়! আর <bdi lang="ar" dir="rtl" class="ar ar-sm">أَعْطَىٰ</bdi> একটি ফি’ল (ক্রিয়া)।`,
+        badMsg: `ফাঁদে পা দিলেন! মীমে যবর (<bdi lang="ar" dir="rtl" class="ar ar-sm">مَنْ</bdi>) মানে ‘যে’, হরফ জার <bdi lang="ar" dir="rtl" class="ar ar-sm">مِنْ</bdi> নয়! তাছাড়া <bdi lang="ar" dir="rtl" class="ar ar-sm">أَعْطَىٰ</bdi> একটি ফি’ল, ইসম নয়।`
+      }
+    ];
+
+    // =========================================================================
+    // STATE (Persisted via notebookAppApi)
+    // =========================================================================
+    let appState = {
+      selectedHarfId: `ba`,
+      harfFilter: `quran`,
+      seenHarfs: [`ba`],
+      quizFilter: `all`,
+      quizAnswers: {} // { [num]: { choice: 't1' | 'none', correct: boolean } }
+    };
+
+    let builderState = {
+      harfKey: `في`,
+      wordKey: `deen`
+    };
+
+    function toBnDigits(val) {
+      const map = [`০`, `১`, `২`, `৩`, `৪`, `৫`, `৬`, `৭`, `৮`, `৯`];
+      return String(val).replace(/\d/g, d => map[Number(d)]);
+    }
+
+    async function saveState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Ignore storage errors silently in local preview
+      }
+    }
+
+    // =========================================================================
+    // ACT 1: WORD ORDER FLIPPER
+    // =========================================================================
+    function selectOrderExample(idx) {
+      const ex = ORDER_EXAMPLES[idx];
+      if (!ex) return;
+
+      for (let i = 0; i < ORDER_EXAMPLES.length; i++) {
+        const btn = document.getElementById(`ord-ex-${i}`);
+        if (btn) btn.setAttribute(`aria-pressed`, i === idx ? `true` : `false`);
+      }
+
+      const bnIsm = document.getElementById(`ord-bn-ism`);
+      const bnHarf = document.getElementById(`ord-bn-harf`);
+      const arHarf = document.getElementById(`ord-ar-harf`);
+      const arIsm = document.getElementById(`ord-ar-ism`);
+      const explain = document.getElementById(`ord-explain`);
+
+      if (bnIsm) bnIsm.textContent = ex.bnIsm;
+      if (bnHarf) bnHarf.textContent = ex.bnHarf;
+      if (arHarf) arHarf.textContent = ex.arHarf;
+      if (arIsm) arIsm.textContent = ex.arIsm;
+      if (explain) explain.innerHTML = ex.explain;
+    }
+
+    // =========================================================================
+    // ACT 2: JARR-MAJRUR LAB
+    // =========================================================================
+    function setBuilderHarf(key) {
+      if (!BUILDER_HARFS[key]) return;
+      builderState.harfKey = key;
+      const row = document.getElementById(`builder-harf-row`);
+      if (row) {
+        const btns = row.querySelectorAll(`button`);
+        const keys = [`في`, `من`, `ب`, `على`, `ل`];
+        btns.forEach((b, i) => b.setAttribute(`aria-pressed`, keys[i] === key ? `true` : `false`));
+      }
+      renderBuilderOutput();
+    }
+
+    function setBuilderWord(key) {
+      if (!BUILDER_WORDS[key]) return;
+      builderState.wordKey = key;
+      const row = document.getElementById(`builder-word-row`);
+      if (row) {
+        const btns = row.querySelectorAll(`button`);
+        const keys = [`deen`, `khawf`, `allah`, `fiel`];
+        btns.forEach((b, i) => b.setAttribute(`aria-pressed`, keys[i] === key ? `true` : `false`));
+      }
+      renderBuilderOutput();
+    }
+
+    function renderBuilderOutput() {
+      const h = BUILDER_HARFS[builderState.harfKey];
+      const w = BUILDER_WORDS[builderState.wordKey];
+      if (!h || !w) return;
+
+      const box = document.getElementById(`builder-result-box`);
+      const badge = document.getElementById(`builder-status-badge`);
+      const arOut = document.getElementById(`builder-arabic-output`);
+      const bnOut = document.getElementById(`builder-bangla-meaning`);
+      const noteOut = document.getElementById(`builder-note`);
+
+      if (!w.isIsm) {
+        if (box) box.classList.add(`is-error`);
+        if (badge) {
+          badge.className = `badge-terracotta`;
+          badge.textContent = `অবৈধ গঠন — ফি’ল-এর সাথে বসে না`;
+        }
+        if (arOut) arOut.innerHTML = `<span class="harf-hl">${h.ar}</span> + <span style="text-decoration: line-through;">${w.base}</span>`;
+        if (bnOut) bnOut.textContent = `বাক্যাংশ তৈরি হবে না!`;
+        if (noteOut) {
+          noteOut.innerHTML = `নিয়ম ৩ অনুযায়ী, হরফ জার কখনোই ফি’ল বা ক্রিয়ার (<bdi lang="ar" dir="rtl" class="ar ar-sm">${w.base}</bdi>) আগে বসে না — এর পরের শব্দটি অবশ্যই ইসম হতে হবে।`;
+        }
+        return;
+      }
+
+      if (box) box.classList.remove(`is-error`);
+      if (badge) {
+        badge.className = `badge-emerald`;
+        badge.textContent = `সঠিক জার-মাজরুর বাক্যাংশ`;
+      }
+
+      let combinedHtml = `<span class="harf-hl">${h.ar}</span> <span class="majrur-hl">${w.majrur}</span>`;
+      if (builderState.harfKey === `ب`) {
+        const cleanBase = w.majrur;
+        combinedHtml = `<span class="harf-hl">بِ</span><span class="majrur-hl">${cleanBase}</span>`;
+      } else if (builderState.harfKey === `ل`) {
+        if (builderState.wordKey === `allah`) {
+          combinedHtml = `<span class="harf-hl">لِ</span><span class="majrur-hl">لَّـهِ</span>`;
+        } else {
+          combinedHtml = `<span class="harf-hl">لِ</span><span class="majrur-hl">${w.majrur}</span>`;
+        }
+      }
+
+      if (arOut) arOut.innerHTML = combinedHtml;
+      if (bnOut) bnOut.textContent = `${w.bnNoun}-এর ${h.bn}`;
+      if (noteOut) noteOut.innerHTML = w.notePrefix;
+    }
+
+    // =========================================================================
+    // ACT 3: 17 / 11 HARF JARR EXPLORER
+    // =========================================================================
+    function filterHarfGrid(mode) {
+      appState.harfFilter = mode;
+      const map = {
+        quran: `flt-quran`,
+        attached: `flt-attached`,
+        standalone: `flt-standalone`,
+        all17: `flt-all17`
+      };
+      Object.keys(map).forEach(k => {
+        const btn = document.getElementById(map[k]);
+        if (btn) btn.classList.toggle(`is-active`, k === mode);
+      });
+      renderHarfGrid();
+      saveState();
+    }
+
+    function selectHarf(id) {
+      appState.selectedHarfId = id;
+      const item = HARF_JARR_DATA.find(x => x.id === id);
+      if (item && item.quran && !appState.seenHarfs.includes(id)) {
+        appState.seenHarfs.push(id);
+      }
+      renderHarfGrid();
+      renderSpotlight();
+      updateProgressUI();
+      saveState();
+    }
+
+    function renderHarfGrid() {
+      const grid = document.getElementById(`harf-grid`);
+      if (!grid) return;
+
+      const list = HARF_JARR_DATA.filter(item => {
+        if (appState.harfFilter === `quran`) return item.quran;
+        if (appState.harfFilter === `attached`) return item.group === `attached`;
+        if (appState.harfFilter === `standalone`) return item.group === `standalone`;
+        return true;
+      });
+
+      grid.innerHTML = list.map(item => {
+        const isSelected = item.id === appState.selectedHarfId;
+        const isSeen = item.quran && appState.seenHarfs.includes(item.id);
+        const cls = [
+          `harf-tile`,
+          isSelected ? `is-selected` : ``,
+          !item.quran ? `is-non-quran` : ``,
+          isSeen ? `is-seen` : ``
+        ].filter(Boolean).join(` `);
+        return `
+          <button type="button" class="${cls}" onclick="selectHarf('${item.id}')" aria-pressed="${isSelected ? `true` : `false`}">
+            <bdi lang="ar" dir="rtl" class="harf-tile-ar">${item.displayAr}</bdi>
+            <span class="harf-tile-meaning">${item.meaning}</span>
+          </button>
+        `;
+      }).join(``);
+
+      const seenCounter = document.getElementById(`seen-counter`);
+      if (seenCounter) {
+        seenCounter.textContent = `দেখা হয়েছে: ${toBnDigits(appState.seenHarfs.length)} / ১১টি`;
+      }
+    }
+
+    function renderSpotlight() {
+      const item = HARF_JARR_DATA.find(x => x.id === appState.selectedHarfId) || HARF_JARR_DATA[0];
+      if (!item) return;
+
+      const cat = document.getElementById(`spot-category`);
+      const title = document.getElementById(`spot-title`);
+      const ar = document.getElementById(`spot-ar`);
+      const desc = document.getElementById(`spot-desc`);
+      const vLabel = document.getElementById(`spot-verse-label`);
+      const vAr = document.getElementById(`spot-verse-ar`);
+      const vBn = document.getElementById(`spot-verse-bn`);
+      const vNote = document.getElementById(`spot-verse-note`);
+
+      const groupLabel = item.group === `attached`
+        ? `কুরআনের হরফ জার · ইসমের সাথে সংযুক্ত`
+        : item.group === `standalone`
+          ? `কুরআনের হরফ জার · পৃথক বসে`
+          : `আরবি ভাষার অতিরিক্ত ৬টির একটি`;
+
+      if (cat) cat.textContent = groupLabel;
+      if (title) title.textContent = `${item.meaning} (${item.en})`;
+      if (ar) ar.textContent = item.displayAr;
+      if (desc) desc.innerHTML = item.desc;
+      if (vLabel) vLabel.textContent = item.quran ? `পবিত্র কুরআন থেকে উদাহরণ` : `ব্যবহারের উদাহরণ`;
+      if (vAr) vAr.innerHTML = item.verseHtml;
+      if (vBn) vBn.textContent = item.verseBn;
+      if (vNote) vNote.innerHTML = item.verseNote;
+    }
+
+    function renderQuranTable() {
+      const tbody = document.getElementById(`quran-table-body`);
+      if (!tbody) return;
+      const rows = HARF_JARR_DATA.filter(x => x.quran);
+      tbody.innerHTML = rows.map(item => `
+        <tr>
+          <td><bdi lang="ar" dir="rtl" class="ar ar-md harf-hl">${item.displayAr}</bdi></td>
+          <td><strong>${item.meaning}</strong><br><span style="font-size: var(--label-size); color: var(--on-surface-variant);">${item.en}</span></td>
+          <td>${item.group === `attached` ? `সংযুক্ত` : `পৃথক`}</td>
+          <td><bdi lang="ar" dir="rtl" class="ar ar-sm">${item.verseHtml}</bdi></td>
+          <td style="font-size: 0.9rem;">${item.verseBn}</td>
+        </tr>
+      `).join(``);
+    }
+
+    // =========================================================================
+    // ACT 4: NOTE 4 TOGGLE (مِمَّا / عَمَّا vs مِمَّ / عَمَّ)
+    // =========================================================================
+    function toggleMaMode(mode) {
+      const btnRel = document.getElementById(`ma-btn-rel`);
+      const btnQ = document.getElementById(`ma-btn-q`);
+      const arEl = document.getElementById(`ma-demo-ar`);
+      const noteEl = document.getElementById(`ma-demo-note`);
+
+      if (btnRel) btnRel.setAttribute(`aria-pressed`, mode === `rel` ? `true` : `false`);
+      if (btnQ) btnQ.setAttribute(`aria-pressed`, mode === `q` ? `true` : `false`);
+
+      if (mode === `rel`) {
+        if (arEl) arEl.textContent = `مِمَّا (مِنْ + مَا)  ·  عَمَّا (عَنْ + مَا)`;
+        if (noteEl) noteEl.textContent = `আলিফ মাদ বজায় থাকে: যখন مَا-এর অর্থ ‘যা’ (সাধারণ সংযুক্তি)।`;
+      } else {
+        if (arEl) arEl.textContent = `عَمَّ يَتَسَاءَلُونَ ﴿١﴾ · فَلْيَنظُرِ الْإِنسَانُ مِمَّ خُلِقَ ﴿٥﴾`;
+        if (noteEl) noteEl.textContent = `আলিফ নেই: عَمَّ (৭৮:১) এবং مِمَّ (৮৬:৫) — কারণ مَا এখানে প্রশ্নবোধক (“কী”)।`;
+      }
+    }
+
+    // =========================================================================
+    // ACT 5: EXERCISE 5.1 QUIZ LAB
+    // =========================================================================
+    function answerQuizToken(num, tokenId) {
+      const q = QUIZ_ITEMS.find(x => x.num === num);
+      if (!q) return;
+      const tok = q.tokens.find(t => t.id === tokenId);
+      if (!tok) return;
+
+      const isCorrect = q.hasHarf && tok.isHarf;
+      appState.quizAnswers[num] = { choice: tokenId, correct: isCorrect };
+      renderQuiz();
+      updateProgressUI();
+      saveState();
+    }
+
+    function answerQuizNone(num) {
+      const q = QUIZ_ITEMS.find(x => x.num === num);
+      if (!q) return;
+
+      const isCorrect = !q.hasHarf;
+      appState.quizAnswers[num] = { choice: `none`, correct: isCorrect };
+      renderQuiz();
+      updateProgressUI();
+      saveState();
+    }
+
+    function filterQuiz(mode) {
+      appState.quizFilter = mode;
+      const bAll = document.getElementById(`qflt-all`);
+      const bTodo = document.getElementById(`qflt-todo`);
+      if (bAll) bAll.classList.toggle(`is-active`, mode === `all`);
+      if (bTodo) bTodo.classList.toggle(`is-active`, mode === `todo`);
+      renderQuiz();
+      saveState();
+    }
+
+    function handleResetQuiz(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.add(`btn-danger-arm`);
+        btn.textContent = `নিশ্চিত করতে আবার ক্লিক করুন`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.classList.remove(`btn-danger-arm`);
+      btn.textContent = `অনুশীলনী রিসেট`;
+      appState.quizAnswers = {};
+      appState.quizFilter = `all`;
+      filterQuiz(`all`);
+      updateProgressUI();
+      saveState();
+    }
+
+    function renderQuiz() {
+      const grid = document.getElementById(`quiz-grid`);
+      if (!grid) return;
+
+      const list = QUIZ_ITEMS.filter(q => {
+        if (appState.quizFilter === `todo`) {
+          const ans = appState.quizAnswers[q.num];
+          return !ans || !ans.correct;
+        }
+        return true;
+      });
+
+      if (list.length === 0) {
+        grid.innerHTML = `
+          <div class="panel" style="grid-column: 1 / -1; text-align: center;">
+            <span class="badge-emerald" style="justify-self: center;">অভিনন্দন!</span>
+            <h3>অনুশীলনী ৫.১-এর সবকটি ১৬টি বাক্যাংশই সঠিক হয়েছে!</h3>
+            <p style="margin: 0 auto; color: var(--on-surface-variant);">
+              আপনি কুরআনিক হরফ জার এবং সূক্ষ্ম ফাঁদগুলো (<bdi lang="ar" dir="rtl" class="ar ar-sm">مَعَ الْعُسْرِ</bdi> ও <bdi lang="ar" dir="rtl" class="ar ar-sm">مَنْ أَعْطَىٰ</bdi>) সফলভাবে শনাক্ত করেছেন।
+            </p>
+          </div>
+        `;
+      } else {
+        grid.innerHTML = list.map(q => {
+          const ans = appState.quizAnswers[q.num];
+          const cardCls = ans ? (ans.correct ? `quiz-card is-correct` : `quiz-card is-wrong`) : `quiz-card`;
+          const statusBadge = ans
+            ? (ans.correct ? `<span class="badge-emerald">সঠিক</span>` : `<span class="badge-terracotta">আবার চেষ্টা করুন</span>`)
+            : `<span class="badge-brass">অপেক্ষমাণ</span>`;
+
+          const tokensHtml = q.tokens.map(t => {
+            let tCls = `token-btn`;
+            if (ans && ans.choice === t.id) {
+              tCls += ans.correct ? ` is-picked-ok` : ` is-picked-bad`;
+            }
+            return `<button type="button" class="${tCls}" lang="ar" dir="rtl" onclick="answerQuizToken(${q.num}, '${t.id}')">${t.text}</button>`;
+          }).join(``);
+
+          let noneCls = `none-btn`;
+          if (ans && ans.choice === `none`) {
+            noneCls += ans.correct ? ` is-picked-ok` : ` is-picked-bad`;
+          }
+
+          const feedbackHtml = ans
+            ? `<div class="quiz-feedback ${ans.correct ? `is-ok` : `is-bad`}">${ans.correct ? q.okMsg : q.badMsg}</div>`
+            : ``;
+
+          return `
+            <article class="${cardCls}">
+              <div class="quiz-top">
+                <span class="quiz-num">নম্বর ${toBnDigits(q.num)}</span>
+                ${statusBadge}
+              </div>
+              <div class="quiz-phrase-row">${tokensHtml}</div>
+              <button type="button" class="${noneCls}" onclick="answerQuizNone(${q.num})">এতে কোনো হরফ জার নেই</button>
+              ${feedbackHtml}
+            </article>
+          `;
+        }).join(``);
+      }
+
+      const answeredList = Object.values(appState.quizAnswers);
+      const correctCount = answeredList.filter(a => a.correct).length;
+      const doneCount = answeredList.length;
+      const scoreEl = document.getElementById(`quiz-score-text`);
+      if (scoreEl) {
+        scoreEl.textContent = `সঠিক উত্তর: ${toBnDigits(correctCount)} / ১৬টি (চেষ্টা: ${toBnDigits(doneCount)}টি)`;
+      }
+    }
+
+    // =========================================================================
+    // PROGRESS TRACKING
+    // =========================================================================
+    function updateProgressUI() {
+      const seenPart = Math.min(appState.seenHarfs.length, 11) / 11; // 40% weight
+      const correctQuiz = Object.values(appState.quizAnswers).filter(a => a.correct).length;
+      const quizPart = Math.min(correctQuiz, 16) / 16; // 60% weight
+      const totalPct = Math.round((seenPart * 40) + (quizPart * 60));
+
+      const fill = document.getElementById(`progress-fill`);
+      const pctEl = document.getElementById(`progress-pct`);
+      const lbl = document.getElementById(`progress-label`);
+      const roleEl = document.getElementById(`progress-bar-role`);
+
+      if (fill) fill.style.width = `${totalPct}%`;
+      if (pctEl) pctEl.textContent = `${toBnDigits(totalPct)}%`;
+      if (roleEl) roleEl.setAttribute(`aria-valuenow`, String(totalPct));
+      if (lbl) {
+        if (totalPct === 100) {
+          lbl.textContent = `পাঠ সম্পূর্ণ: ১১টি হরফ জার ও ১৬টি অনুশীলনী শেষ!`;
+        } else {
+          lbl.textContent = `অগ্রগতি: ${toBnDigits(appState.seenHarfs.length)}/১১টি হরফ দেখা হয়েছে · ${toBnDigits(correctQuiz)}/১৬টি অনুশীলনী সঠিক`;
+        }
+      }
+    }
+
+    // =========================================================================
+    // INIT & SCROLL REVEAL
+    // =========================================================================
+    function setupScrollReveal() {
+      const els = document.querySelectorAll(`.reveal`);
+      if (!(`IntersectionObserver` in window)) {
+        els.forEach(el => el.classList.add(`is-visible`));
+        return;
+      }
+      const io = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      els.forEach(el => io.observe(el));
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (typeof saved.selectedHarfId === `string`) appState.selectedHarfId = saved.selectedHarfId;
+            if (typeof saved.harfFilter === `string`) appState.harfFilter = saved.harfFilter;
+            if (Array.isArray(saved.seenHarfs)) appState.seenHarfs = saved.seenHarfs;
+            if (typeof saved.quizFilter === `string`) appState.quizFilter = saved.quizFilter;
+            if (saved.quizAnswers && typeof saved.quizAnswers === `object`) appState.quizAnswers = saved.quizAnswers;
+          }
+        }
+      } catch (e) {
+        // Fallback to default state
+      }
+
+      selectOrderExample(0);
+      renderBuilderOutput();
+      renderQuranTable();
+      filterHarfGrid(appState.harfFilter);
+      renderSpotlight();
+      filterQuiz(appState.quizFilter);
+      updateProgressUI();
+      setupScrollReveal();
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } catch (e) {
+        // Ignore if shim absent
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
