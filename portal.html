@@ -813,7 +813,7 @@
     const GITHUB_USER = "mrahmangemini-create";
     const GITHUB_REPO = "arabic-study";
     const LESSONS_FOLDER = "lessons";
-    const CACHE_KEY = "auto_lessons_cache_v12";
+    const CACHE_KEY = "auto_lessons_cache_v13";
     const TOKEN_KEY = "study_portal_gh_token";
 
     const DEFAULT_LESSONS = [
@@ -978,7 +978,8 @@
     }
 
     function mergeMenusWithLessons(allLessons, customMenus) {
-      const lessonsList = (allLessons && allLessons.length > 0) ? allLessons : [...DEFAULT_LESSONS];
+      const hasLiveLessons = Array.isArray(allLessons) && allLessons.length > 0;
+      const lessonsList = hasLiveLessons ? allLessons : [...DEFAULT_LESSONS];
       const lessonByFile = new Map();
       lessonsList.forEach(l => lessonByFile.set(decodeURIComponent(l.file), l));
 
@@ -997,17 +998,19 @@
         const matched = [];
         (m.lessons || []).forEach(savedL => {
           const key = decodeURIComponent(savedL.file || "");
-          const liveLesson = lessonByFile.get(key) || savedL;
+          const liveLesson = hasLiveLessons ? lessonByFile.get(key) : (lessonByFile.get(key) || savedL);
           if (liveLesson && liveLesson.file && !usedFiles.has(key)) {
             usedFiles.add(key);
             matched.push(liveLesson);
           }
         });
-        resultMenus.push({
-          menuId: m.menuId || `menu-${idx + 1}`,
-          menuTitle: m.menuTitle || `অধ্যায় ${toBanglaDigits(idx + 1)}`,
-          lessons: matched
-        });
+        if (matched.length > 0) {
+          resultMenus.push({
+            menuId: m.menuId || `menu-${idx + 1}`,
+            menuTitle: m.menuTitle || `অধ্যায় ${toBanglaDigits(idx + 1)}`,
+            lessons: matched
+          });
+        }
       });
 
       const unassigned = lessonsList.filter(l => !usedFiles.has(decodeURIComponent(l.file)));
@@ -1092,7 +1095,7 @@
       checkAdminAccess();
       setupSecretAdminTap();
 
-      for (let i = 1; i <= 11; i++) {
+      for (let i = 1; i <= 12; i++) {
         try { localStorage.removeItem(`auto_lessons_cache_v${i}`); } catch (e) {}
       }
 

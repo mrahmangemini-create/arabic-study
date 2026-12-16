@@ -4,6 +4,11 @@
     "menuTitle": "ইসম অধ্যয়ন পর্বঃ০১",
     "lessons": [
       {
+        "id": "1-arabic-words",
+        "title": "তিন ধরনের আরবি শব্দ: ইসম, ফি'ল ও হরফ",
+        "file": "lessons/1-arabic-words.html"
+      },
+      {
         "id": "2-isam-word",
         "title": "ইসম অধ্যয়ন — পর্ব ১: বৈশিষ্ট্য ও অবস্থা (রফা, নছব, জার)",
         "file": "lessons/2-isam-word.html"
@@ -49,19 +54,9 @@
         "file": "lessons/10-ex-isam.html"
       },
       {
-        "id": "10-three-word",
-        "title": "ইসমের অবস্থা ও ওজন নির্ণয় — স্বশিক্ষা গাইড (অনুশীলনী ৩.৫ ও ৩.৭)",
-        "file": "lessons/10-three-word.html"
-      },
-      {
         "id": "11-ex2-isam",
         "title": "ইসমের নমনীয়তা ও স্ট্যাটাস অধ্যয়ন — অনুশীলনী ৩.৮ ও ৩.৮ ক",
         "file": "lessons/11-ex2-isam.html"
-      },
-      {
-        "id": "1-arabic-words",
-        "title": "তিন ধরনের আরবি শব্দ: ইসম, ফি'ল ও হরফ",
-        "file": "lessons/1-arabic-words.html"
       },
       {
         "id": "12-three-word",
@@ -78,17 +73,6 @@
         "title": "আরবি সংযুক্ত সর্বনাম (الضَّمَائِرُ الْمُتَّصِلَةُ) — সহজ পাঠ ও অনুশীলনী",
         "file": "lessons/14-pronoun-part2.html"
       },
-      {
-        "id": "18-idafa-02",
-        "title": "ইদাফাহ বাক্যাংশ চেইন এবং অনুশীলনী — সহজ আরবি ব্যাকরণ",
-        "file": "lessons/18-idafa-02.html"
-      }
-    ]
-  },
-  {
-    "menuId": "menu-unassigned",
-    "menuTitle": "নতুন যুক্ত পাঠসমূহ",
-    "lessons": [
       {
         "id": "15-pronoun-part3",
         "title": "আরবি সর্বনাম অনুশীলনী — ইন্টারেক্টিভ বাংলা ও আরবি চর্চা",
@@ -111,9 +95,9 @@
         "file": "lessons/17-idafa-01.html"
       },
       {
-        "id": "15-pronoun-part4",
-        "title": "আরবি সর্বনাম — রিভিউ ও অনুশীলনী (সূরা ইউসুফ ৭–১৪)",
-        "file": "lessons/15-pronoun-part4.html"
+        "id": "18-idafa-02",
+        "title": "ইদাফাহ বাক্যাংশ চেইন এবং অনুশীলনী — সহজ আরবি ব্যাকরণ",
+        "file": "lessons/18-idafa-02.html"
       },
       {
         "id": "19-idafa-03",

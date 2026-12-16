@@ -734,7 +734,7 @@
     /* Curriculum Preview Grid */
     .curriculum-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
       gap: 20px;
     }
 
@@ -1514,12 +1514,13 @@
         }];
       }
 
+      const hasLiveLessons = list.length > 0;
       const used = new Set();
       const merged = customMenus.map((m, idx) => {
         const matched = [];
         (m.lessons || []).forEach((saved) => {
           const key = decodeURIComponent(saved.file || "");
-          const live = lessonByFile.get(key) || saved;
+          const live = hasLiveLessons ? lessonByFile.get(key) : (lessonByFile.get(key) || saved);
           if (live && live.file && !used.has(key)) {
             used.add(key);
             matched.push(live);
@@ -1530,7 +1531,7 @@
           menuTitle: m.menuTitle || `অধ্যায় ${toBanglaDigits(idx + 1)}`,
           lessons: matched
         };
-      });
+      }).filter((m) => m.lessons.length > 0);
 
       const unassigned = list.filter((l) => l && l.file && !used.has(decodeURIComponent(l.file)));
       if (unassigned.length > 0) {
@@ -1604,8 +1605,8 @@
         renderCurriculumPreview(merged);
       } catch (e) {}
 
-      if (lessonsEl.textContent === "...") lessonsEl.textContent = "২০+";
-      if (menusEl.textContent === "...") menusEl.textContent = "৩টি";
+      if (lessonsEl.textContent === "...") lessonsEl.textContent = "১৯টি";
+      if (menusEl.textContent === "...") menusEl.textContent = "২টি";
     }
 
     document.getElementById("loginForm").addEventListener("submit", async (e) => {
