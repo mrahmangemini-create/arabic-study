@@ -196,6 +196,132 @@
       color: #c92a2a;
     }
 
+    /* Course & Lesson Progress UI */
+    .course-progress-box {
+      margin: 8px 0 10px;
+      padding: 9px 11px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .course-progress-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 12px;
+    }
+    .course-progress-label {
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .course-progress-pct {
+      font-weight: 700;
+      color: var(--tertiary);
+      background: var(--tertiary-light);
+      border: 1px solid #b5d6ce;
+      padding: 1px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+    }
+    .course-progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-mid);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .course-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--tertiary));
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+    .course-progress-meta {
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+    .menu-badge.all-done {
+      background: var(--tertiary-light);
+      color: var(--tertiary);
+      border-color: #b5d6ce;
+    }
+    .lesson-info-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .lesson-prog-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .lesson-prog-badge.is-partial {
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+    .lesson-prog-badge.is-done {
+      background: var(--tertiary-light);
+      border-color: #b5d6ce;
+      color: var(--tertiary);
+    }
+    .lesson-pct-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+    .lesson-pct-pill.is-partial {
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+    .lesson-pct-pill.is-done {
+      background: var(--tertiary-light);
+      border-color: #b5d6ce;
+      color: var(--tertiary);
+    }
+    .nav-btn.complete-toggle-btn {
+      border-color: #b5d6ce;
+      background: var(--surface-card);
+      color: var(--tertiary);
+    }
+    .nav-btn.complete-toggle-btn:hover {
+      background: var(--tertiary-light);
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+    }
+    .nav-btn.complete-toggle-btn.is-done {
+      background: var(--tertiary);
+      border-color: var(--tertiary);
+      color: #fff;
+    }
+    .nav-btn.complete-toggle-btn.is-done:hover {
+      background: #154d43;
+      border-color: #154d43;
+      color: #fff;
+    }
+
     .lesson-list {
       flex: 1;
       overflow-y: auto;
@@ -330,6 +456,11 @@
       background: var(--primary);
       border-color: var(--primary);
       color: #fff;
+    }
+    .lesson-item.is-completed:not(.active) .lesson-num {
+      background: var(--tertiary-light);
+      border-color: #b5d6ce;
+      color: var(--tertiary);
     }
 
     .lesson-info { flex: 1; min-width: 0; }
@@ -700,6 +831,9 @@
       .sidebar.open { transform: translateX(0); }
       .overlay.open { display: block; }
       .hide-mobile { display: none; }
+      .nav-controls { gap: 5px; }
+      .nav-btn { padding: 5px 10px; font-size: 12px; }
+      .lesson-pct-pill { padding: 3px 8px; font-size: 11px; }
       .builder-lesson-row { flex-wrap: wrap; }
     }
   </style>
@@ -723,6 +857,19 @@
       <span class="portal-kicker" id="portalKicker">স্ব-শিক্ষণ সহায়িকা</span>
       <div class="portal-title">আরবি ব্যাকরণ ও ভাষা শিক্ষা</div>
       <div class="lesson-count" id="lessonCount">মোট পাঠ: লোড হচ্ছে...</div>
+      <div class="course-progress-box" id="courseProgressBox">
+        <div class="course-progress-top">
+          <span class="course-progress-label">সামগ্রিক অগ্রগতি</span>
+          <span class="course-progress-pct" id="overallProgressPct">০%</span>
+        </div>
+        <div class="course-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="overallProgressBar">
+          <div class="course-progress-fill" id="overallProgressFill"></div>
+        </div>
+        <div class="course-progress-meta">
+          <span id="completedLessonsCount">০ / ০টি পাঠ সম্পন্ন</span>
+          <span id="progressSyncHint">অটো-সেভ চালু</span>
+        </div>
+      </div>
       <input
         type="search"
         class="search-box"
@@ -758,8 +905,10 @@
         <div class="current-title" id="currentTitle">লোড হচ্ছে...</div>
       </div>
       <div class="nav-controls">
-        <button type="button" class="nav-btn" id="prevBtn" onclick="navigateLesson(-1)" disabled>← আগেরটি</button>
-        <button type="button" class="nav-btn" id="nextBtn" onclick="navigateLesson(1)" disabled>পরবর্তী →</button>
+        <span class="lesson-pct-pill" id="currentLessonPctPill" title="এই পাঠের অগ্রগতি">০%</span>
+        <button type="button" class="nav-btn complete-toggle-btn" id="completeLessonBtn" onclick="toggleCurrentLessonCompleted()" title="পাঠটি সম্পন্ন হিসেবে চিহ্নিত করুন">✓ সম্পন্ন</button>
+        <button type="button" class="nav-btn hide-mobile" id="prevBtn" onclick="navigateLesson(-1)" disabled>← আগেরটি</button>
+        <button type="button" class="nav-btn hide-mobile" id="nextBtn" onclick="navigateLesson(1)" disabled>পরবর্তী →</button>
         <a class="nav-btn hide-mobile" id="newTabBtn" href="#" target="_blank" title="নতুন ট্যাবে খুলুন">↗</a>
         <button type="button" class="nav-btn hide-mobile" onclick="logoutPortal()" title="লগআউট করুন">লগআউট</button>
       </div>
@@ -829,6 +978,12 @@
     let searchQuery = "";
     let currentIndex = 0;
     let openMenuIds = new Set();
+    let LESSON_PROGRESS = {};
+    let progressSyncPromise = Promise.resolve();
+    let pendingSaveTimer = null;
+    let pendingSaveLessonId = null;
+    let activeBridgeCleanup = null;
+    let preLoadBridgePoll = null;
 
     const sidebarEl = document.getElementById("sidebar");
     const overlayEl = document.getElementById("overlay");
@@ -915,6 +1070,327 @@
         });
       });
       document.getElementById("lessonCount").textContent = `মোট পাঠ: ${toBanglaDigits(FLAT_LESSONS.length)}টি`;
+      updateProgressWidgets();
+    }
+
+    function getLessonRecord(lessonId) {
+      const rec = LESSON_PROGRESS[lessonId];
+      if (!rec) {
+        return {
+          lessonId,
+          percent: 0,
+          completed: false,
+          manualCompleted: false,
+          scrollPercent: 0,
+          appState: null,
+          appStateJson: "",
+          updatedAt: ""
+        };
+      }
+      let appState = rec.appState || null;
+      if (!appState && rec.appStateJson) {
+        try {
+          appState = JSON.parse(rec.appStateJson);
+        } catch (e) {
+          appState = null;
+        }
+      }
+      const completed = Boolean(rec.completed || rec.manualCompleted || rec.percent >= 100);
+      return {
+        ...rec,
+        percent: completed ? 100 : Math.max(0, Math.min(100, Math.round(Number(rec.percent) || 0))),
+        completed,
+        appState
+      };
+    }
+
+    function updateProgressWidgets() {
+      const total = FLAT_LESSONS.length;
+      let completedCount = 0;
+      let sumPercent = 0;
+
+      FLAT_LESSONS.forEach((lesson) => {
+        const rec = getLessonRecord(lesson.id);
+        if (rec.completed) completedCount += 1;
+        sumPercent += rec.percent;
+      });
+
+      const overallPct = total > 0 ? Math.round(sumPercent / total) : 0;
+
+      const overallPctEl = document.getElementById("overallProgressPct");
+      const overallFillEl = document.getElementById("overallProgressFill");
+      const overallBarEl = document.getElementById("overallProgressBar");
+      const completedCountEl = document.getElementById("completedLessonsCount");
+
+      if (overallPctEl) overallPctEl.textContent = `${toBanglaDigits(overallPct)}%`;
+      if (overallFillEl) overallFillEl.style.width = `${overallPct}%`;
+      if (overallBarEl) overallBarEl.setAttribute("aria-valuenow", String(overallPct));
+      if (completedCountEl) {
+        completedCountEl.textContent = `${toBanglaDigits(completedCount)} / ${toBanglaDigits(total)}টি পাঠ সম্পন্ন`;
+      }
+
+      const currentLesson = FLAT_LESSONS[currentIndex];
+      const pillEl = document.getElementById("currentLessonPctPill");
+      const btnEl = document.getElementById("completeLessonBtn");
+      if (currentLesson && pillEl && btnEl) {
+        const curRec = getLessonRecord(currentLesson.id);
+        pillEl.textContent = curRec.completed ? `✓ ১০০%` : `${toBanglaDigits(curRec.percent)}%`;
+        pillEl.className = `lesson-pct-pill ${curRec.completed ? "is-done" : curRec.percent > 0 ? "is-partial" : ""}`;
+        btnEl.textContent = curRec.completed ? "✓ সম্পন্ন হয়েছে" : "✓ সম্পন্ন করুন";
+        btnEl.classList.toggle("is-done", curRec.completed);
+        btnEl.setAttribute("aria-pressed", String(curRec.completed));
+      }
+    }
+
+    function setSyncHint(text) {
+      const el = document.getElementById("progressSyncHint");
+      if (el) el.textContent = text;
+    }
+
+    async function flushLessonProgress(lessonId) {
+      if (!lessonId || !PORTAL_SESSION || !window.AuthService) return;
+      if (pendingSaveTimer && pendingSaveLessonId === lessonId) {
+        clearTimeout(pendingSaveTimer);
+        pendingSaveTimer = null;
+      }
+      const rec = getLessonRecord(lessonId);
+      setSyncHint("সেভ হচ্ছে...");
+      const saved = await window.AuthService.saveLessonProgress(PORTAL_SESSION.username, lessonId, rec);
+      if (saved) {
+        LESSON_PROGRESS[lessonId] = { ...saved, appState: rec.appState };
+      }
+      setSyncHint("অটো-সেভড ✓");
+    }
+
+    function queueLessonProgressSave(lessonId, delayMs = 700) {
+      if (!lessonId || !PORTAL_SESSION || !window.AuthService) return;
+      const rec = getLessonRecord(lessonId);
+      // Save immediately to local cache via localStorage helper inside AuthService
+      const localMap = window.AuthService.getLocalProgressMap(PORTAL_SESSION.username);
+      localMap[lessonId] = {
+        lessonId,
+        percent: rec.percent,
+        completed: rec.completed,
+        manualCompleted: Boolean(rec.manualCompleted),
+        scrollPercent: Math.round(Number(rec.scrollPercent) || 0),
+        appStateJson: rec.appState ? JSON.stringify(rec.appState) : (rec.appStateJson || ""),
+        updatedAt: new Date().toISOString()
+      };
+      try {
+        localStorage.setItem(`bayyinah_progress_${window.AuthService.normalizeUsername(PORTAL_SESSION.username)}_v1`, JSON.stringify(localMap));
+      } catch (e) {}
+
+      if (pendingSaveTimer) {
+        clearTimeout(pendingSaveTimer);
+        if (pendingSaveLessonId && pendingSaveLessonId !== lessonId) {
+          flushLessonProgress(pendingSaveLessonId);
+        }
+      }
+      pendingSaveLessonId = lessonId;
+      setSyncHint("সেভ হচ্ছে...");
+      pendingSaveTimer = setTimeout(() => {
+        pendingSaveTimer = null;
+        flushLessonProgress(lessonId);
+      }, delayMs);
+    }
+
+    function updateLessonProgressState(lessonId, patch, immediate = false) {
+      const prev = getLessonRecord(lessonId);
+      const nextScroll = Math.max(prev.scrollPercent || 0, Math.round(Number(patch.scrollPercent) || 0));
+      const nextAppState = patch.appState !== undefined ? patch.appState : prev.appState;
+      const nextManual = patch.manualCompleted !== undefined ? Boolean(patch.manualCompleted) : Boolean(prev.manualCompleted);
+      const internalPct = patch.internalPercent !== undefined ? Math.round(Number(patch.internalPercent) || 0) : 0;
+
+      let nextCompleted = false;
+      let nextPercent = 0;
+
+      if (patch.forceIncomplete) {
+        nextCompleted = false;
+        nextPercent = Math.max(internalPct, Math.min(nextScroll, 90));
+      } else {
+        nextCompleted = Boolean(nextManual || prev.completed || internalPct >= 100);
+        nextPercent = nextCompleted
+          ? 100
+          : Math.max(prev.percent || 0, internalPct, Math.min(nextScroll, 90));
+      }
+
+      const changed =
+        nextPercent !== prev.percent ||
+        nextCompleted !== prev.completed ||
+        nextManual !== prev.manualCompleted ||
+        nextScroll !== prev.scrollPercent ||
+        patch.appState !== undefined;
+
+      if (!changed) return;
+
+      LESSON_PROGRESS[lessonId] = {
+        lessonId,
+        percent: nextPercent,
+        completed: nextCompleted,
+        manualCompleted: nextManual,
+        scrollPercent: nextScroll,
+        appState: nextAppState,
+        appStateJson: nextAppState ? JSON.stringify(nextAppState) : (prev.appStateJson || ""),
+        updatedAt: new Date().toISOString()
+      };
+
+      updateProgressWidgets();
+      renderList();
+
+      if (immediate) {
+        flushLessonProgress(lessonId);
+      } else {
+        queueLessonProgressSave(lessonId, 700);
+      }
+    }
+
+    function toggleCurrentLessonCompleted() {
+      const lesson = FLAT_LESSONS[currentIndex];
+      if (!lesson) return;
+      const cur = getLessonRecord(lesson.id);
+      if (cur.completed) {
+        updateLessonProgressState(lesson.id, {
+          manualCompleted: false,
+          forceIncomplete: true
+        }, true);
+      } else {
+        updateLessonProgressState(lesson.id, {
+          manualCompleted: true
+        }, true);
+      }
+    }
+
+    function readInternalLessonProgress(doc) {
+      if (!doc) return 0;
+      let maxPct = 0;
+
+      const bars = doc.querySelectorAll('[role="progressbar"]');
+      bars.forEach((bar) => {
+        const min = parseFloat(bar.getAttribute("aria-valuemin") || "0");
+        const max = parseFloat(bar.getAttribute("aria-valuemax") || "100");
+        const now = parseFloat(bar.getAttribute("aria-valuenow") || "0");
+        if (!Number.isNaN(now) && !Number.isNaN(max) && max > min) {
+          const pct = Math.round(((now - min) / (max - min)) * 100);
+          if (pct > maxPct) maxPct = Math.max(0, Math.min(100, pct));
+        }
+      });
+
+      const fills = doc.querySelectorAll('#progress-fill-el, .progress-fill');
+      fills.forEach((fill) => {
+        const w = fill.style && fill.style.width ? fill.style.width : "";
+        if (w.endsWith("%")) {
+          const pct = Math.round(parseFloat(w));
+          if (!Number.isNaN(pct) && pct > maxPct) {
+            maxPct = Math.max(0, Math.min(100, pct));
+          }
+        }
+      });
+
+      return maxPct;
+    }
+
+    function attachProgressBridge(lessonId, attachObservers = false) {
+      try {
+        const win = viewerEl.contentWindow;
+        const doc = viewerEl.contentDocument;
+        if (!win) return;
+
+        if (!win.__bayyinahBridgeAttached || win.__bayyinahLessonId !== lessonId) {
+          win.__bayyinahBridgeAttached = true;
+          win.__bayyinahLessonId = lessonId;
+
+          win.notebookAppApi = {
+            getAppState: async () => {
+              try {
+                await Promise.race([
+                  progressSyncPromise,
+                  new Promise((resolve) => setTimeout(resolve, 2500))
+                ]);
+              } catch (e) {}
+              const rec = getLessonRecord(lessonId);
+              if (rec.appState) return rec.appState;
+              try {
+                const legacyRaw = localStorage.getItem(`study_progress_${lessonId}`);
+                return legacyRaw ? JSON.parse(legacyRaw) : null;
+              } catch (e) {
+                return null;
+              }
+            },
+            setAppState: async (state) => {
+              const internalPct = readInternalLessonProgress(viewerEl.contentDocument);
+              updateLessonProgressState(lessonId, {
+                appState: state,
+                internalPercent: internalPct
+              }, false);
+            },
+            notifyAppReady: () => {
+              const internalPct = readInternalLessonProgress(viewerEl.contentDocument);
+              if (internalPct > 0) {
+                updateLessonProgressState(lessonId, { internalPercent: internalPct }, false);
+              }
+            }
+          };
+        }
+
+        if (attachObservers && doc && !doc.__bayyinahObserversAttached) {
+          doc.__bayyinahObserversAttached = true;
+          if (activeBridgeCleanup) {
+            activeBridgeCleanup();
+            activeBridgeCleanup = null;
+          }
+
+          const syncScrollAndInternal = () => {
+            try {
+              const scEl = doc.scrollingElement || doc.documentElement || doc.body;
+              let scrollPct = 0;
+              if (scEl && scEl.scrollHeight > 0) {
+                const ratio = (win.scrollY + win.innerHeight) / scEl.scrollHeight;
+                scrollPct = Math.max(5, Math.min(100, Math.round(ratio * 100)));
+              }
+              const internalPct = readInternalLessonProgress(doc);
+              updateLessonProgressState(lessonId, {
+                scrollPercent: scrollPct,
+                internalPercent: internalPct
+              }, false);
+            } catch (e) {}
+          };
+
+          let scrollThrottle = null;
+          const onScroll = () => {
+            if (scrollThrottle) return;
+            scrollThrottle = setTimeout(() => {
+              scrollThrottle = null;
+              syncScrollAndInternal();
+            }, 350);
+          };
+
+          win.addEventListener("scroll", onScroll, { passive: true });
+
+          let mutationObserver = null;
+          const progressNodes = doc.querySelectorAll('[role="progressbar"], #progress-fill-el, .progress-fill');
+          if (progressNodes.length > 0 && typeof MutationObserver !== "undefined") {
+            mutationObserver = new MutationObserver(() => {
+              const internalPct = readInternalLessonProgress(doc);
+              if (internalPct > 0) {
+                updateLessonProgressState(lessonId, { internalPercent: internalPct }, false);
+              }
+            });
+            progressNodes.forEach((node) => {
+              mutationObserver.observe(node, { attributes: true, attributeFilter: ["aria-valuenow", "style"] });
+            });
+          }
+
+          // Initial reading progress mark after page settles
+          const initialTimer = setTimeout(syncScrollAndInternal, 350);
+
+          activeBridgeCleanup = () => {
+            clearTimeout(initialTimer);
+            if (scrollThrottle) clearTimeout(scrollThrottle);
+            try { win.removeEventListener("scroll", onScroll); } catch (e) {}
+            if (mutationObserver) mutationObserver.disconnect();
+          };
+        }
+      } catch (e) {}
     }
 
     function toggleMenu(menuId) {
@@ -934,24 +1410,6 @@
         MENUS.forEach(g => openMenuIds.add(g.menuId));
       }
       renderList();
-    }
-
-    function attachProgressBridge(lessonId) {
-      try {
-        const win = viewerEl.contentWindow;
-        if (!win) return;
-        const storageKey = `study_progress_${lessonId}`;
-        win.notebookAppApi = {
-          getAppState: async () => {
-            const raw = localStorage.getItem(storageKey);
-            return raw ? JSON.parse(raw) : null;
-          },
-          setAppState: async (state) => {
-            localStorage.setItem(storageKey, JSON.stringify(state));
-          },
-          notifyAppReady: () => {}
-        };
-      } catch (e) {}
     }
 
     async function fetchAutoLessons() {
@@ -1095,6 +1553,31 @@
       checkAdminAccess();
       setupSecretAdminTap();
 
+      if (PORTAL_SESSION && window.AuthService) {
+        LESSON_PROGRESS = window.AuthService.getLocalProgressMap(PORTAL_SESSION.username);
+        progressSyncPromise = window.AuthService.loadAllLessonProgress(PORTAL_SESSION.username)
+          .then((cloudMap) => {
+            if (cloudMap && typeof cloudMap === "object") {
+              Object.keys(cloudMap).forEach((k) => {
+                const remoteRec = cloudMap[k];
+                const localRec = LESSON_PROGRESS[k];
+                if (!localRec || String(remoteRec.updatedAt || "") >= String(localRec.updatedAt || "")) {
+                  LESSON_PROGRESS[k] = remoteRec;
+                }
+              });
+              updateProgressWidgets();
+              renderList();
+            }
+          })
+          .catch(() => {});
+      }
+
+      window.addEventListener("pagehide", () => {
+        if (pendingSaveLessonId) {
+          flushLessonProgress(pendingSaveLessonId);
+        }
+      });
+
       for (let i = 1; i <= 12; i++) {
         try { localStorage.removeItem(`auto_lessons_cache_v${i}`); } catch (e) {}
       }
@@ -1158,9 +1641,13 @@
       });
 
       viewerEl.addEventListener("load", () => {
+        if (preLoadBridgePoll) {
+          clearInterval(preLoadBridgePoll);
+          preLoadBridgePoll = null;
+        }
         loaderEl.style.display = "none";
         if (FLAT_LESSONS[currentIndex]) {
-          attachProgressBridge(FLAT_LESSONS[currentIndex].id);
+          attachProgressBridge(FLAT_LESSONS[currentIndex].id, true);
         }
       });
 
@@ -1187,15 +1674,28 @@
 
         const hasActiveLesson = itemsWithIdx.some(item => item.originalIndex === currentIndex);
         const isOpen = searchQuery ? true : openMenuIds.has(menu.menuId);
+        const doneInMenu = itemsWithIdx.filter(item => getLessonRecord(item.id).completed).length;
+        const menuBadgeText = doneInMenu > 0
+          ? `${toBanglaDigits(doneInMenu)}/${toBanglaDigits(visibleItems.length)}`
+          : `${toBanglaDigits(visibleItems.length)}`;
+        const allMenuDone = itemsWithIdx.length > 0 && doneInMenu === itemsWithIdx.length;
 
-        const subItemsHtml = visibleItems.map(item => `
-          <div class="lesson-item ${item.originalIndex === currentIndex ? 'active' : ''}" onclick="loadLesson(${item.originalIndex})">
-            <div class="lesson-num">${toBanglaDigits(item.originalIndex + 1)}</div>
+        const subItemsHtml = visibleItems.map(item => {
+          const rec = getLessonRecord(item.id);
+          const badgeClass = rec.completed ? "is-done" : (rec.percent > 0 ? "is-partial" : "");
+          const badgeLabel = rec.completed ? "✓ ১০০%" : `${toBanglaDigits(rec.percent)}%`;
+          return `
+          <div class="lesson-item ${item.originalIndex === currentIndex ? 'active' : ''} ${rec.completed ? 'is-completed' : ''}" onclick="loadLesson(${item.originalIndex})">
+            <div class="lesson-num">${rec.completed ? '✓' : toBanglaDigits(item.originalIndex + 1)}</div>
             <div class="lesson-info">
-              <div class="lesson-title">${escapeHTML(item.title)}</div>
+              <div class="lesson-info-row">
+                <div class="lesson-title">${escapeHTML(item.title)}</div>
+                <span class="lesson-prog-badge ${badgeClass}">${badgeLabel}</span>
+              </div>
             </div>
           </div>
-        `).join("");
+        `;
+        }).join("");
 
         return `
           <div class="menu-group ${isOpen ? 'open' : ''} ${hasActiveLesson ? 'has-active' : ''}">
@@ -1205,7 +1705,7 @@
                 <span class="menu-title">${escapeHTML(menu.menuTitle)}</span>
               </div>
               <div class="menu-meta">
-                <span class="menu-badge">${toBanglaDigits(visibleItems.length)}</span>
+                <span class="menu-badge ${allMenuDone ? 'all-done' : ''}">${menuBadgeText}</span>
                 <span class="menu-chevron">▼</span>
               </div>
             </button>
@@ -1226,6 +1726,18 @@
 
     function loadLesson(index, closeMobileMenu = true) {
       if (index < 0 || index >= FLAT_LESSONS.length) return;
+      if (pendingSaveLessonId) {
+        flushLessonProgress(pendingSaveLessonId);
+      }
+      if (activeBridgeCleanup) {
+        activeBridgeCleanup();
+        activeBridgeCleanup = null;
+      }
+      if (preLoadBridgePoll) {
+        clearInterval(preLoadBridgePoll);
+        preLoadBridgePoll = null;
+      }
+
       currentIndex = index;
       const lesson = FLAT_LESSONS[index];
 
@@ -1236,6 +1748,27 @@
       newTabBtn.href = lesson.file;
       currentTitleEl.textContent = `${toBanglaDigits(index + 1)}. ${lesson.title}`;
 
+      // Attach notebookAppApi as early as possible before iframe DOMContentLoaded fires
+      let pollTries = 0;
+      preLoadBridgePoll = setInterval(() => {
+        pollTries++;
+        try {
+          const win = viewerEl.contentWindow;
+          const doc = viewerEl.contentDocument;
+          if (win && doc && doc.location && doc.location.href && doc.location.href !== "about:blank") {
+            attachProgressBridge(lesson.id, false);
+            if (doc.readyState !== "loading") {
+              clearInterval(preLoadBridgePoll);
+              preLoadBridgePoll = null;
+            }
+          }
+        } catch (e) {}
+        if (pollTries > 150) {
+          clearInterval(preLoadBridgePoll);
+          preLoadBridgePoll = null;
+        }
+      }, 15);
+
       try {
         window.history.replaceState(null, "", `${window.location.pathname}#${lesson.id}`);
       } catch (e) {}
@@ -1243,6 +1776,7 @@
       prevBtn.disabled = index === 0;
       nextBtn.disabled = index === FLAT_LESSONS.length - 1;
 
+      updateProgressWidgets();
       renderList();
       if (closeMobileMenu && window.innerWidth <= 768) {
         toggleSidebar(false);

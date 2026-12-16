@@ -19,7 +19,9 @@
   const FIRESTORE_DATABASE_ID = "arabic-study-db";
   const USERS_COLLECTION = "portalUsers";
   const MOBILE_LOOKUPS_COLLECTION = "mobileLookups";
+  const PROGRESS_SUBCOLLECTION = "lessonProgress";
   const SESSION_KEY = "bayyinah_study_session_v1";
+  const PROGRESS_CACHE_PREFIX = "bayyinah_progress_";
 
   let firebaseClientPromise = null;
 
@@ -355,6 +357,126 @@
     }
   }
 
+  function getProgressCacheKey(username) {
+    return `${PROGRESS_CACHE_PREFIX}${normalizeUsername(username)}_v1`;
+  }
+
+  function getLocalProgressMap(username) {
+    const cleanUser = normalizeUsername(username);
+    if (!cleanUser) return {};
+    try {
+      const raw = global.localStorage.getItem(getProgressCacheKey(cleanUser));
+      const parsed = raw ? JSON.parse(raw) : {};
+      return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function writeLocalProgressMap(username, map) {
+    const cleanUser = normalizeUsername(username);
+    if (!cleanUser) return;
+    try {
+      global.localStorage.setItem(getProgressCacheKey(cleanUser), JSON.stringify(map || {}));
+    } catch (e) {}
+  }
+
+  function sanitizeProgressRecord(lessonId, record) {
+    const cleanLessonId = String(lessonId || "").trim().slice(0, 80);
+    const pct = Math.max(0, Math.min(100, Math.round(Number(record && record.percent) || 0)));
+    const scrollPct = Math.max(0, Math.min(100, Math.round(Number(record && record.scrollPercent) || 0)));
+    const manualCompleted = Boolean(record && record.manualCompleted);
+    const completed = Boolean((record && record.completed) || manualCompleted || pct >= 100);
+    const finalPct = completed ? 100 : pct;
+
+    let appStateJson = "";
+    if (record && typeof record.appStateJson === "string") {
+      appStateJson = record.appStateJson;
+    } else if (record && record.appState && typeof record.appState === "object") {
+      try {
+        appStateJson = JSON.stringify(record.appState);
+      } catch (e) {
+        appStateJson = "";
+      }
+    }
+    if (appStateJson.length > 100000) {
+      appStateJson = "";
+    }
+
+    const updatedAt = (record && typeof record.updatedAt === "string" && record.updatedAt)
+      ? record.updatedAt
+      : new Date().toISOString();
+
+    return {
+      lessonId: cleanLessonId,
+      percent: finalPct,
+      completed,
+      manualCompleted,
+      scrollPercent: scrollPct,
+      appStateJson,
+      updatedAt
+    };
+  }
+
+  async function loadAllLessonProgress(username) {
+    const cleanUser = normalizeUsername(username);
+    if (!isValidUsername(cleanUser)) return {};
+
+    const localMap = getLocalProgressMap(cleanUser);
+    if (!isCloudEnabled()) return localMap;
+
+    try {
+      const { db, fsMod } = await getFirebaseClients();
+      const colRef = fsMod.collection(db, USERS_COLLECTION, cleanUser, PROGRESS_SUBCOLLECTION);
+      const snap = await fsMod.getDocs(colRef);
+
+      const merged = { ...localMap };
+      snap.forEach((docSnap) => {
+        const data = docSnap.data();
+        if (!data || !docSnap.id) return;
+        const cleanRemote = sanitizeProgressRecord(docSnap.id, data);
+        const existingLocal = merged[docSnap.id];
+        if (!existingLocal || String(cleanRemote.updatedAt) >= String(existingLocal.updatedAt || "")) {
+          merged[docSnap.id] = cleanRemote;
+        }
+      });
+
+      writeLocalProgressMap(cleanUser, merged);
+      return merged;
+    } catch (e) {
+      return localMap;
+    }
+  }
+
+  async function saveLessonProgress(username, lessonId, record) {
+    const cleanUser = normalizeUsername(username);
+    const cleanLessonId = String(lessonId || "").trim();
+    if (!isValidUsername(cleanUser) || !/^[a-zA-Z0-9._-]{1,80}$/.test(cleanLessonId)) {
+      return null;
+    }
+
+    const sanitized = sanitizeProgressRecord(cleanLessonId, {
+      ...record,
+      updatedAt: new Date().toISOString()
+    });
+
+    const localMap = getLocalProgressMap(cleanUser);
+    localMap[cleanLessonId] = sanitized;
+    writeLocalProgressMap(cleanUser, localMap);
+
+    if (isCloudEnabled()) {
+      try {
+        const { db, fsMod } = await getFirebaseClients();
+        const docRef = fsMod.doc(db, USERS_COLLECTION, cleanUser, PROGRESS_SUBCOLLECTION, cleanLessonId);
+        await fsMod.setDoc(docRef, sanitized);
+      } catch (e) {
+        // Keep local cache even if offline; will sync on next interaction
+      }
+    }
+
+    return sanitized;
+  }
+
   function getSafeRedirectUrl(fallback = "portal.html") {
     try {
       const params = new URLSearchParams(global.location.search);
@@ -386,6 +508,9 @@
     resetPassword,
     logout,
     getSession,
+    getLocalProgressMap,
+    loadAllLessonProgress,
+    saveLessonProgress,
     getSafeRedirectUrl,
     requireAuth
   };

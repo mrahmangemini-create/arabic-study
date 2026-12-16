@@ -28,6 +28,17 @@ rules_version = '2';
 //   - ownerAuthUid: string (required, immutable, 1-128 chars, == request.auth.uid on create)
 //   - createdAt: string (required, immutable, 20-40 chars, ISO 8601 date string)
 //
+// Collection: portalUsers/{username}/lessonProgress (Subcollection)
+// Document ID: {lessonId} (string, 1-80 chars: ^[a-zA-Z0-9._-]{1,80}$)
+// Fields:
+//   - lessonId: string (required, immutable, matches doc ID, ^[a-zA-Z0-9._-]{1,80}$)
+//   - percent: int/number (required, 0 <= percent <= 100)
+//   - completed: bool (required)
+//   - manualCompleted: bool (required)
+//   - scrollPercent: int/number (required, 0 <= scrollPercent <= 100)
+//   - appStateJson: string (required, size <= 100000)
+//   - updatedAt: string (required, 20-40 chars, ISO 8601 date string)
+//
 // ===============================================================
 
 service cloud.firestore {
@@ -40,11 +51,6 @@ service cloud.firestore {
     // Check if the user is authenticated (including Firebase Anonymous Auth)
     function isAuthenticated() {
       return request.auth != null;
-    }
-
-    // Check if user owns the resource by UID parameter
-    function isOwner(userId) {
-      return isAuthenticated() && request.auth.uid == userId;
     }
 
     // Verify ownerAuthUid matches the caller's Firebase Auth UID on create
@@ -122,6 +128,14 @@ service cloud.firestore {
              passwordHash.matches("^[0-9a-fA-F]{64}$");
     }
 
+    // Validate lesson ID format (1-80 alphanumeric, dot, underscore, hyphen)
+    function isValidLessonIdFormat(lessonId) {
+      return lessonId is string &&
+             lessonId.size() >= 1 &&
+             lessonId.size() <= 80 &&
+             lessonId.matches("^[a-zA-Z0-9._-]{1,80}$");
+    }
+
     // ===============================================================
     // Domain Validators (Called in both create and update rules)
     // ===============================================================
@@ -168,6 +182,34 @@ service cloud.firestore {
              isValidDateString(data.createdAt);
     }
 
+    function isValidLessonProgress(data, lessonDocId) {
+      let allowedFields = [
+        'lessonId',
+        'percent',
+        'completed',
+        'manualCompleted',
+        'scrollPercent',
+        'appStateJson',
+        'updatedAt'
+      ];
+      return hasOnlyAllowedFields(allowedFields) &&
+             hasRequiredFields(allowedFields) &&
+             isValidLessonIdFormat(lessonDocId) &&
+             isValidLessonIdFormat(data.lessonId) &&
+             data.lessonId == lessonDocId &&
+             (data.percent is int || data.percent is number) &&
+             data.percent >= 0 &&
+             data.percent <= 100 &&
+             data.completed is bool &&
+             data.manualCompleted is bool &&
+             (data.scrollPercent is int || data.scrollPercent is number) &&
+             data.scrollPercent >= 0 &&
+             data.scrollPercent <= 100 &&
+             data.appStateJson is string &&
+             data.appStateJson.size() <= 100000 &&
+             isValidDateString(data.updatedAt);
+    }
+
     // ===============================================================
     // Collection Rules
     // ===============================================================
@@ -195,6 +237,29 @@ service cloud.firestore {
                        isValidPortalUser(request.resource.data, username);
 
       allow delete: if false;
+
+      // Per-user lesson progress subcollection synced across PC and Mobile
+      match /lessonProgress/{lessonId} {
+        // Allow get and list for an authenticated session querying a valid username's subcollection
+        allow read: if isAuthenticated() &&
+                       isValidUsernameFormat(username);
+
+        // Allow create only when parent portalUsers/{username} exists and payload passes strict schema validation
+        allow create: if isAuthenticated() &&
+                         isValidUsernameFormat(username) &&
+                         exists(/databases/$(database)/documents/portalUsers/$(username)) &&
+                         isValidLessonProgress(request.resource.data, lessonId);
+
+        // Allow update only when parent portalUsers/{username} exists, lessonId is unchanged, and payload is valid
+        allow update: if isAuthenticated() &&
+                         isValidUsernameFormat(username) &&
+                         exists(/databases/$(database)/documents/portalUsers/$(username)) &&
+                         request.resource.data.lessonId == resource.data.lessonId &&
+                         areImmutableFieldsUnchanged(['lessonId']) &&
+                         isValidLessonProgress(request.resource.data, lessonId);
+
+        allow delete: if false;
+      }
     }
 
     // Mobile-to-username lookup index keyed by normalized mobile number
