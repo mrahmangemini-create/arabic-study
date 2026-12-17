@@ -35,6 +35,7 @@
       background: var(--bg);
       color: var(--ink);
       height: 100vh;
+      height: 100dvh;
       display: flex;
       overflow: hidden;
     }
@@ -553,8 +554,10 @@
 
     .viewer-wrapper {
       flex: 1;
+      min-height: 0;
       position: relative;
       background: var(--bg);
+      -webkit-overflow-scrolling: touch;
     }
 
     iframe#studyViewer {
@@ -819,22 +822,110 @@
       color: #c92a2a;
     }
 
+    .mobile-close-btn {
+      display: none;
+    }
+    .mobile-bottom-bar {
+      display: none;
+    }
+
     @media (max-width: 768px) {
       .sidebar {
         position: fixed;
         top: 0;
         bottom: 0;
         left: 0;
+        width: min(86vw, 330px);
         margin-left: 0 !important;
         transform: translateX(-100%);
+        box-shadow: 6px 0 24px rgba(38, 27, 21, 0.18);
       }
       .sidebar.open { transform: translateX(0); }
       .overlay.open { display: block; }
+      .mobile-close-btn { display: inline-flex; align-items: center; justify-content: center; }
       .hide-mobile { display: none; }
+      .sidebar-header {
+        padding: 12px 14px 10px;
+      }
+      .search-box {
+        font-size: 16px;
+        padding: 9px 11px;
+      }
+      .lesson-item {
+        padding: 10px 10px;
+      }
+      .menu-header {
+        padding: 11px 12px;
+      }
+      .topbar {
+        min-height: 52px;
+        height: auto;
+        padding: 6px 10px;
+        gap: 6px;
+      }
+      .topbar-left {
+        gap: 8px;
+      }
+      .icon-btn {
+        min-width: 38px;
+        min-height: 38px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .current-title {
+        font-size: 14px;
+      }
       .nav-controls { gap: 5px; }
-      .nav-btn { padding: 5px 10px; font-size: 12px; }
-      .lesson-pct-pill { padding: 3px 8px; font-size: 11px; }
+      .nav-btn { padding: 6px 10px; font-size: 12px; min-height: 36px; }
+      .lesson-pct-pill { padding: 4px 8px; font-size: 11px; }
+      .mobile-bottom-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        padding: 6px 10px calc(6px + env(safe-area-inset-bottom));
+        background: var(--surface-card);
+        border-top: 1px solid var(--border);
+        flex-shrink: 0;
+        z-index: 10;
+      }
+      .mobile-bar-btn {
+        flex: 1;
+        min-height: 40px;
+        border: 1px solid #c4b29e;
+        background: var(--surface-low);
+        border-radius: 10px;
+        font-family: inherit;
+        font-size: 12.5px;
+        font-weight: 700;
+        color: var(--ink);
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        text-decoration: none;
+        padding: 6px 8px;
+      }
+      .mobile-bar-btn.compact {
+        flex: 0 0 42px;
+      }
+      .mobile-bar-btn:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+      .mobile-bar-btn:active:not(:disabled) {
+        background: var(--primary-container);
+        border-color: var(--primary-border);
+        color: var(--primary);
+      }
+      .modal-backdrop { padding: 8px; }
+      .modal-box { max-height: 94dvh; }
+      .token-input-row,
+      .add-menu-bar { flex-wrap: wrap; }
       .builder-lesson-row { flex-wrap: wrap; }
+      .builder-move-select { max-width: 100%; width: 100%; }
     }
   </style>
 </head>
@@ -852,6 +943,7 @@
         <div class="user-session-actions">
           <a class="session-link-btn" href="index.html" title="হোম পেইজে যান">হোম</a>
           <button type="button" class="session-link-btn logout-btn" onclick="logoutPortal()" title="লগআউট করুন">লগআউট</button>
+          <button type="button" class="session-link-btn mobile-close-btn" onclick="toggleSidebar(false)" aria-label="মেনু বন্ধ করুন">✕</button>
         </div>
       </div>
       <span class="portal-kicker" id="portalKicker">স্ব-শিক্ষণ সহায়িকা</span>
@@ -918,6 +1010,13 @@
       <div class="loader" id="loader">স্টাডি গাইড লোড হচ্ছে...</div>
       <iframe id="studyViewer" title="Interactive Study Content"></iframe>
     </div>
+
+    <nav class="mobile-bottom-bar" aria-label="মোবাইল পাঠ নেভিগেশন">
+      <button type="button" class="mobile-bar-btn" onclick="toggleSidebar(true)">☰ পাঠসমূহ</button>
+      <button type="button" class="mobile-bar-btn" id="prevBtnMobile" onclick="navigateLesson(-1)" disabled>← আগের</button>
+      <button type="button" class="mobile-bar-btn" id="nextBtnMobile" onclick="navigateLesson(1)" disabled>পরবর্তী →</button>
+      <a class="mobile-bar-btn compact" id="newTabBtnMobile" href="#" target="_blank" title="নতুন ট্যাবে খুলুন" aria-label="নতুন ট্যাবে খুলুন">↗</a>
+    </nav>
   </main>
 
   <!-- Admin Visual Menu Manager Modal -->
@@ -995,7 +1094,23 @@
     const prevBtn = document.getElementById("prevBtn");
     const nextBtn = document.getElementById("nextBtn");
     const newTabBtn = document.getElementById("newTabBtn");
+    const prevBtnMobile = document.getElementById("prevBtnMobile");
+    const nextBtnMobile = document.getElementById("nextBtnMobile");
+    const newTabBtnMobile = document.getElementById("newTabBtnMobile");
     const syncTextEl = document.getElementById("syncText");
+
+    function updateNavControls(index, lessonFile) {
+      const atStart = index <= 0;
+      const atEnd = index >= FLAT_LESSONS.length - 1;
+      prevBtn.disabled = atStart;
+      nextBtn.disabled = atEnd;
+      if (prevBtnMobile) prevBtnMobile.disabled = atStart;
+      if (nextBtnMobile) nextBtnMobile.disabled = atEnd;
+      if (lessonFile) {
+        newTabBtn.href = lessonFile;
+        if (newTabBtnMobile) newTabBtnMobile.href = lessonFile;
+      }
+    }
 
     // অ্যাডমিন বাটন কন্ট্রোল (শুধুমাত্র টোকেন সেভ থাকলে বা #admin দিলে বা ৫ বার ট্যাপ করলে দেখাবে)
     function checkAdminAccess() {
@@ -1523,8 +1638,7 @@
           if (FLAT_LESSONS[targetIdx]) {
             currentTitleEl.textContent = `${toBanglaDigits(targetIdx + 1)}. ${FLAT_LESSONS[targetIdx].title}`;
           }
-          prevBtn.disabled = targetIdx === 0;
-          nextBtn.disabled = targetIdx >= FLAT_LESSONS.length - 1;
+          updateNavControls(targetIdx, FLAT_LESSONS[targetIdx]?.file);
           renderList();
         }
         if (syncTextEl) syncTextEl.textContent = `${toBanglaDigits(FLAT_LESSONS.length)}টি পাঠ প্রস্তুত`;
@@ -1745,8 +1859,8 @@
 
       loaderEl.style.display = "flex";
       viewerEl.src = lesson.file;
-      newTabBtn.href = lesson.file;
       currentTitleEl.textContent = `${toBanglaDigits(index + 1)}. ${lesson.title}`;
+      updateNavControls(index, lesson.file);
 
       // Attach notebookAppApi as early as possible before iframe DOMContentLoaded fires
       let pollTries = 0;
@@ -1772,9 +1886,6 @@
       try {
         window.history.replaceState(null, "", `${window.location.pathname}#${lesson.id}`);
       } catch (e) {}
-
-      prevBtn.disabled = index === 0;
-      nextBtn.disabled = index === FLAT_LESSONS.length - 1;
 
       updateProgressWidgets();
       renderList();

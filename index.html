@@ -46,6 +46,7 @@
 
     html {
       scroll-behavior: smooth;
+      overflow-x: clip;
     }
 
     body {
@@ -53,10 +54,12 @@
       background-color: var(--bg);
       color: var(--ink);
       min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
     }
 
     a { color: inherit; }
@@ -900,17 +903,130 @@
     }
 
     @media (max-width: 720px) {
+      .header-inner {
+        height: 60px;
+        gap: 10px;
+      }
+      .brand {
+        gap: 10px;
+      }
+      .brand-mark {
+        width: 36px;
+        height: 36px;
+        font-size: 20px;
+        border-radius: 10px;
+      }
+      .brand-text h1 {
+        font-size: 15.5px;
+      }
+      .brand-text span {
+        font-size: 11px;
+      }
+      .header-pill {
+        padding: 7px 12px;
+        font-size: 12.5px;
+      }
       .nav-links,
       .header-actions .hide-sm {
         display: none;
       }
-      .stats-row,
+      .hero-band {
+        padding-block: 18px 28px;
+      }
+      .hero-grid {
+        gap: 20px;
+      }
+      .hero-content {
+        gap: 12px;
+      }
+      .hero-top-meta {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+      .arabic-bismillah {
+        border-left: none;
+        padding-left: 0;
+        font-size: 20px;
+      }
+      .hero-title {
+        font-size: clamp(23px, 6.4vw, 30px);
+      }
+      .hero-subtitle {
+        font-size: 14.5px;
+        line-height: 1.65;
+      }
+      .topic-pills {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        width: 100%;
+        padding-bottom: 4px;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+      }
+      .topic-pills::-webkit-scrollbar {
+        display: none;
+      }
+      .topic-pill {
+        flex-shrink: 0;
+        font-size: 12px;
+      }
+      .stats-row {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .stat-chip {
+        padding: 10px 8px;
+        text-align: center;
+        border-radius: 12px;
+      }
+      .stat-value {
+        font-size: 18px;
+      }
+      .stat-label {
+        font-size: 11px;
+      }
+      .auth-card {
+        max-width: 100%;
+        border-radius: 16px;
+      }
+      .auth-body,
+      .session-card-view {
+        padding: 20px 16px 22px;
+      }
+      .auth-tab,
+      .submit-btn,
+      .secondary-btn {
+        min-height: 44px;
+      }
+      .text-input {
+        font-size: 16px;
+      }
+      .toggle-pw-btn {
+        min-width: 40px;
+        min-height: 40px;
+      }
+      .form-options {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
       .features-grid,
       .curriculum-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
       }
-      .auth-body {
-        padding: 20px 18px 22px;
+      .feature-card,
+      .chapter-card {
+        padding: 18px;
+      }
+      .chapter-card-footer {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
       }
     }
   </style>
@@ -932,7 +1048,7 @@
           <a href="#curriculum" class="nav-text-link">পাঠ্যক্রম</a>
         </nav>
         <div class="header-actions">
-          <button type="button" class="header-pill hide-sm" id="navLoginBtn" onclick="focusAuthForm('login')">লগইন</button>
+          <button type="button" class="header-pill" id="navLoginBtn" onclick="focusAuthForm('login')">লগইন</button>
           <button type="button" class="header-pill primary hide-sm" id="navRegisterBtn" onclick="focusAuthForm('register')">নতুন অ্যাকাউন্ট</button>
           <a href="portal.html" class="header-pill primary" id="navPortalBtn" hidden>পোর্টালে যান →</a>
           <button type="button" class="header-pill hide-sm" id="navLogoutBtn" onclick="handleLogout()" hidden>লগআউট</button>
