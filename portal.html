@@ -21,6 +21,7 @@
       --ink-muted: #57483f;
       --border: #dfd0be;
       --primary: #b84a24;
+      --primary-ink: #963716;
       --primary-container: #f7ebe0;
       --primary-border: #c98a6b;
       --secondary: #8f6524;
@@ -30,6 +31,26 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    :focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 8px;
+      background: var(--primary);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      z-index: 120;
+    }
+    .skip-link:focus {
+      left: 12px;
+    }
     body {
       font-family: 'Noto Sans Bengali', sans-serif;
       background: var(--bg);
@@ -66,7 +87,7 @@
       display: inline-block;
       font-size: 11px;
       font-weight: 700;
-      color: var(--primary);
+      color: var(--primary-ink);
       background: var(--primary-container);
       border: 1px solid var(--primary-border);
       padding: 2px 10px;
@@ -275,7 +296,7 @@
     .lesson-prog-badge.is-partial {
       background: var(--primary-container);
       border-color: var(--primary-border);
-      color: var(--primary);
+      color: var(--primary-ink);
     }
     .lesson-prog-badge.is-done {
       background: var(--tertiary-light);
@@ -295,7 +316,7 @@
     .lesson-pct-pill.is-partial {
       background: var(--primary-container);
       border-color: var(--primary-border);
-      color: var(--primary);
+      color: var(--primary-ink);
     }
     .lesson-pct-pill.is-done {
       background: var(--tertiary-light);
@@ -417,6 +438,10 @@
     }
 
     .lesson-item {
+      width: 100%;
+      background: transparent;
+      text-align: left;
+      font-family: inherit;
       display: flex;
       align-items: flex-start;
       gap: 9px;
@@ -931,6 +956,7 @@
 </head>
 <body>
 
+  <a href="#studyViewer" class="skip-link">পাঠের বিষয়বস্তুতে যান</a>
   <div class="overlay" id="overlay" onclick="toggleSidebar(false)"></div>
 
   <aside class="sidebar" id="sidebar">
@@ -993,7 +1019,7 @@
   <main class="main">
     <header class="topbar">
       <div class="topbar-left">
-        <button type="button" class="icon-btn" onclick="toggleSidebar()" title="মেনু চালু/বন্ধ করুন">☰</button>
+        <button type="button" class="icon-btn" onclick="toggleSidebar()" title="মেনু চালু/বন্ধ করুন" aria-label="পাঠের মেনু চালু বা বন্ধ করুন">☰</button>
         <div class="current-title" id="currentTitle">লোড হচ্ছে...</div>
       </div>
       <div class="nav-controls">
@@ -1798,16 +1824,17 @@
           const rec = getLessonRecord(item.id);
           const badgeClass = rec.completed ? "is-done" : (rec.percent > 0 ? "is-partial" : "");
           const badgeLabel = rec.completed ? "✓ ১০০%" : `${toBanglaDigits(rec.percent)}%`;
+          const isActive = item.originalIndex === currentIndex;
           return `
-          <div class="lesson-item ${item.originalIndex === currentIndex ? 'active' : ''} ${rec.completed ? 'is-completed' : ''}" onclick="loadLesson(${item.originalIndex})">
-            <div class="lesson-num">${rec.completed ? '✓' : toBanglaDigits(item.originalIndex + 1)}</div>
-            <div class="lesson-info">
-              <div class="lesson-info-row">
-                <div class="lesson-title">${escapeHTML(item.title)}</div>
+          <button type="button" class="lesson-item ${isActive ? 'active' : ''} ${rec.completed ? 'is-completed' : ''}" onclick="loadLesson(${item.originalIndex})" aria-current="${isActive ? 'page' : 'false'}">
+            <span class="lesson-num" aria-hidden="true">${rec.completed ? '✓' : toBanglaDigits(item.originalIndex + 1)}</span>
+            <span class="lesson-info">
+              <span class="lesson-info-row">
+                <span class="lesson-title">${escapeHTML(item.title)}</span>
                 <span class="lesson-prog-badge ${badgeClass}">${badgeLabel}</span>
-              </div>
-            </div>
-          </div>
+              </span>
+            </span>
+          </button>
         `;
         }).join("");
 

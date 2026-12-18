@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>নমুনা পাঠ — বাইয়্যানা ড্রিম বাঙলা</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet">
+  <script src="auth.js"></script>
+  <style>
+    :root {
+      --bg: #f9f3eb;
+      --surface-low: #f3e9dc;
+      --surface-mid: #ede0d0;
+      --surface-card: #fcf8f3;
+      --ink: #261b15;
+      --ink-muted: #57483f;
+      --border: #dfd0be;
+      --border-strong: #cbb69e;
+      --primary: #b84a24;
+      --primary-hover: #9c3b19;
+      --primary-ink: #963716;
+      --primary-container: #f7ebe0;
+      --primary-border: #c98a6b;
+      --tertiary: #1d6356;
+      --tertiary-light: #e6f2ef;
+      --tertiary-border: #b5d6ce;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans Bengali', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      height: 100vh;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 8px;
+      background: var(--primary);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      z-index: 100;
+    }
+
+    .skip-link:focus {
+      left: 12px;
+    }
+
+    .sample-topbar {
+      background: var(--surface-card);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 38px;
+      padding: 6px 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-low);
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .back-btn:hover {
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+      color: var(--primary-ink);
+    }
+
+    .sample-title-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .sample-badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--tertiary-light);
+      border: 1px solid var(--tertiary-border);
+      color: var(--tertiary);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .sample-title {
+      font-family: 'Noto Serif Bengali', serif;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 38px;
+      padding: 7px 15px;
+      border-radius: 999px;
+      background: var(--primary);
+      border: 1px solid var(--primary);
+      color: #fff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .cta-btn:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .sample-notice {
+      background: var(--surface-low);
+      border-bottom: 1px solid var(--border);
+      padding: 7px 16px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .sample-notice strong {
+      color: var(--ink);
+    }
+
+    .viewer-wrapper {
+      flex: 1;
+      min-height: 0;
+      position: relative;
+      background: var(--bg);
+      -webkit-overflow-scrolling: touch;
+    }
+
+    iframe#sampleViewer {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    .loader {
+      position: absolute;
+      inset: 0;
+      background: rgba(249, 243, 235, 0.96);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--primary-ink);
+      z-index: 5;
+      text-align: center;
+    }
+
+    .mobile-bottom-bar {
+      display: none;
+    }
+
+    @media (max-width: 768px) {
+      .sample-topbar {
+        padding: 8px 10px;
+        gap: 8px;
+      }
+      .sample-badge,
+      .topbar-actions,
+      .sample-notice {
+        display: none;
+      }
+      .sample-title {
+        font-size: 14px;
+      }
+      .mobile-bottom-bar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+        background: var(--surface-card);
+        border-top: 1px solid var(--border);
+        flex-shrink: 0;
+      }
+      .mobile-bottom-bar .back-btn {
+        min-height: 40px;
+      }
+      .mobile-bottom-bar .cta-btn {
+        flex: 1;
+        min-height: 40px;
+        font-size: 12.5px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="#sampleViewer" class="skip-link">নমুনা পাঠে যান</a>
+
+  <header class="sample-topbar">
+    <div class="topbar-left">
+      <a href="index.html" class="back-btn">← হোম পেইজ</a>
+      <div class="sample-title-group">
+        <span class="sample-badge">উন্মুক্ত নমুনা পাঠ</span>
+        <h1 class="sample-title" id="sampleTitle">১. তিন ধরনের আরবি শব্দ: ইসম, ফি‘ল ও হরফ</h1>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <a href="lessons/1-arabic-words.html" target="_blank" rel="noopener" class="back-btn" title="নতুন ট্যাবে খুলুন">নতুন ট্যাবে ↗</a>
+      <a href="index.html#authCard" class="cta-btn" id="sampleAuthCta">সব পাঠ পেতে লগইন করুন →</a>
+    </div>
+  </header>
+
+  <div class="sample-notice" role="note">
+    <span>এটি মূল কোর্সের <strong>১ম পাঠের বাস্তব নমুনা</strong> (ব্যাখ্যা, উদাহরণ ও অনুশীলনীসহ)। লগইন ছাড়াই অনুশীলনী চেষ্টা করতে পারেন।</span>
+    <span>বাকি পাঠ ও অগ্রগতি সেভ করতে লগইন প্রয়োজন</span>
+  </div>
+
+  <main class="viewer-wrapper">
+    <div class="loader" id="sampleLoader">নমুনা পাঠ লোড হচ্ছে...</div>
+    <iframe id="sampleViewer" title="নমুনা পাঠ: তিন ধরনের আরবি শব্দ"></iframe>
+  </main>
+
+  <nav class="mobile-bottom-bar" aria-label="মোবাইল নমুনা পাঠ নেভিগেশন">
+    <a href="lessons/1-arabic-words.html" target="_blank" rel="noopener" class="back-btn" aria-label="নতুন ট্যাবে খুলুন">↗</a>
+    <a href="index.html#authCard" class="cta-btn" id="sampleMobileCta">সব পাঠ ও প্রগ্রেস পেতে লগইন করুন →</a>
+  </nav>
+
+  <script>
+    (function () {
+      const SAMPLE_LESSON_FILE = "lessons/1-arabic-words.html";
+      const SAMPLE_STORAGE_KEY = "bayyinah_sample_preview_1_arabic_words";
+      const viewer = document.getElementById("sampleViewer");
+      const loader = document.getElementById("sampleLoader");
+
+      // Update CTA if the visitor is already signed in
+      const session = window.AuthService ? window.AuthService.getSession() : null;
+      if (session) {
+        const desktopCta = document.getElementById("sampleAuthCta");
+        const mobileCta = document.getElementById("sampleMobileCta");
+        if (desktopCta) {
+          desktopCta.href = "portal.html#1-arabic-words";
+          desktopCta.textContent = "পূর্ণ পোর্টালে যান →";
+        }
+        if (mobileCta) {
+          mobileCta.href = "portal.html#1-arabic-words";
+          mobileCta.textContent = "পূর্ণ পোর্টালে যান →";
+        }
+      }
+
+      // Load real lesson title from lessons.json if available
+      fetch(`lessons.json?t=${Date.now()}`, { cache: "no-store" })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((list) => {
+          if (!Array.isArray(list)) return;
+          const match = list.find((item) => item && item.file === SAMPLE_LESSON_FILE);
+          if (match && match.title) {
+            document.getElementById("sampleTitle").textContent = `১. ${match.title}`;
+          }
+        })
+        .catch(() => {});
+
+      function attachSampleBridge() {
+        try {
+          const win = viewer.contentWindow;
+          if (!win || win.__sampleBridgeAttached) return;
+          win.__sampleBridgeAttached = true;
+          win.notebookAppApi = {
+            getAppState: async () => {
+              try {
+                const raw = sessionStorage.getItem(SAMPLE_STORAGE_KEY);
+                return raw ? JSON.parse(raw) : null;
+              } catch (e) {
+                return null;
+              }
+            },
+            setAppState: async (state) => {
+              try {
+                sessionStorage.setItem(SAMPLE_STORAGE_KEY, JSON.stringify(state));
+              } catch (e) {}
+            },
+            notifyAppReady: () => {}
+          };
+        } catch (e) {}
+      }
+
+      let pollTries = 0;
+      const preLoadPoll = setInterval(() => {
+        pollTries++;
+        try {
+          const win = viewer.contentWindow;
+          const doc = viewer.contentDocument;
+          if (win && doc && doc.location && doc.location.href && doc.location.href !== "about:blank") {
+            attachSampleBridge();
+            if (doc.readyState !== "loading") {
+              clearInterval(preLoadPoll);
+            }
+          }
+        } catch (e) {}
+        if (pollTries > 150) clearInterval(preLoadPoll);
+      }, 15);
+
+      viewer.addEventListener("load", () => {
+        clearInterval(preLoadPoll);
+        attachSampleBridge();
+        loader.style.display = "none";
+      });
+
+      viewer.src = SAMPLE_LESSON_FILE;
+    })();
+  </script>
+</body>
+</html>

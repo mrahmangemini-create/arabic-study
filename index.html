@@ -21,6 +21,7 @@
       --border-strong: #cbb69e;
       --primary: #b84a24;
       --primary-hover: #9c3b19;
+      --primary-ink: #963716;
       --primary-container: #f7ebe0;
       --primary-border: #c98a6b;
       --secondary: #8f6524;
@@ -67,6 +68,24 @@
     :focus-visible {
       outline: 2px solid var(--primary);
       outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 10px;
+      background: var(--primary);
+      color: #fff;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+      z-index: 100;
+    }
+
+    .skip-link:focus {
+      left: 14px;
     }
 
     .container {
@@ -233,7 +252,7 @@
       gap: 7px;
       font-size: 13px;
       font-weight: 700;
-      color: var(--primary);
+      color: var(--primary-ink);
       background: var(--primary-container);
       border: 1px solid var(--primary-border);
       padding: 5px 14px;
@@ -274,6 +293,62 @@
       line-height: 1.75;
     }
 
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 2px;
+    }
+
+    .hero-cta-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 11px 22px;
+      border-radius: 12px;
+      background: var(--primary);
+      border: 1px solid var(--primary);
+      color: #fff;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 6px 18px rgba(184, 74, 36, 0.24);
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .hero-cta-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .hero-cta-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 46px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      background: var(--surface-card);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .hero-cta-secondary:hover {
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+      color: var(--primary-ink);
+    }
+
     .topic-pills {
       display: flex;
       flex-wrap: wrap;
@@ -311,7 +386,7 @@
       font-family: 'Noto Serif Bengali', serif;
       font-size: 24px;
       font-weight: 700;
-      color: var(--primary);
+      color: var(--primary-ink);
       line-height: 1.15;
     }
 
@@ -555,13 +630,13 @@
     .text-link-btn {
       background: none;
       border: none;
-      color: var(--primary);
+      color: var(--primary-ink);
       font-family: inherit;
       font-size: inherit;
       font-weight: 700;
       cursor: pointer;
       text-decoration: underline;
-      padding: 0 2px;
+      padding: 2px 3px;
     }
 
     /* Logged-in Summary State */
@@ -819,9 +894,23 @@
       border-radius: 999px;
       background: var(--primary-container);
       border: 1px solid var(--primary-border);
-      color: var(--primary);
+      color: var(--primary-ink);
       white-space: nowrap;
       flex-shrink: 0;
+    }
+
+    .chapter-step-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--tertiary-light);
+      border: 1px solid var(--tertiary-border);
+      color: var(--tertiary);
+      margin-bottom: 10px;
     }
 
     .chapter-lesson-preview {
@@ -834,17 +923,55 @@
     .chapter-lesson-preview li {
       font-size: 13.5px;
       color: var(--ink-muted);
-      padding-left: 16px;
-      position: relative;
-      line-height: 1.45;
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      line-height: 1.48;
     }
 
-    .chapter-lesson-preview li::before {
-      content: "•";
-      position: absolute;
-      left: 2px;
-      color: var(--primary);
+    .chapter-lesson-num {
       font-weight: 700;
+      color: var(--primary-ink);
+      flex-shrink: 0;
+      min-width: 22px;
+    }
+
+    .lesson-sample-pill {
+      display: inline-block;
+      margin-left: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--tertiary-light);
+      border: 1px solid var(--tertiary-border);
+      color: var(--tertiary);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .lesson-sample-pill:hover {
+      background: var(--tertiary);
+      color: #fff;
+    }
+
+    .chapter-expand-btn {
+      margin-top: 10px;
+      background: var(--surface-low);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .chapter-expand-btn:hover {
+      border-color: var(--primary-border);
+      background: var(--primary-container);
+      color: var(--primary-ink);
     }
 
     .chapter-card-footer {
@@ -862,7 +989,7 @@
       font-family: inherit;
       font-size: 13px;
       font-weight: 700;
-      color: var(--primary);
+      color: var(--primary-ink);
       cursor: pointer;
       text-decoration: none;
     }
@@ -956,6 +1083,16 @@
         font-size: 14.5px;
         line-height: 1.65;
       }
+      .hero-cta-row {
+        width: 100%;
+      }
+      .hero-cta-primary,
+      .hero-cta-secondary {
+        flex: 1 1 auto;
+        min-height: 44px;
+        font-size: 14px;
+        padding: 10px 14px;
+      }
       .topic-pills {
         flex-wrap: nowrap;
         overflow-x: auto;
@@ -1033,6 +1170,8 @@
 </head>
 <body>
 
+  <a href="#mainContent" class="skip-link">মূল বিষয়বস্তুতে যান</a>
+
   <header class="site-header">
     <div class="container header-inner">
       <a href="index.html" class="brand">
@@ -1044,12 +1183,12 @@
       </a>
       <div class="header-nav">
         <nav class="nav-links" aria-label="সেকশন নেভিগেশন">
+          <a href="sample.html" class="nav-text-link">নমুনা পাঠ</a>
+          <a href="#curriculum" class="nav-text-link">শেখার পথ</a>
           <a href="#features" class="nav-text-link">সুবিধাসমূহ</a>
-          <a href="#curriculum" class="nav-text-link">পাঠ্যক্রম</a>
         </nav>
         <div class="header-actions">
-          <button type="button" class="header-pill" id="navLoginBtn" onclick="focusAuthForm('login')">লগইন</button>
-          <button type="button" class="header-pill primary hide-sm" id="navRegisterBtn" onclick="focusAuthForm('register')">নতুন অ্যাকাউন্ট</button>
+          <button type="button" class="header-pill primary" id="navAuthBtn" onclick="focusAuthForm('login')">প্রবেশ করুন</button>
           <a href="portal.html" class="header-pill primary" id="navPortalBtn" hidden>পোর্টালে যান →</a>
           <button type="button" class="header-pill hide-sm" id="navLogoutBtn" onclick="handleLogout()" hidden>লগআউট</button>
         </div>
@@ -1057,7 +1196,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="mainContent">
     <!-- Hero + Auth Split Band -->
     <section class="hero-band" aria-labelledby="heroHeading">
       <div class="container hero-grid">
@@ -1072,8 +1211,13 @@
           </h2>
 
           <p class="hero-subtitle">
-            ইসম, ফি‘ল ও হরফ থেকে শুরু করে মুসলিমুন ছক, সর্বনাম এবং ইদাফা—প্রতিটি পাঠ বাংলায় সহজ ব্যাখ্যা, উদাহরণ ও ইন্টারঅ্যাকটিভ অনুশীলনীসহ সাজানো। আপনার Username বা Mobile No দিয়ে প্রবেশ করে আজই পড়াশোনা শুরু করুন।
+            যারা শিক্ষক ছাড়াই একদম গোড়া থেকে বাংলায় আরবি ব্যাকরণ বুঝতে চান, তাদের জন্য এই স্ব-শিক্ষণ পোর্টাল। ইসম, ফি‘ল ও হরফ থেকে শুরু করে মুসলিমুন ছক, সর্বনাম, ইদাফা এবং হরফ জার-নছব—প্রতিটি পাঠ সহজ ব্যাখ্যা, উদাহরণ ও অনুশীলনীসহ ধাপে ধাপে সাজানো।
           </p>
+
+          <div class="hero-cta-row">
+            <a href="sample.html" class="hero-cta-primary" id="sampleLessonBtn">নমুনা পাঠ দেখুন →</a>
+            <a href="#curriculum" class="hero-cta-secondary">শেখার পথ দেখুন</a>
+          </div>
 
           <div class="topic-pills" aria-label="প্রধান বিষয়সমূহ">
             <span class="topic-pill">ইসম ও তার অবস্থা (রফা, নছব, জার)</span>
@@ -1497,7 +1641,7 @@
               </svg>
             </div>
             <h3>অগ্রগতি স্বয়ংক্রিয়ভাবে সংরক্ষিত</h3>
-            <p>আপনার দেখা সর্বশেষ পাঠ ও অনুশীলনীর অগ্রগতি ব্রাউজারে সেভ থাকে, ফলে যেকোনো সময় সেখান থেকেই শুরু করতে পারবেন।</p>
+            <p id="progressFeatureDesc">লগইন করা অবস্থায় প্রতিটি পাঠের অগ্রগতি (%) ও অনুশীলনীর উত্তর ব্রাউজার ক্যাশের পাশাপাশি Firebase ক্লাউডে সংরক্ষিত হয়—ফলে PC ও মোবাইল উভয় ডিভাইসেই একই অ্যাকাউন্ট থেকে পড়া চালিয়ে যেতে পারবেন।</p>
           </article>
         </div>
       </div>
@@ -1508,11 +1652,11 @@
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="section-kicker">পাঠ্যক্রম সূচি</span>
-            <h2 class="section-title" id="curriculumHeading">পোর্টালে যা যা থাকছে</h2>
+            <span class="section-kicker">শেখার পথ ও পাঠ্যক্রম</span>
+            <h2 class="section-title" id="curriculumHeading">ধাপে ধাপে পাঠ্যক্রম সূচি</h2>
           </div>
           <p class="section-desc">
-            সব পাঠ ও ইন্টারঅ্যাকটিভ অনুশীলনী দেখতে উপরে আপনার অ্যাকাউন্ট দিয়ে প্রবেশ করুন।
+            পাঠ ১ থেকে শুরু করে ধারাবাহিকভাবে প্রতিটি অধ্যায় পড়ুন। ১ম পাঠ লগইন ছাড়াই নমুনা হিসেবে দেখতে পারবেন; সব পাঠ ও অগ্রগতি সেভ করতে অ্যাকাউন্টে প্রবেশ করুন।
           </p>
         </div>
 
@@ -1662,16 +1806,14 @@
       const session = window.AuthService ? window.AuthService.getSession() : null;
       const sessionView = document.getElementById("sessionCardView");
       const formsWrapper = document.getElementById("authFormsWrapper");
-      const navLoginBtn = document.getElementById("navLoginBtn");
-      const navRegisterBtn = document.getElementById("navRegisterBtn");
+      const navAuthBtn = document.getElementById("navAuthBtn");
       const navPortalBtn = document.getElementById("navPortalBtn");
       const navLogoutBtn = document.getElementById("navLogoutBtn");
 
       if (session) {
         sessionView.classList.add("active");
         formsWrapper.hidden = true;
-        navLoginBtn.hidden = true;
-        navRegisterBtn.hidden = true;
+        if (navAuthBtn) navAuthBtn.hidden = true;
         navPortalBtn.hidden = false;
         navLogoutBtn.hidden = false;
 
@@ -1691,8 +1833,7 @@
       } else {
         sessionView.classList.remove("active");
         formsWrapper.hidden = false;
-        navLoginBtn.hidden = false;
-        navRegisterBtn.hidden = false;
+        if (navAuthBtn) navAuthBtn.hidden = false;
         navPortalBtn.hidden = true;
         navLogoutBtn.hidden = true;
       }
@@ -1752,38 +1893,79 @@
       return merged;
     }
 
+    let EXPANDED_CHAPTER_IDS = new Set();
+    let LAST_RENDERED_MENUS = [];
+
+    function toggleChapterLessons(menuId) {
+      if (EXPANDED_CHAPTER_IDS.has(menuId)) {
+        EXPANDED_CHAPTER_IDS.delete(menuId);
+      } else {
+        EXPANDED_CHAPTER_IDS.add(menuId);
+      }
+      renderCurriculumPreview(LAST_RENDERED_MENUS);
+    }
+
     function renderCurriculumPreview(menus) {
       const grid = document.getElementById("curriculumPreviewGrid");
       const isLoggedIn = !!(window.AuthService && window.AuthService.getSession());
+      LAST_RENDERED_MENUS = Array.isArray(menus) ? menus : [];
       if (!menus || menus.length === 0) {
         grid.innerHTML = "";
         return;
       }
 
-      grid.innerHTML = menus.map((menu) => {
+      let globalStepCounter = 0;
+      grid.innerHTML = menus.map((menu, mIdx) => {
         const items = menu.lessons || [];
-        const previewItems = items.slice(0, 4).map((l) => `<li>${escapeHTML(l.title)}</li>`).join("");
-        const moreCount = items.length > 4
-          ? `<span>আরো ${toBanglaDigits(items.length - 4)}টি পাঠ</span>`
-          : `<span>সবগুলো পাঠ প্রস্তুত</span>`;
+        const numberedItems = items.map((l) => {
+          globalStepCounter += 1;
+          return { ...l, seqNum: globalStepCounter };
+        });
+
+        const isExpanded = EXPANDED_CHAPTER_IDS.has(menu.menuId);
+        const visibleItems = isExpanded ? numberedItems : numberedItems.slice(0, 5);
+        const remaining = numberedItems.length - 5;
+
+        const previewItems = visibleItems.map((l) => {
+          const sampleLink = (!isLoggedIn && l.id === "1-arabic-words")
+            ? `<a href="sample.html" class="lesson-sample-pill">নমুনা দেখুন</a>`
+            : "";
+          return `<li><span class="chapter-lesson-num">${toBanglaDigits(l.seqNum)}.</span><span>${escapeHTML(l.title)}${sampleLink}</span></li>`;
+        }).join("");
+
+        const expandBtnHtml = remaining > 0
+          ? `<button type="button" class="chapter-expand-btn" aria-expanded="${isExpanded}" onclick="toggleChapterLessons('${escapeHTML(menu.menuId)}')">${isExpanded ? "সংক্ষিপ্ত করুন" : `এই অধ্যায়ের বাকি ${toBanglaDigits(remaining)}টি পাঠ দেখুন`}</button>`
+          : "";
+
+        const stepLabel = mIdx === 0
+          ? `ধাপ ${toBanglaDigits(mIdx + 1)} • এখান থেকে শুরু`
+          : `ধাপ ${toBanglaDigits(mIdx + 1)} • পরবর্তী অধ্যায়`;
+
+        const footerHint = mIdx < menus.length - 1
+          ? `পরবর্তী ধাপ: ${escapeHTML(menus[mIdx + 1].menuTitle)}`
+          : `পাঠ্যক্রমের চূড়ান্ত অধ্যায়`;
 
         const actionEl = isLoggedIn
           ? `<a class="chapter-cta" href="portal.html#${escapeHTML(items[0]?.id || "")}">পোর্টালে পড়ুন →</a>`
-          : `<button type="button" class="chapter-cta" onclick="focusAuthForm('login')">পড়তে লগইন করুন →</button>`;
+          : (items.some((i) => i.id === "1-arabic-words")
+              ? `<a class="chapter-cta" href="sample.html">১ম পাঠ দেখুন →</a>`
+              : `<button type="button" class="chapter-cta" onclick="focusAuthForm('login')">পড়তে লগইন করুন →</button>`);
 
         return `
           <article class="chapter-card">
             <div>
+              <span class="chapter-step-pill">${stepLabel}</span>
               <div class="chapter-card-top">
                 <h3>${escapeHTML(menu.menuTitle)}</h3>
                 <span class="chapter-count-badge">${toBanglaDigits(items.length)}টি পাঠ</span>
               </div>
-              <ul class="chapter-lesson-preview" style="margin-top: 14px;">
+              <ol class="chapter-lesson-preview" style="margin-top: 14px;">
                 ${previewItems}
-              </ul>
+              </ol>
+              ${expandBtnHtml}
             </div>
             <div class="chapter-card-footer">
-              ${moreCount}
+              <span>${footerHint}</span>
               ${actionEl}
             </div>
           </article>
@@ -1820,8 +2002,8 @@
         }
       } catch (e) {}
 
-      if (lessonsEl.textContent === "...") lessonsEl.textContent = "১৯টি";
-      if (menusEl.textContent === "...") menusEl.textContent = "২টি";
+      if (lessonsEl.textContent === "...") lessonsEl.textContent = "—";
+      if (menusEl.textContent === "...") menusEl.textContent = "—";
     }
 
     document.getElementById("loginForm").addEventListener("submit", async (e) => {
@@ -1913,11 +2095,33 @@
 
     renderSessionUI();
     loadCurriculumStats();
+
+    // WAI-ARIA keyboard navigation for Auth Tabs
+    [document.getElementById("tabLogin"), document.getElementById("tabRegister")].forEach((tabEl) => {
+      if (!tabEl) return;
+      tabEl.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+          e.preventDefault();
+          const nextTab = tabEl.id === "tabLogin" ? "register" : "login";
+          switchAuthTab(nextTab);
+          document.getElementById(nextTab === "login" ? "tabLogin" : "tabRegister").focus();
+        }
+      });
+    });
+
+    const cloudEnabled = Boolean(window.AuthService && window.AuthService.isCloudEnabled());
+    const progressFeatureDescEl = document.getElementById("progressFeatureDesc");
+    if (progressFeatureDescEl) {
+      progressFeatureDescEl.textContent = cloudEnabled
+        ? "লগইন করা অবস্থায় প্রতিটি পাঠের অগ্রগতি (%) ও অনুশীলনীর উত্তর ব্রাউজার ক্যাশের পাশাপাশি Firebase ক্লাউডে সংরক্ষিত হয়—তাই PC ও মোবাইল উভয় ডিভাইসেই একই অ্যাকাউন্ট থেকে পড়া চালিয়ে যেতে পারবেন। (নমুনা পাঠের অগ্রগতি শুধু সাময়িকভাবে সেশনে থাকে।)"
+        : "লগইন করা অবস্থায় আপনার পাঠের অগ্রগতি (%) ও অনুশীলনীর উত্তর এই ব্রাউজারে সংরক্ষিত থাকে।";
+    }
+
     const modeNoteEl = document.getElementById("authStorageModeNote");
-    if (modeNoteEl && window.AuthService) {
-      modeNoteEl.textContent = window.AuthService.isCloudEnabled()
-        ? "study.deepayah.com • Firebase ক্লাউড সিঙ্ক সক্রিয় (PC ও মোবাইল)"
-        : "study.deepayah.com • লোকাল মোড";
+    if (modeNoteEl) {
+      modeNoteEl.textContent = cloudEnabled
+        ? "study.deepayah.com • অ্যাকাউন্ট ও অগ্রগতি Firebase ক্লাউড ও ব্রাউজার ক্যাশে সংরক্ষিত থাকে"
+        : "study.deepayah.com • অ্যাকাউন্ট ও অগ্রগতি এই ব্রাউজারে সংরক্ষিত থাকে";
     }
   </script>
 </body>
