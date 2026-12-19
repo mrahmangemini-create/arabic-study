@@ -1,0 +1,1762 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="terracotta">
+  <title>পর্ব ৬: শয়তানের লক্ষ্যবস্তু ও মাধ্যম — সূরা আন-নাস (আয়াত ৫–৬)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Terracotta Palette Tokens */
+      --background: #f9f3eb;
+      --surface-container-low: #f3e9dc;
+      --surface-container: #ede0d0;
+      --surface-container-high: #e4d4c0;
+
+      /* Ink */
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+
+      /* Borders & Rules */
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+      --terracotta-border: #c98a6b;
+      --emerald-border: #b5d6c9;
+      --taupe-border: #c4b29e;
+      --brass-rule-edge: #d8c3b0;
+      --brass-rule-mid: #b5893e;
+      --error-container: #fbe8e6;
+      --error-border: #e0a7a2;
+      --on-error-container: #7c1d1d;
+
+      /* Accents */
+      --primary: #b84a24;
+      --on-primary: #ffffff;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+      --secondary: #8f6524;
+      --tertiary: #1d6356;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+      --error: #b82929;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #1d6356;
+      --warning: #8f6524;
+      --focus: #b84a24;
+
+      /* Data series */
+      --data-1: #b84a24;
+      --data-2: #1d6356;
+      --data-3: #b5893e;
+      --data-4: #8c3838;
+      --data-context: #a39384;
+
+      /* Fonts (Non-Latin Bangla first, paired with Terracotta Latin + Amiri Arabic) */
+      --font-headline: 'Noto Serif Bengali', 'Cormorant Garamond', serif;
+      --font-body: 'Noto Sans Bengali', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Noto Sans Bengali', 'Plus Jakarta Sans', sans-serif;
+      --font-arabic: 'Amiri', serif;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.15rem, 1.35rem + 2.8vw, 3.35rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.2rem);
+      --subhead-size: clamp(1.15rem, 1.02rem + 0.5vw, 1.4rem);
+      --body-size: clamp(1.03rem, 0.98rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.78rem, 0.74rem + 0.12vw, 0.85rem);
+      --arabic-display: clamp(1.65rem, 1.25rem + 1.4vw, 2.35rem);
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-arch: 28px 28px 6px 6px;
+      --rounded-full: 9999px;
+
+      /* Effects */
+      --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.04);
+      --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.07);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-gradient: linear-gradient(90deg, var(--brass-rule-edge), var(--brass-rule-mid), var(--brass-rule-edge));
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+    a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1080px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Hero Header */
+    .hero-block {
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .kicker-text {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .badge-emerald {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--emerald-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .badge-brass {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--terracotta-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      letter-spacing: 0;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--primary);
+    }
+
+    .hero-lede {
+      font-size: var(--subhead-size);
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: 0;
+    }
+
+    /* Brass Diamond Ornamental Divider */
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      margin-block: var(--space-sm);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    /* Overview Arch Cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .arch-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .arch-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .arch-card.is-featured {
+      background: var(--primary-container);
+      border-color: var(--terracotta-border);
+    }
+
+    .arch-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .arch-arabic {
+      font-family: var(--font-arabic);
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.5;
+      margin-block: var(--space-xs);
+    }
+    .arch-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .arch-caption {
+      font-size: 0.92rem;
+      color: var(--tertiary);
+      font-weight: 600;
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    /* Section Architecture */
+    .narrative-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+
+    .section-band {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .section-band-tinted {
+      background: var(--surface-container);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+    }
+
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .section-heading em {
+      font-style: italic;
+      color: var(--primary);
+    }
+
+    .section-sub {
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: 0;
+    }
+
+    /* Arabic Verse Banner */
+    .ayah-banner {
+      background: var(--surface-container);
+      border: 1px solid var(--terracotta-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .ayah-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .arabic-verse {
+      font-family: var(--font-arabic);
+      font-size: var(--arabic-display);
+      line-height: 1.95;
+      color: var(--on-surface);
+      direction: rtl;
+      text-align: right;
+      margin: 0;
+    }
+
+    .arabic-inline {
+      font-family: var(--font-arabic);
+      font-size: 1.22em;
+      font-weight: 700;
+      color: var(--primary);
+      padding-inline: 0.15em;
+    }
+
+    .ayah-translation {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      color: var(--on-primary-container);
+      margin: 0;
+      border-top: var(--warm-hairline);
+      padding-top: var(--space-sm);
+    }
+
+    /* Prose & Grammar Grid */
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .prose-card {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .prose-card h3 {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .prose-card p {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+
+    .quote-callout {
+      border-left: 3px solid var(--primary);
+      background: var(--primary-container);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .quote-callout-emerald {
+      border-left: 3px solid var(--tertiary);
+      background: var(--tertiary-container);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Interactive Palace & Courtyard Diagram Section */
+    .palace-explorer {
+      background: var(--surface-container-low);
+      border: 1px solid var(--terracotta-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--soft-shadow-raised);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .stage-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .stage-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--taupe-border);
+      background: var(--background);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .stage-btn:hover {
+      background: var(--surface-container);
+    }
+    .stage-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .palace-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+
+    .svg-frame {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      position: relative;
+    }
+
+    .palace-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* SVG Dynamic Layer Transitions */
+    .svg-whisper-arrows {
+      opacity: 0;
+      transform: translateX(-14px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .svg-whisper-arrows.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .svg-whisper-arrows.retreating {
+      opacity: 0.18;
+      transform: translateX(-28px);
+    }
+
+    .svg-breach-pressure {
+      opacity: 0;
+      transition: opacity var(--dur-long) var(--ease-out);
+    }
+    .svg-breach-pressure.visible {
+      opacity: 1;
+    }
+
+    .svg-shield-ring {
+      opacity: 0;
+      transform-origin: 360px 210px;
+      transform: scale(0.92);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .svg-shield-ring.visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .palace-detail-panel {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      min-height: 290px;
+      justify-content: space-between;
+    }
+
+    .detail-status-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .detail-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .detail-desc {
+      margin: 0;
+      color: var(--on-surface-variant);
+    }
+
+    .palace-nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-top: var(--warm-hairline);
+      padding-top: var(--space-md);
+    }
+
+    /* Buttons */
+    .btn-primary {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--taupe-border);
+      background: transparent;
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .btn-secondary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Comparison Table (Surah An-Nas vs Surah Al-An'am) */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      background: var(--background);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      min-width: 560px;
+    }
+
+    thead th {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    tbody td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      color: var(--on-surface-variant);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody td strong {
+      color: var(--on-surface);
+    }
+
+    /* Social Media & Modern Agents Grid */
+    .channel-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .channel-card {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .channel-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: var(--label-size);
+    }
+
+    .channel-card h4 {
+      font-family: var(--font-headline);
+      font-size: 1.15rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .channel-card p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Al-Zamakhshari Linguistic Section */
+    .etymology-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .root-card {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      box-shadow: var(--soft-shadow);
+    }
+    .root-card.highlight {
+      background: var(--primary-container);
+      border-color: var(--terracotta-border);
+    }
+
+    .root-word {
+      font-family: var(--font-arabic);
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.4;
+    }
+
+    /* Interactive Scenario Quiz */
+    .quiz-shell {
+      background: var(--surface-container-low);
+      border: 1px solid var(--terracotta-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--soft-shadow-raised);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .quiz-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out);
+      width: 0%;
+    }
+
+    .scenario-box {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .scenario-prompt {
+      font-size: var(--subhead-size);
+      font-family: var(--font-headline);
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    .options-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+
+    .option-btn {
+      width: 100%;
+      min-height: 48px;
+      text-align: left;
+      padding: var(--space-md) var(--space-lg);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      color: var(--on-surface);
+      font-size: 0.98rem;
+      line-height: 1.55;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      box-shadow: var(--soft-shadow);
+    }
+    .option-btn:disabled {
+      cursor: default;
+    }
+    .option-btn.is-correct {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary);
+      color: var(--on-tertiary-container);
+      font-weight: 600;
+    }
+    .option-btn.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error-border);
+      color: var(--on-error-container);
+    }
+
+    .quiz-feedback {
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: none;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .quiz-feedback.is-visible {
+      display: flex;
+    }
+    .quiz-feedback.correct {
+      background: var(--tertiary-container);
+      border: 1px solid var(--emerald-border);
+      color: var(--on-tertiary-container);
+    }
+    .quiz-feedback.wrong {
+      background: var(--primary-container);
+      border: 1px solid var(--terracotta-border);
+      color: var(--on-primary-container);
+    }
+
+    .quiz-summary {
+      display: none;
+      flex-direction: column;
+      gap: var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--emerald-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      text-align: center;
+      align-items: center;
+    }
+    .quiz-summary.is-visible {
+      display: flex;
+    }
+
+    /* Footer / Sources */
+    .source-footer {
+      border-top: var(--warm-hairline);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-2xl);
+      color: var(--on-surface-variant);
+      font-size: 0.92rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Container Queries */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 680px) {
+      .palace-workspace {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* Scroll Reveal */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-on-scroll.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Mobile Breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .section-band, .section-band-tinted, .palace-explorer, .quiz-shell {
+        padding: var(--space-lg) var(--space-md);
+      }
+      .palace-workspace {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- HERO SECTION -->
+    <header class="hero-block">
+      <div class="kicker-row">
+        <span class="kicker-text">সূরা আন-নাস · তাফসির ও ভাষাতাত্ত্বিক নোটস (পৃষ্ঠা ১২–১৪)</span>
+        <span class="badge-emerald">
+          <i data-lucide="book-open" style="width:15px;height:15px;" aria-hidden="true"></i>
+          পর্ব ৬ · পাঠ-সহায়িকা
+        </span>
+      </div>
+
+      <h1 class="hero-title">শয়তানের লক্ষ্যবস্তু ও <em>মাধ্যম</em></h1>
+
+      <p class="hero-lede">
+        কুমন্ত্রণা শুধু একটি বিচ্ছিন্ন ঘটনা নয়—এটি মানুষের বক্ষকে (<em>স্বদর</em>) ঘিরে চলমান এক অদৃশ্য ও দৃশ্যমান মনস্তাত্ত্বিক আক্রমণ। সূরা আন-নাসের ৫ম ও ৬ষ্ঠ আয়াত বিশ্লেষণ করে জানা যায় কীভাবে জ্বীন ও মানুষ মিলে এই কুমন্ত্রণার জাল বোনে এবং মানুষের আত্মভোলা (<em>নাসই</em>) স্বভাব কীভাবে তা সহজ করে দেয়।
+      </p>
+
+      <div class="ornament-rule" aria-hidden="true">
+        ◆ &nbsp; আয়াত ৫–৬ · আল-বালাগুল মুবিন ও আজ-জামাখশারি &nbsp; ◆
+      </div>
+
+      <!-- 3 Key Concept Arch Cards -->
+      <div class="card-grid">
+        <article class="arch-card is-featured">
+          <span class="arch-label">ক্রিয়াপদের কাল (আয়াত ৫)</span>
+          <div class="arch-arabic" lang="ar" dir="rtl">يُوَسْوِسُ</div>
+          <h2 class="arch-title">নিরবচ্ছিন্ন বর্তমান-ভবিষ্যৎ</h2>
+          <p class="arch-caption">‘ফিল মুদারি’ ব্যবহারের অর্থ অবিরাম ও পুনরাবৃত্তিমূলক কুমন্ত্রণা</p>
+        </article>
+
+        <article class="arch-card">
+          <span class="arch-label">আক্রমণের ক্ষেত্র (আয়াত ৫)</span>
+          <div class="arch-arabic" lang="ar" dir="rtl">صُدُورِ النَّاسِ</div>
+          <h2 class="arch-title">স্বদর (বক্ষ) বনাম ক্বলব (হৃদয়)</h2>
+          <p class="arch-caption">প্রাসাদের বাইরের উন্মুক্ত মাঠে শয়তানের প্রথম অনুপ্রবেশ</p>
+        </article>
+
+        <article class="arch-card">
+          <span class="arch-label">দুই শ্রেণির মাধ্যম (আয়াত ৬)</span>
+          <div class="arch-arabic" lang="ar" dir="rtl">الْجِنَّةِ وَالنَّاسِ</div>
+          <h2 class="arch-title">অদৃশ্য জ্বীন ও মানুষ-শয়তান</h2>
+          <p class="arch-caption">গোপন ওয়াসওয়াসার সাথে সামাজিক ও ডিজিটাল মাধ্যমের যোগসূত্র</p>
+        </article>
+      </div>
+    </header>
+
+    <!-- SECTION 1: AYAH 5 - GRAMMAR & HEART VS CHEST -->
+    <section class="narrative-section reveal-on-scroll" aria-labelledby="sec-ayah5">
+      <div class="section-header">
+        <span class="kicker-text">প্রথম অংশ · আয়াত ৫-এর বিশ্লেষণ</span>
+        <h2 id="sec-ayah5" class="section-heading">অবিরাম কুমন্ত্রণা ও <em>বক্ষ-হৃদয়ের</em> পার্থক্য</h2>
+        <p class="section-sub">
+          সূরা আন-নাসের পঞ্চম আয়াতে শয়তানের কাজের ধরন এবং তার নির্দিষ্ট লক্ষ্যস্থল সুস্পষ্টভাবে চিহ্নিত করা হয়েছে।
+        </p>
+      </div>
+
+      <div class="ayah-banner">
+        <div class="ayah-meta">
+          <span class="badge-brass">সূরা আন-নাস (১১৪) · আয়াত ৫</span>
+          <span class="arch-label">আরবি পাঠ ও বঙ্গানুবাদ</span>
+        </div>
+        <p class="arabic-verse" lang="ar" dir="rtl">الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ﴿٥﴾</p>
+        <p class="ayah-translation">“যে (অবিরাম) কুমন্ত্রণা দেয় মানুষের বক্ষসমূহে।”</p>
+      </div>
+
+      <div class="two-col-grid">
+        <article class="prose-card">
+          <h3>১. ‘ইয়ুওয়াসউইসু’ (<span class="arabic-inline" lang="ar" dir="rtl">يُوَسْوِسُ</span>) — বর্তমান ও ভবিষ্যৎ কালের তাৎপর্য</h3>
+          <p>
+            আয়াতটিতে অতীত কাল (<em>ওয়াসওয়াসা</em>) ব্যবহার না করে আরবি ব্যাকরণের <strong>ফিল মুদারি</strong> (<span class="arabic-inline" lang="ar" dir="rtl">فعل مضارع</span>) বা বর্তমান-ভবিষ্যৎ কাল <span class="arabic-inline" lang="ar" dir="rtl">يُوَسْوِسُ</span> ব্যবহৃত হয়েছে। এর গভীর অর্থ হলো—শয়তানের কুমন্ত্রণা একবার ঘটেই শেষ হয়ে যায় না; এটি চলমান, অবিরাম এবং মানুষের মৃত্যুর আগ পর্যন্ত নতুন নতুন রূপে ফিরে আসতে থাকে।
+          </p>
+          <p>
+            পাশাপাশি <strong>‘ওয়াসওয়াস’</strong> শব্দটির ধ্বনিগত পুনঃপুনঃ আবৃত্তি (ও-স-ও-স) নির্দেশ করে কানে ফিসফিস করে বারবার একই কথা ঢুকিয়ে দেওয়ার মনস্তাত্ত্বিক কৌশল।
+          </p>
+        </article>
+
+        <article class="prose-card">
+          <h3>২. ‘স্বদর’ (<span class="arabic-inline" lang="ar" dir="rtl">صَدْر</span>) বনাম ‘সুদুউর’ (<span class="arabic-inline" lang="ar" dir="rtl">صُدُور</span>)</h3>
+          <p>
+            আরবিতে <strong>স্বদর</strong> হলো একবচন (একজন মানুষের বক্ষ) এবং <strong>সুদুউর</strong> হলো বহুবচন (সকল মানুষের বক্ষসমূহ)। আয়াতে বহুবচন ব্যবহারের কারণ হলো—কোনো নির্দিষ্ট ব্যক্তি নয়, বরং সমগ্র মানবজাতিই শয়তানের লক্ষ্যবস্তু।
+          </p>
+          <p>
+            লক্ষণীয় যে, আল্লাহ তাআলা কুরআনে ঈমানের স্থান হিসেবে <strong>‘ক্বলব’</strong> (হৃদয়)-কে উল্লেখ করেছেন, কিন্তু শয়তানের কুমন্ত্রণার স্থান হিসেবে <strong>‘স্বদর’</strong> (বক্ষ)-কে চিহ্নিত করেছেন।
+          </p>
+        </article>
+      </div>
+
+      <!-- Palace & Field Text + Interactive Visual -->
+      <div class="palace-explorer card-wrapper">
+        <div class="section-header">
+          <span class="badge-emerald" style="align-self:flex-start;">ভিজ্যুয়াল মডেল · প্রাসাদ ও মাঠের উপমা</span>
+          <h3 class="section-heading" style="font-size:var(--headline-size);">ক্বলব (প্রাসাদ) বনাম স্বদর (চারপাশের মাঠ)</h3>
+          <p class="section-sub">
+            হৃদয় বা <strong>ক্বলব</strong> (<span class="arabic-inline" lang="ar" dir="rtl">قَلْب</span>) হলো ভেতরের সুরক্ষিত প্রাসাদ, আর বক্ষ বা <strong>স্বদর</strong> (<span class="arabic-inline" lang="ar" dir="rtl">صَدْر</span>) হলো সেই প্রাসাদকে ঘিরে থাকা বাইরের উন্মুক্ত মাঠ বা প্রাঙ্গণ। নিচের ধাপগুলো নির্বাচন করে দেখুন কীভাবে কুমন্ত্রণা মাঠে আসে এবং কীভাবে প্রাসাদ সুরক্ষিত থাকে।
+          </p>
+        </div>
+
+        <div class="stage-controls" role="group" aria-label="প্রাসাদ ও মাঠের ধাপ নির্বাচন">
+          <button type="button" class="stage-btn is-active" id="stage-btn-0" onclick="setPalaceStage(0)">
+            ১. সুস্থ প্রাসাদ (ঈমান)
+          </button>
+          <button type="button" class="stage-btn" id="stage-btn-1" onclick="setPalaceStage(1)">
+            ২. মাঠে ওয়াসওয়াসা (স্বদর)
+          </button>
+          <button type="button" class="stage-btn" id="stage-btn-2" onclick="setPalaceStage(2)">
+            ৩. গাফলতি ও চাপ (ক্বলবে আঘাত)
+          </button>
+          <button type="button" class="stage-btn" id="stage-btn-3" onclick="setPalaceStage(3)">
+            ৪. জিকির ও ইস্তিআযার ঢাল
+          </button>
+        </div>
+
+        <div class="palace-workspace">
+          <!-- Interactive SVG Architectural Schematic -->
+          <div class="svg-frame">
+            <svg class="palace-svg" viewBox="0 0 640 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="হৃদয় (ক্বলব) প্রাসাদ এবং বক্ষ (স্বদর) মাঠের চিত্র">
+              <!-- Background / External Space -->
+              <rect x="0" y="0" width="640" height="420" rx="12" fill="var(--surface-container-low)" />
+
+              <!-- External Agent Labels (Left side) -->
+              <text x="24" y="42" fill="var(--primary)" font-family="var(--font-body)" font-size="14" font-weight="700">বহিরাগত কুমন্ত্রণা (আয়াত ৬)</text>
+              <text x="24" y="64" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="12">জ্বীন (অদৃশ্য) ও মানুষ (সামাজিক/মিডিয়া)</text>
+
+              <!-- Outer Field: SADR (বক্ষ) -->
+              <rect x="170" y="40" width="430" height="340" rx="28" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="6 4" />
+              <text x="385" y="72" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="16" font-weight="700">স্বদর (صَدْر / বক্ষ) — প্রাসাদের বাইরের মাঠ</text>
+              <text x="385" y="92" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="12">প্রাথমিক চিন্তা, কল্পনা ও প্ররোচনার উন্মুক্ত প্রাঙ্গণ</text>
+
+              <!-- Protective Shield Ring (Active in Stage 0 and highlighted in Stage 3) -->
+              <g id="svg-shield" class="svg-shield-ring visible">
+                <rect x="245" y="118" width="280" height="225" rx="24" fill="none" stroke="var(--tertiary)" stroke-width="3.5" stroke-dasharray="10 5" />
+                <text x="385" y="362" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-body)" font-size="12.5" font-weight="700">জিকির ও ইস্তিআযার সুরক্ষা বলয় (أَعُوذُ بِرَبِّ النَّاسِ)</text>
+              </g>
+
+              <!-- Inner Palace: QALB (হৃদয়) -->
+              <path d="M 275 315 L 275 215 Q 275 145 385 135 Q 495 145 495 215 L 495 315 Z" fill="var(--primary-container)" stroke="var(--secondary)" stroke-width="2.5" />
+              <!-- Inner Sanctuary Dome Detail -->
+              <path d="M 310 315 L 310 225 Q 310 175 385 168 Q 460 175 460 225 L 460 315 Z" fill="var(--background)" stroke="var(--terracotta-border)" stroke-width="1.2" />
+
+              <!-- Palace Door -->
+              <path id="palace-door" d="M 362 315 L 362 272 Q 362 252 385 252 Q 408 252 408 272 L 408 315 Z" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="2" />
+
+              <!-- Palace Labels -->
+              <text x="385" y="205" text-anchor="middle" fill="var(--primary)" font-family="var(--font-arabic)" font-size="22" font-weight="700">قَلْب</text>
+              <text x="385" y="228" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="16" font-weight="700">ক্বলব (হৃদয়) — প্রাসাদ</text>
+              <text x="385" y="245" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-body)" font-size="11.5" font-weight="600">ঈমান ও তাওহীদের আবাস (৪৯:৭)</text>
+
+              <!-- Dynamic Whisper Arrows (Entering Sadr) -->
+              <g id="svg-whispers" class="svg-whisper-arrows">
+                <!-- Arrow 1 -->
+                <path d="M 45 165 C 110 155, 145 170, 215 168" fill="none" stroke="var(--primary)" stroke-width="2.5" />
+                <polygon points="215,162 227,168 215,174" fill="var(--primary)" />
+                <text x="45" y="152" fill="var(--primary)" font-family="var(--font-body)" font-size="11.5" font-weight="700">অদৃশ্য কুমন্ত্রণা (الْجِنَّةِ)</text>
+
+                <!-- Arrow 2 -->
+                <path d="M 45 225 C 110 235, 145 220, 215 225" fill="none" stroke="var(--data-4)" stroke-width="2.5" />
+                <polygon points="215,219 227,225 215,231" fill="var(--data-4)" />
+                <text x="45" y="250" fill="var(--data-4)" font-family="var(--font-body)" font-size="11.5" font-weight="700">মানুষ ও মিডিয়া (النَّاسِ)</text>
+
+                <!-- Whisper Particles inside Sadr (Outer Field) -->
+                <circle cx="215" cy="128" r="5" fill="var(--primary)" opacity="0.7" />
+                <circle cx="230" cy="275" r="6" fill="var(--data-4)" opacity="0.7" />
+                <circle cx="535" cy="145" r="5" fill="var(--primary)" opacity="0.6" />
+                <circle cx="548" cy="260" r="5" fill="var(--data-4)" opacity="0.6" />
+              </g>
+
+              <!-- Dynamic Breach Pressure (Stage 2: pressing against the palace wall when heedless) -->
+              <g id="svg-breach" class="svg-breach-pressure">
+                <path d="M 228 190 L 268 205" stroke="var(--error)" stroke-width="2.5" stroke-dasharray="4 3" />
+                <polygon points="265,199 275,207 262,210" fill="var(--error)" />
+                <path d="M 228 245 L 268 235" stroke="var(--error)" stroke-width="2.5" stroke-dasharray="4 3" />
+                <polygon points="264,230 275,233 267,241" fill="var(--error)" />
+                <text x="200" y="318" fill="var(--error)" font-family="var(--font-body)" font-size="12" font-weight="700">গাফলতিতে প্রাসাদের দরজায় চাপ</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Detail Explanation Panel -->
+          <div class="palace-detail-panel">
+            <div>
+              <div class="detail-status-row">
+                <span class="badge-emerald" id="palace-stage-badge">ধাপ ১ / ৪</span>
+                <span class="arch-label" id="palace-zone-tag">সুরক্ষিত অবস্থা</span>
+              </div>
+              <h4 class="detail-title" id="palace-stage-title" style="margin-top:var(--space-sm);">সুস্থ প্রাসাদ: ক্বলবে ঈমানের আবাস</h4>
+              <p class="detail-desc" id="palace-stage-desc" style="margin-top:var(--space-sm);">
+                আল্লাহ তাআলা মুমিনের হৃদয় বা ক্বলবে ঈমানকে প্রিয় ও সুশোভিত করেছেন (সূরা হুজুরাত ৪৯:৭)। বাইরের মাঠ অর্থাৎ স্বদর (বক্ষ) এবং প্রাসাদ অর্থাৎ ক্বলবের মাঝখানে সচেতনতার প্রহরা সক্রিয় থাকে।
+              </p>
+              <div class="quote-callout" id="palace-ayah-note" style="margin-top:var(--space-md);">
+                <span class="arch-label" style="color:var(--on-primary-container);">কুরআনিক প্রমাণ</span>
+                <span id="palace-ayah-text" style="font-size:0.95rem;color:var(--on-surface);">“...কিন্তু আল্লাহ তোমাদের কাছে ঈমানকে প্রিয় করে দিয়েছেন এবং তা তোমাদের অন্তরে (قُلُوبِكُمْ) সুশোভিত করেছেন।” (সূরা আল-হুজুরাত ৪৯:৭)</span>
+              </div>
+            </div>
+
+            <div class="palace-nav-row">
+              <button type="button" class="btn-secondary" id="palace-prev-btn" onclick="stepPalaceStage(-1)" disabled>
+                পূর্ববর্তী ধাপ
+              </button>
+              <button type="button" class="btn-primary" id="palace-next-btn" onclick="stepPalaceStage(1)">
+                পরবর্তী ধাপ
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="quote-callout-emerald">
+        <strong>মূল শিক্ষা:</strong> বক্ষে (<em>স্বদর</em>) খারাপ চিন্তা বা সংশয় আসা মানেই ক্বলব নষ্ট হয়ে যাওয়া নয়। প্রাসাদের বাইরের মাঠে শত্রু ঘোরাফেরা করতে পারে; কিন্তু প্রাসাদের দরজা না খুললে তারা ভেতরের ঈমান স্পর্শ করতে পারে না।
+      </div>
+    </section>
+
+    <!-- SECTION 2: AYAH 6 - JINN & HUMANS + SOCIAL MEDIA -->
+    <section class="narrative-section section-band reveal-on-scroll" aria-labelledby="sec-ayah6">
+      <div class="section-header">
+        <span class="kicker-text">দ্বিতীয় অংশ · আয়াত ৬-এর বিশ্লেষণ</span>
+        <h2 id="sec-ayah6" class="section-heading">জ্বীন ও মানুষের জাল এবং <em>সোশ্যাল মিডিয়ার</em> ভূমিকা</h2>
+        <p class="section-sub">
+          সূরার শেষ আয়াতে কুমন্ত্রণাদাতার দুইটি উৎস চিহ্নিত করা হয়েছে—যা অদৃশ্য জগৎ থেকে শুরু হয়ে আমাদের দৈনন্দিন সামাজিক ও ডিজিটাল জীবনে বিস্তৃত।
+        </p>
+      </div>
+
+      <div class="ayah-banner">
+        <div class="ayah-meta">
+          <span class="badge-brass">সূরা আন-নাস (১১৪) · আয়াত ৬</span>
+          <span class="arch-label">কুমন্ত্রণার দুই উৎস</span>
+        </div>
+        <p class="arabic-verse" lang="ar" dir="rtl">مِنَ الْجِنَّةِ وَالنَّاسِ ﴿٦﴾</p>
+        <p class="ayah-translation">“(কুমন্ত্রণাদানকারীরা) জ্বীন এবং মানুষের মধ্য থেকে।”</p>
+      </div>
+
+      <div class="section-header" style="margin-top:var(--space-xs);">
+        <h3 class="section-heading" style="font-size:var(--subhead-size);">কেন সূরা আন-নাসে ‘জ্বীন’ আগে, আর সূরা আল-আনআমে ‘মানুষ’ আগে?</h3>
+        <p class="section-sub">
+          পবিত্র কুরআনের দুইটি স্থানে জ্বীন ও মানুষ শয়তানের কথা একসাথে এসেছে, তবে উল্লেখের ক্রম ভিন্ন। এই ক্রমের পরিবর্তন প্রসঙ্গের গভীরতা প্রকাশ করে:
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>আয়াতের উৎস</th>
+              <th>উল্লেখের ক্রম (আরবি পাঠ)</th>
+              <th>কোন প্রেক্ষাপটে বলা হয়েছে?</th>
+              <th>ক্রম পরিবর্তনের তাৎপর্য</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>সূরা আল-আনআম (৬:১১২)</strong></td>
+              <td>
+                <span class="arabic-inline" lang="ar" dir="rtl">شَيَاطِينَ الْإِنسِ وَالْجِنِّ</span><br>
+                (প্রথমে <strong>মানুষ</strong>, পরে <strong>জ্বীন</strong>)
+              </td>
+              <td>নবী-রাসূলদের বিরুদ্ধে প্রকাশ্য ও দৃশ্যমান শত্রুতা (<em>আদুউয়ান</em>) ও মিথ্যা প্রচারণা।</td>
+              <td>প্রকাশ্য বিরোধিতায় মানুষ-শয়তানরাই সামনে থাকে এবং সমাজে দৃশ্যমানভাবে সত্যের মোকাবিলা করে।</td>
+            </tr>
+            <tr>
+              <td><strong>সূরা আন-নাস (১১৪:৬)</strong></td>
+              <td>
+                <span class="arabic-inline" lang="ar" dir="rtl">مِنَ الْجِنَّةِ وَالنَّاسِ</span><br>
+                (প্রথমে <strong>জ্বীন</strong>, পরে <strong>মানুষ</strong>)
+              </td>
+              <td>বক্ষের ভেতরে গোপন ও অদৃশ্য <strong>ওয়াসওয়াসা</strong> (কুমন্ত্রণা) প্রবেশ করানো।</td>
+              <td>অদৃশ্য জ্বীন-শয়তানেরাই সরাসরি ও গোপনে বক্ষে কুমন্ত্রণা দেওয়ার প্রধান মাধ্যম; এরপর মানুষ-শয়তানরা তাদের সহযোগী হয়ে কুমন্ত্রণা ছড়ায়।</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="quote-callout">
+        <span class="arch-label" style="color:var(--on-primary-container);">সূরা আল-আনআম (৬:১১২)-এর বর্ণনা</span>
+        <p class="arabic-verse" style="font-size:1.45rem;" lang="ar" dir="rtl">
+          شَيَاطِينَ الْإِنسِ وَالْجِنِّ يُوحِي بَعْضُهُمْ إِلَىٰ بَعْضٍ زُخْرُفَ الْقَوْلِ غُرُورًا
+        </p>
+        <p style="margin:0;color:var(--on-surface);">
+          “মানুষ ও জ্বীনদের মধ্যকার শয়তানেরা একে অপরকে প্রতারণার উদ্দেশ্যে চটকদার ও চাকচিক্যময় কথার (<em>যুখরুফুল ক্বাওল</em>) ইঙ্গিত দেয়।”
+        </p>
+      </div>
+
+      <!-- Social Media & Digital Age Section -->
+      <div class="section-header" style="margin-top:var(--space-sm);">
+        <h3 class="section-heading" style="font-size:var(--subhead-size);">বর্তমান সময়ে ‘মিনান-নাস’ (<span class="arabic-inline" lang="ar" dir="rtl">وَالنَّاسِ</span>) ও সোশ্যাল মিডিয়ার ভূমিকা</h3>
+        <p class="section-sub">
+          আগে মানুষ-শয়তানের কুমন্ত্রণা কেবল সামনাসামনি আড্ডা বা পরামর্শে সীমাবদ্ধ ছিল। কিন্তু আজকের ডিজিটাল যুগে সোশ্যাল মিডিয়া মানব-শয়তানের কুমন্ত্রণাকে প্রায় জ্বীন-শয়তানের মতোই অদৃশ্য, তাৎক্ষণিক ও সর্বব্যাপী করে তুলেছে:
+        </p>
+      </div>
+
+      <div class="channel-grid">
+        <article class="channel-card">
+          <span class="channel-tag">
+            <i data-lucide="smartphone" style="width:16px;height:16px;" aria-hidden="true"></i>
+            চটকদার কথা (যুখরুফুল ক্বাওল)
+          </span>
+          <h4>অ্যালগরিদম ও আকর্ষণীয় প্রতারণা</h4>
+          <p>
+            শর্ট-ভিডিও, ইনফ্লুয়েন্সার কনটেন্ট ও ট্রেন্ডের মোড়কে পাপ, অহংকার বা ভোগবাদকে ‘স্বাধীনতা’ ও ‘সাফল্য’ হিসেবে সুশোভিত করে বক্ষে (<em>স্বদর</em>) প্রবেশ করানো হয় (সূরা ৮:৪৮ ও ৬:১১২)।
+          </p>
+        </article>
+
+        <article class="channel-card">
+          <span class="channel-tag">
+            <i data-lucide="eye-off" style="width:16px;height:16px;" aria-hidden="true"></i>
+            নির্জনেও সক্রিয় মাধ্যম
+          </span>
+          <h4>পর্দার আড়ালে মানব-ওয়াসওয়াসা</h4>
+          <p>
+            একা ঘরে দরজা বন্ধ করে বসে থাকলেও ফোনের স্ক্রিনের মাধ্যমে হাজারো মানুষের কুমন্ত্রণা, গিবত, সন্দেহ ও অশ্লীলতা মুহূর্তেই মানুষের মস্তিষ্ক ও বক্ষে পৌঁছে যাচ্ছে।
+          </p>
+        </article>
+
+        <article class="channel-card">
+          <span class="channel-tag">
+            <i data-lucide="clock" style="width:16px;height:16px;" aria-hidden="true"></i>
+            অবিরাম স্ক্রলিং ও গাফলতি
+          </span>
+          <h4>জিকির থেকে বিচ্যুতি</h4>
+          <p>
+            নিরবচ্ছিন্ন নোটিফিকেশন ও স্ক্রলিং মানুষকে অবসর ও একাকীত্বেও আল্লাহর স্মরণ থেকে ভুলিয়ে রাখে—ফলে শয়তান তার প্রাসাদের মাঠে প্রবেশের অবাধ সুযোগ পায়।
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 3: AL-ZAMAKHSHARI LINGUISTIC ANALYSIS -->
+    <section class="narrative-section section-band-tinted reveal-on-scroll" aria-labelledby="sec-zamakhshari">
+      <div class="section-header">
+        <span class="kicker-text">তৃতীয় অংশ · ভাষাতাত্ত্বিক ও তাফসির বিশ্লেষণ</span>
+        <h2 id="sec-zamakhshari" class="section-heading">আজ-জামাখশারির বিশ্লেষণ: ‘নাস’ ও <em>‘নাসই’ (আত্মভোলা)</em></h2>
+        <p class="section-sub">
+          প্রখ্যাত ভাষাবিদ ও মুফাসসির ইমাম আজ-জামাখশারি ও ক্লাসিক্যাল আরবি ব্যাকরণবিদগণ সূরা আন-নাসে <span class="arabic-inline" lang="ar" dir="rtl">النَّاس</span> শব্দের পুনরাবৃত্তি এবং এর মূল ধাতু নিয়ে গভীর অন্তর্দৃষ্টি তুলে ধরেছেন।
+        </p>
+      </div>
+
+      <div class="etymology-grid">
+        <article class="root-card">
+          <span class="arch-label">ব্যুৎপত্তি ১ · সখ্যতা ও সামাজিকতা</span>
+          <div class="root-word" lang="ar" dir="rtl">إِنْس / أُنْس</div>
+          <h3 style="margin:0;font-family:var(--font-headline);">ইনস — একে অপরের সাথে যুক্ত থাকা</h3>
+          <p style="margin:0;color:var(--on-surface-variant);">
+            একটি মত অনুযায়ী <em>নাস</em> শব্দটি ‘ইনস’ বা ‘উনস’ থেকে এসেছে, যার অর্থ পরিচিতি, ঘনিষ্ঠতা ও সামাজিক বন্ধন। মানুষ স্বভাবগতভাবেই সমাজবদ্ধ—আর সেই ঘনিষ্ঠতার সূত্র ধরেই এক মানুষ অন্য মানুষকে কুমন্ত্রণা দেয়।
+          </p>
+        </article>
+
+        <article class="root-card highlight">
+          <span class="arch-label" style="color:var(--on-primary-container);">ব্যুৎপত্তি ২ · আজ-জামাখশারির বিশেষ আলোকপাত</span>
+          <div class="root-word" lang="ar" dir="rtl">نَسِيَ / نَسْي</div>
+          <h3 style="margin:0;font-family:var(--font-headline);">নাসই — ভুলে যাওয়া বা আত্মভোলা হওয়া</h3>
+          <p style="margin:0;color:var(--on-surface);">
+            আজ-জামাখশারি ও ভাষাবিদদের বিশ্লেষণে <strong>‘নাস’</strong> (<span class="arabic-inline" lang="ar" dir="rtl">نَاس</span>) শব্দের সাথে <strong>‘নাসই’</strong> (<span class="arabic-inline" lang="ar" dir="rtl">نَسْي</span> — ভুলে যাওয়া) ধাতুর গভীর সম্পর্ক রয়েছে। মানুষ যখন তার রবের সাথে আদিম অঙ্গীকার ও দায়িত্ব ভুলে <em>আত্মভোলা</em> হয়ে যায়, তখনই শয়তানের কুমন্ত্রণা কার্যকর হয়।
+          </p>
+        </article>
+      </div>
+
+      <div class="two-col-grid">
+        <div class="prose-card">
+          <h3>আদিম অঙ্গীকার ও ভুলে যাওয়ার সূচনা</h3>
+          <p>
+            আলমে আরওয়াহ-তে আল্লাহ মানুষের কাছ থেকে অঙ্গীকার নিয়েছিলেন: <em>“আমি কি তোমাদের রব নই? তারা বলেছিল: অবশ্যই!”</em> (সূরা আল-আরাফ ৭:১৭২)। মানুষ যখন দুনিয়ার মোহে সেই অঙ্গীকার ভুলে যায়—অর্থাৎ নিজের রবকে স্মরণ করা থেকে গাফেল হয়—তখনই সে ‘নাসই’ বা আত্মভোলা প্রকৃতির শিকার হয়।
+          </p>
+          <p>
+            সূরার ৬টি আয়াতের মধ্যে ৫টি আয়াতেই (<span class="arabic-inline" lang="ar" dir="rtl">رَبِّ النَّاسِ · مَلِكِ النَّاسِ · إِلَٰهِ النَّاسِ · صُدُورِ النَّاسِ · الْجِنَّةِ وَالنَّاسِ</span>) ‘নাস’ শব্দের পুনরাবৃত্তি আমাদের সেই দুর্বলতা ও আল্লাহর স্মরণে ফিরে আসার প্রয়োজনীয়তাই মনে করিয়ে দেয়।
+          </p>
+        </div>
+
+        <div class="prose-card">
+          <h3>ভুলিয়ে দেওয়াই শয়তানের প্রধান অস্ত্র</h3>
+          <p>
+            কুরআনের একাধিক আয়াতে স্পষ্ট করা হয়েছে যে শয়তান মানুষের ওপর আধিপত্য বিস্তার করে ‘ভুলিয়ে দেওয়ার’ মাধ্যমে:
+          </p>
+          <div class="quote-callout" style="margin-top:var(--space-xs);">
+            <p class="arabic-verse" style="font-size:1.3rem;" lang="ar" dir="rtl">اسْتَحْوَذَ عَلَيْهِمُ الشَّيْطَانُ فَأَنسَاهُمْ ذِكْرَ اللَّهِ</p>
+            <span style="font-size:0.92rem;color:var(--on-surface);">“শয়তান তাদের ওপর চড়াও হয়েছে, অতঃপর তাদেরকে আল্লাহর স্মরণ ভুলিয়ে দিয়েছে।” (সূরা আল-মুজাদিলাহ ৫৮:১৯)</span>
+          </div>
+          <div class="quote-callout-emerald" style="margin-top:var(--space-xs);">
+            <p class="arabic-verse" style="font-size:1.3rem;" lang="ar" dir="rtl">وَمَا أَنسَانِيهُ إِلَّا الشَّيْطَانُ أَنْ أَذْكُرَهُ</p>
+            <span style="font-size:0.92rem;color:var(--on-surface);">“শয়তানই আমাকে তা স্মরণ রাখতে ভুলিয়ে দিয়েছে।” (সূরা আল-কাহফ ১৮:৬৩)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: INTERACTIVE SCENARIO QUIZ -->
+    <section class="narrative-section reveal-on-scroll" aria-labelledby="sec-quiz">
+      <div class="section-header">
+        <span class="kicker-text">চতুর্থ অংশ · প্রায়োগিক যাচাই</span>
+        <h2 id="sec-quiz" class="section-heading">বাস্তব জীবনে শয়তানের মাধ্যম চেনার <em>সিনারিও কুইজ</em></h2>
+        <p class="section-sub">
+          নিচের ৬টি বাস্তব পরিস্থিতির মধ্য দিয়ে যাচাই করুন—কোনটিতে শয়তানের কোন মাধ্যম, স্তর বা মনস্তাত্ত্বিক কৌশল কাজ করছে।
+        </p>
+      </div>
+
+      <div class="quiz-shell" id="quiz-container">
+        <div class="quiz-top-bar">
+          <span class="badge-emerald" id="quiz-counter">পরিস্থিতি ১ / ৬</span>
+          <span class="arch-label" id="quiz-score-label">সঠিক উত্তর: ০</span>
+        </div>
+
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="quiz-progress-bar"></div>
+        </div>
+
+        <!-- Active Question View -->
+        <div id="quiz-active-view" style="display:flex;flex-direction:column;gap:var(--space-md);">
+          <div class="scenario-box">
+            <span class="kicker-text" id="quiz-topic-tag">বিষয়: সোশ্যাল মিডিয়া ও যখরুফুল ক্বাওল</span>
+            <p id="quiz-scenario-text" style="margin:0;color:var(--on-surface-variant);"></p>
+            <h3 class="scenario-prompt" id="quiz-question-text"></h3>
+          </div>
+
+          <div class="options-list" id="quiz-options-list" role="radiogroup" aria-label="উত্তরের বিকল্পসমূহ">
+            <!-- Populated via JS -->
+          </div>
+
+          <div class="quiz-feedback" id="quiz-feedback-box" aria-live="polite">
+            <strong id="quiz-feedback-title"></strong>
+            <span id="quiz-feedback-body"></span>
+          </div>
+
+          <div style="display:flex;justify-content:flex-end;gap:var(--space-sm);flex-wrap:wrap;">
+            <button type="button" class="btn-primary" id="quiz-next-btn" onclick="nextQuizQuestion()" disabled>
+              পরবর্তী পরিস্থিতি
+            </button>
+          </div>
+        </div>
+
+        <!-- Summary View -->
+        <div class="quiz-summary" id="quiz-summary-view">
+          <span class="badge-emerald">অনুশীলন সম্পন্ন</span>
+          <h3 class="section-heading" id="summary-score-heading">আপনার ফলাফল: ৬টির মধ্যে ৬টি সঠিক</h3>
+          <p id="summary-message" style="max-width:55ch;margin:0;color:var(--on-surface-variant);"></p>
+          <button type="button" class="btn-primary" onclick="restartQuiz()">
+            আবার অনুশীলন করুন
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER / SOURCES -->
+    <footer class="source-footer">
+      <strong>পাঠ ও উৎস নির্দেশিকা:</strong>
+      <span>
+        আল-বালাগুল মুবিন — সূরা আন-নাস নোটস (পর্ব ৬: পৃষ্ঠা ১২–১৪), ইমাম আজ-জামাখশারির তাফসিরুল কাশশাফের ভাষাগত বিশ্লেষণ এবং পবিত্র কুরআনের সংশ্লিষ্ট আয়াতসমূহ (সূরা আন-নাস ১১৪:৫–৬, আল-আনআম ৬:১১২, আল-আরাফ ৭:১৭২, আল-আনফাল ৮:৪৮, আল-কাহফ ১৮:৬৩, আল-হুজুরাত ৪৯:৭, আল-মুজাদিলাহ ৫৮:১৯ ও আল-জ্বীন ৭২:৬)।
+      </span>
+    </footer>
+
+  </main>
+
+  <script>
+    // Data for Palace & Field 4 Stages (using backtick template literals)
+    var palaceStages = [
+      {
+        badge: `ধাপ ১ / ৪`,
+        zone: `সুরক্ষিত অবস্থা`,
+        title: `সুস্থ প্রাসাদ: ক্বলবে ঈমানের আবাস`,
+        desc: `আল্লাহ তাআলা মুমিনের হৃদয় বা ক্বলবে ঈমানকে প্রিয় ও সুশোভিত করেছেন। বাইরের মাঠ অর্থাৎ স্বদর (বক্ষ) এবং প্রাসাদ অর্থাৎ ক্বলবের মাঝখানে জিকির ও তাওয়াক্কুলের সচেতন প্রহরা সক্রিয় থাকে।`,
+        ayah: `“...কিন্তু আল্লাহ তোমাদের কাছে ঈমানকে প্রিয় করে দিয়েছেন এবং তা তোমাদের অন্তরে (قُلُوبِكُمْ) সুশোভিত করেছেন।” (সূরা আল-হুজুরাত ৪৯:৭)`,
+        whispers: false,
+        retreating: false,
+        breach: false,
+        shield: true,
+        doorColor: `var(--tertiary-container)`
+      },
+      {
+        badge: `ধাপ ২ / ৪`,
+        zone: `স্বদর (মাঠে অনুপ্রবেশ)`,
+        title: `বাইরের মাঠে ওয়াসওয়াসা (يُوَسْوِسُ فِي صُدُورِ النَّاسِ)`,
+        desc: `অদৃশ্য জ্বীন বা মানুষ-শয়তানের কুমন্ত্রণা অবিরাম গতিতে বাইরের মাঠ বা স্বদরে এসে জমা হয়—যেমন হঠাৎ সন্দেহ, পাপের কল্পনা বা অহংকারের উসকানি। তবে মানুষ যতক্ষণ এগুলো ঘৃণা করে, ততক্ষণ প্রাসাদ (ক্বলব) সুরক্ষিত থাকে।`,
+        ayah: `“যে (অবিরাম) কুমন্ত্রণা দেয় মানুষের বক্ষসমূহে (فِي صُدُورِ النَّاسِ)।” (সূরা আন-নাস ১১৪:৫)`,
+        whispers: true,
+        retreating: false,
+        breach: false,
+        shield: true,
+        doorColor: `var(--tertiary-container)`
+      },
+      {
+        badge: `ধাপ ৩ / ৪`,
+        zone: `নাসই / আত্মভোলা ঝুঁকি`,
+        title: `গাফলতির সুযোগে প্রাসাদের দরজায় চাপ`,
+        desc: `মানুষ যখন আল্লাহর স্মরণ ভুলে আত্মভোলা (নাসই) হয়ে পড়ে, তখন শয়তান বাইরের মাঠের কুমন্ত্রণা দিয়ে প্রাসাদের দরজায় আঘাত হানে এবং অন্যায় ও পাপকে আকর্ষণীয় করে দেখায়।`,
+        ayah: `“আর স্মরণ করো, যখন শয়তান তাদের কাছে তাদের কর্মসমূহকে সুশোভিত করে দেখিয়েছিল...” (সূরা আল-আনফাল ৮:৪৮)`,
+        whispers: true,
+        retreating: false,
+        breach: true,
+        shield: false,
+        doorColor: `var(--error-container)`
+      },
+      {
+        badge: `ধাপ ৪ / ৪`,
+        zone: `ইস্তিআযা ও জিকির`,
+        title: `আশ্রয় প্রার্থনা ও খান্নাসের পলায়ন`,
+        desc: `বান্দা যখন সচেতন হয়ে ‘আউযু বিরাব্বিন নাস’ পাঠ করে এবং আল্লাহর জিকিরে ফিরে আসে, তখন প্রাসাদের সুরক্ষা বলয় প্রজ্জ্বলিত হয় এবং কুমন্ত্রণাকারী খান্নাস মাঠ থেকে সংকুচিত হয়ে পিছু হটে।`,
+        ayah: `“শয়তান তাদের ওপর চড়াও হয়েছে এবং আল্লাহর স্মরণ ভুলিয়ে দিয়েছে...” (৫৮:১৯)—তাই জিকিরেই এর প্রকৃত প্রতিরক্ষা।`,
+        whispers: true,
+        retreating: true,
+        breach: false,
+        shield: true,
+        doorColor: `var(--tertiary-container)`
+      }
+    ];
+
+    var currentPalaceStage = 0;
+
+    function setPalaceStage(index) {
+      if (index < 0 || index >= palaceStages.length) return;
+      currentPalaceStage = index;
+      var stage = palaceStages[index];
+
+      var badgeEl = document.getElementById('palace-stage-badge');
+      var zoneEl = document.getElementById('palace-zone-tag');
+      var titleEl = document.getElementById('palace-stage-title');
+      var descEl = document.getElementById('palace-stage-desc');
+      var ayahEl = document.getElementById('palace-ayah-text');
+
+      if (badgeEl) badgeEl.textContent = stage.badge;
+      if (zoneEl) zoneEl.textContent = stage.zone;
+      if (titleEl) titleEl.textContent = stage.title;
+      if (descEl) descEl.textContent = stage.desc;
+      if (ayahEl) ayahEl.textContent = stage.ayah;
+
+      // Update active button state
+      for (var i = 0; i < palaceStages.length; i++) {
+        var btn = document.getElementById('stage-btn-' + i);
+        if (btn) {
+          if (i === index) {
+            btn.classList.add('is-active');
+          } else {
+            btn.classList.remove('is-active');
+          }
+        }
+      }
+
+      // Update Prev/Next button states
+      var prevBtn = document.getElementById('palace-prev-btn');
+      var nextBtn = document.getElementById('palace-next-btn');
+      if (prevBtn) prevBtn.disabled = (index === 0);
+      if (nextBtn) nextBtn.disabled = (index === palaceStages.length - 1);
+
+      // Update SVG Layers
+      var whispersEl = document.getElementById('svg-whispers');
+      var breachEl = document.getElementById('svg-breach');
+      var shieldEl = document.getElementById('svg-shield');
+      var doorEl = document.getElementById('palace-door');
+
+      if (whispersEl) {
+        whispersEl.classList.remove('visible', 'retreating');
+        if (stage.whispers) whispersEl.classList.add('visible');
+        if (stage.retreating) whispersEl.classList.add('retreating');
+      }
+      if (breachEl) {
+        if (stage.breach) breachEl.classList.add('visible');
+        else breachEl.classList.remove('visible');
+      }
+      if (shieldEl) {
+        if (stage.shield) shieldEl.classList.add('visible');
+        else shieldEl.classList.remove('visible');
+      }
+      if (doorEl) {
+        doorEl.setAttribute('fill', stage.doorColor);
+      }
+    }
+
+    function stepPalaceStage(delta) {
+      setPalaceStage(currentPalaceStage + delta);
+    }
+
+    // Data for 6-Scenario Quiz
+    var quizData = [
+      {
+        topic: `বিষয়: সোশ্যাল মিডিয়া ও যখরুফুল ক্বাওল`,
+        scenario: `রাতে ঘুমানোর আগে আপনি সোশ্যাল মিডিয়ায় স্ক্রল করছেন। এক জনপ্রিয় ইনফ্লুয়েন্সারের আকর্ষণীয় ও চটকদার ভিডিও দেখে হঠাৎ মনে হলো—“জীবনটাকে উপভোগ করাই আসল, ধর্মীয় বিধি-নিষেধ এত কঠোরভাবে মানার দরকার কী!”`,
+        question: `এখানে শয়তানের কোন মাধ্যম এবং কুরআনের কোন মূলনীতিটি সবচেয়ে স্পষ্টভাবে কাজ করছে?`,
+        options: [
+          `কেবল অদৃশ্য জ্বীনের ওয়াসওয়াসা, এতে মানুষের কোনো ভূমিকা নেই`,
+          `মানব-শয়তানের (النَّاسِ) মাধ্যমে ‘যুখরুফুল ক্বাওল’ (চটকদার প্রতারণামূলক কথা, ৬:১১২) ও ডিজিটাল ওয়াসওয়াসা`,
+          `সরাসরি ক্বলবের ভেতরে ঈমান সম্পূর্ণভাবে মুছে যাওয়া`,
+          `এটি কেবল অতীত যুগের একটি অপ্রাসঙ্গিক বিষয়`
+        ],
+        correctIndex: 1,
+        explanation: `সূরা আল-আনআম (৬:১১২) অনুযায়ী মানব ও জ্বীন শয়তানেরা একে অপরকে প্রতারণামূলক ‘চটকদার কথা’ (যুখরুফুল ক্বাওল) পৌঁছে দেয়। সোশ্যাল মিডিয়ায় পর্দার আড়াল থেকে আসা আকর্ষণীয় বিভ্রান্তি আজকের যুগে ‘মিনান-নাস’ বা মানব-শয়তানের প্রধান মাধ্যম।`
+      },
+      {
+        topic: `বিষয়: স্বদর (বক্ষ) বনাম ক্বলব (হৃদয়)`,
+        scenario: `নামাজে দাঁড়ানোর পরপরই হঠাৎ মনে অপ্রাসঙ্গিক চিন্তা বা অনাকাঙ্ক্ষিত সন্দেহের উদয় হলো, যা আপনি মন থেকে ঘৃণা করেন এবং দ্রুত দূরে সরিয়ে দিতে চান।`,
+        question: `‘প্রাসাদ ও মাঠ’ উপমা অনুযায়ী এটি আপনার অন্তরের কোন স্তরে ঘটছে?`,
+        options: [
+          `কুমন্ত্রণা সরাসরি ক্বলব (প্রাসাদ) দখল করে নিয়েছে`,
+          `এটি বাইরের মাঠ ‘স্বদরে’ (صَدْر) আগত ওয়াসওয়াসা; যতক্ষণ আপনি ঘৃণা করছেন, আপনার প্রাসাদ (ক্বলব) সুরক্ষিত`,
+          `আপনার ঈমান সম্পূর্ণ নষ্ট হয়ে গেছে`,
+          `এটি কেবল শারীরিক ক্লান্তি, ওয়াসওয়াসার সাথে সম্পর্কহীন`
+        ],
+        correctIndex: 1,
+        explanation: `শয়তান বাইরের মাঠ অর্থাৎ ‘স্বদরে’ (বক্ষ) কুমন্ত্রণা নিক্ষেপ করে। ক্বলব হলো ভেতরের প্রাসাদ—আপনার মনে সেই চিন্তার প্রতি ঘৃণা থাকা প্রমাণ করে যে প্রাসাদের ভেতরের ঈমান (৪৯:৭) এখনো সুরক্ষিত ও সজীব রয়েছে।`
+      },
+      {
+        topic: `বিষয়: ইয়ুওয়াসউইসু (يُوَسْوِسُ)-এর ক্রিয়ার কাল`,
+        scenario: `একজন ব্যক্তি তওবা করে পাপ থেকে ফিরে আসার পর ভেবেছিল, “আমি তো ভালো হয়ে গেছি, এখন আর শয়তান আমাকে স্পর্শ করতে পারবে না।” কিন্তু কয়েক মাস পর নতুন রূপে সংশয় ও অলসতা ফিরে এল।`,
+        question: `আয়াত ৫-এর ‘ইয়ুওয়াসউইসু’ (يُوَسْوِسُ) শব্দের কোন ব্যাকরণগত বৈশিষ্ট্য এই বাস্তবতাকে ব্যাখ্যা করে?`,
+        options: [
+          `অতীত কাল (ফিল মাদি) — যা কেবল অতীতে একবারই ঘটেছে`,
+          `বর্তমান ও ভবিষ্যৎ কাল (ফিল মুদারি) — যা নিরবচ্ছিন্ন ও অবিরাম চলতে থাকে`,
+          `আদেশসূচক ক্রিয়া — যা কেবল নির্দিষ্ট বয়সেই কার্যকর হয়`,
+          `একবচন বিশেষ্য — যা কেবল একজন মানুষের ক্ষেত্রে প্রযোজ্য`
+        ],
+        correctIndex: 1,
+        explanation: `‘يُوَسْوِسُ’ হলো আরবি ব্যাকরণের ফিল মুদারি (বর্তমান-ভবিষ্যৎ কাল), যা ধারাবাহিক ও অবিরাম ক্রিয়া বোঝায়। তাই মুমিনের সতর্কতা ও আল্লাহর আশ্রয় প্রার্থনাও হতে হয় নিরবচ্ছিন্ন।`
+      },
+      {
+        topic: `বিষয়: আজ-জামাখশারির ‘নাস’ ও ‘নাসই’ বিশ্লেষণ`,
+        scenario: `কাজের চাপে ও বিনোদনের মোহে পড়ে বেশ কয়েক সপ্তাহ ধরে একজন ব্যক্তি কুরআন তিলাওয়াত ও দৈনন্দিন জিকির থেকে পুরোপুরি দূরে সরে গেছে। ধীরে ধীরে সে নিজের স্রষ্টার প্রতি দায়বদ্ধতার কথাই যেন ভুলে বসেছে।`,
+        question: `আজ-জামাখশারির ভাষাগত বিশ্লেষণ অনুযায়ী তার এই অবস্থাটি কোন ধাতুগত অর্থের প্রতিফলন?`,
+        options: [
+          `‘খান্নাস’ — শয়তানের নিজের থেকে সংকুচিত হয়ে যাওয়া`,
+          `‘নাসই’ (نَسِيَ — আত্মভোলা হয়ে যাওয়া), যে সুযোগে শয়তান আল্লাহর স্মরণ ভুলিয়ে দেয় (৫৮:১৯)`,
+          `‘সুদুউর’ — মানুষের দৃঢ় মানসিক সংকল্প`,
+          `‘ইহসান’ — একনিষ্ঠভাবে ইবাদত করা`
+        ],
+        correctIndex: 1,
+        explanation: `আজ-জামাখশারির বিশ্লেষণ অনুযায়ী ‘নাস’ শব্দের সাথে ‘নাসই’ (ভুলে যাওয়া/আত্মভোলা) ধাতুর গভীর সম্পর্ক রয়েছে। মানুষ যখন ৭:১৭২-এর আদিম অঙ্গীকার ও আল্লাহর জিকির ভুলে যায়, তখন শয়তান তার ওপর চড়াও হয় (সূরা আল-মুজাদিলাহ ৫৮:১৯)।`
+      },
+      {
+        topic: `বিষয়: সূরা আন-নাস বনাম সূরা আল-আনআম (৬:১১২)`,
+        scenario: `একটি তাফসির আলোচনায় প্রশ্ন উঠল—সূরা আল-আনআমে (৬:১১২) প্রথমে ‘মানুষ’ ও পরে ‘জ্বীন’ বলা হয়েছে, অথচ সূরা আন-নাসে (১১৪:৬) প্রথমে ‘জ্বীন’ ও পরে ‘মানুষ’ বলা হয়েছে কেন?`,
+        question: `সূরা আন-নাসের প্রেক্ষাপটে এর সঠিক কারণ কোনটি?`,
+        options: [
+          `কারণ জ্বীনের সংখ্যা মানুষের চেয়ে অনেক কম`,
+          `কারণ এখানে আলোচ্য বিষয় হলো বক্ষে গোপন ও অদৃশ্য ওয়াসওয়াসা, যেখানে অদৃশ্য জ্বীনেরাই মূলত সরাসরি কুমন্ত্রণা দেয়`,
+          `কারণ সূরা আন-আমে কেবল অতীতের কথা বলা হয়েছে`,
+          `কেবল ছন্দের মিল রাখার জন্য শব্দ দুটি আগে-পরে করা হয়েছে`
+        ],
+        correctIndex: 1,
+        explanation: `সূরা আল-আনআমে নবীদের বিরুদ্ধে প্রকাশ্য শত্রুতার কথা বলা হয়েছে—যেখানে মানুষ সামনে থাকে। আর সূরা আন-নাসের বিষয়বস্তু হলো বক্ষের গোপন ওয়াসওয়াসা, যেখানে অদৃশ্য জ্বীনেরাই প্রথম ও প্রধান মাধ্যম; পরে মানুষ-শয়তানেরা তা প্রসারিত করে।`
+      },
+      {
+        topic: `বিষয়: সামাজিক পরিবেশ ও প্ররোচনা (৮:৪৮ ও ১১৪:৬)`,
+        scenario: `সহকর্মীদের পরামর্শ এবং অনলাইন গ্রুপের প্রভাবে পড়ে একজন তরুণ ভাবতে শুরু করল, “সবাই তো সুদভিত্তিক সহজ ঋণে গাড়ি-বাড়ি করছে, আমি না করলে সমাজে পিছিয়ে পড়ব!”`,
+        question: `এখানে শয়তানের কোন মাধ্যম ও মনস্তাত্ত্বিক কৌশলের সমন্বয় ঘটেছে?`,
+        options: [
+          `কেবল জ্বীন-শয়তানের একক প্ররোচনা`,
+          `‘মিনান-নাস’ (সামাজিক পরিমণ্ডল ও ডিজিটাল চাপ) ব্যবহার করে বক্ষে (صُدُور) লোভ তৈরি করা এবং অন্যায়কে সুশোভিত দেখানো (৮:৪৮)`,
+          `সরাসরি ক্বলব থেকে তাওহীদ মুছে যাওয়া`,
+          `এটি কেবল অর্থনৈতিক হিসাব, ওয়াসওয়াসার সাথে সম্পর্কহীন`
+        ],
+        correctIndex: 1,
+        explanation: `বন্ধুবান্ধব, সামাজিক চাপ বা অনলাইন কমিউনিটি যখন পাপকে ‘স্বাভাবিক’ ও ‘আকর্ষণীয়’ (৮:৪৮) করে উপস্থাপন করে, তখন তা ‘মিনান-নাস’ (মানুষের মধ্যকার কুমন্ত্রণাদাতা)-এর ভূমিকাই পালন করে এবং স্বদরে অস্থিরতা সৃষ্টি করে।`
+      }
+    ];
+
+    var currentQuizIndex = 0;
+    var quizScore = 0;
+    var currentQuestionAnswered = false;
+
+    function renderQuizQuestion() {
+      var item = quizData[currentQuizIndex];
+      var counterEl = document.getElementById('quiz-counter');
+      var scoreLabelEl = document.getElementById('quiz-score-label');
+      var progressEl = document.getElementById('quiz-progress-bar');
+      var topicEl = document.getElementById('quiz-topic-tag');
+      var scenarioEl = document.getElementById('quiz-scenario-text');
+      var questionEl = document.getElementById('quiz-question-text');
+      var optionsListEl = document.getElementById('quiz-options-list');
+      var feedbackBox = document.getElementById('quiz-feedback-box');
+      var nextBtn = document.getElementById('quiz-next-btn');
+
+      currentQuestionAnswered = false;
+
+      if (counterEl) counterEl.textContent = `পরিস্থিতি ` + toBanglaNumber(currentQuizIndex + 1) + ` / ` + toBanglaNumber(quizData.length);
+      if (scoreLabelEl) scoreLabelEl.textContent = `সঠিক উত্তর: ` + toBanglaNumber(quizScore);
+      if (progressEl) progressEl.style.width = ((currentQuizIndex / quizData.length) * 100) + '%';
+      if (topicEl) topicEl.textContent = item.topic;
+      if (scenarioEl) scenarioEl.textContent = item.scenario;
+      if (questionEl) questionEl.textContent = item.question;
+
+      if (feedbackBox) {
+        feedbackBox.classList.remove('is-visible', 'correct', 'wrong');
+      }
+      if (nextBtn) {
+        nextBtn.disabled = true;
+        nextBtn.textContent = (currentQuizIndex === quizData.length - 1) ? `ফলাফল দেখুন` : `পরবর্তী পরিস্থিতি`;
+      }
+
+      if (optionsListEl) {
+        optionsListEl.innerHTML = '';
+        var prefixes = [`ক`, `খ`, `গ`, `ঘ`];
+        for (var i = 0; i < item.options.length; i++) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'option-btn';
+          btn.setAttribute('data-idx', String(i));
+          btn.onclick = (function(optIdx) {
+            return function() { selectQuizOption(optIdx); };
+          })(i);
+
+          var prefixSpan = document.createElement('strong');
+          prefixSpan.textContent = prefixes[i] + `) `;
+          prefixSpan.style.flexShrink = '0';
+
+          var textSpan = document.createElement('span');
+          textSpan.textContent = item.options[i];
+
+          btn.appendChild(prefixSpan);
+          btn.appendChild(textSpan);
+          optionsListEl.appendChild(btn);
+        }
+      }
+    }
+
+    function selectQuizOption(selectedIdx) {
+      if (currentQuestionAnswered) return;
+      currentQuestionAnswered = true;
+
+      var item = quizData[currentQuizIndex];
+      var isCorrect = (selectedIdx === item.correctIndex);
+      if (isCorrect) quizScore += 1;
+
+      var optionsListEl = document.getElementById('quiz-options-list');
+      if (optionsListEl) {
+        var buttons = optionsListEl.querySelectorAll('.option-btn');
+        for (var i = 0; i < buttons.length; i++) {
+          buttons[i].disabled = true;
+          if (i === item.correctIndex) {
+            buttons[i].classList.add('is-correct');
+          } else if (i === selectedIdx && !isCorrect) {
+            buttons[i].classList.add('is-wrong');
+          }
+        }
+      }
+
+      var scoreLabelEl = document.getElementById('quiz-score-label');
+      var progressEl = document.getElementById('quiz-progress-bar');
+      var feedbackBox = document.getElementById('quiz-feedback-box');
+      var feedbackTitle = document.getElementById('quiz-feedback-title');
+      var feedbackBody = document.getElementById('quiz-feedback-body');
+      var nextBtn = document.getElementById('quiz-next-btn');
+
+      if (scoreLabelEl) scoreLabelEl.textContent = `সঠিক উত্তর: ` + toBanglaNumber(quizScore);
+      if (progressEl) progressEl.style.width = (((currentQuizIndex + 1) / quizData.length) * 100) + '%';
+
+      if (feedbackBox && feedbackTitle && feedbackBody) {
+        feedbackBox.classList.add('is-visible');
+        if (isCorrect) {
+          feedbackBox.classList.add('correct');
+          feedbackTitle.textContent = `সঠিক বিশ্লেষণ!`;
+        } else {
+          feedbackBox.classList.add('wrong');
+          feedbackTitle.textContent = `লক্ষ্য করুন — সঠিক উত্তরটি সবুজ রঙে চিহ্নিত হয়েছে:`;
+        }
+        feedbackBody.textContent = item.explanation;
+      }
+
+      if (nextBtn) {
+        nextBtn.disabled = false;
+      }
+    }
+
+    function nextQuizQuestion() {
+      if (currentQuizIndex < quizData.length - 1) {
+        currentQuizIndex += 1;
+        renderQuizQuestion();
+      } else {
+        showQuizSummary();
+      }
+    }
+
+    function showQuizSummary() {
+      var activeView = document.getElementById('quiz-active-view');
+      var summaryView = document.getElementById('quiz-summary-view');
+      var headingEl = document.getElementById('summary-score-heading');
+      var msgEl = document.getElementById('summary-message');
+
+      if (activeView) activeView.style.display = 'none';
+      if (summaryView) summaryView.classList.add('is-visible');
+
+      if (headingEl) {
+        headingEl.textContent = `আপনার ফলাফল: ` + toBanglaNumber(quizData.length) + `টির মধ্যে ` + toBanglaNumber(quizScore) + `টি সঠিক`;
+      }
+      if (msgEl) {
+        if (quizScore >= 5) {
+          msgEl.textContent = `চমৎকার! আপনি ক্বলব-স্বদরের পার্থক্য, জ্বীন ও মানব-শয়তানের মাধ্যম এবং নাসই (আত্মভোলা) প্রবণতা গভীরভাবে উপলব্ধি করেছেন। জিকির ও ইস্তিআযার মাধ্যমে প্রাসাদের সুরক্ষা অব্যাহত রাখুন।`;
+        } else if (quizScore >= 3) {
+          msgEl.textContent = `ভালো চেষ্টা! প্রাসাদ ও মাঠের উপমা এবং আয়াত ৫–৬-এর তাফসির অংশটি আরেকবার পড়ে পুনরায় অনুশীলন করলে ধারণাগুলো আরও স্পষ্ট হবে।`;
+        } else {
+          msgEl.textContent = `ভালো শুরু! প্রতিটি বাস্তব উদাহরণে আয়াত ৫ ও ৬-এর মূলনীতি কীভাবে কাজ করে তা ওপরের অংশগুলো থেকে দেখে নিয়ে আবার চেষ্টা করুন।`;
+        }
+      }
+    }
+
+    function restartQuiz() {
+      currentQuizIndex = 0;
+      quizScore = 0;
+      var activeView = document.getElementById('quiz-active-view');
+      var summaryView = document.getElementById('quiz-summary-view');
+      if (summaryView) summaryView.classList.remove('is-visible');
+      if (activeView) activeView.style.display = 'flex';
+      renderQuizQuestion();
+    }
+
+    function toBanglaNumber(num) {
+      var digits = [`০`, `১`, `২`, `৩`, `৪`, `৫`, `৬`, `৭`, `৮`, `৯`];
+      return String(num).replace(/\d/g, function(d) {
+        return digits[Number(d)];
+      });
+    }
+
+    // Initialize on load
+    document.addEventListener('DOMContentLoaded', function() {
+      if (typeof lucide !== 'undefined' && lucide.createIcons) {
+        lucide.createIcons();
+      }
+      setPalaceStage(0);
+      renderQuizQuestion();
+
+      // Scroll-triggered reveal via IntersectionObserver
+      var revealTargets = document.querySelectorAll('.reveal-on-scroll');
+      if ('IntersectionObserver' in window) {
+        var observer = new IntersectionObserver(function(entries, obs) {
+          for (var i = 0; i < entries.length; i++) {
+            if (entries[i].isIntersecting) {
+              entries[i].target.classList.add('revealed');
+              obs.unobserve(entries[i].target);
+            }
+          }
+        }, { threshold: 0.1 });
+
+        for (var j = 0; j < revealTargets.length; j++) {
+          observer.observe(revealTargets[j]);
+        }
+      } else {
+        for (var k = 0; k < revealTargets.length; k++) {
+          revealTargets[k].classList.add('revealed');
+        }
+      }
+    });
+  </script>
+</body>
+</html>

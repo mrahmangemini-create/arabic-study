@@ -1,0 +1,44 @@
+[
+  {
+    "menuId": "tadabbur-surah-nas",
+    "menuTitle": "সূরা আন-নাস তাদাব্বুর (৭ পর্ব)",
+    "subject": "tadabbur",
+    "lessons": [
+      {
+        "id": "surah-nas-01",
+        "title": "পর্ব ১: ভূমিকা ও সূরা আল-ফালাকের সাথে সম্পর্ক",
+        "file": "tadabbur/surah-nas-01.html"
+      },
+      {
+        "id": "surah-nas-02",
+        "title": "পর্ব ২: ‘কুল’ (বলুন) এর তাৎপর্য ও শব্দার্থ — সূরা আন-নাস (আয়াত ১)",
+        "file": "tadabbur/surah-nas-02.html"
+      },
+      {
+        "id": "surah-nas-03",
+        "title": "পর্ব ৩: রাব্বু আন-নাস — একজন পরিপূর্ণ প্রভুর পরিচয়",
+        "file": "tadabbur/surah-nas-03.html"
+      },
+      {
+        "id": "surah-nas-04",
+        "title": "পর্ব ৪: মালিক ও ইলাহ — মানবজাতির মনস্তাত্ত্বিক অগ্রগতি",
+        "file": "tadabbur/surah-nas-04.html"
+      },
+      {
+        "id": "surah-nas-05",
+        "title": "পর্ব ৫: আল-ওয়াসওয়াস আল-খান্নাস — কুমন্ত্রণার স্বরূপ",
+        "file": "tadabbur/surah-nas-05.html"
+      },
+      {
+        "id": "surah-nas-06",
+        "title": "পর্ব ৬: শয়তানের লক্ষ্যবস্তু ও মাধ্যম — সূরা আন-নাস (আয়াত ৫–৬)",
+        "file": "tadabbur/surah-nas-06.html"
+      },
+      {
+        "id": "surah-nas-07",
+        "title": "পর্ব ৭: উপসংহার — সূরা ফাতিহা ও আন-নাসের মহামিলন",
+        "file": "tadabbur/surah-nas-07.html"
+      }
+    ]
+  }
+]

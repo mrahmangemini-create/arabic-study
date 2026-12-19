@@ -913,6 +913,12 @@
       margin-bottom: 10px;
     }
 
+    .chapter-step-pill.tadabbur-pill {
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+      color: var(--primary-ink);
+    }
+
     .chapter-lesson-preview {
       list-style: none;
       display: flex;
@@ -1178,7 +1184,7 @@
         <div class="brand-mark" aria-hidden="true">ع</div>
         <div class="brand-text">
           <h1>বাইয়্যানা ড্রিম বাঙলা</h1>
-          <span>আরবি ব্যাকরণ ও ভাষা শিক্ষা পোর্টাল</span>
+          <span>আরবি ব্যাকরণ ও কুরআন তাদাব্বুর পোর্টাল</span>
         </div>
       </a>
       <div class="header-nav">
@@ -1207,11 +1213,11 @@
           </div>
 
           <h2 class="hero-title" id="heroHeading">
-            কুরআনের ভাষা <em>আরবি ব্যাকরণ</em> শিখুন সহজ ও সুশৃঙ্খলভাবে
+            কুরআনের ভাষা <em>আরবি ব্যাকরণ ও তাদাব্বুর</em> শিখুন সহজ ও সুশৃঙ্খলভাবে
           </h2>
 
           <p class="hero-subtitle">
-            যারা শিক্ষক ছাড়াই একদম গোড়া থেকে বাংলায় আরবি ব্যাকরণ বুঝতে চান, তাদের জন্য এই স্ব-শিক্ষণ পোর্টাল। ইসম, ফি‘ল ও হরফ থেকে শুরু করে মুসলিমুন ছক, সর্বনাম, ইদাফা এবং হরফ জার-নছব—প্রতিটি পাঠ সহজ ব্যাখ্যা, উদাহরণ ও অনুশীলনীসহ ধাপে ধাপে সাজানো।
+            যারা শিক্ষক ছাড়াই একদম গোড়া থেকে বাংলায় আরবি ব্যাকরণ ও কুরআনের তাফসির-তাদাব্বুর বুঝতে চান, তাদের জন্য এই স্ব-শিক্ষণ পোর্টাল। ইসম, ফি‘ল, মুসলিমুন ছক, সর্বনাম ও ইদাফার পাশাপাশি রয়েছে <strong>সূরা আন-নাস তাদাব্বুর (৭ পর্ব)</strong>—সহজ বাংলা ব্যাখ্যা ও অনুশীলনীসহ।
           </p>
 
           <div class="hero-cta-row">
@@ -1220,10 +1226,10 @@
           </div>
 
           <div class="topic-pills" aria-label="প্রধান বিষয়সমূহ">
-            <span class="topic-pill">ইসম ও তার অবস্থা (রফা, নছব, জার)</span>
-            <span class="topic-pill">মুসলিমুন ছক ও ভারী-হালকা ইসম</span>
-            <span class="topic-pill">আরবি সর্বনাম (দমাইর)</span>
-            <span class="topic-pill">ইদাফা ও বাক্যাংশ অনুশীলনী</span>
+            <span class="topic-pill">আরবি ব্যাকরণ: ইসম ও মুসলিমুন ছক</span>
+            <span class="topic-pill">সর্বনাম (দমাইর) ও ইদাফা</span>
+            <span class="topic-pill">সূরা আন-নাস তাদাব্বুর (৭ পর্ব)</span>
+            <span class="topic-pill">অনুশীলনী ও অগ্রগতি সংরক্ষণ</span>
           </div>
 
           <div class="stats-row" aria-label="পাঠ্যক্রম পরিসংখ্যান">
@@ -1656,7 +1662,7 @@
             <h2 class="section-title" id="curriculumHeading">ধাপে ধাপে পাঠ্যক্রম সূচি</h2>
           </div>
           <p class="section-desc">
-            পাঠ ১ থেকে শুরু করে ধারাবাহিকভাবে প্রতিটি অধ্যায় পড়ুন। ১ম পাঠ লগইন ছাড়াই নমুনা হিসেবে দেখতে পারবেন; সব পাঠ ও অগ্রগতি সেভ করতে অ্যাকাউন্টে প্রবেশ করুন।
+            পোর্টালে ২টি আলাদা বিষয় রয়েছে—<strong>আরবি ব্যাকরণ</strong> ও <strong>কুরআন তাদাব্বুর (সূরা আন-নাস)</strong>। প্রতিটির ১ম পাঠ লগইন ছাড়াই নমুনা হিসেবে দেখতে পারবেন; সব পাঠ ও অগ্রগতি সেভ করতে অ্যাকাউন্টে প্রবেশ করুন।
           </p>
         </div>
 
@@ -1673,7 +1679,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>© বাইয়্যানা ড্রিম বাঙলা — আরবি ব্যাকরণ ও ভাষা শিক্ষা পোর্টাল</span>
+      <span>© বাইয়্যানা ড্রিম বাঙলা — আরবি ব্যাকরণ ও কুরআন তাদাব্বুর পোর্টাল</span>
       <span id="authStorageModeNote">study.deepayah.com • সব ডিভাইসে নিরাপদ লগইন</span>
     </div>
   </footer>
@@ -1914,12 +1920,14 @@
         return;
       }
 
-      let globalStepCounter = 0;
+      const subjectCounters = {};
       grid.innerHTML = menus.map((menu, mIdx) => {
+        const subjectKey = menu.subjectKey || "grammar";
+        if (!subjectCounters[subjectKey]) subjectCounters[subjectKey] = 0;
         const items = menu.lessons || [];
         const numberedItems = items.map((l) => {
-          globalStepCounter += 1;
-          return { ...l, seqNum: globalStepCounter };
+          subjectCounters[subjectKey] += 1;
+          return { ...l, seqNum: subjectCounters[subjectKey] };
         });
 
         const isExpanded = EXPANDED_CHAPTER_IDS.has(menu.menuId);
@@ -1927,8 +1935,10 @@
         const remaining = numberedItems.length - 5;
 
         const previewItems = visibleItems.map((l) => {
-          const sampleLink = (!isLoggedIn && l.id === "1-arabic-words")
-            ? `<a href="sample.html" class="lesson-sample-pill">নমুনা দেখুন</a>`
+          const canPreviewSample = !isLoggedIn && (l.id === "1-arabic-words" || l.id === "surah-nas-01");
+          const sampleHref = l.id === "surah-nas-01" ? "sample.html?lesson=surah-nas-01" : "sample.html";
+          const sampleLink = canPreviewSample
+            ? `<a href="${sampleHref}" class="lesson-sample-pill">নমুনা দেখুন</a>`
             : "";
           return `<li><span class="chapter-lesson-num">${toBanglaDigits(l.seqNum)}.</span><span>${escapeHTML(l.title)}${sampleLink}</span></li>`;
         }).join("");
@@ -1937,24 +1947,35 @@
           ? `<button type="button" class="chapter-expand-btn" aria-expanded="${isExpanded}" onclick="toggleChapterLessons('${escapeHTML(menu.menuId)}')">${isExpanded ? "সংক্ষিপ্ত করুন" : `এই অধ্যায়ের বাকি ${toBanglaDigits(remaining)}টি পাঠ দেখুন`}</button>`
           : "";
 
-        const stepLabel = mIdx === 0
-          ? `ধাপ ${toBanglaDigits(mIdx + 1)} • এখান থেকে শুরু`
-          : `ধাপ ${toBanglaDigits(mIdx + 1)} • পরবর্তী অধ্যায়`;
+        const stepLabel = menu.subjectBadge
+          ? menu.subjectBadge
+          : (mIdx === 0
+              ? `ধাপ ${toBanglaDigits(mIdx + 1)} • এখান থেকে শুরু`
+              : `ধাপ ${toBanglaDigits(mIdx + 1)} • পরবর্তী অধ্যায়`);
 
-        const footerHint = mIdx < menus.length - 1
-          ? `পরবর্তী ধাপ: ${escapeHTML(menus[mIdx + 1].menuTitle)}`
-          : `পাঠ্যক্রমের চূড়ান্ত অধ্যায়`;
+        const pillClass = subjectKey === "tadabbur" ? "chapter-step-pill tadabbur-pill" : "chapter-step-pill";
 
+        const nextSameSubject = menus.slice(mIdx + 1).find((m) => (m.subjectKey || "grammar") === subjectKey);
+        const footerHint = menu.footerHint
+          ? menu.footerHint
+          : (nextSameSubject
+              ? `পরবর্তী ধাপ: ${escapeHTML(nextSameSubject.menuTitle)}`
+              : `এই বিষয়ের সম্পূর্ণ সিরিজ`);
+
+        const hasGrammarStart = items.some((i) => i.id === "1-arabic-words");
+        const hasTadabburStart = items.some((i) => i.id === "surah-nas-01");
         const actionEl = isLoggedIn
           ? `<a class="chapter-cta" href="portal.html#${escapeHTML(items[0]?.id || "")}">পোর্টালে পড়ুন →</a>`
-          : (items.some((i) => i.id === "1-arabic-words")
+          : (hasGrammarStart
               ? `<a class="chapter-cta" href="sample.html">১ম পাঠ দেখুন →</a>`
-              : `<button type="button" class="chapter-cta" onclick="focusAuthForm('login')">পড়তে লগইন করুন →</button>`);
+              : (hasTadabburStart
+                  ? `<a class="chapter-cta" href="sample.html?lesson=surah-nas-01">পর্ব ১ নমুনা দেখুন →</a>`
+                  : `<button type="button" class="chapter-cta" onclick="focusAuthForm('login')">পড়তে লগইন করুন →</button>`));
 
         return `
           <article class="chapter-card">
             <div>
-              <span class="chapter-step-pill">${stepLabel}</span>
+              <span class="${pillClass}">${escapeHTML(stepLabel)}</span>
               <div class="chapter-card-top">
                 <h3>${escapeHTML(menu.menuTitle)}</h3>
                 <span class="chapter-count-badge">${toBanglaDigits(items.length)}টি পাঠ</span>
@@ -1977,25 +1998,41 @@
       const lessonsEl = document.getElementById("statLessons");
       const menusEl = document.getElementById("statMenus");
       try {
-        const [lessonsRes, menusRes] = await Promise.all([
+        const [lessonsRes, menusRes, tadabburRes] = await Promise.all([
           fetch(`lessons.json?t=${Date.now()}`, { cache: "no-store" }),
-          fetch(`menus.json?t=${Date.now()}`, { cache: "no-store" })
+          fetch(`menus.json?t=${Date.now()}`, { cache: "no-store" }),
+          fetch(`tadabbur.json?t=${Date.now()}`, { cache: "no-store" })
         ]);
         const lessons = lessonsRes.ok ? await lessonsRes.json() : [];
         const customMenus = menusRes.ok ? await menusRes.json() : [];
-        const merged = mergeMenusForPreview(lessons, customMenus);
+        const tadabburMenusRaw = tadabburRes.ok ? await tadabburRes.json() : [];
+
+        const grammarMenus = mergeMenusForPreview(lessons, customMenus).map((m, idx) => ({
+          ...m,
+          subjectKey: "grammar",
+          subjectBadge: idx === 0 ? "বিষয় ১ • আরবি ব্যাকরণ (শুরু)" : "বিষয় ১ • আরবি ব্যাকরণ"
+        }));
+
+        const tadabburMenus = (Array.isArray(tadabburMenusRaw) ? tadabburMenusRaw : []).map((m) => ({
+          ...m,
+          subjectKey: "tadabbur",
+          subjectBadge: "বিষয় ২ • কুরআন তাদাব্বুর",
+          footerHint: "৭ পর্বে সম্পূর্ণ সূরা আন-নাস সিরিজ"
+        }));
+
+        const combinedMenus = [...grammarMenus, ...tadabburMenus];
         const ids = [];
-        merged.forEach((m) => (m.lessons || []).forEach((l) => { if (l && l.id) ids.push(l.id); }));
+        combinedMenus.forEach((m) => (m.lessons || []).forEach((l) => { if (l && l.id) ids.push(l.id); }));
         CACHED_LESSON_IDS = ids;
         const totalLessons = ids.length;
 
         if (totalLessons > 0) {
           lessonsEl.textContent = `${toBanglaDigits(totalLessons)}টি`;
         }
-        if (merged.length > 0) {
-          menusEl.textContent = `${toBanglaDigits(merged.length)}টি`;
+        if (combinedMenus.length > 0) {
+          menusEl.textContent = `${toBanglaDigits(combinedMenus.length)}টি`;
         }
-        renderCurriculumPreview(merged);
+        renderCurriculumPreview(combinedMenus);
         const curSession = window.AuthService && window.AuthService.getSession();
         if (curSession) {
           updateHomeProgressCard(window.AuthService.getLocalProgressMap(curSession.username));

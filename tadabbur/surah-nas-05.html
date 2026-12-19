@@ -1,0 +1,1750 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="terracotta">
+  <title>পর্ব ৫: আল-ওয়াসওয়াস আল-খান্নাস — কুমন্ত্রণার স্বরূপ | সূরা আন-নাস</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js" defer></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Terracotta) */
+      --background: #f9f3eb;
+      --surface-container-low: #f3e9dc;
+      --surface-container: #ede0d0;
+      --surface-container-high: #e4d4c0;
+
+      /* Ink */
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+
+      /* Borders */
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+      --primary-border: #c98a6b;
+      --tertiary-border: #b5d6c9;
+      --button-outline: #c4b29e;
+
+      /* Accents */
+      --primary: #b84a24;
+      --on-primary: #ffffff;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+      --secondary: #8f6524;
+      --secondary-container: #f3ead7;
+      --tertiary: #1d6356;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+      --error: #b82929;
+      --error-container: #fbe8e8;
+      --on-error-container: #7d1919;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #1d6356;
+      --warning: #9a5b13;
+      --focus: #b84a24;
+
+      /* Data series */
+      --data-1: #b84a24;
+      --data-2: #1d6356;
+      --data-3: #b5893e;
+      --data-4: #8c3838;
+      --data-context: #a39384;
+
+      /* Fonts: Non-Latin Bengali listed first, paired with Terracotta serif & sans */
+      --font-headline: 'Noto Serif Bengali', 'Cormorant Garamond', serif;
+      --font-body: 'Noto Sans Bengali', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Noto Sans Bengali', 'Plus Jakarta Sans', sans-serif;
+      --font-arabic: 'Amiri', serif;
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-arch: 28px 28px 6px 6px;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.04);
+      --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.07);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-gradient: linear-gradient(90deg, #d8c3b0, #b5893e, #d8c3b0);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.125rem, 1.45rem + 2.8vw, 3.35rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.15rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4rem);
+      --body-size: clamp(1.02rem, 0.98rem + 0.22vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.14vw, 0.84rem);
+      --arabic-display-size: clamp(1.85rem, 1.35rem + 2vw, 2.75rem);
+      --arabic-body-size: clamp(1.35rem, 1.15rem + 0.8vw, 1.65rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg);
+      max-width: 1080px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Non-Latin Bengali typography discipline: zero letter-spacing on Bangla */
+    .bn-text, h1, h2, h3, h4, p, li, th, td, button, label, span {
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .latin-meta {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    /* Arabic Typography */
+    .arabic {
+      font-family: var(--font-arabic);
+      direction: rtl;
+      unicode-bidi: isolate;
+      line-height: 1.95;
+      letter-spacing: 0;
+      font-weight: 400;
+    }
+    .arabic-inline {
+      font-family: var(--font-arabic);
+      direction: rtl;
+      unicode-bidi: isolate;
+      font-size: 1.18em;
+      line-height: 1.5;
+      color: var(--on-primary-container);
+      padding-inline: var(--space-xs);
+    }
+
+    /* Hero Header */
+    .hero-header {
+      padding-top: var(--space-md);
+      padding-bottom: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .kicker-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: var(--label-size);
+    }
+
+    .episode-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--tertiary-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-weight: 700;
+      font-size: var(--label-size);
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.2;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--primary);
+    }
+
+    .hero-lede {
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.22rem);
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: 0;
+      line-height: 1.72;
+    }
+
+    /* Terracotta Treatment #3: Brass Diamond Ornamental Divider */
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-block: var(--space-sm);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    /* Terracotta Treatment #1: Riad Arch Metric & Feature Cards */
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .arch-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .arch-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .arch-card.is-featured {
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+    }
+
+    .arch-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .arch-arabic {
+      font-family: var(--font-arabic);
+      font-size: 1.75rem;
+      line-height: 1.5;
+      color: var(--on-surface);
+      font-weight: 700;
+      margin-block: var(--space-xs);
+    }
+    .arch-card.is-featured .arch-arabic {
+      color: var(--primary);
+    }
+    .arch-caption {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--tertiary);
+      line-height: 1.45;
+    }
+
+    /* Narrative Section Structure */
+    .narrative-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-block: var(--space-md);
+    }
+
+    .section-band {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .section-kicker {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.3;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-title em {
+      font-style: italic;
+      color: var(--primary);
+    }
+
+    .prose {
+      max-width: 65ch;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .prose + .prose {
+      margin-top: var(--space-md);
+    }
+
+    /* Verse Showcase */
+    .verse-showcase {
+      background: var(--primary-container);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-md);
+      box-shadow: var(--soft-shadow);
+    }
+    .verse-arabic {
+      font-family: var(--font-arabic);
+      font-size: var(--arabic-display-size);
+      line-height: 1.85;
+      color: var(--on-surface);
+      font-weight: 700;
+      margin: 0;
+    }
+    .verse-translation {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--on-primary-container);
+      margin: 0;
+      max-width: 55ch;
+    }
+
+    /* Comparison Dual Grid (Musta'adh Bihi vs Musta'adh Minhu) */
+    .dual-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .panel-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .panel-card.accent-emerald {
+      border-top: 3px solid var(--tertiary);
+    }
+    .panel-card.accent-terracotta {
+      border-top: 3px solid var(--primary);
+    }
+
+    .badge-emerald {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      align-self: flex-start;
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--tertiary-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    .badge-terracotta {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      align-self: flex-start;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--primary-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    .panel-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    /* Word-by-word & Linguistic Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      background: var(--background);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    th {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      font-size: 0.96rem;
+      line-height: 1.65;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    .td-arabic {
+      font-family: var(--font-arabic);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--primary);
+      direction: rtl;
+      white-space: nowrap;
+    }
+
+    /* Ibn Abbas & Hadith Cards */
+    .quote-feature {
+      background: var(--surface-container);
+      border-left: 4px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .quote-arabic {
+      font-family: var(--font-arabic);
+      font-size: var(--arabic-body-size);
+      line-height: 1.9;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .quote-text {
+      font-family: var(--font-headline);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0;
+      line-height: 1.65;
+    }
+    .quote-source {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+    }
+
+    .hadith-card {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      box-shadow: var(--soft-shadow);
+    }
+    .hadith-arabic {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-family: var(--font-arabic);
+      font-size: 1.35rem;
+      line-height: 1.95;
+      color: var(--on-surface);
+      direction: rtl;
+      text-align: right;
+    }
+
+    /* Interactive Simulation: Waswas vs Dhikr */
+    .sim-container {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: center;
+      box-shadow: var(--soft-shadow);
+    }
+
+    .sim-stage {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      min-height: 350px;
+      position: relative;
+    }
+
+    .sim-svg {
+      width: 100%;
+      height: 280px;
+      display: block;
+    }
+
+    .sim-status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--warm-hairline);
+      font-size: 0.9rem;
+    }
+
+    .sim-controls {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .control-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .trigger-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active {
+      transform: scale(0.98);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+      box-shadow: var(--soft-shadow-raised);
+    }
+
+    .btn-emerald {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .btn-emerald:hover:not(:disabled) {
+      background: var(--on-tertiary-container);
+      box-shadow: var(--soft-shadow-raised);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--on-surface);
+      border-color: var(--button-outline);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .btn-secondary.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+
+    .range-input {
+      width: 100%;
+      accent-color: var(--tertiary);
+      height: 8px;
+      cursor: pointer;
+    }
+
+    .sim-insight-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border-left: 3px solid var(--tertiary);
+      transition: border-color var(--dur-short) var(--ease-in-out);
+    }
+    .sim-insight-box.is-whispering {
+      border-left-color: var(--primary);
+    }
+
+    /* Linguistic Pillars Grid */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .pillar-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .pillar-word {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      border-bottom: var(--warm-hairline);
+      padding-bottom: var(--space-sm);
+    }
+    .pillar-arabic {
+      font-family: var(--font-arabic);
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--primary);
+      direction: rtl;
+    }
+    .pillar-meta {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--tertiary);
+    }
+
+    /* Interactive MCQ Quiz */
+    .quiz-shell {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .quiz-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--warm-hairline);
+    }
+
+    .quiz-stats {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .quiz-question-card {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .quiz-q-title {
+      font-family: var(--font-headline);
+      font-size: 1.18rem;
+      font-weight: 700;
+      margin: 0;
+      color: var(--on-surface);
+      line-height: 1.5;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-sm);
+    }
+
+    .quiz-option {
+      width: 100%;
+      text-align: left;
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.98rem;
+      line-height: 1.55;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option:hover:not(:disabled) {
+      background: var(--surface-container);
+      box-shadow: 0 0 0 1px var(--outline);
+    }
+    .quiz-option:disabled {
+      cursor: default;
+    }
+    .quiz-option.is-correct {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-color: var(--tertiary);
+      box-shadow: 0 0 0 1px var(--tertiary);
+    }
+    .quiz-option.is-wrong {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      border-color: var(--error);
+      box-shadow: 0 0 0 1px var(--error);
+    }
+
+    .quiz-opt-key {
+      font-weight: 700;
+      color: var(--secondary);
+      flex-shrink: 0;
+    }
+    .quiz-option.is-correct .quiz-opt-key { color: var(--on-tertiary-container); }
+    .quiz-option.is-wrong .quiz-opt-key { color: var(--on-error-container); }
+
+    .quiz-feedback {
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-size: 0.95rem;
+      line-height: 1.65;
+      display: none;
+    }
+    .quiz-feedback.is-visible {
+      display: block;
+    }
+    .quiz-feedback.is-correct {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-left: 3px solid var(--tertiary);
+    }
+    .quiz-feedback.is-wrong {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-left: 3px solid var(--primary);
+    }
+
+    .quiz-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    /* Footer / Sources */
+    .source-footer {
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: 0.92rem;
+      line-height: 1.7;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    /* SVG Simulation animations */
+    .whisper-ring {
+      transition: transform var(--dur-long) var(--ease-out), opacity var(--dur-long) var(--ease-out);
+      transform-origin: center;
+    }
+    .khannas-entity {
+      transition: transform var(--dur-long) var(--ease-out), opacity var(--dur-long) var(--ease-out);
+    }
+    .dhikr-shield {
+      transition: transform var(--dur-long) var(--ease-out), opacity var(--dur-long) var(--ease-out);
+      transform-origin: center;
+    }
+
+    @keyframes pulse-gentle {
+      0%, 100% { transform: scale(1); opacity: 0.85; }
+      50% { transform: scale(1.04); opacity: 1; }
+    }
+    .heart-core {
+      transform-origin: center;
+      animation: pulse-gentle 3.2s var(--ease-in-out) infinite;
+    }
+
+    /* Scroll reveal */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-on-scroll.is-revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 760px) {
+      .sim-container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .section-band, .quiz-shell, .sim-container {
+        padding: var(--space-lg) var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-on-scroll {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- Hero / Masthead -->
+    <header class="hero-header">
+      <div class="kicker-bar">
+        <span>সূরা আন-নাস নোটস • আল-বালাগুল মুবীন (পৃষ্ঠা ৯–১১)</span>
+        <span class="episode-pill">
+          <i data-lucide="book-open" style="width: 15px; height: 15px;" aria-hidden="true"></i>
+          <span>পর্ব ০৫: আয়াত ৪ বিশ্লেষণ</span>
+        </span>
+      </div>
+
+      <h1 class="hero-title">
+        আল-ওয়াসওয়াস আল-খান্নাস: <em>কুমন্ত্রণার</em> স্বরূপ ও মুক্তির পথ
+      </h1>
+
+      <p class="hero-lede">
+        সূরার প্রথম তিন আয়াতে আশ্রয়দাতা রব্ব, মালিক ও ইলাহ-এর পরিচয় জানার পর চতুর্থ আয়াতে শুরু হয় <strong>‘মুসতা'আদ্ব মিনহু’</strong>—অর্থাৎ সেই অদৃশ্য শত্রু ও তার সূক্ষ্ম কুমন্ত্রণার বিবরণ, যে মানুষের উদাসীনতায় ফিসফিস করে এবং আল্লাহর স্মরণে গুটিয়ে পালিয়ে যায়।
+      </p>
+
+      <div class="ornament-rule" aria-hidden="true">
+        <span>◆ আল-মাহাওউর • মূল কাঠামো ◆</span>
+      </div>
+
+      <!-- Courtyard Arch Summary Cards -->
+      <section class="arch-grid" aria-label="আয়াত ৪-এর চারটি মূল স্তম্ভ">
+        <article class="arch-card">
+          <span class="arch-label">সুরক্ষার সূচনা</span>
+          <span class="arch-arabic" lang="ar" dir="rtl">مِنْ شَرِّ</span>
+          <span class="arch-caption">সত্তা নয়, শত্রুর অনিষ্ট থেকে আশ্রয়</span>
+        </article>
+
+        <article class="arch-card is-featured">
+          <span class="arch-label">মুবালাগা ও তাকরাআর</span>
+          <span class="arch-arabic" lang="ar" dir="rtl">الْوَسْوَاسِ</span>
+          <span class="arch-caption">অবিরাম ফিসফিসানি ও কুমন্ত্রণার প্রতীক</span>
+        </article>
+
+        <article class="arch-card">
+          <span class="arch-label">শত্রুর স্বভাব</span>
+          <span class="arch-arabic" lang="ar" dir="rtl">الْخَنَّاسِ</span>
+          <span class="arch-caption">যিকিরের আলোয় বারবার পালিয়ে যাওয়া</span>
+        </article>
+
+        <article class="arch-card">
+          <span class="arch-label">হৃদয়ের ঢাল</span>
+          <span class="arch-arabic" lang="ar" dir="rtl">ذِكْرُ اللَّهِ</span>
+          <span class="arch-caption">আউযু বিল্লাহ ও সজাগ অন্তর</span>
+        </article>
+      </section>
+    </header>
+
+    <!-- Section 1: Musta'adh Minhu & Ayat 4 Analysis -->
+    <section class="narrative-section reveal-on-scroll" aria-labelledby="sec-mustaadh">
+      <div class="section-header">
+        <span class="section-kicker">প্রথম অধ্যায় • সূরার কাঠামোগত রূপান্তর</span>
+        <h2 class="section-title" id="sec-mustaadh">
+          আশ্রয়দাতা থেকে আশ্রয়ের উৎস-ভীতির দিকে: <em>মুসতা'আদ্ব মিনহু</em>-এর সূচনা
+        </h2>
+      </div>
+
+      <p class="prose">
+        তাফসীরের পরিভাষায় আশ্রয় প্রার্থনার দুটি পক্ষ থাকে: প্রথমত <strong>‘আল-মুসতা'আদ্ব বিহি’</strong> (<span class="arabic-inline" lang="ar" dir="rtl">الْمُسْتَعَاذُ بِهِ</span>)—যার নিকট আশ্রয় চাওয়া হয়; এবং দ্বিতীয়ত <strong>‘আল-মুসতা'আদ্ব মিনহু’</strong> (<span class="arabic-inline" lang="ar" dir="rtl">الْمُسْتَعَاذُ مِنْهُ</span>)—যার অনিষ্ট থেকে আশ্রয় চাওয়া হয়। সূরা আন-নাসের প্রথম তিনটি আয়াতে মানুষের রব্ব (পালনকর্তা), মালিক (সার্বভৌম অধিপতি) এবং ইলাহ (একচ্ছত্র উপাস্য)—এই তিনটি মহিমান্বিত গুণের কথা বর্ণনা করে মুমিনের হৃদয়ে নিরাপত্তার ভিত্তি মজবুত করা হয়েছে। এরপর ৪র্থ আয়াতে সরাসরি শত্রুর অনিষ্ট থেকে বাঁচার ঘোষণা আসে।
+      </p>
+
+      <div class="verse-showcase">
+        <span class="badge-terracotta">সূরা আন-নাস • আয়াত ৪</span>
+        <p class="verse-arabic" lang="ar" dir="rtl">مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ</p>
+        <p class="verse-translation">“সেই কুমন্ত্রণাদাতার অনিষ্ট হতে, যে (আল্লাহর স্মরণে) বারবার গুটিয়ে পালিয়ে যায়।”</p>
+      </div>
+
+      <div class="dual-grid">
+        <div class="panel-card accent-emerald">
+          <span class="badge-emerald">আয়াত ১–৩ • الْمُسْتَعَاذُ بِهِ</span>
+          <h3 class="panel-title">তিন স্তরের ঐশী নিরাপত্তা</h3>
+          <p class="prose">
+            একটি মাত্র শত্রুর হাত থেকে বাঁচতে আল্লাহ তা'আলা নিজের তিনটি মহান গুণের উল্লেখ করেছেন—<strong>রব্ব</strong> (যিনি লালন ও সুরক্ষা দেন), <strong>মালিক</strong> (যাঁর পূর্ণ নিয়ন্ত্রণ ও আধিপত্য রয়েছে) এবং <strong>ইলাহ</strong> (যাঁর প্রতি হৃদয়ের চূড়ান্ত ভালোবাসা ও আনুগত্য)। এর অর্থ হলো, আশ্রয়দাতার ক্ষমতা শত্রুর চক্রান্তের চেয়ে অসীম গুণ বড়।
+          </p>
+        </div>
+
+        <div class="panel-card accent-terracotta">
+          <span class="badge-terracotta">আয়াত ৪–৬ • الْمُسْتَعَاذُ مِنْهُ</span>
+          <h3 class="panel-title">অদৃশ্য কুমন্ত্রণার স্বরূপ উন্মোচন</h3>
+          <p class="prose">
+            ৪র্থ আয়াতে <span class="arabic-inline" lang="ar" dir="rtl">مِنْ شَرِّ</span> দিয়ে মুসতা'আদ্ব মিনহু-এর শুরু হয়। এখানে শত্রুর তিনটি বৈশিষ্ট্য তুলে ধরা হয়েছে: (১) সে মনের ভেতর অবিরাম কুমন্ত্রণা দেয় (<span class="arabic-inline" lang="ar" dir="rtl">الْوَسْوَاسِ</span>), (২) আল্লাহর স্মরণে সে সংকুচিত হয়ে পেছনে হটে যায় (<span class="arabic-inline" lang="ar" dir="rtl">الْخَنَّاسِ</span>), এবং (৩) তার প্ররোচনার স্থান মানুষের বক্ষ বা অন্তর (আয়াত ৫) আর উৎস হলো জিন ও মানুষ (আয়াত ৬)।
+          </p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>আয়াতের অংশ</th>
+              <th>উচ্চারণ ও পদপরিচয়</th>
+              <th>মৌলিক অর্থ ও তাৎপর্য</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="td-arabic" lang="ar" dir="rtl">مِنْ</td>
+              <td>মিন্ (হারফু জার)</td>
+              <td>‘হতে/থেকে’—অনিষ্ট থেকে দূরত্ব ও পরিপূর্ণ আশ্রয় লাভের সূচক।</td>
+            </tr>
+            <tr>
+              <td class="td-arabic" lang="ar" dir="rtl">شَرِّ</td>
+              <td>শাররি (মুদাফ / বিশেষ্য)</td>
+              <td>অনিষ্ট, অকল্যাণ বা ক্ষতি। শয়তানের সত্তা নয়, তার সৃষ্ট অনিষ্ট থেকে আশ্রয় চাওয়া হয়েছে।</td>
+            </tr>
+            <tr>
+              <td class="td-arabic" lang="ar" dir="rtl">الْوَسْوَاسِ</td>
+              <td>আল-ওয়াসওয়াস (মুবালাগা / মাসদার)</td>
+              <td>সূক্ষ্ম, পুনরাবৃত্তিমূলক ফিসফিসানি বা কুমন্ত্রণাদাতা—যে নিজেই কুমন্ত্রণার মূর্ত প্রতীক।</td>
+            </tr>
+            <tr>
+              <td class="td-arabic" lang="ar" dir="rtl">الْخَنَّاسِ</td>
+              <td>আল-খান্নাস (মুবালাগা: فَعَّال ওযন)</td>
+              <td>যে বারবার গুটিয়ে যায়, গা-ঢাকা দেয় ও পিছু হটে এবং উদাসীনতা পেলে পুনরায় ফিরে আসে।</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 2: Ibn Abbas, Anger & Arrogance, and Two Hadiths -->
+    <section class="narrative-section section-band reveal-on-scroll" aria-labelledby="sec-hadith">
+      <div class="section-header">
+        <span class="section-kicker">দ্বিতীয় অধ্যায় • সালাফদের ব্যাখ্যা ও হাদীসের আলো</span>
+        <h2 class="section-title" id="sec-hadith">
+          ইবনে আব্বাস (রা.)-এর বর্ণনা, রাগ-দাম্ভিকতা ও <em>দুটি হাদীস</em>
+        </h2>
+      </div>
+
+      <p class="prose">
+        কেন একই শত্রুকে একসাথে <strong>আল-ওয়াসওয়াস</strong> (অবিরাম কুমন্ত্রণাদাতা) এবং <strong>আল-খান্নাস</strong> (পলায়নপর) বলা হলো? এই আপাত-বিরোধী চরিত্রের সবচেয়ে স্পষ্ট ব্যাখ্যা পাওয়া যায় হযরত আবদুল্লাহ ইবনে আব্বাস (রা.)-এর প্রসিদ্ধ বর্ণনায়।
+      </p>
+
+      <blockquote class="quote-feature">
+        <p class="quote-arabic" lang="ar" dir="rtl">
+          «الشَّيْطَانُ جَاثِمٌ عَلَى قَلْبِ ابْنِ آدَمَ، فَإِذَا سَهَا وَغَفَلَ وَسْوَسَ، وَإِذَا ذَكَرَ اللَّهَ خَنَسَ»
+        </p>
+        <p class="quote-text">
+          “শয়তান আদম সন্তানের হৃদয়ের ওপর ঘাপটি মেরে বসে থাকে। যখন মানুষ উদাসীন হয় এবং আল্লাহকে ভুলে যায়, তখন সে কুমন্ত্রণা (ওয়াসওয়াসা) দেয়। আর যখনই মানুষ আল্লাহকে স্মরণ করে, তখনই সে গুটিয়ে পালিয়ে যায় (খানাসা)।”
+        </p>
+        <span class="quote-source">— হযরত ইবনে আব্বাস (রা.) [তাফসীরে ইবনে কাসীর ও আল-বালাগুল মুবীন]</span>
+      </blockquote>
+
+      <div class="panel-card">
+        <span class="badge-terracotta">মনস্তাত্ত্বিক প্রবেশদ্বার • রাগ ও দাম্ভিকতা</span>
+        <h3 class="panel-title">কীভাবে রাগ ও দাম্ভিকতা শয়তানের পথ প্রশস্ত করে?</h3>
+        <p class="prose">
+          শয়তান সরাসরি মানুষের দেহ বা সিদ্ধান্ত জোর করে দখল করতে পারে না; বরং সে মানুষের অভ্যন্তরীণ দুর্বলতা—বিশেষত <strong>দাম্ভিকতা (অহংকার)</strong> ও <strong>রাগ (ক্রোধ)</strong>-কে হাতিয়ার হিসেবে ব্যবহার করে। ইবলিসের প্রথম পতন ঘটেছিল দাম্ভিকতা থেকেই; আল্লাহর নির্দেশ অমান্য করে সে বলেছিল: <span class="arabic-inline" lang="ar" dir="rtl">أَنَا خَيْرٌ مِّنْهُ خَلَقْتَنِي مِن نَّارٍ وَخَلَقْتَهُ مِن طِينٍ</span>—“আমি তার চেয়ে উত্তম; আমাকে আগুন থেকে এবং তাকে মাটি থেকে সৃষ্টি করেছ” (সূরা আল-আ'রাফ ৭:১২)।
+        </p>
+        <p class="prose">
+          অন্যদিকে, রাগের মুহূর্তে মানুষের বিবেক-বুদ্ধি সাময়িকভাবে স্তব্ধ হয়ে যায় এবং অন্তর গাফলতে আচ্ছন্ন হয়। আর ঠিক তখনই শয়তান সবচেয়ে বেশি সুযোগ পায় অন্যায় কথা বা কাজ করানোর। এজন্যই রাসূলুল্লাহ (সা.) প্রচণ্ড রাগান্বিত এক ব্যক্তিকে দেখে বলেছিলেন, সে যদি <em>“আউযু বিল্লাহি মিনাশ শাইতানির রাজীম”</em> পাঠ করে, তবে তার রাগ প্রশমিত হয়ে যাবে।
+        </p>
+      </div>
+
+      <div class="dual-grid">
+        <!-- Hadith 1: Qarin -->
+        <article class="hadith-card">
+          <span class="badge-emerald">হাদীস ১ • ক্বরীন সংক্রান্ত বর্ণনা</span>
+          <h3 class="panel-title">প্রত্যেক মানুষের সঙ্গী জিন (ক্বরীন)</h3>
+          <div class="hadith-arabic" lang="ar" dir="rtl">
+            «مَا مِنْكُمْ مِنْ أَحَدٍ إِلَّا وَقَدْ وُكِّلَ بِهِ قَرِينُهُ مِنَ الْجِنِّ» قَالُوا: وَإِيَّاكَ يَا رَسُولَ اللَّهِ؟ قَالَ: «وَإِيَّايَ، إِلَّا أَنَّ اللَّهَ أَعَانَنِي عَلَيْهِ فَأَسْلَمَ، فَلَا يَأْمُرُنِي إِلَّا بِخَيْرٍ»
+          </div>
+          <p class="prose">
+            <strong>অর্থ:</strong> রাসূলুল্লাহ (সা.) বলেছেন, “তোমাদের প্রত্যেকের সাথেই জিন জাতির একজন সঙ্গী (ক্বরীন) নিযুক্ত রয়েছে।” সাহাবীগণ জিজ্ঞেস করলেন, “হে আল্লাহর রাসূল, আপনার সাথেও কি?” তিনি বললেন, “হ্যাঁ, আমার সাথেও। তবে আল্লাহ আমাকে তার ওপর সাহায্য করেছেন, ফলে সে ইসলাম গ্রহণ করেছে (অথবা আমার অনুগত হয়ে গেছে); তাই সে আমাকে কল্যাণ ছাড়া অন্য কিছুর নির্দেশ দেয় না।”
+          </p>
+          <span class="quote-source">সূত্র: সহীহ মুসলিম, কিতাবু সিফাতিল কিয়ামাহ, হাদীস ২৮১৪ (৫২:৬২)</span>
+        </article>
+
+        <!-- Hadith 2: Safiyyah (ra.) -->
+        <article class="hadith-card">
+          <span class="badge-terracotta">হাদীস ২ • হযরত সাফিয়্যা (রা.)-এর ঘটনা</span>
+          <h3 class="panel-title">রক্তস্রোতের ন্যায় শয়তানের বিচরণ</h3>
+          <div class="hadith-arabic" lang="ar" dir="rtl">
+            «إِنَّ الشَّيْطَانَ يَجْرِي مِنَ الإِنْسَانِ مَجْرَى الدَّمِ، وَإِنِّي خَشِيتُ أَنْ يَقْذِفَ فِي قُلُوبِكُمَا شَرًّا»
+          </div>
+          <p class="prose">
+            <strong>ঘটনা ও শিক্ষা:</strong> রাসূলুল্লাহ (সা.) মসজিদে ইতিকাফে থাকা অবস্থায় উম্মুল মুমিনীন সাফিয়্যা বিনতে হুয়াই (রা.) রাতে তাঁর সাথে দেখা করতে আসেন। তাঁকে পৌঁছে দেওয়ার পথে দুজন আনসারী সাহাবী নবীজিকে (সা.) দেখে দ্রুত চলে যেতে থাকেন। নবীজি (সা.) তাঁদের ডেকে পরিচয় স্পষ্ট করে দেন যাতে মনে কোনো সংশয় না থাকে। সাহাবীরা বিস্মিত হলে তিনি বলেন: “নিশ্চয়ই শয়তান মানুষের শরীরে রক্তের মতো প্রবাহিত হয়; আমি আশঙ্কা করেছিলাম যে সে তোমাদের অন্তরে কোনো মন্দ ধারণা (কুমন্ত্রণা) নিক্ষেপ করতে পারে।”
+          </p>
+          <span class="quote-source">সূত্র: সহীহ বুখারী (২০৩৫) ও সহীহ মুসলিম (২১৭৫)</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 3: Interactive Simulation — Waswas vs Dhikr -->
+    <section class="narrative-section reveal-on-scroll" aria-labelledby="sec-sim">
+      <div class="section-header">
+        <span class="section-kicker">তৃতীয় অধ্যায় • ইন্টারঅ্যাকটিভ সিমুলেশন</span>
+        <h2 class="section-title" id="sec-sim">
+          কুমন্ত্রণা বনাম আল্লাহর স্মরণ: <em>আউযু বিল্লাহ</em>-এর তাৎক্ষণিক প্রভাব
+        </h2>
+      </div>
+
+      <p class="prose">
+        ইবনে আব্বাস (রা.)-এর বর্ণনা অনুযায়ী অন্তরের দুটি অবস্থা পরীক্ষা করে দেখুন: যখন হৃদয় উদাসীনতা (গাফলত), রাগ বা দাম্ভিকতায় ডুবে থাকে, তখন কীভাবে <strong>ওয়াসওয়াস</strong>-এর পুনরাবৃত্তিমূলক ফিসফিসানি কাছে এগিয়ে আসে; আর যখন বান্দা <strong>আউযু বিল্লাহ</strong> বলে আল্লাহকে স্মরণ করে, তখন কীভাবে <strong>আল-খান্নাস</strong> সংকুচিত হয়ে পেছনে হটে যায়।
+      </p>
+
+      <div class="sim-container">
+        <!-- Left: Visual Stage -->
+        <div class="sim-stage">
+          <svg class="sim-svg" viewBox="0 0 420 280" role="img" aria-label="হৃদয়ে কুমন্ত্রণা ও আল্লাহর স্মরণের প্রতীকী চিত্র">
+            <!-- Subtle courtyard geometry background -->
+            <circle cx="170" cy="140" r="115" fill="none" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4"></circle>
+            <circle cx="170" cy="140" r="80" fill="none" stroke="var(--outline-variant)" stroke-width="1"></circle>
+
+            <!-- Dhikr Shield Aura (Emerald) -->
+            <g id="sim-shield" class="dhikr-shield" style="opacity: 0.9; transform: scale(1);">
+              <circle cx="170" cy="140" r="68" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="2"></circle>
+              <circle cx="170" cy="140" r="56" fill="none" stroke="var(--tertiary)" stroke-width="1" stroke-dasharray="3 3"></circle>
+            </g>
+
+            <!-- Whisper Waves (Terracotta) -->
+            <g id="sim-whispers" class="whisper-ring" style="opacity: 0.15; transform: scale(0.85);">
+              <path d="M 248 92 Q 225 112, 232 140 Q 225 168, 248 188" fill="none" stroke="var(--primary)" stroke-width="2.5" stroke-linecap="round"></path>
+              <path d="M 266 76 Q 238 106, 246 140 Q 238 174, 266 204" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 4"></path>
+              <path d="M 284 62 Q 252 100, 260 140 Q 252 180, 284 218" fill="none" stroke="var(--primary)" stroke-width="1.5" stroke-linecap="round"></path>
+            </g>
+
+            <!-- Central Heart (Qalb) -->
+            <g class="heart-core">
+              <circle cx="170" cy="140" r="36" fill="var(--background)" stroke="var(--secondary)" stroke-width="2"></circle>
+              <text x="170" y="136" text-anchor="middle" fill="var(--on-surface)" style="font-family: var(--font-arabic); font-size: 22px; font-weight: 700;">قَلْب</text>
+              <text x="170" y="156" text-anchor="middle" fill="var(--on-surface-variant)" style="font-family: var(--font-body); font-size: 11px; font-weight: 700;">অন্তর</text>
+            </g>
+
+            <!-- Al-Waswas Al-Khannas Entity -->
+            <g id="sim-khannas" class="khannas-entity" style="transform: translate(315px, 140px) scale(0.72); opacity: 0.5;">
+              <circle cx="0" cy="0" r="28" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"></circle>
+              <text x="0" y="-2" text-anchor="middle" fill="var(--on-primary-container)" style="font-family: var(--font-arabic); font-size: 15px; font-weight: 700;">الْخَنَّاس</text>
+              <text id="sim-entity-sub" x="0" y="15" text-anchor="middle" fill="var(--primary)" style="font-family: var(--font-body); font-size: 9.5px; font-weight: 700;">গুটিয়ে সরে গেছে</text>
+            </g>
+
+            <!-- Top Status Label inside SVG -->
+            <text id="sim-svg-banner" x="170" y="28" text-anchor="middle" fill="var(--tertiary)" style="font-family: var(--font-body); font-size: 12.5px; font-weight: 700;">
+              যিকরুল্লাহ সক্রিয়: অন্তর সুরক্ষিত
+            </text>
+          </svg>
+
+          <div class="sim-status-bar">
+            <span>সক্রিয় অবস্থা: <strong id="sim-state-badge" style="color: var(--tertiary);">আল্লাহর স্মরণ (সুরক্ষিত)</strong></span>
+            <span>আরবি ক্রিয়া: <strong id="sim-arabic-verb" class="arabic-inline" lang="ar" dir="rtl">خَنَسَ</strong></span>
+          </div>
+        </div>
+
+        <!-- Right: Interactive Controls -->
+        <div class="sim-controls">
+          <div class="control-group">
+            <span class="control-label">১. প্ররোচনার পরিস্থিতি নির্বাচন করুন (দুর্বল মুহূর্ত):</span>
+            <div class="trigger-grid">
+              <button type="button" class="btn btn-secondary" id="btn-mode-ghaflah" onclick="setSimMode('ghaflah')">
+                গাফলত (উদাসীনতা)
+              </button>
+              <button type="button" class="btn btn-secondary" id="btn-mode-anger" onclick="setSimMode('anger')">
+                রাগ ও ক্রোধ
+              </button>
+              <button type="button" class="btn btn-secondary" id="btn-mode-pride" onclick="setSimMode('pride')">
+                দাম্ভিকতা ও অহংকার
+              </button>
+              <button type="button" class="btn btn-secondary" id="btn-mode-suspicion" onclick="setSimMode('suspicion')">
+                অহেতুক কু-ধারণা
+              </button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="dhikr-slider">
+              ২. অন্তরের সজাগতা ও যিকরের মাত্রা: <strong id="dhikr-level-text">৮৫% (সজাগ)</strong>
+            </label>
+            <input type="range" id="dhikr-slider" class="range-input" min="0" max="100" value="85" oninput="handleDhikrSlider(this.value)">
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">৩. তাৎক্ষণিক আশ্রয় প্রার্থনা:</span>
+            <button type="button" class="btn btn-emerald" id="btn-audhu" onclick="triggerAudhuBillah()">
+              <i data-lucide="shield-check" style="width: 18px; height: 18px;" aria-hidden="true"></i>
+              <span>أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ বলুন</span>
+            </button>
+          </div>
+
+          <div id="sim-insight" class="sim-insight-box">
+            <strong id="sim-insight-title" style="display: block; margin-bottom: var(--space-xs); color: var(--on-surface);">
+              আল্লাহর স্মরণে আল-খান্নাস পলায়নপর
+            </strong>
+            <p id="sim-insight-body" style="margin: 0; font-size: 0.94rem; color: var(--on-surface-variant);">
+              যখন বান্দা হৃদয়ে আল্লাহকে স্মরণ রাখে এবং ইস্তি'আযাহ (আউযু বিল্লাহ) পাঠ করে, তখন শয়তানের ক্বরীন সংকুচিত হয়ে দূরে সরে যায়। তার কুমন্ত্রণার তরঙ্গ হৃদয়ের সুরক্ষাবলয় ভেদ করতে পারে না।
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Linguistic Depth -->
+    <section class="narrative-section reveal-on-scroll" aria-labelledby="sec-linguistics">
+      <div class="section-header">
+        <span class="section-kicker">চতুর্থ অধ্যায় • কুরআনিক ভাষাতত্ত্ব</span>
+        <h2 class="section-title" id="sec-linguistics">
+          ভাষাগত গভীরতা: ‘মিন’, ‘শারর’, <em>তাকরাআর</em> ও মুবালাগা-রূপ
+        </h2>
+      </div>
+
+      <p class="prose">
+        কুরআন মাজীদের প্রতিটি শব্দ, তার ধ্বনি এবং ব্যাকরণিক রূপ (ছীগাহ) একটি নির্দিষ্ট মনস্তাত্ত্বিক ও আধ্যাত্মিক বাস্তবতাকে ফুটিয়ে তোলে। সূরা আন-নাসের ৪র্থ আয়াতে ব্যবহৃত চারটি শব্দের ভাষাগত সূক্ষ্মতা শয়তানের কর্মপদ্ধতিকে নিখুঁতভাবে প্রকাশ করে।
+      </p>
+
+      <div class="pillars-grid">
+        <!-- 1. Min & Sharr -->
+        <article class="pillar-card">
+          <div class="pillar-word">
+            <span class="pillar-arabic" lang="ar" dir="rtl">مِنْ شَرِّ</span>
+            <span class="pillar-meta">অনিষ্ট থেকে আশ্রয়</span>
+          </div>
+          <h3 class="panel-title">শত্রু নয়, তার ‘শারর’ (অনিষ্ট) থেকে সুরক্ষা</h3>
+          <p class="prose">
+            আয়াতে সরাসরি “শয়তান থেকে” না বলে বলা হয়েছে <strong>“তার অনিষ্ট (শার্‌র্) থেকে”</strong>। কারণ শয়তানের অস্তিত্ব নয়, বরং তার ছড়ানো বিভ্রান্তি, প্ররোচনা ও অকল্যাণই আমাদের ক্ষতি করে। সূরা আল-হিজরে (১৫:৪২) আল্লাহ ঘোষণা করেছেন: <span class="arabic-inline" lang="ar" dir="rtl">إِنَّ عِبَادِي لَيْسَ لَكَ عَلَيْهِمْ سُلْطَانٌ</span>—আমার নেককার বান্দাদের ওপর শয়তানের কোনো জোরপূর্বক ক্ষমতা (সুলতান) নেই; তার একমাত্র অস্ত্র হলো অনিষ্টকর কুমন্ত্রণা।
+          </p>
+        </article>
+
+        <!-- 2. Waswas: Takrar & Mufassal -->
+        <article class="pillar-card">
+          <div class="pillar-word">
+            <span class="pillar-arabic" lang="ar" dir="rtl">الْوَسْوَاسِ</span>
+            <span class="pillar-meta">তাকরাআর ও মুবালাগা</span>
+          </div>
+          <h3 class="panel-title">ধ্বনিতে পুনরাবৃত্তি ও ক্রিয়া বনাম বিশেষ্য</h3>
+          <p class="prose">
+            <strong>তাকরাআর (تَكْرَار):</strong> আরবি <span class="arabic-inline" lang="ar" dir="rtl">وَسْوَسَ</span> শব্দটি চার অক্ষরবিশিষ্ট যেখানে ‘ওয়াও’ ও ‘সীন’ অক্ষরদ্বয় দুইবার পুনরাবৃত্তি হয়েছে। এই ধ্বনিতাত্ত্বিক পুনরাবৃত্তি বোঝায়—কুমন্ত্রণা কোনো এককালীন ধাক্কা নয়, বরং অবিরাম ও ধৈর্যশীল ফিসফিসানি।
+          </p>
+          <p class="prose">
+            <strong>ক্রিয়া বনাম বিশেষ্য/মুবালাগা:</strong> ৫ম আয়াতে ক্রিয়াপদ (<span class="arabic-inline" lang="ar" dir="rtl">يُوَسْوِسُ</span> — যে কুমন্ত্রণা দেয়) এসেছে, কিন্তু ৪র্থ আয়াতে ব্যবহৃত হয়েছে বিশেষ্য/মুবালাগা রূপ <strong>الْوَسْوَاسِ</strong> (ফাতহা-সহ)। অর্থাৎ সে এত বেশি কুমন্ত্রণা দেয় যে, সে নিজেই যেন <em>কুমন্ত্রণার মূর্ত প্রতীক</em>!
+          </p>
+        </article>
+
+        <!-- 3. Al-Khannas -->
+        <article class="pillar-card">
+          <div class="pillar-word">
+            <span class="pillar-arabic" lang="ar" dir="rtl">الْخَنَّاسِ</span>
+            <span class="pillar-meta">فَعَّال ওযনে মুবালাগা</span>
+          </div>
+          <h3 class="panel-title">বারবার গুটিয়ে যাওয়া ও লুকিয়ে পড়া</h3>
+          <p class="prose">
+            <span class="arabic-inline" lang="ar" dir="rtl">خَنَسَ</span> অর্থ পিছিয়ে যাওয়া, সংকুচিত হওয়া বা গা-ঢাকা দেওয়া। <strong>‘ফা'আল’ (فَعَّال)</strong> ওযনে <strong>الْخَنَّاسِ</strong> অর্থ হলো—যে <em>বারবার</em> গুটিয়ে পালিয়ে যায়। সে একবার পালিয়েই হাল ছাড়ে না; বরং লুকিয়ে অপেক্ষা করে এবং বান্দা গাফেল হওয়ামাত্র আবার ফিরে আসে।
+          </p>
+          <p class="prose">
+            সূরা আত-তাকভীরে (৮১:১৫) আল্লাহ নক্ষত্রের শপথ করে বলেছেন: <span class="arabic-inline" lang="ar" dir="rtl">فَلَا أُقْسِمُ بِالْخُنَّسِ</span>—দিনের আলোয় যেমন নক্ষত্র অদৃশ্য হয়ে যায়, তেমনি আল্লাহর স্মরণের আলোয় শয়তান গা-ঢাকা দিতে বাধ্য হয়।
+          </p>
+        </article>
+      </div>
+
+      <!-- Summary Linguistic Table -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>শব্দ ও রূপ</th>
+              <th>ব্যাকরণিক বিশ্লেষণ</th>
+              <th>সমান্তরাল কুরআনিক/ভাষাগত সূত্র</th>
+              <th>হৃদয়ের ওপর প্রভাব</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="td-arabic" lang="ar" dir="rtl">وَسْوَسَة / الْوَسْوَاسِ</td>
+              <td>মাসদার ও মুবালাগা বিশেষ্য (রুবাই মুদা'আফ — তাকরাআর)</td>
+              <td>সূরা আ'রাফ ৭:২০ (<span class="arabic-inline" lang="ar" dir="rtl">فَوَسْوَسَ لَهُمَا</span>); ক্রিয়া <span class="arabic-inline" lang="ar" dir="rtl">يُوَسْوِسُ</span> বনাম বিশেষ্য <span class="arabic-inline" lang="ar" dir="rtl">الْوَسْوَاسِ</span></td>
+              <td>মৃদু, সুচতুর ও লাগাতার প্ররোচনা; হঠাৎ ভয় না দেখিয়ে ধীরে ধীরে সন্দেহ তৈরি করে।</td>
+            </tr>
+            <tr>
+              <td class="td-arabic" lang="ar" dir="rtl">الْخَنَّاسِ</td>
+              <td>ফায়া'আল (فَعَّال) ওযনে আধিক্যবোধক বিশেষণ</td>
+              <td>সূরা তাকভীর ৮১:১৫ (<span class="arabic-inline" lang="ar" dir="rtl">بِالْخُنَّسِ</span> — দিনের আলোয় অদৃশ্য নক্ষত্র)</td>
+              <td>আল্লাহর স্মরণে সংকুচিত হয়ে পেছনে হটে যাওয়া, কিন্তু গাফলতের সুযোগে পুনরায় প্রত্যাবর্তন।</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 5: Interactive MCQ Quiz -->
+    <section class="narrative-section reveal-on-scroll" aria-labelledby="sec-quiz">
+      <div class="section-header">
+        <span class="section-kicker">পঞ্চম অধ্যায় • ভাষাগত ও তাত্ত্বিক মূল্যায়ন</span>
+        <h2 class="section-title" id="sec-quiz">
+          জ্ঞান যাচাই: <em>ভাষাগত রূপ</em> ও কুমন্ত্রণার স্বরূপ কুইজ
+        </h2>
+      </div>
+
+      <p class="prose">
+        আল-বালাগুল মুবীনের ৫ম পর্ব (পৃষ্ঠা ৯–১১)-এর আলোকে নিচের ৬টি বহুনির্বাচনী প্রশ্নের উত্তর দিয়ে আয়াত ৪-এর ভাষাগত ও হাদীসভিত্তিক ধারণাগুলো ঝালিয়ে নিন।
+      </p>
+
+      <div class="quiz-shell" id="quiz-root">
+        <div class="quiz-topbar">
+          <div class="quiz-stats">
+            <span class="badge-emerald" id="quiz-progress-badge">প্রশ্ন ১ / ৬</span>
+            <span class="badge-terracotta" id="quiz-score-badge">সঠিক উত্তর: ০ / ৬</span>
+          </div>
+          <button type="button" class="btn btn-secondary" id="quiz-reset-btn" onclick="resetQuiz(this)">
+            <i data-lucide="rotate-ccw" style="width: 16px; height: 16px;" aria-hidden="true"></i>
+            <span>পুনরায় শুরু করুন</span>
+          </button>
+        </div>
+
+        <div id="quiz-questions-container" class="quiz-questions-list" style="display: flex; flex-direction: column; gap: var(--space-lg);">
+          <!-- Rendered by JS -->
+        </div>
+
+        <div id="quiz-summary-banner" class="sim-insight-box" style="display: none;">
+          <strong id="quiz-summary-title" style="display: block; margin-bottom: var(--space-xs);">মূল্যায়ন সম্পন্ন!</strong>
+          <p id="quiz-summary-text" style="margin: 0;"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Takeaway & Sources Footer -->
+    <footer class="source-footer">
+      <div class="ornament-rule" aria-hidden="true">
+        <span>◆ মূল শিক্ষা ও উৎস-নির্দেশনা ◆</span>
+      </div>
+      <p style="margin: 0; color: var(--on-surface);">
+        <strong>পর্বের মূল বার্তা:</strong> শয়তানের ক্বরীন মানুষের রক্তস্রোতের মতো সূক্ষ্মভাবে অনুভূতি, রাগ, দাম্ভিকতা ও সন্দেহের পথে বিচরণ করলেও তার নিজস্ব কোনো শক্তি বা আধিপত্য নেই। সে কেবলই এক <em>ওয়াসওয়াস-খান্নাস</em>—যার অবিরাম কুমন্ত্রণা বান্দার সজাগ যিকর ও <em>আউযু বিল্লাহ</em>-এর সামনে এক মুহূর্তও টিকতে পারে না।
+      </p>
+      <p style="margin: 0;">
+        <strong>উৎসসমূহ:</strong> আল-বালাগুল মুবীন — সূরা আন-নাস নোটস (পর্ব ৫, পৃষ্ঠা ৯–১১); হযরত ইবনে আব্বাস (রা.)-এর তাফসীর বর্ণনা; সহীহ মুসলিম (হাদীস ২৮১৪/৫২:৬২ ও ২১৭৫); সহীহ বুখারী (হাদীস ২০৩৫); এবং আল-কুরআন: সূরা আন-নাস (১১৪:১–৬), সূরা আল-আ'রাফ (৭:১২, ৭:২০), সূরা আল-হিজর (১৫:৪২), সূরা আত-তাকভীর (৮১:১৫)।
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    // Safe initialization of Lucide icons & Scroll Reveal
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+      initScrollReveal();
+      renderQuiz();
+      setSimMode('dhikr', true);
+    });
+
+    function initScrollReveal() {
+      var items = document.querySelectorAll('.reveal-on-scroll');
+      if (!items.length) return;
+      if (!('IntersectionObserver' in window)) {
+        for (var i = 0; i < items.length; i++) {
+          items[i].classList.add('is-revealed');
+        }
+        return;
+      }
+      var observer = new IntersectionObserver(function(entries, obs) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-revealed');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      for (var j = 0; j < items.length; j++) {
+        observer.observe(items[j]);
+      }
+    }
+
+    // =========================================================
+    // Interactive Simulation: Waswas vs Dhikrullah
+    // =========================================================
+    var simModes = {
+      dhikr: {
+        title: `আল্লাহর স্মরণে আল-খান্নাস পলায়নপর`,
+        body: `যখন বান্দা হৃদয়ে আল্লাহকে স্মরণ রাখে এবং ইস্তি'আযাহ (আউযু বিল্লাহ) পাঠ করে, তখন শয়তানের ক্বরীন সংকুচিত হয়ে দূরে সরে যায়। তার কুমন্ত্রণার তরঙ্গ হৃদয়ের সুরক্ষাবলয় ভেদ করতে পারে না।`,
+        badge: `আল্লাহর স্মরণ (সুরক্ষিত)`,
+        arabic: `خَنَسَ`,
+        banner: `যিকরুল্লাহ সক্রিয়: অন্তর সুরক্ষিত`,
+        entitySub: `গুটিয়ে সরে গেছে`,
+        defaultDhikr: 88,
+        whispering: false
+      },
+      ghaflah: {
+        title: `উদাসীনতা (গাফলত): ওয়াসওয়াসার প্রবেশ`,
+        body: `ইবনে আব্বাস (রা.) বলেছেন, মানুষ যখন আল্লাহকে ভুলে উদাসীন হয়ে যায়, তখন শয়তান হৃদয়ের ওপর ঝাঁপিয়ে পড়ে ও বারবার ফিসফিসানি (তাকরাআর) শুরু করে।`,
+        badge: `গাফলত — ওয়াসওয়াসা সক্রিয়`,
+        arabic: `وَسْوَسَ`,
+        banner: `সতর্কতা: উদাসীনতায় কুমন্ত্রণা নিকটবর্তী`,
+        entitySub: `ফিসফিস করছে`,
+        defaultDhikr: 18,
+        whispering: true
+      },
+      anger: {
+        title: `রাগ ও ক্রোধ: বিবেকের পর্দা`,
+        body: `রাগের মুহূর্তে মানুষ নিয়ন্ত্রণ হারিয়ে ফেলে। এ সময় “আউযু বিল্লাহি মিনাশ শাইতানির রাজীম” বললে শয়তান পিছু হটে এবং ক্রোধ প্রশমিত হয়।`,
+        badge: `রাগ — শয়তানের উস্কানি`,
+        arabic: `وَسْوَسَ`,
+        banner: `সতর্কতা: ক্রোধে কুমন্ত্রণা তীব্র হচ্ছে`,
+        entitySub: `উস্কানি দিচ্ছে`,
+        defaultDhikr: 12,
+        whispering: true
+      },
+      pride: {
+        title: `দাম্ভিকতা ও অহংকার: ইবলিসি ফাঁদ`,
+        body: `“আমি অন্যের চেয়ে উত্তম”—এই দাম্ভিকতাই ছিল ইবলিসের প্রথম পাপ (সূরা আ'রাফ ৭:১২)। অহংকার অন্তরকে আল্লাহর ভয় থেকে শূন্য করে কুমন্ত্রণার পথ খুলে দেয়।`,
+        badge: `দাম্ভিকতা — অন্তর অরক্ষিত`,
+        arabic: `وَسْوَسَ`,
+        banner: `সতর্কতা: দাম্ভিকতায় অন্তর অরক্ষিত`,
+        entitySub: `প্ররোচনা দিচ্ছে`,
+        defaultDhikr: 15,
+        whispering: true
+      },
+      suspicion: {
+        title: `কু-ধারণা: রক্তস্রোতের ন্যায় প্রবাহ`,
+        body: `সাফিয়া (রা.)-এর হাদীস অনুযায়ী শয়তান মানুষের শরীরে রক্তের মতো প্রবাহিত হয়ে অন্যের প্রতি অহেতুক সন্দেহ ও কু-ধারণা নিক্ষেপ করতে চায়।`,
+        badge: `কু-ধারণা — সংশয়ের প্রবাহ`,
+        arabic: `يَقْذِفُ شَرًّا`,
+        banner: `সতর্কতা: অন্তরে সংশয় নিক্ষেপের চেষ্টা`,
+        entitySub: `সন্দেহ ছড়াচ্ছে`,
+        defaultDhikr: 22,
+        whispering: true
+      }
+    };
+
+    var currentSimKey = 'dhikr';
+
+    function setSimMode(modeKey, skipBtnActive) {
+      var cfg = simModes[modeKey];
+      if (!cfg) return;
+      currentSimKey = modeKey;
+
+      var slider = document.getElementById('dhikr-slider');
+      if (slider) {
+        slider.value = cfg.defaultDhikr;
+      }
+
+      var modeButtons = ['ghaflah', 'anger', 'pride', 'suspicion'];
+      for (var i = 0; i < modeButtons.length; i++) {
+        var b = document.getElementById('btn-mode-' + modeButtons[i]);
+        if (b) {
+          if (!skipBtnActive && modeButtons[i] === modeKey) {
+            b.classList.add('is-active');
+          } else {
+            b.classList.remove('is-active');
+          }
+        }
+      }
+
+      updateSimulationVisuals(cfg.defaultDhikr, cfg);
+    }
+
+    function handleDhikrSlider(val) {
+      var numericVal = parseInt(val, 10);
+      if (isNaN(numericVal)) numericVal = 50;
+
+      if (numericVal >= 55) {
+        var modeButtons = ['ghaflah', 'anger', 'pride', 'suspicion'];
+        for (var i = 0; i < modeButtons.length; i++) {
+          var b = document.getElementById('btn-mode-' + modeButtons[i]);
+          if (b) b.classList.remove('is-active');
+        }
+        updateSimulationVisuals(numericVal, simModes.dhikr);
+      } else {
+        var activeCfg = currentSimKey === 'dhikr' ? simModes.ghaflah : simModes[currentSimKey];
+        updateSimulationVisuals(numericVal, activeCfg);
+      }
+    }
+
+    function triggerAudhuBillah() {
+      setSimMode('dhikr', true);
+    }
+
+    function updateSimulationVisuals(dhikrPct, cfg) {
+      var shield = document.getElementById('sim-shield');
+      var whispers = document.getElementById('sim-whispers');
+      var khannas = document.getElementById('sim-khannas');
+      var entitySub = document.getElementById('sim-entity-sub');
+      var svgBanner = document.getElementById('sim-svg-banner');
+      var stateBadge = document.getElementById('sim-state-badge');
+      var arabicVerb = document.getElementById('sim-arabic-verb');
+      var levelText = document.getElementById('dhikr-level-text');
+      var insightBox = document.getElementById('sim-insight');
+      var insightTitle = document.getElementById('sim-insight-title');
+      var insightBody = document.getElementById('sim-insight-body');
+
+      var isSafe = dhikrPct >= 55;
+      var ratio = dhikrPct / 100;
+
+      if (shield) {
+        var shieldOpacity = 0.12 + ratio * 0.88;
+        var shieldScale = 0.65 + ratio * 0.4;
+        shield.style.opacity = shieldOpacity.toFixed(2);
+        shield.style.transform = `scale(${shieldScale.toFixed(2)})`;
+      }
+
+      if (whispers) {
+        var whisperOpacity = isSafe ? 0.08 : (0.95 - ratio * 0.7);
+        var whisperScale = isSafe ? 0.8 : (1.05 - ratio * 0.15);
+        whispers.style.opacity = whisperOpacity.toFixed(2);
+        whispers.style.transform = `scale(${whisperScale.toFixed(2)})`;
+      }
+
+      if (khannas) {
+        // Closer to heart (x=242) when dhikr is low; retreats far right (x=345) and shrinks when dhikr is high
+        var posX = 242 + ratio * 105;
+        var scaleVal = 1.08 - ratio * 0.42;
+        var entOpacity = 1.0 - ratio * 0.55;
+        khannas.style.transform = `translate(${posX.toFixed(1)}px, 140px) scale(${scaleVal.toFixed(2)})`;
+        khannas.style.opacity = entOpacity.toFixed(2);
+      }
+
+      if (levelText) {
+        var statusWord = dhikrPct >= 70 ? `দৃঢ় সজাগ` : (dhikrPct >= 55 ? `সতর্ক` : `গাফেল / দুর্বল`);
+        levelText.textContent = `${toBanglaDigits(dhikrPct)}% (${statusWord})`;
+      }
+
+      if (entitySub) entitySub.textContent = cfg.entitySub;
+      if (svgBanner) {
+        svgBanner.textContent = cfg.banner;
+        svgBanner.setAttribute('fill', isSafe ? 'var(--tertiary)' : 'var(--primary)');
+      }
+      if (stateBadge) {
+        stateBadge.textContent = cfg.badge;
+        stateBadge.style.color = isSafe ? 'var(--tertiary)' : 'var(--primary)';
+      }
+      if (arabicVerb) arabicVerb.textContent = cfg.arabic;
+      if (insightTitle) insightTitle.textContent = cfg.title;
+      if (insightBody) insightBody.textContent = cfg.body;
+      if (insightBox) {
+        if (isSafe) {
+          insightBox.classList.remove('is-whispering');
+        } else {
+          insightBox.classList.add('is-whispering');
+        }
+      }
+    }
+
+    function toBanglaDigits(num) {
+      var bn = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+      return String(num).replace(/\d/g, function(d) {
+        return bn[parseInt(d, 10)];
+      });
+    }
+
+    // =========================================================
+    // Interactive MCQ Quiz
+    // =========================================================
+    var quizData = [
+      {
+        id: 1,
+        question: `সূরা আন-নাসের কোন আয়াত থেকে ‘মুসতা'আদ্ব মিনহু’ (যার অনিষ্ট থেকে আশ্রয় চাওয়া হয়)-এর আলোচনা শুরু হয়েছে?`,
+        options: [
+          `১ম আয়াত (ক্বুল আউযু বিরব্বিন নাস) থেকে`,
+          `৩য় আয়াত (ইলাহিন নাস) থেকে`,
+          `৪র্থ আয়াত (মিন শাররিল ওয়াসওয়াসিল খান্নাস) থেকে`,
+          `৬ষ্ঠ আয়াত (মিনাল জিন্নাতি ওয়ান নাস) থেকে`
+        ],
+        correctIndex: 2,
+        explanation: `সঠিক! প্রথম তিনটি আয়াতে (রব্ব, মালিক, ইলাহ) ‘মুসতা'আদ্ব বিহি’ বা আশ্রয়দাতার পরিচয় দেওয়া হয়েছে; আর ৪র্থ আয়াতে “মিন শাররি…” দিয়ে ‘মুসতা'আদ্ব মিনহু’-এর সূচনা হয়েছে।`
+      },
+      {
+        id: 2,
+        question: `৪র্থ আয়াতে সরাসরি “শয়তান থেকে” না বলে কেন “মِنْ شَرِّ الْوَسْوَاسِ” (কুমন্ত্রণাদাতার অনিষ্ট থেকে) বলা হয়েছে?`,
+        options: [
+          `কারণ আমাদের দুনিয়া ও আখিরাতের ক্ষতি করে শয়তানের অনিষ্ট ও প্ররোচনা, তার সত্তা নয়`,
+          `কারণ শয়তান কেবল দিনের বেলায় সক্রিয় থাকে`,
+          `কারণ কুরআনে ‘শয়তান’ শব্দটি কখনো ব্যবহৃত হয়নি`,
+          `কারণ ‘শারর’ অর্থ কেবল শারীরিক অসুস্থতা`
+        ],
+        correctIndex: 0,
+        explanation: `দারুণ! শয়তানের নিজের অস্তিত্ব নয়, বরং তার ছড়ানো ‘শারর’ বা মন্দ প্ররোচনা ও অনিষ্ট থেকেই মানুষ বিপথগামী হয়। তাই তার অনিষ্ট থেকে আল্লাহর আশ্রয় চাওয়া হয়েছে।`
+      },
+      {
+        id: 3,
+        question: `আরবি ‘الْوَسْوَاسِ’ (আল-ওয়াসওয়াস) শব্দটিতে দুটি বর্ণের পুনরাবৃত্তি (‘وَسْ-وَسَ’ — তাকরাআর) দ্বারা কী বোঝানো হয়েছে?`,
+        options: [
+          `শয়তানের উচ্চ স্বরে চিৎকার করে ভয় দেখানো`,
+          `অবিরাম, সূক্ষ্ম এবং বারবার মনের ভেতর ফিসফিস করে কুমন্ত্রণা দেওয়া`,
+          `একবার কুমন্ত্রণা দিয়ে চিরতরে বিদায় নেওয়া`,
+          `কেবল ঘুমের মধ্যে স্বপ্ন দেখানো`
+        ],
+        correctIndex: 1,
+        explanation: `একদম ঠিক! ‘তাকরাআর’ (পুনরাবৃত্তি) ধ্বনিতাত্ত্বিকভাবে বোঝায় যে শয়তান একবার চেষ্টা করেই থামে না; বরং মৃদু ফিসফিসানির মতো বারবার মনের ভেতর ধৈর্যসহকারে প্ররোচনা চালাতে থাকে।`
+      },
+      {
+        id: 4,
+        question: `৫ম আয়াতে ক্রিয়াপদ ‘يُوَسْوِسُ’ (যে কুমন্ত্রণা দেয়) ব্যবহৃত হলেও ৪র্থ আয়াতে বিশেষ্য/মুবালাগা রূপ ‘الْوَسْوَاسِ’ কেন ব্যবহার করা হয়েছে?`,
+        options: [
+          `কবিতার ছন্দ মেলানোর জন্য`,
+          `কুমন্ত্রণা দেওয়া একটি সাময়িক ঘটনা বোঝাতে`,
+          `শত্রুকে কেবল কুমন্ত্রণাদাতা নয়, বরং ‘স্বয়ং কুমন্ত্রণার মূর্ত প্রতীক’ হিসেবে চিহ্নিত করতে`,
+          `অতীত কালের কোনো ঘটনা বর্ণনা করতে`
+        ],
+        correctIndex: 2,
+        explanation: `চমৎকার বিশ্লেষণ! ক্রিয়ার বদলে মাসদার বা মুবালাগা বিশেষ্য ব্যবহারের অর্থ হলো, এই কাজটি তার সত্তার অবিচ্ছেদ্য অংশ—সে যেন নিজেই কুমন্ত্রণার মূর্ত রূপ।`
+      },
+      {
+        id: 5,
+        question: `‘الْخَنَّاسِ’ (আল-খান্নাস) শব্দের ‘ফা'আল’ (فَعَّال) ওযনের প্রকৃত অর্থ কী এবং সূরা তাকভীরে এর সমান্তরাল ব্যবহার কোনটি?`,
+        options: [
+          `অন্ধকারে জ্বলজ্বল করা; যা সূরা তাকভীরে সূর্যের উপমায় এসেছে`,
+          `বারবার গুটিয়ে পালিয়ে যাওয়া ও গা-ঢাকা দেওয়া; সূরা তাকভীরে (৮১:১৫) দিনের আলোয় অদৃশ্য নক্ষত্রকে ‘আল-খুন্নাস’ বলা হয়েছে`,
+          `সাহসের সাথে সামনে এগিয়ে আসা; যা পাহাড়ের উপমায় এসেছে`,
+          `মানুষের কানে জোরে আওয়াজ করা`
+        ],
+        correctIndex: 1,
+        explanation: `সঠিক উত্তর! ‘আল-খান্নাস’ মুবালাগা রূপ—যে আল্লাহর স্মরণে বারবার গুটিয়ে গা-ঢাকা দেয়, আবার মানুষ উদাসীন হলে ফিরে আসে। সূরা তাকভীরে (৮১:১৫) দিনের আলোয় অদৃশ্য হওয়া নক্ষত্রগুলোকে ‘খুন্নাস’ বলা হয়েছে।`
+      },
+      {
+        id: 6,
+        question: `হযরত সাফিয়্যা (রা.)-এর ঘটনায় রাসূলুল্লাহ (সা.) মানুষের ওপর শয়তানের বিচরণকে কিসের সাথে তুলনা করেছেন?`,
+        options: [
+          `বাতাসের গতির সাথে`,
+          `শরীরে রক্তের প্রবাহের সাথে (مَجْرَى الدَّمِ), যার মাধ্যমে সে হৃদয়ে কু-ধারণা নিক্ষেপ করতে পারে`,
+          `সমুদ্রের ঢেউয়ের সাথে`,
+          `পাথরের দৃঢ়তার সাথে`
+        ],
+        correctIndex: 1,
+        explanation: `সঠিক! সহীহ বুখারী ও মুসলিমে বর্ণিত এ হাদীসে নবীজি (সা.) সতর্ক করেছেন যে শয়তান মানুষের দেহে রক্তের মতো প্রবাহিত হয়ে মনে অকারণ সন্দেহ ও মন্দ ধারণা সৃষ্টি করতে চায়।`
+      }
+    ];
+
+    var userAnswers = {};
+
+    function renderQuiz() {
+      var container = document.getElementById('quiz-questions-container');
+      if (!container) return;
+
+      var optLabels = ['ক', 'খ', 'গ', 'ঘ'];
+      var html = '';
+
+      for (var i = 0; i < quizData.length; i++) {
+        var q = quizData[i];
+        var chosen = userAnswers[q.id];
+        var hasAnswered = typeof chosen === 'number';
+
+        html += `<article class="quiz-question-card" id="q-card-${q.id}">`;
+        html += `<h3 class="quiz-q-title">${toBanglaDigits(i + 1)}. ${q.question}</h3>`;
+        html += `<div class="quiz-options">`;
+
+        for (var j = 0; j < q.options.length; j++) {
+          var cls = 'quiz-option';
+          if (hasAnswered) {
+            if (j === q.correctIndex) {
+              cls += ' is-correct';
+            } else if (j === chosen && chosen !== q.correctIndex) {
+              cls += ' is-wrong';
+            }
+          }
+          var disabledAttr = hasAnswered ? 'disabled' : '';
+          html += `<button type="button" class="${cls}" ${disabledAttr} onclick="selectQuizOption(${q.id}, ${j})">`;
+          html += `<span class="quiz-opt-key">${optLabels[j]})</span>`;
+          html += `<span>${q.options[j]}</span>`;
+          html += `</button>`;
+        }
+
+        html += `</div>`;
+
+        if (hasAnswered) {
+          var isCorrect = chosen === q.correctIndex;
+          var fbClass = isCorrect ? 'quiz-feedback is-visible is-correct' : 'quiz-feedback is-visible is-wrong';
+          var fbPrefix = isCorrect ? 'সঠিক উত্তর! ' : 'আরেকবার লক্ষ্য করুন: ';
+          html += `<div class="${fbClass}">${fbPrefix}${q.explanation}</div>`;
+        } else {
+          html += `<div class="quiz-feedback"></div>`;
+        }
+
+        html += `</article>`;
+      }
+
+      container.innerHTML = html;
+      updateQuizStats();
+    }
+
+    function selectQuizOption(questionId, optionIndex) {
+      if (typeof userAnswers[questionId] === 'number') return;
+      userAnswers[questionId] = optionIndex;
+      renderQuiz();
+    }
+
+    function updateQuizStats() {
+      var answeredCount = 0;
+      var correctCount = 0;
+
+      for (var i = 0; i < quizData.length; i++) {
+        var q = quizData[i];
+        if (typeof userAnswers[q.id] === 'number') {
+          answeredCount++;
+          if (userAnswers[q.id] === q.correctIndex) {
+            correctCount++;
+          }
+        }
+      }
+
+      var progressBadge = document.getElementById('quiz-progress-badge');
+      var scoreBadge = document.getElementById('quiz-score-badge');
+      var summaryBanner = document.getElementById('quiz-summary-banner');
+      var summaryTitle = document.getElementById('quiz-summary-title');
+      var summaryText = document.getElementById('quiz-summary-text');
+
+      if (progressBadge) {
+        progressBadge.textContent = `উত্তর দেওয়া হয়েছে: ${toBanglaDigits(answeredCount)} / ${toBanglaDigits(quizData.length)}`;
+      }
+      if (scoreBadge) {
+        scoreBadge.textContent = `সঠিক উত্তর: ${toBanglaDigits(correctCount)} / ${toBanglaDigits(quizData.length)}`;
+      }
+
+      if (summaryBanner && summaryTitle && summaryText) {
+        if (answeredCount === quizData.length) {
+          summaryBanner.style.display = 'block';
+          summaryTitle.textContent = `মূল্যায়ন সম্পন্ন — আপনার স্কোর ${toBanglaDigits(correctCount)} / ${toBanglaDigits(quizData.length)}`;
+          if (correctCount >= 5) {
+            summaryText.textContent = `মাশাআল্লাহ! আয়াত ৪-এর ভাষাগত রূপ (তাকরাআর ও মুবালাগা) এবং হাদীসভিত্তিক শিক্ষাগুলো আপনি চমৎকারভাবে আয়ত্ত করেছেন।`;
+          } else {
+            summaryText.textContent = `ভালো চেষ্টা! ভাষাগত বিশ্লেষণ ও হাদীসের অংশটুকু আরেকবার দেখে নিয়ে “পুনরায় শুরু করুন” বাটনে ক্লিক করে আবার চেষ্টা করতে পারেন।`;
+          }
+        } else {
+          summaryBanner.style.display = 'none';
+        }
+      }
+    }
+
+    function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        var span = btn.querySelector('span');
+        if (span) span.textContent = `নিশ্চিত করতে আবার ক্লিক করুন`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        var spanReset = btn.querySelector('span');
+        if (spanReset) spanReset.textContent = `পুনরায় শুরু করুন`;
+      }
+      userAnswers = {};
+      renderQuiz();
+    }
+  </script>
+</body>
+</html>

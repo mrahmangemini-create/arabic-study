@@ -1,0 +1,1715 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="terracotta">
+  <title>পর্ব ৩: রাব্বু আন-নাস — একজন পরিপূর্ণ প্রভুর পরিচয়</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Terracotta) */
+      --background: #f9f3eb;
+      --surface-container-low: #f3e9dc;
+      --surface-container: #ede0d0;
+      --surface-container-high: #e4d4c0;
+
+      /* Ink */
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+
+      /* Borders */
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+      --border-featured: #c98a6b;
+      --border-emerald: #b5d6c9;
+      --border-secondary-btn: #c4b29e;
+      --border-active-node: #9f3c1a;
+
+      /* Accents */
+      --primary: #b84a24;
+      --on-primary: #ffffff;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+      --secondary: #8f6524;
+      --tertiary: #1d6356;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+      --error: #b82929;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #b84a24;
+      --data-2: #1d6356;
+      --data-3: #b5893e;
+      --data-4: #8c3838;
+      --data-context: #a39384;
+
+      /* Fonts (Bangla primary + Terracotta editorial + Amiri Arabic) */
+      --font-headline: 'Noto Serif Bengali', 'Cormorant Garamond', serif;
+      --font-body: 'Noto Sans Bengali', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Noto Sans Bengali', 'Plus Jakarta Sans', sans-serif;
+      --font-arabic: 'Amiri', serif;
+      --font-latin-display: 'Cormorant Garamond', serif;
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-arch: 28px 28px 6px 6px;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.04);
+      --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.07);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-gradient: linear-gradient(90deg, #d8c3b0, #b5893e, #d8c3b0);
+
+      /* Shared tokens */
+      --positive: #1d6356;
+      --warning: #b5893e;
+      --focus: var(--primary);
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.15rem, 1.4rem + 2.8vw, 3.65rem);
+      --headline-size: clamp(1.55rem, 1.2rem + 1.4vw, 2.25rem);
+      --subhead-size: clamp(1.18rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1rem, 0.96rem + 0.22vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.14vw, 0.84rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography helpers */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      font-weight: 700;
+    }
+    p {
+      margin: 0;
+      color: var(--on-surface);
+      max-width: 68ch;
+    }
+    .arabic-inline {
+      font-family: var(--font-arabic);
+      font-size: 1.25em;
+      line-height: 1.5;
+      color: var(--on-primary-container);
+      font-weight: 700;
+      padding-inline: var(--space-xs);
+    }
+    .arabic-verse {
+      font-family: var(--font-arabic);
+      font-size: clamp(1.35rem, 1.15rem + 0.8vw, 1.85rem);
+      line-height: 1.95;
+      color: var(--on-surface);
+      text-align: right;
+      direction: rtl;
+      margin: 0;
+    }
+
+    /* Hero Title Block */
+    .hero-block {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .badge-emerald {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--border-emerald);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .badge-terracotta {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--border-featured);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.24;
+      letter-spacing: 0;
+      color: var(--on-surface);
+    }
+    .title em {
+      font-style: italic;
+      color: var(--primary);
+    }
+    .hero-lede {
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.22rem);
+      line-height: 1.75;
+      color: var(--on-surface-variant);
+      max-width: 66ch;
+    }
+
+    /* Brass Diamond Ornamental Rule */
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      margin-block: var(--space-xs);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0;
+      text-align: center;
+    }
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+    .ornament-rule .arabic-ornament {
+      font-family: var(--font-arabic);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    /* Riad Arch Summary Cards */
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .arch-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .arch-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .arch-card.is-featured {
+      background: var(--primary-container);
+      border-color: var(--border-featured);
+    }
+    .arch-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .arch-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.35rem, 1.15rem + 0.7vw, 1.75rem);
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--on-surface);
+    }
+    .arch-value-arabic {
+      font-family: var(--font-arabic);
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.4;
+    }
+    .arch-caption {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+
+    /* Section Architecture */
+    .narrative-section {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--warm-hairline);
+    }
+    .section-header {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--on-surface);
+    }
+    .section-title em {
+      font-style: italic;
+      color: var(--primary);
+    }
+    .section-sub {
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      line-height: 1.72;
+    }
+
+    /* Tonal Plaster Band */
+    .plaster-band {
+      background: var(--surface-container);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    /* Comparison Cards & Table (Rabb vs Malik) */
+    .comparison-split {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .compare-panel {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      display: grid;
+      gap: var(--space-md);
+      align-content: start;
+    }
+    .compare-panel.is-rabb {
+      background: var(--primary-container);
+      border-color: var(--border-featured);
+    }
+    .compare-panel-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--warm-hairline);
+      padding-bottom: var(--space-sm);
+    }
+    .compare-panel-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .compare-arabic {
+      font-family: var(--font-arabic);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .compare-panel:not(.is-rabb) .compare-arabic {
+      color: var(--tertiary);
+    }
+    .compare-list {
+      margin: 0;
+      padding-right: 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      color: var(--on-surface);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container-low);
+      box-shadow: var(--soft-shadow);
+    }
+    table.terracotta-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.96rem;
+    }
+    table.terracotta-table th {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-md);
+      border-bottom: var(--warm-hairline);
+    }
+    table.terracotta-table td {
+      padding: var(--space-md);
+      border-bottom: var(--warm-hairline);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+    table.terracotta-table tr:last-child td {
+      border-bottom: none;
+    }
+    .td-aspect {
+      font-weight: 700;
+      color: var(--secondary);
+      white-space: nowrap;
+    }
+
+    /* Supporting Verse Strip */
+    .verse-pair-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .verse-callout {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-left: 3px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .verse-callout-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+    }
+
+    /* =======================================================
+       INTERACTIVE MIND-MAP STUDIO (Core Interactive Anchor)
+       ======================================================= */
+    .mindmap-studio {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: stretch;
+    }
+    .mindmap-stage-wrap {
+      container-type: inline-size;
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .mindmap-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .mindmap-hint {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+    .mindmap-progress {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--tertiary);
+      background: var(--tertiary-container);
+      border: 1px solid var(--border-emerald);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+    }
+
+    /* Radial Constellation */
+    .mindmap-canvas {
+      position: relative;
+      width: 100%;
+      min-height: 410px;
+      display: block;
+    }
+    .mindmap-svg-lines {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .mindmap-line {
+      stroke: var(--outline);
+      stroke-width: 1.5;
+      stroke-dasharray: 4 4;
+      opacity: 0.45;
+      transition: stroke var(--dur-short) var(--ease-out), stroke-width var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+    }
+    .mindmap-line.is-active {
+      stroke: var(--primary);
+      stroke-width: 2.75;
+      stroke-dasharray: none;
+      opacity: 1;
+    }
+    .mindmap-ring {
+      fill: none;
+      stroke: var(--outline-variant);
+      stroke-width: 1;
+    }
+
+    .mindmap-center {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 126px;
+      height: 126px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 4px solid var(--primary-container);
+      box-shadow: var(--soft-shadow-raised);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: var(--space-sm);
+      z-index: 2;
+      pointer-events: none;
+    }
+    .mindmap-center-ar {
+      font-family: var(--font-arabic);
+      font-size: 1.75rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--on-primary);
+    }
+    .mindmap-center-bn {
+      font-family: var(--font-headline);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--on-primary);
+    }
+    .mindmap-center-sub {
+      font-size: 0.72rem;
+      opacity: 0.9;
+      color: var(--on-primary);
+    }
+
+    .mindmap-node {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      min-width: 140px;
+      max-width: 164px;
+      min-height: 54px;
+      background: var(--background);
+      color: var(--on-surface);
+      border: 1.5px solid var(--outline-variant);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-sm) var(--space-md);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: var(--space-xs);
+      box-shadow: var(--soft-shadow);
+      z-index: 3;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  transform var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out);
+    }
+    .mindmap-node:hover {
+      background: var(--primary-container);
+      border-color: var(--border-featured);
+      transform: translate(-50%, -50%) translateY(-2px);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .mindmap-node.is-active {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary), var(--soft-shadow-raised);
+    }
+    .mindmap-node.is-visited:not(.is-active) {
+      border-color: var(--tertiary);
+    }
+    .node-ar {
+      font-family: var(--font-arabic);
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--primary);
+    }
+    .node-bn {
+      font-family: var(--font-headline);
+      font-size: 0.94rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+    .node-tag {
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+
+    /* 5 Radial Coordinates */
+    .mindmap-node[data-pos="0"] { left: 50%; top: 13%; }
+    .mindmap-node[data-pos="1"] { left: 83%; top: 38%; }
+    .mindmap-node[data-pos="2"] { left: 72%; top: 82%; }
+    .mindmap-node[data-pos="3"] { left: 28%; top: 82%; }
+    .mindmap-node[data-pos="4"] { left: 17%; top: 38%; }
+
+    /* Container fallback for narrow mind-map box */
+    @container (max-width: 440px) {
+      .mindmap-canvas {
+        min-height: auto;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-sm);
+      }
+      .mindmap-svg-lines { display: none; }
+      .mindmap-center {
+        position: static;
+        transform: none;
+        grid-column: 1 / -1;
+        width: 100%;
+        height: auto;
+        border-radius: var(--rounded-lg);
+        flex-direction: row;
+        gap: var(--space-md);
+        padding: var(--space-md);
+      }
+      .mindmap-node {
+        position: static;
+        transform: none;
+        max-width: none;
+        min-width: 0;
+        width: 100%;
+      }
+      .mindmap-node:hover {
+        transform: translateY(-2px);
+      }
+      .mindmap-node[data-pos="4"] {
+        grid-column: 1 / -1;
+      }
+    }
+
+    /* Inspector Panel */
+    .inspector-panel {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .inspector-top {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .inspector-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .inspector-title-group {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      border-bottom: var(--warm-hairline);
+      padding-bottom: var(--space-sm);
+    }
+    .inspector-title {
+      font-family: var(--font-headline);
+      font-size: clamp(1.35rem, 1.15rem + 0.7vw, 1.75rem);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .inspector-arabic {
+      font-family: var(--font-arabic);
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.3;
+    }
+    .inspector-block {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .inspector-block-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+    }
+    .inspector-verse-box {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-left: 3px solid var(--tertiary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .inspector-example-box {
+      background: var(--primary-container);
+      border: 1px solid var(--border-featured);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .inspector-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-md);
+      border-top: var(--warm-hairline);
+    }
+
+    /* Buttons */
+    .btn-primary, .btn-secondary {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--on-primary-container);
+      box-shadow: var(--soft-shadow);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--on-surface);
+      border: 1px solid var(--border-secondary-btn);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-high);
+    }
+
+    /* =======================================================
+       SECTION 3: IMAM RAGHIB & SAPLING PROGRESSION
+       ======================================================= */
+    .raghib-quote-card {
+      background: var(--primary-container);
+      border: 1px solid var(--border-featured);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      box-shadow: var(--soft-shadow);
+    }
+    .raghib-arabic {
+      font-family: var(--font-arabic);
+      font-size: clamp(1.3rem, 1.1rem + 0.6vw, 1.65rem);
+      font-weight: 700;
+      color: var(--on-primary-container);
+      text-align: right;
+      direction: rtl;
+      line-height: 1.75;
+    }
+
+    .sapling-lab {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-lg);
+      align-items: center;
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+    .sapling-visual-box {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .sapling-svg {
+      width: 100%;
+      max-width: 280px;
+      height: 220px;
+      display: block;
+    }
+    .sapling-stage {
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+      transform-origin: 140px 185px;
+    }
+    .sapling-stage.is-dim {
+      opacity: 0.22;
+    }
+    .sapling-stage.is-highlighted {
+      opacity: 1;
+    }
+    .sapling-controls {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .stage-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .stage-btn {
+      min-height: 44px;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .stage-btn:hover {
+      background: var(--primary-container);
+      border-color: var(--border-featured);
+    }
+    .stage-btn.is-active {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1.5px var(--primary);
+    }
+    .stage-btn-num {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .stage-btn-title {
+      font-family: var(--font-headline);
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+    .stage-detail {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-left: 3px solid var(--tertiary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* =======================================================
+       SECTION 4: FIRST REVELATION, MUSA (AS) & QURAN SUMMARY
+       ======================================================= */
+    .revelation-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .revelation-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      display: grid;
+      gap: var(--space-md);
+      align-content: start;
+    }
+    .revelation-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .revelation-verse-panel {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .highlight-reason {
+      background: var(--tertiary-container);
+      border: 1px solid var(--border-emerald);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      color: var(--on-tertiary-container);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Synthesis Two Pillars */
+    .pillars-wrap {
+      background: var(--surface-container);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .pillars-flow {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+    .pillar-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .pillar-card.is-guidance {
+      border-top: 4px solid var(--tertiary);
+    }
+    .pillar-card.is-servitude {
+      border-top: 4px solid var(--primary);
+    }
+
+    /* Footer / Sources */
+    .sources-footer {
+      border-top: var(--warm-hairline);
+      padding-top: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: 0.92rem;
+    }
+
+    /* Scroll Reveal */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Mobile Breakpoint */
+    @media (max-width: 820px) {
+      .mindmap-studio {
+        grid-template-columns: 1fr;
+      }
+      .sapling-lab {
+        grid-template-columns: 1fr;
+      }
+      .pillars-flow {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .plaster-band, .pillars-wrap {
+        padding: var(--space-lg) var(--space-md);
+      }
+      .stage-tabs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-section {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- HERO SECTION -->
+    <header class="hero-block">
+      <div class="hero-meta-row">
+        <span class="kicker">আল-বালাগুল মুবিন · সূরা আন-নাস তাফসীর নোট (পৃষ্ঠা ৩–৪)</span>
+        <span class="badge-emerald">পর্ব ৩ · রাব্বু আন-নাস</span>
+      </div>
+
+      <h1 class="title">
+        রাব্বু আন-নাস — একজন পরিপূর্ণ <em>প্রভুর</em> পরিচয়
+      </h1>
+
+      <p class="hero-lede">
+        পবিত্র কুরআনের শেষ সূরা <strong>সূরা আন-নাস</strong> শুরু হয়েছে মানুষের প্রতিপালকের আশ্রয় প্রার্থনার মাধ্যমে:
+        <span class="arabic-inline" dir="rtl" lang="ar">قُلْ أَعُوذُ بِرَبِّ النَّاسِ</span> — <em>“বলো, আমি মানুষের রবের কাছে আশ্রয় প্রার্থনা করছি।”</em>
+        এখানে আল্লাহ তাঁর অন্যান্য মহিমান্বিত নামের বদলে সবার আগে <strong>‘রাব্ব’</strong> পরিচয়টিকে সামনে এনেছেন—কারণ দুর্বল ও অসহায় মানুষের জন্য শয়তানের গোপন কুমন্ত্রণা থেকে বাঁচার প্রথম শর্ত হলো এমন এক পরিপূর্ণ প্রভুর সান্নিধ্য, যিনি কেবল মালিক নন; বরং প্রতি মুহূর্তে লালন-পালনকারী, পথপ্রদর্শক ও ধারক।
+      </p>
+
+      <div class="ornament-rule" aria-hidden="true">
+        <span>◆</span>
+        <span class="arabic-ornament" dir="rtl" lang="ar">قُلْ أَعُوذُ بِرَبِّ النَّاسِ</span>
+        <span>◆</span>
+      </div>
+
+      <!-- 4 Riad Arch Summary Cards -->
+      <section class="arch-grid" aria-label="মূল আলোচনার সারসংক্ষেপ">
+        <article class="arch-card">
+          <span class="arch-label">ভাষাগত মূল ধাতু</span>
+          <span class="arch-value-arabic" dir="rtl" lang="ar">التَّرْبِيَة</span>
+          <span class="arch-value">তারবিয়াহ্</span>
+          <span class="arch-caption">ধাপে ধাপে পূর্ণতা দান</span>
+        </article>
+
+        <article class="arch-card is-featured">
+          <span class="arch-label">‘রাব্ব’-এর পরিধি</span>
+          <span class="arch-value-arabic" dir="rtl" lang="ar">الرَّبُّ</span>
+          <span class="arch-value">৫টি পরিপূর্ণ মাত্রা</span>
+          <span class="arch-caption">মুরাব্বি থেকে আল-কাইয়ুম</span>
+        </article>
+
+        <article class="arch-card">
+          <span class="arch-label">প্রথম ওহীর সম্বোধন</span>
+          <span class="arch-value-arabic" dir="rtl" lang="ar">بِاسْمِ رَبِّكَ</span>
+          <span class="arch-value">সূরা আল-আলাক</span>
+          <span class="arch-caption">জ্ঞান ও সৃষ্টির উৎস</span>
+        </article>
+
+        <article class="arch-card">
+          <span class="arch-label">কুরআনের সারাংশ</span>
+          <span class="arch-value-arabic" dir="rtl" lang="ar">وَحْي + عِبَادَة</span>
+          <span class="arch-value">পথনির্দেশ ও দাসত্ব</span>
+          <span class="arch-caption">সূরা ত্বা-হা ২০:১২–১৪</span>
+        </article>
+      </section>
+    </header>
+
+    <!-- SECTION 1: RABB VS MALIK -->
+    <section class="narrative-section reveal-section" id="rabb-vs-malik">
+      <div class="section-header">
+        <span class="kicker">১ · অর্থগত ও সম্পর্কগত ব্যবধান</span>
+        <h2 class="section-title">কেন ‘মালিক’ নয়, <em>‘রাব্ব’</em> দিয়ে সূরা আন-নাসের শুরু?</h2>
+        <p class="section-sub">
+          সূরা আন-নাসের প্রথম আয়াতে আল্লাহ নিজেকে <strong>রাব্বিন-নাস</strong> (<span class="arabic-inline" dir="rtl" lang="ar">رَبِّ النَّاسِ</span>) এবং দ্বিতীয় আয়াতে <strong>মালিকিন-নাস</strong> (<span class="arabic-inline" dir="rtl" lang="ar">مَلِكِ النَّاسِ</span>) হিসেবে পরিচয় দিয়েছেন। আপাতদৃষ্টিতে দুটিই প্রভুত্ব বোঝালেও, ‘মালিক’ ও ‘রাব্ব’-এর মাঝে রয়েছে বিশাল গুণগত পার্থক্য।
+        </p>
+      </div>
+
+      <div class="comparison-split">
+        <article class="compare-panel">
+          <div class="compare-panel-head">
+            <h3 class="compare-panel-title">মালিক (অধিপতি / স্বত্বাধিকারী)</h3>
+            <span class="compare-arabic" dir="rtl" lang="ar">مَالِك / مَلِك</span>
+          </div>
+          <span class="badge-emerald">মালিকানা ও শাসন</span>
+          <ul class="compare-list">
+            <li>একজন মালিক বা বাদশাহ্ কোনো বস্তু বা রাজ্যের ওপর <strong>স্বত্ব ও শাসনক্ষমতা</strong> রাখেন, কিন্তু তার সাথে অধীনস্থদের ব্যক্তিগত যত্ন বা প্রতিপালনের সম্পর্ক থাকা বাধ্যতামূলক নয়।</li>
+            <li>দুনিয়ার মালিক অনেক সময় নিজের সম্পদ অবহেলায় ফেলে রাখতে পারেন কিংবা প্রজাদের প্রতিটি অভ্যন্তরীণ প্রয়োজনের খোঁজ নাও রাখতে পারেন।</li>
+            <li>‘মালিক’ শব্দটি মূলত <strong>ক্ষমতা, আইন ও কর্তৃত্বের দূরত্ব</strong> নির্দেশ করে—যিনি চূড়ান্ত হিসাব গ্রহণ করবেন।</li>
+          </ul>
+        </article>
+
+        <article class="compare-panel is-rabb">
+          <div class="compare-panel-head">
+            <h3 class="compare-panel-title">রাব্ব (পরিপূর্ণ প্রতিপালক প্রভু)</h3>
+            <span class="compare-arabic" dir="rtl" lang="ar">رَبّ</span>
+          </div>
+          <span class="badge-terracotta">নিরঙ্কুশ মালিক + প্রতিপালক</span>
+          <ul class="compare-list">
+            <li><strong>‘রাব্ব’</strong> হলেন সেই <strong>Absolute Owner</strong> বা নিরঙ্কুশ স্বত্বাধিকারী, যিনি মালিকানার পাশাপাশি প্রতি মুহূর্তে স্নেহ, সুরক্ষা ও রিজিক দিয়ে সৃষ্টিকে লালন করেন।</li>
+            <li>মানুষ দুর্বল, ভুলে যাওয়া স্বভাবের ও মুখাপেক্ষী। অথচ মানুষ যখন নিজেকে স্বয়ংসম্পূর্ণ ভেবে সীমালঙ্ঘন করে, তখন সে নিজ ‘রাব্ব’-কে ভুলে যায়।</li>
+            <li>তাই অদৃশ্য কুমন্ত্রণা থেকে আশ্রয় চাইতে গিয়ে মুমিন সবার আগে এমন প্রভুর শরণাপন্ন হয়, যিনি তার প্রতিটি শ্বাস-প্রশ্বাস ও অন্তরের খবর রাখেন।</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="table-wrap">
+        <table class="terracotta-table">
+          <thead>
+            <tr>
+              <th>বিবেচ্য বিষয়</th>
+              <th>মালিক (<span dir="rtl" lang="ar">مَالِك / مَلِك</span>)</th>
+              <th>রাব্ব (<span dir="rtl" lang="ar">رَبّ</span>)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="td-aspect">সম্পর্কের প্রকৃতি</td>
+              <td>শাসক ও প্রজার মধ্যকার আইনি ও সার্বভৌম সম্পর্ক।</td>
+              <td>অত্যন্ত ঘনিষ্ঠ, স্নেহশীল ও প্রতিপালনের সম্পর্ক (যেমন পিতা-মাতা ও সন্তানের যত্ন, কিন্তু অসীম পর্যায়ে)।</td>
+            </tr>
+            <tr>
+              <td class="td-aspect">যত্ন ও ক্রমবিকাশ</td>
+              <td>মালিকানাধীন বস্তুর বৃদ্ধি বা কল্যাণ নিশ্চিত করা শব্দটির আবশ্যিক অর্থ নয়।</td>
+              <td>বস্তুকে সূচনা থেকে একটু একটু করে গড়ে তুলে পরিপূর্ণতার পর্যায়ে পৌঁছে দেওয়া আবশ্যিক।</td>
+            </tr>
+            <tr>
+              <td class="td-aspect">সূরা আন-নাসে অবস্থান</td>
+              <td>দ্বিতীয় আয়াত: সর্বময় রাজাধিরাজ হিসেবে চূড়ান্ত ক্ষমতা ঘোষণা।</td>
+              <td>প্রথম আয়াত: আশ্রয়প্রার্থীর দুর্বলতা দূর করে নিকটতম অভিভাবক হিসেবে নিরাপত্তা প্রদান।</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="verse-pair-grid">
+        <div class="verse-callout">
+          <div class="verse-callout-meta">
+            <span>মানুষের স্বয়ংসম্পূর্ণতার ভ্রান্তি</span>
+            <span>সূরা আল-আলাক (৯৬:৬–৭)</span>
+          </div>
+          <p class="arabic-verse" dir="rtl" lang="ar">كَلَّا إِنَّ الْإِنسَانَ لَيَطْغَىٰ ۝ أَن رَّآهُ اسْتَغْنَىٰ</p>
+          <p>“কখনো নয়, নিশ্চয়ই মানুষ সীমালঙ্ঘন করে, কারণ সে নিজেকে অভাবমুক্ত মনে করে।”</p>
+        </div>
+
+        <div class="verse-callout">
+          <div class="verse-callout-meta">
+            <span>নবী মূসা (আ.)-এর আশ্রয় প্রার্থনা</span>
+            <span>সূরা গাফির (৪০:২৭)</span>
+          </div>
+          <p class="arabic-verse" dir="rtl" lang="ar">وَقَالَ مُوسَىٰ إِنِّي عُذْتُ بِرَبِّي وَرَبِّكُم مِّن كُلِّ مُتَكَبِّرٍ لَّا يُؤْمِنُ بِيَوْمِ الْحِسَابِ</p>
+          <p>“আর মূসা বললেন, ‘নিশ্চয়ই আমি আমার রব ও তোমাদের রবের কাছে আশ্রয় প্রার্থনা করছি এমন প্রত্যেক অহংকারী থেকে, যে হিসাব দিবসে বিশ্বাস করে না।’”</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: INTERACTIVE MIND-MAP OF RABB'S 5 DIMENSIONS -->
+    <section class="narrative-section reveal-section" id="rabb-mindmap">
+      <div class="section-header">
+        <span class="kicker">২ · ইন্টারএকটিভ মাইন্ড-ম্যাপ</span>
+        <h2 class="section-title">একজন পরিপূর্ণ <em>‘রাব্ব’</em>-এর পাঁচটি মৌলিক মাত্রা</h2>
+        <p class="section-sub">
+          আরবি ভাষায় ‘রাব্ব’ শব্দটি একটি মাত্র অর্থে সীমাবদ্ধ নয়; বরং এটি পাঁচটি গভীর গুণের সমন্বিত রূপ। নিচের মাইন্ড-ম্যাপের প্রতিটি গুণে ক্লিক করে এর অর্থ, কুরআনের প্রমাণ এবং জীবন্ত উদাহরণ অন্বেষণ করুন।
+        </p>
+      </div>
+
+      <div class="mindmap-studio">
+        <!-- Left: Interactive Radial Mind-Map -->
+        <div class="mindmap-stage-wrap">
+          <div class="mindmap-header-bar">
+            <span class="mindmap-hint">যেকোনো একটি গুণে ক্লিক করুন</span>
+            <span class="mindmap-progress" id="mindmap-progress">দেখা হয়েছে: ১ / ৫</span>
+          </div>
+
+          <div class="mindmap-canvas" id="mindmap-canvas" role="group" aria-label="রাব্ব-এর পাঁচটি মাত্রার মাইন্ড-ম্যাপ">
+            <!-- Decorative Connector Lines (SVG) -->
+            <svg class="mindmap-svg-lines" viewBox="0 0 460 410" preserveAspectRatio="none" aria-hidden="true">
+              <circle class="mindmap-ring" cx="230" cy="205" r="142"></circle>
+              <line class="mindmap-line is-active" id="line-0" x1="230" y1="205" x2="230" y2="54"></line>
+              <line class="mindmap-line" id="line-1" x1="230" y1="205" x2="382" y2="156"></line>
+              <line class="mindmap-line" id="line-2" x1="230" y1="205" x2="331" y2="336"></line>
+              <line class="mindmap-line" id="line-3" x1="230" y1="205" x2="129" y2="336"></line>
+              <line class="mindmap-line" id="line-4" x1="230" y1="205" x2="78" y2="156"></line>
+            </svg>
+
+            <!-- Central Medallion -->
+            <div class="mindmap-center">
+              <span class="mindmap-center-ar" dir="rtl" lang="ar">الرَّبُّ</span>
+              <span class="mindmap-center-bn">রাব্ব</span>
+              <span class="mindmap-center-sub">পরিপূর্ণ প্রভু</span>
+            </div>
+
+            <!-- 5 Interactive Nodes -->
+            <button type="button" class="mindmap-node is-active is-visited" data-pos="0" data-index="0" aria-pressed="true" onclick="selectDimension(0)">
+              <span class="node-ar" dir="rtl" lang="ar">مُرَبِّي</span>
+              <span class="node-bn">মুরাব্বি ও তারবিয়াহ্</span>
+              <span class="node-tag">লালন-পালন</span>
+            </button>
+
+            <button type="button" class="mindmap-node" data-pos="1" data-index="1" aria-pressed="false" onclick="selectDimension(1)">
+              <span class="node-ar" dir="rtl" lang="ar">سَيِّد</span>
+              <span class="node-bn">সৈয়দ</span>
+              <span class="node-tag">পরম কর্তৃত্ব</span>
+            </button>
+
+            <button type="button" class="mindmap-node" data-pos="2" data-index="2" aria-pressed="false" onclick="selectDimension(2)">
+              <span class="node-ar" dir="rtl" lang="ar">مُرْشِد</span>
+              <span class="node-bn">মুরশিদ</span>
+              <span class="node-tag">পথপ্রদর্শক</span>
+            </button>
+
+            <button type="button" class="mindmap-node" data-pos="3" data-index="3" aria-pressed="false" onclick="selectDimension(3)">
+              <span class="node-ar" dir="rtl" lang="ar">مُنْعِم</span>
+              <span class="node-bn">মুন'ইম</span>
+              <span class="node-tag">অনুগ্রহদাতা</span>
+            </button>
+
+            <button type="button" class="mindmap-node" data-pos="4" data-index="4" aria-pressed="false" onclick="selectDimension(4)">
+              <span class="node-ar" dir="rtl" lang="ar">الْقَيُّوم</span>
+              <span class="node-bn">আল-কাইয়ুম</span>
+              <span class="node-tag">বিশ্বজগতের ধারক</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Adjacent Live Detail Inspector -->
+        <aside class="inspector-panel" id="inspector-panel" aria-live="polite">
+          <div class="inspector-top">
+            <div class="inspector-badges">
+              <span class="badge-emerald" id="dim-step-badge">মাত্রা ১ / ৫ · লালন-পালন</span>
+              <span class="badge-terracotta" id="dim-root-badge">মূল ধারণা: তারবিয়াহ্</span>
+            </div>
+
+            <div class="inspector-title-group">
+              <h3 class="inspector-title" id="dim-title">মুরাব্বি ও তারবিয়াহ্</h3>
+              <span class="inspector-arabic" id="dim-arabic" dir="rtl" lang="ar">مُرَبِّي / تَرْبِيَة</span>
+            </div>
+
+            <div class="inspector-block">
+              <span class="inspector-block-label">তাফসীর ও তাৎপর্য</span>
+              <p id="dim-explanation"></p>
+            </div>
+
+            <div class="inspector-verse-box">
+              <span class="inspector-block-label" id="dim-verse-ref"></span>
+              <p class="arabic-verse" id="dim-verse-ar" dir="rtl" lang="ar"></p>
+              <p id="dim-verse-bn"></p>
+            </div>
+
+            <div class="inspector-example-box">
+              <span class="inspector-block-label">বাস্তব উদাহরণ ও শিক্ষা</span>
+              <p id="dim-example"></p>
+            </div>
+          </div>
+
+          <div class="inspector-nav">
+            <button type="button" class="btn-secondary" onclick="stepDimension(-1)">← পূর্ববর্তী</button>
+            <button type="button" class="btn-primary" onclick="stepDimension(1)">পরবর্তী মাত্রা →</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 3: IMAM RAGHIB AL-ISFAHANI & SAPLING/EARTH EXAMPLE -->
+    <section class="narrative-section reveal-section" id="raghib-theory">
+      <div class="section-header">
+        <span class="kicker">৩ · ভাষাতাত্ত্বিক ভিত্তি ও প্রকৃতির দৃষ্টান্ত</span>
+        <h2 class="section-title">ইমাম রাগিব আল-ইসফাহানির ভাষাগত তত্ত্ব ও <em>চারাগাছের</em> রূপক</h2>
+        <p class="section-sub">
+          কুরআনের শব্দকোষের প্রখ্যাত ইমাম <strong>রাগিব আল-ইসফাহানি (রহ.)</strong> তাঁর <em>আল-মুফরাদাত ফি গারিবিল কুরআন</em> গ্রন্থে ‘রাব্ব’ শব্দের ভাষাতাত্ত্বিক মূল বিশ্লেষণ করে দেখিয়েছেন যে, এর আসল ভিত্তি হলো <strong>‘তারবিয়াহ্’</strong>—অর্থাৎ ক্রমাগত বিকাশের মধ্য দিয়ে কোনো সৃষ্টিকে পূর্ণতায় পৌঁছানো।
+        </p>
+      </div>
+
+      <div class="raghib-quote-card">
+        <span class="kicker">ইমাম রাগিব আল-ইসফাহানির সংজ্ঞা</span>
+        <p class="raghib-arabic" dir="rtl" lang="ar">الرَّبُّ فِي الْأَصْلِ التَّرْبِيَةُ، وَهُوَ إِنْشَاءُ الشَّيْءِ حَالًا فَحَالًا إِلَى حَدِّ التَّمَامِ</p>
+        <p>
+          <strong>বঙ্গানুবাদ:</strong> “‘রাব্ব’ শব্দটির মূল অর্থ হলো <em>তারবিয়াহ্</em>—আর তা হলো কোনো বস্তুকে একটু একটু করে, এক অবস্থা থেকে আরেক অবস্থায় (<span class="arabic-inline" dir="rtl" lang="ar">حَالًا فَحَالًا</span>) গড়ে তুলে তার চূড়ান্ত পরিপূর্ণতার সীমায় (<span class="arabic-inline" dir="rtl" lang="ar">حَدِّ التَّمَامِ</span>) পৌঁছে দেওয়া।”
+        </p>
+      </div>
+
+      <!-- Interactive 4-Stage Sapling & Earth Growth Lab -->
+      <div class="sapling-lab">
+        <div class="sapling-visual-box">
+          <svg class="sapling-svg" viewBox="0 0 280 220" aria-hidden="true">
+            <!-- Ground / Earth curve (Al-Qayyum foundation) -->
+            <path d="M 15 186 Q 140 172 265 186 L 265 212 L 15 212 Z" fill="var(--surface-container-high)"></path>
+            <path d="M 15 186 Q 140 172 265 186" fill="none" stroke="var(--secondary)" stroke-width="2"></path>
+            <!-- Sun / Guidance rays -->
+            <circle cx="232" cy="40" r="16" fill="var(--primary-container)" stroke="var(--secondary)" stroke-width="1.5"></circle>
+            <line x1="210" y1="54" x2="188" y2="68" stroke="var(--secondary)" stroke-width="1.2" stroke-dasharray="3 3"></line>
+            <line x1="224" y1="62" x2="212" y2="86" stroke="var(--secondary)" stroke-width="1.2" stroke-dasharray="3 3"></line>
+
+            <!-- Stage 1: Seed -->
+            <g class="sapling-stage is-highlighted" id="svg-stage-0">
+              <ellipse cx="140" cy="192" rx="9" ry="6" fill="var(--primary)"></ellipse>
+              <path d="M 140 198 Q 136 205 130 207" fill="none" stroke="var(--secondary)" stroke-width="1.5"></path>
+            </g>
+
+            <!-- Stage 2: Sprout -->
+            <g class="sapling-stage is-dim" id="svg-stage-1">
+              <path d="M 140 185 Q 140 156 140 144" fill="none" stroke="var(--tertiary)" stroke-width="3" stroke-linecap="round"></path>
+              <path d="M 140 154 Q 124 146 122 135 Q 134 138 140 150" fill="var(--tertiary)"></path>
+              <path d="M 140 150 Q 156 142 158 131 Q 146 134 140 146" fill="var(--tertiary)"></path>
+            </g>
+
+            <!-- Stage 3: Branching Sapling -->
+            <g class="sapling-stage is-dim" id="svg-stage-2">
+              <path d="M 140 185 L 140 105" fill="none" stroke="var(--on-surface)" stroke-width="4" stroke-linecap="round"></path>
+              <path d="M 140 142 Q 118 126 105 112" fill="none" stroke="var(--on-surface)" stroke-width="2.5" stroke-linecap="round"></path>
+              <path d="M 140 130 Q 162 114 176 102" fill="none" stroke="var(--on-surface)" stroke-width="2.5" stroke-linecap="round"></path>
+              <circle cx="102" cy="108" r="14" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="1.5"></circle>
+              <circle cx="179" cy="98" r="14" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="1.5"></circle>
+            </g>
+
+            <!-- Stage 4: Full Tree & Fruit (Haddut-Tamam) -->
+            <g class="sapling-stage is-dim" id="svg-stage-3">
+              <path d="M 140 185 L 140 78" fill="none" stroke="var(--on-surface)" stroke-width="5.5" stroke-linecap="round"></path>
+              <circle cx="140" cy="68" r="34" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="1.75"></circle>
+              <circle cx="104" cy="96" r="24" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="1.5"></circle>
+              <circle cx="176" cy="94" r="24" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="1.5"></circle>
+              <circle cx="128" cy="60" r="4.5" fill="var(--primary)"></circle>
+              <circle cx="155" cy="72" r="4.5" fill="var(--primary)"></circle>
+              <circle cx="104" cy="94" r="4" fill="var(--primary)"></circle>
+              <circle cx="178" cy="90" r="4" fill="var(--primary)"></circle>
+            </g>
+          </svg>
+          <span class="kicker" id="sapling-caption">ধাপ ১: বীজ ও অস্তিত্বের সূচনা</span>
+        </div>
+
+        <div class="sapling-controls">
+          <div class="stage-tabs" role="tablist" aria-label="চারাগাছের ক্রমবিকাশের চারটি ধাপ">
+            <button type="button" class="stage-btn is-active" role="tab" aria-selected="true" onclick="selectStage(0)">
+              <span class="stage-btn-num">ধাপ ১</span>
+              <span class="stage-btn-title">বীজ বপন ও সূচনা</span>
+            </button>
+            <button type="button" class="stage-btn" role="tab" aria-selected="false" onclick="selectStage(1)">
+              <span class="stage-btn-num">ধাপ ২</span>
+              <span class="stage-btn-title">অঙ্কুরোদগম ও সুরক্ষা</span>
+            </button>
+            <button type="button" class="stage-btn" role="tab" aria-selected="false" onclick="selectStage(2)">
+              <span class="stage-btn-num">ধাপ ৩</span>
+              <span class="stage-btn-title">শাখা-প্রশাখা বিস্তার</span>
+            </button>
+            <button type="button" class="stage-btn" role="tab" aria-selected="false" onclick="selectStage(3)">
+              <span class="stage-btn-num">ধাপ ৪</span>
+              <span class="stage-btn-title">ফুলে-ফলে পূর্ণতা</span>
+            </button>
+          </div>
+
+          <div class="stage-detail" id="stage-detail" aria-live="polite">
+            <span class="badge-emerald" id="stage-badge">হালান ফা-হালান · ধাপে ধাপে</span>
+            <h3 class="inspector-title" id="stage-heading">বীজ থেকে প্রাণের অঙ্কুর</h3>
+            <p id="stage-body"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: FIRST REVELATION, MUSA (AS), AND CORE SUMMARY OF QURAN -->
+    <section class="narrative-section reveal-section" id="revelation-and-summary">
+      <div class="section-header">
+        <span class="kicker">৪ · ওহীর সূচনা ও কুরআনের মূল সারাংশ</span>
+        <h2 class="section-title">প্রথম ওহী ও মূসা (আ.)-এর কথোপকথনে <em>‘রাব্ব’</em> কেন?</h2>
+        <p class="section-sub">
+          মানব ইতিহাসের দুটি ঐতিহাসিক মুহূর্ত—শেষ নবী মুহাম্মদ (সা.)-এর প্রতি <strong>প্রথম ওহী</strong> এবং তূর প্রান্তরে নবী <strong>মূসা (আ.)-এর সাথে আল্লাহর সরাসরি কথোপকথন</strong>। দুটি ক্ষেত্রেই আল্লাহ তাঁর প্রথম পরিচয় দিয়েছেন <strong>‘তোমার রব’</strong> (<span class="arabic-inline" dir="rtl" lang="ar">رَبُّكَ</span>) শব্দে।
+        </p>
+      </div>
+
+      <div class="revelation-grid">
+        <!-- Case 1: First Revelation -->
+        <article class="revelation-card">
+          <div class="revelation-card-head">
+            <span class="badge-terracotta">প্রথম ওহী · হেরা গুহা</span>
+            <span class="kicker">সূরা আল-আলাক (৯৬:১)</span>
+          </div>
+          <h3 class="compare-panel-title">“পড়ো তোমার রবের নামে…”</h3>
+
+          <div class="revelation-verse-panel">
+            <p class="arabic-verse" dir="rtl" lang="ar">اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ</p>
+            <p>“পড়ো তোমার রবের নামে, যিনি সৃষ্টি করেছেন।”</p>
+          </div>
+
+          <div class="highlight-reason">
+            <strong>‘রাব্ব’ ব্যবহারের তাৎপর্য:</strong>
+            <p>
+              এখানে ‘আল্লাহ’ বা ‘আল-খালিক’-এর বদলে <strong>“তোমার রবের নামে”</strong> (<span class="arabic-inline" dir="rtl" lang="ar">بِاسْمِ رَبِّكَ</span>) বলার দুটি গভীর কারণ রয়েছে: প্রথমত, ‘তোমার রব’ সম্বোধনের মাধ্যমে বান্দার সাথে একান্ত ও ব্যক্তিগত ভালোবাসার সম্পর্ক স্থাপন; দ্বিতীয়ত, কুরআন ও জ্ঞানের ওহী নাযিল করা যে রাব্ব-এর <strong>তারবিয়াহ্ বা আধ্যাত্মিক প্রতিপালনেরই</strong> অংশ—তা স্পষ্ট করা।
+            </p>
+          </div>
+        </article>
+
+        <!-- Case 2: Musa (AS) -->
+        <article class="revelation-card">
+          <div class="revelation-card-head">
+            <span class="badge-emerald">নবী মূসা (আ.) · পবিত্র উপত্যকা তুওয়া</span>
+            <span class="kicker">সূরা ত্বা-হা (২০:১২–১৪)</span>
+          </div>
+          <h3 class="compare-panel-title">“নিশ্চয়ই আমি তোমার রব…”</h3>
+
+          <div class="revelation-verse-panel">
+            <p class="arabic-verse" dir="rtl" lang="ar">
+              إِنِّي أَنَا رَبُّكَ فَاخْلَعْ نَعْلَيْكَ ۖ إِنَّكَ بِالْوَادِ الْمُقَدَّسِ طُوًى ۝ وَأَنَا اخْتَرْتُكَ فَاسْتَمِعْ لِمَا يُوحَىٰ ۝ إِنَّنِي أَنَا اللَّهُ لَا إِلَٰهَ إِلَّا أَنَا فَاعْبُدْنِي وَأَقِمِ الصَّلَاةَ لِذِكْرِي
+            </p>
+            <p>
+              “নিশ্চয়ই আমি তোমার রব; সুতরাং তোমার জুতা জোড়া খুলে ফেলো, নিশ্চয়ই তুমি পবিত্র উপত্যকা তুওয়াতে রয়েছ। আর আমি তোমাকে মনোনীত করেছি, অতএব যা ওহী করা হচ্ছে তা মনোযোগ দিয়ে শোনো। নিশ্চয়ই আমিই আল্লাহ, আমি ছাড়া কোনো ইলাহ নেই; সুতরাং আমার ইবাদত করো এবং আমার স্মরণের উদ্দেশ্যে সালাত কায়েম করো।”
+            </p>
+          </div>
+
+          <div class="highlight-reason">
+            <strong>‘রাব্ব’ থেকে ‘আল্লাহ’ পরিচয়ের ক্রম:</strong>
+            <p>
+              মূসা (আ.) যখন কঠিন নবুওয়াতের দায়িত্ব পেতে যাচ্ছিলেন, আল্লাহ প্রথমে বললেন <span class="arabic-inline" dir="rtl" lang="ar">أَنَا رَبُّكَ</span> (“আমি তোমার রব”)—যাতে তিনি ভীত না হয়ে অভিভাবকসুলভ আশ্বাস পান। এরপর ওহী শোনার নির্দেশ দিয়ে ১৪ নম্বর আয়াতে মূল তাওহীদের ঘোষণা দিলেন: <span class="arabic-inline" dir="rtl" lang="ar">أَنَا اللَّهُ</span> (“আমিই আল্লাহ”)।
+            </p>
+          </div>
+        </article>
+      </div>
+
+      <!-- Synthesis: Core Summary of the Quran -->
+      <div class="pillars-wrap">
+        <div class="section-header">
+          <span class="kicker">চূড়ান্ত নির্যাস · সূরা ত্বা-হা ২০:১২–১৪ থেকে</span>
+          <h3 class="section-title">সমগ্র কুরআনের মূল সারাংশ: পথনির্দেশিকা ও দাসত্ব</h3>
+          <p class="section-sub">
+            মূসা (আ.)-এর প্রতি দেওয়া এই তিনটি আয়াতেই (১২–১৪) পুরো কুরআনের নির্যাস নিহিত রয়েছে। যখন মানুষ নিজের ‘রাব্ব’-কে চিনতে পারে, তখন তার জীবনে দুটি মৌলিক দায়িত্ব অপরিহার্য হয়ে ওঠে:
+          </p>
+        </div>
+
+        <div class="pillars-flow">
+          <article class="pillar-card is-guidance">
+            <span class="badge-emerald">স্তম্ভ ১ · হিদায়াহ্ বা পথনির্দেশিকা</span>
+            <h4 class="compare-panel-title">ওহী মনোযোগ দিয়ে শোনা ও অনুসরণ</h4>
+            <p class="arabic-verse" dir="rtl" lang="ar">فَاسْتَمِعْ لِمَا يُوحَىٰ</p>
+            <p>
+              <strong>“অতএব যা ওহী করা হচ্ছে তা মনোযোগ দিয়ে শোনো।”</strong> (ত্বা-হা ২০:১৩) — ‘রাব্ব’ যেহেতু আমাদের <em>মুরশিদ</em> (পথপ্রদর্শক), তাই জীবনের সঠিক পথ জানতে হলে তাঁর প্রেরিত ওহী ও কুরআনের দিকনির্দেশনা বিনয়ের সাথে গ্রহণ করাই হলো মুমিনের প্রথম কর্তব্য।
+            </p>
+          </article>
+
+          <article class="pillar-card is-servitude">
+            <span class="badge-terracotta">স্তম্ভ ২ · উবুদিয়্যাহ্ বা দাসত্ব</span>
+            <h4 class="compare-panel-title">একমাত্র আল্লাহর ইবাদত ও সালাত</h4>
+            <p class="arabic-verse" dir="rtl" lang="ar">فَاعْبُدْنِي وَأَقِمِ الصَّلَاةَ لِذِكْرِي</p>
+            <p>
+              <strong>“সুতরাং আমার ইবাদত করো এবং আমার স্মরণের উদ্দেশ্যে সালাত কায়েম করো।”</strong> (ত্বা-হা ২০:১৪) — যিনি আমাদের <em>মুরাব্বি</em>, <em>মুন'ইম</em> ও <em>আল-কাইয়ুম</em>, তাঁর অনুগ্রহ ও কর্তৃত্বের স্বাভাবিক দাবি হলো নিঃশর্ত দাসত্ব স্বীকার করা এবং সালাতের মাধ্যমে প্রতিনিয়ত তাঁর স্মরণে সংযুক্ত থাকা।
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOURCES -->
+    <footer class="sources-footer">
+      <strong>উৎস ও গ্রন্থপঞ্জি:</strong>
+      <p>
+        আল-বালাগুল মুবিন তাফসীর সিরিজ — সূরা আন-নাস নোটস (পর্ব ৩, পৃষ্ঠা ৩–৪); ইমাম রাগিব আল-ইসফাহানি, <em>আল-মুফরাদাত ফি গারিবিল কুরআন</em>; এবং পবিত্র কুরআন (সূরা আন-নাস ১১৪:১–২, সূরা আল-ইসরা ১৭:২৪, সূরা ত্বা-হা ২০:১২–১৪, সূরা গাফির ৪০:২৭, সূরা আল-আলাক ৯৬:১, ৬–৭)।
+      </p>
+    </footer>
+
+  </main>
+
+  <script>
+    /* ============================================================
+       DATA: 5 Dimensions of Rabb (Template literals for safety)
+       ============================================================ */
+    const DIMENSIONS = [
+      {
+        stepLabel: `মাত্রা ১ / ৫ · লালন-পালন`,
+        rootLabel: `মূল ধারণা: তারবিয়াহ্`,
+        title: `মুরাব্বি ও তারবিয়াহ্`,
+        arabic: `مُرَبِّي / تَرْبِيَة`,
+        explanation: `‘মুরাব্বি’ হলেন সেই সত্তা, যিনি অত্যন্ত মমতা, ধৈর্য ও প্রজ্ঞার সাথে কোনো সৃষ্টিকে শূন্য অবস্থা থেকে তিলে তিলে গড়ে তোলেন। একটি নবজাতক শিশু যেমন নিজের কোনো প্রয়োজন মেটাতে পারে না, তেমনি মানুষ জন্ম থেকে মৃত্যু পর্যন্ত প্রতি মুহূর্তে আল্লাহর তারবিয়াহ্ বা লালন-পালনের ওপর নির্ভরশীল।`,
+        verseRef: `সূরা আল-ইসরা (১৭:২৪)`,
+        verseAr: `وَاخْفِضْ لَهُمَا جَنَاحَ الذُّلِّ مِنَ الرَّحْمَةِ وَقُل رَّبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا`,
+        verseBn: `“আর তাদের উভয়ের জন্য দয়ার সাথে বিনয়ের ডানা নত করে দাও এবং বলো, ‘হে আমার রব! তাদের উভয়ের প্রতি রহম করো, যেমন তারা আমাকে শৈশবে লালন-পালন (রাব্বায়ানি) করেছেন।’”`,
+        example: `এখানে ‘রাব্বায়ানি’ (رَبَّيَانِي) ক্রিয়াপদটি ব্যবহৃত হয়েছে। পিতা-মাতা সন্তানকে শৈশবে যে স্নেহ, খাদ্য, নিরাপত্তা ও শিক্ষার মাধ্যমে বড় করে তোলেন—তা রাব্ব-এর অসীম লালন-পালনেরই একটি ক্ষুদ্র মানবিক প্রতিচ্ছবি।`
+      },
+      {
+        stepLabel: `মাত্রা ২ / ৫ · কর্তৃত্ব ও সার্বভৌমত্ব`,
+        rootLabel: `মূল ধারণা: আস-সায়াদাহ্`,
+        title: `সৈয়দ (পরম অধিপতি ও কর্তৃত্বশীল)`,
+        arabic: `سَيِّد`,
+        explanation: `‘রাব্ব’ শব্দের আরেকটি মৌলিক অর্থ হলো ‘সৈয়দ’—অর্থাৎ চূড়ান্ত কর্তৃত্বের অধিকারী, নেতা ও পরম অধিপতি। যিনি কেবল দয়াময় অভিভাবকই নন, বরং যাঁর আদেশ ও আইন মেনে চলা প্রতিটি সৃষ্টির জন্য অপরিহার্য। তাঁর কর্তৃত্বের ওপর আর কোনো কর্তৃত্ব নেই।`,
+        verseRef: `সূরা আন-নাস (১১৪:১–২) ও সূরা গাফির (৪০:২৭)`,
+        verseAr: `إِنِّي عُذْتُ بِرَبِّي وَرَبِّكُم مِّن كُلِّ مُتَكَبِّرٍ`,
+        verseBn: `“নিশ্চয়ই আমি আমার রব ও তোমাদের রবের কাছে আশ্রয় প্রার্থনা করছি প্রত্যেক অহংকারী থেকে।”`,
+        example: `একটি রাষ্ট্রে বা পরিবারে যেমন প্রধান কর্তা থাকেন যাঁর নির্দেশে শৃঙ্খলা বজায় থাকে, তেমনি সমগ্র বিশ্বব্রহ্মাণ্ডের শৃঙ্খলা টিকে আছে মহান ‘রাব্ব’-এর পরম কর্তৃত্বের অধীনে। শয়তান বা কোনো অহংকারী শক্তি তাঁর সার্বভৌমত্বের বাইরে যেতে পারে না।`
+      },
+      {
+        stepLabel: `মাত্রা ৩ / ৫ · পথনির্দেশনা`,
+        rootLabel: `মূল ধারণা: আল-ইরশাদ ও হিদায়াহ্`,
+        title: `মুরশিদ (কল্যাণময় পথপ্রদর্শক)`,
+        arabic: `مُرْشِد`,
+        explanation: `একজন পরিপূর্ণ ‘রাব্ব’ তাঁর সৃষ্টিকে কেবল অস্তিত্ব দিয়ে ছেড়ে দেন না; বরং সঠিক ও নিরাপদ পথের দিশা দেন। ‘মুরশিদ’ হিসেবে আল্লাহ মানুষকে বুদ্ধি, বিবেক, প্রকৃতির নিদর্শন এবং সর্বশেষ ও শ্রেষ্ঠ উপহার হিসেবে ‘ওহী ও কুরআন’ দান করেছেন, যাতে মানুষ ভ্রান্তির অন্ধকারে হারিয়ে না যায়।`,
+        verseRef: `সূরা ত্বা-হা (২০:১৩) ও সূরা আল-আলাক (৯৬:১)`,
+        verseAr: `وَأَنَا اخْتَرْتُكَ فَاسْتَمِعْ لِمَا يُوحَىٰ`,
+        verseBn: `“আর আমি তোমাকে মনোনীত করেছি, অতএব যা ওহী করা হচ্ছে তা মনোযোগ দিয়ে শোনো।”`,
+        example: `একজন দক্ষ শিক্ষক বা পথপ্রদর্শক যেমন শিক্ষার্থীকে হাতে ধরে ভুল থেকে বাঁচিয়ে সঠিক গন্তব্যে পৌঁছে দেন, তেমনি আল্লাহ নবী-রাসূল ও কিতাব পাঠিয়ে মানুষকে ইহকাল ও পরকালের কল্যাণের পথ প্রদর্শন করেন।`
+      },
+      {
+        stepLabel: `মাত্রা ৪ / ৫ · অনুগ্রহ ও রিজিক`,
+        rootLabel: `মূল ধারণা: আল-ইন'আম`,
+        title: `মুন'ইম (অবিরাম অনুগ্রহদাতা)`,
+        arabic: `مُنْعِم`,
+        explanation: `‘মুন'ইম’ অর্থ যিনি নিরবচ্ছিন্নভাবে নেয়ামত বা অনুগ্রহ বর্ষণ করেন। মানুষের অস্তিত্ব, শ্বাস নেওয়ার বাতাস, পানযোগ্য পানি, দৃষ্টিশক্তি, সুস্থতা এবং সর্বোপরি ঈমানের আলো—প্রতিটি নেয়ামত কোনো বিনিময় ছাড়াই মহান রাব্ব দান করে চলেছেন।`,
+        verseRef: `সূরা আল-আলাক (৯৬:৬–৭) — নেয়ামত ভুলে যাওয়ার সতর্কতা`,
+        verseAr: `كَلَّا إِنَّ الْإِنسَانَ لَيَطْغَىٰ ۝ أَن رَّآهُ اسْتَغْنَىٰ`,
+        verseBn: `“কখনো নয়, নিশ্চয়ই মানুষ সীমালঙ্ঘন করে, কারণ সে নিজেকে অভাবমুক্ত মনে করে।”`,
+        example: `মানুষ যখন নিজের অর্থ, বিদ্যা বা ক্ষমতা দেখে ভাবে সে কারো মুখাপেক্ষী নয়, তখন সে ভুলে যায় যে তার প্রতিটি সামর্থ্য আসলে ‘মুন'ইম’-এর দান। কৃতজ্ঞ বান্দা অনুগ্রহকারীর দয়া স্মরণ করে বিনয়ী হয়।`
+      },
+      {
+        stepLabel: `মাত্রা ৫ / ৫ · ধারণ ও পরিচালনা`,
+        rootLabel: `মূল ধারণা: আল-কাইয়ুমিয়্যাত`,
+        title: `আল-কাইয়ুম (বিশ্বজগতের ধারক ও নিয়ন্ত্রক)`,
+        arabic: `الْقَيُّوم`,
+        explanation: `‘আল-কাইয়ুম’ অর্থ যিনি নিজে স্বয়ং প্রতিষ্ঠিত এবং সমগ্র সৃষ্টিজগতকে প্রতি মুহূর্তে ধারণ করে রেখেছেন। তিনি এক মুহূর্তের জন্য তত্ত্বাবধান সরিয়ে নিলে আকাশ, পৃথিবী ও সমস্ত প্রাণী ধ্বংস হয়ে যেত।`,
+        verseRef: `প্রকৃতির নিদর্শন — চারাগাছ ও পৃথিবীর উদাহরণ`,
+        verseAr: `اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ`,
+        verseBn: `“পড়ো তোমার রবের নামে, যিনি সৃষ্টি করেছেন (এবং সবকিছুকে অস্তিত্বে ধরে রেখেছেন)।”`,
+        example: `চারাগাছ ও পৃথিবীর উদাহরণ: মাটির নিচে একটি ক্ষুদ্র বীজ রোপণের পর সেটি নিজ শক্তিতে বড় হতে পারে না। মাটির উর্বরতা, বৃষ্টির পানি, সূর্যের তাপ ও বায়ুমণ্ডলের অক্সিজেন—বিশাল পৃথিবীর এই পুরো ব্যবস্থাকে সুনিপুণভাবে ধরে রেখে একটি চারাগাছকে মহীরুহে পরিণত করেন ‘আল-কাইয়ুম’।`
+      }
+    ];
+
+    const SAPLING_STAGES = [
+      {
+        badge: `ধাপ ১ / ৪ · সূচনা`,
+        caption: `ধাপ ১: বীজ ও অস্তিত্বের সূচনা`,
+        heading: `বীজ বপন ও প্রাণের প্রথম স্পন্দন`,
+        body: `মাটির অন্ধকারে একটি ক্ষুদ্র বীজ নিস্তেজ পড়ে থাকে। নিজে থেকে অঙ্কুরিত হওয়ার কোনো ক্ষমতা তার নেই। রাব্ব-এর হুকুমে মাটির আর্দ্রতা ও তাপমাত্রা একত্র হয়ে বীজের ভেতর প্রাণের সূচনা ঘটায়।`
+      },
+      {
+        badge: `ধাপ ২ / ৪ · সুরক্ষা ও পুষ্টি`,
+        caption: `ধাপ ২: অঙ্কুরোদগম ও সুরক্ষা`,
+        heading: `মাটি ভেদ করে কোমল অঙ্কুরের উত্থান`,
+        body: `বীজ ফেটে নরম অঙ্কুর বের হওয়ার পর বাতাস, পোকামাকড় ও রোদের তীব্রতা থেকে তার সুরক্ষা প্রয়োজন হয়। পৃথিবীর মাটি ও আবহাওয়াকে উপযোগী করে রেখে ‘আল-কাইয়ুম’ সেই ক্ষুদ্র চারাটিকে বাঁচিয়ে রাখেন।`
+      },
+      {
+        badge: `ধাপ ৩ / ৪ · ক্রমবিকাশ (حَالًا فَحَالًا)`,
+        caption: `ধাপ ৩: শাখা-প্রশাখা ও ক্রমবিকাশ`,
+        heading: `এক স্তর থেকে আরেক স্তরে ধারাবাহিক বৃদ্ধি`,
+        body: `ইমাম রাগিব আল-ইসফাহানির ভাষায় এটিই ‘হালান ফা-হালান’—ধাপে ধাপে উন্নয়ন। পাতা, কাণ্ড ও শিকড় প্রতিদিন সামান্য সামান্য করে বাড়ে; সূর্যালোক ও পানির নিখুঁত ভারসাম্যে চারাগাছটি সবল হয়ে ওঠে।`
+      },
+      {
+        badge: `ধাপ ৪ / ৪ · পূর্ণতা (حَدُّ التَّمَامِ)`,
+        caption: `ধাপ ৪: ফুলে-ফলে পরিপূর্ণ মহীরুহ`,
+        heading: `চূড়ান্ত পরিপূর্ণতা ও ফলদান`,
+        body: `দীর্ঘ তারবিয়াহ্-র পর সেই ক্ষুদ্র বীজটিই ছায়াদানকারী ও ফলদায়ী পূর্ণাঙ্গ বৃক্ষে পরিণত হয়। মানুষের জীবনও ঠিক তেমনি—শিশুকাল থেকে আধ্যাত্মিক পরিপক্বতা পর্যন্ত প্রতিটি ধাপে ‘রাব্ব’-এর তত্ত্বাবধানেই মানুষ পরিপূর্ণতা লাভ করে।`
+      }
+    ];
+
+    /* Track visited dimensions for progress indicator */
+    const visitedSet = new Set([0]);
+    let currentDimIndex = 0;
+
+    function selectDimension(index) {
+      if (index < 0 || index >= DIMENSIONS.length) return;
+      currentDimIndex = index;
+      visitedSet.add(index);
+
+      const d = DIMENSIONS[index];
+
+      /* Update nodes */
+      const nodes = document.querySelectorAll('.mindmap-node');
+      nodes.forEach(function (btn, idx) {
+        const isCurrent = idx === index;
+        btn.classList.toggle('is-active', isCurrent);
+        btn.setAttribute('aria-pressed', isCurrent ? 'true' : 'false');
+        if (visitedSet.has(idx)) {
+          btn.classList.add('is-visited');
+        }
+      });
+
+      /* Update SVG connector lines */
+      for (let i = 0; i < DIMENSIONS.length; i++) {
+        const line = document.getElementById('line-' + i);
+        if (line) {
+          line.classList.toggle('is-active', i === index);
+        }
+      }
+
+      /* Update Inspector Panel */
+      const progressEl = document.getElementById('mindmap-progress');
+      if (progressEl) progressEl.textContent = 'দেখা হয়েছে: ' + toBanglaDigit(visitedSet.size) + ' / ৫';
+
+      const stepBadge = document.getElementById('dim-step-badge');
+      if (stepBadge) stepBadge.textContent = d.stepLabel;
+
+      const rootBadge = document.getElementById('dim-root-badge');
+      if (rootBadge) rootBadge.textContent = d.rootLabel;
+
+      const titleEl = document.getElementById('dim-title');
+      if (titleEl) titleEl.textContent = d.title;
+
+      const arabicEl = document.getElementById('dim-arabic');
+      if (arabicEl) arabicEl.textContent = d.arabic;
+
+      const expEl = document.getElementById('dim-explanation');
+      if (expEl) expEl.textContent = d.explanation;
+
+      const refEl = document.getElementById('dim-verse-ref');
+      if (refEl) refEl.textContent = d.verseRef;
+
+      const verseArEl = document.getElementById('dim-verse-ar');
+      if (verseArEl) verseArEl.textContent = d.verseAr;
+
+      const verseBnEl = document.getElementById('dim-verse-bn');
+      if (verseBnEl) verseBnEl.textContent = d.verseBn;
+
+      const exampleEl = document.getElementById('dim-example');
+      if (exampleEl) exampleEl.textContent = d.example;
+    }
+
+    function stepDimension(delta) {
+      const next = (currentDimIndex + delta + DIMENSIONS.length) % DIMENSIONS.length;
+      selectDimension(next);
+    }
+
+    function selectStage(stageIndex) {
+      if (stageIndex < 0 || stageIndex >= SAPLING_STAGES.length) return;
+      const st = SAPLING_STAGES[stageIndex];
+
+      /* Update tabs */
+      const tabs = document.querySelectorAll('.stage-btn');
+      tabs.forEach(function (btn, idx) {
+        const active = idx === stageIndex;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+
+      /* Cumulative growth illustration: stages <= stageIndex stay visible */
+      for (let i = 0; i < SAPLING_STAGES.length; i++) {
+        const g = document.getElementById('svg-stage-' + i);
+        if (g) {
+          g.classList.toggle('is-highlighted', i <= stageIndex);
+          g.classList.toggle('is-dim', i > stageIndex);
+        }
+      }
+
+      const cap = document.getElementById('sapling-caption');
+      if (cap) cap.textContent = st.caption;
+
+      const badge = document.getElementById('stage-badge');
+      if (badge) badge.textContent = st.badge;
+
+      const heading = document.getElementById('stage-heading');
+      if (heading) heading.textContent = st.heading;
+
+      const body = document.getElementById('stage-body');
+      if (body) body.textContent = st.body;
+    }
+
+    function toBanglaDigit(num) {
+      const map = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+      return String(num).split('').map(function (ch) {
+        return map[Number(ch)] || ch;
+      }).join('');
+    }
+
+    /* Scroll reveal observer */
+    function initRevealObserver() {
+      const sections = document.querySelectorAll('.reveal-section');
+      if (!('IntersectionObserver' in window)) {
+        sections.forEach(function (el) { el.classList.add('is-visible'); });
+        return;
+      }
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      sections.forEach(function (el) {
+        observer.observe(el);
+      });
+    }
+
+    /* Initialize default state on load */
+    document.addEventListener('DOMContentLoaded', function () {
+      selectDimension(0);
+      selectStage(0);
+      initRevealObserver();
+    });
+  </script>
+</body>
+</html>

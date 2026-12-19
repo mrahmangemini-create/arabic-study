@@ -1,0 +1,2037 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="terracotta">
+  <title>পর্ব ৭: উপসংহার — সূরা ফাতিহা ও আন-নাসের মহামিলন</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Terracotta palette and tokens */
+      --background: #f9f3eb;
+      --surface-container-low: #f3e9dc;
+      --surface-container: #ede0d0;
+      --surface-container-high: #e4d4c0;
+      --surface-paper: #fdfaf5;
+
+      /* Ink */
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+
+      /* Borders */
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+      --featured-border: #c98a6b;
+      --emerald-border: #b5d6c9;
+      --button-secondary-border: #c4b29e;
+      --error-border: #dfb3b3;
+
+      /* Accents */
+      --primary: #b84a24;
+      --primary-hover: #9c3c1b;
+      --on-primary: #ffffff;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+      --secondary: #8f6524;
+      --tertiary: #1d6356;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+      --error: #b82929;
+      --error-container: #fbeaea;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #b84a24;
+      --data-2: #1d6356;
+      --data-3: #b5893e;
+      --data-4: #8c3838;
+      --data-context: #a39384;
+
+      /* Fonts (Bangla + Arabic + Terracotta pairing) */
+      --font-headline: 'Noto Serif Bengali', 'Cormorant Garamond', serif;
+      --font-body: 'Noto Sans Bengali', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Noto Sans Bengali', 'Plus Jakarta Sans', sans-serif;
+      --font-arabic: 'Amiri', serif;
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-arch: 28px 28px 6px 6px;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.04);
+      --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.07);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-gradient: linear-gradient(90deg, #d8c3b0, #b5893e, #d8c3b0);
+
+      /* 3. Shared Foundation Tokens */
+      --positive: var(--tertiary);
+      --warning: var(--secondary);
+      --focus: var(--primary);
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.125rem, 1.4rem + 2.8vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.3vw, 2.125rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.84rem);
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1140px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0;
+      letter-spacing: 0;
+    }
+    p { margin: 0; }
+
+    .hero {
+      padding-top: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .hero-kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0;
+    }
+
+    .badge-emerald {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--emerald-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .badge-terracotta {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--featured-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      color: var(--on-surface);
+      max-width: 24ch;
+    }
+    .title em {
+      font-style: normal;
+      color: var(--primary);
+      border-bottom: 3px solid var(--featured-border);
+      padding-bottom: var(--space-xs);
+    }
+
+    .lede {
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      line-height: 1.72;
+    }
+
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      margin-block: var(--space-sm);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    /* Riad Arch Metric Cards */
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .arch-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .arch-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .arch-card.is-featured {
+      background: var(--primary-container);
+      border-color: var(--featured-border);
+    }
+    .arch-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .arch-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.75rem, 1.4rem + 1vw, 2.35rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+    .arch-card.is-featured .arch-value {
+      color: var(--on-primary-container);
+    }
+    .arch-caption {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+
+    /* Section Architecture */
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .section-band {
+      background: var(--surface-container);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+    }
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      max-width: 68ch;
+    }
+    .section-title {
+      font-size: var(--headline-size);
+      line-height: 1.24;
+    }
+    .section-subtitle {
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+      line-height: 1.68;
+    }
+
+    /* Arabic Text */
+    .arabic-text {
+      font-family: var(--font-arabic);
+      font-size: clamp(1.375rem, 1.15rem + 0.8vw, 1.75rem);
+      line-height: 1.95;
+      color: var(--on-surface);
+      direction: rtl;
+      text-align: right;
+      margin: 0;
+    }
+    .arabic-inline {
+      font-family: var(--font-arabic);
+      font-size: 1.2em;
+      line-height: 1.5;
+      color: var(--on-surface);
+      padding-inline: var(--space-xs);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+      letter-spacing: 0;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled {
+      opacity: 0.52;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+    .btn-secondary {
+      background: var(--surface-paper);
+      color: var(--on-surface);
+      border-color: var(--button-secondary-border);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-low);
+      box-shadow: var(--soft-shadow);
+    }
+    .btn-emerald {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .btn-emerald:hover:not(:disabled) {
+      background: var(--on-tertiary-container);
+    }
+
+    /* Filter Chips */
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--warm-hairline);
+    }
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .filter-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-paper);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .filter-chip:hover {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .filter-chip.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--tertiary);
+    }
+
+    /* 10-Point Interactive Explorer Layout */
+    .explorer-layout {
+      display: grid;
+      grid-template-columns: minmax(260px, 0.9fr) minmax(0, 1.45fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .point-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .point-item {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-paper);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .point-item:hover {
+      background: var(--surface-container-low);
+      box-shadow: var(--soft-shadow);
+    }
+    .point-item.is-selected {
+      background: var(--primary-container);
+      border-color: var(--featured-border);
+      box-shadow: var(--soft-shadow-raised);
+    }
+
+    .point-num {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.875rem;
+      font-weight: 700;
+    }
+    .point-item.is-selected .point-num {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .point-item.is-studied .point-num {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    .point-meta {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .point-title {
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--on-surface);
+      line-height: 1.35;
+    }
+    .point-cat {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .point-status {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--tertiary);
+    }
+
+    /* Spotlight Comparison Stage */
+    .spotlight-card {
+      background: var(--surface-paper);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--soft-shadow-raised);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .spotlight-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--warm-hairline);
+    }
+
+    .spotlight-heading {
+      font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+      line-height: 1.3;
+    }
+
+    .dual-compare {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .surah-pane {
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      border: 1px solid var(--outline-variant);
+    }
+    .surah-pane.fatihah {
+      background: var(--primary-container);
+      border-color: var(--featured-border);
+    }
+    .surah-pane.nas {
+      background: var(--tertiary-container);
+      border-color: var(--emerald-border);
+    }
+
+    .pane-tag {
+      font-size: var(--label-size);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .surah-pane.fatihah .pane-tag { color: var(--on-primary-container); }
+    .surah-pane.nas .pane-tag { color: var(--on-tertiary-container); }
+
+    .pane-arabic {
+      background: var(--surface-paper);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .pane-text {
+      font-size: 0.95rem;
+      line-height: 1.65;
+      color: var(--on-surface);
+    }
+
+    .insight-box {
+      background: var(--surface-container-low);
+      border-left: 4px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .insight-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+    }
+
+    .spotlight-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--warm-hairline);
+    }
+    .nav-btn-group {
+      display: flex;
+      gap: var(--space-sm);
+    }
+
+    /* Full 10-Point Overview Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-paper);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--soft-shadow);
+    }
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    .compare-table thead th {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-md);
+      border-bottom: 2px solid var(--outline-variant);
+    }
+    .compare-table tbody td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      line-height: 1.58;
+    }
+    .compare-table tbody tr:last-child td { border-bottom: none; }
+    .compare-table tbody tr:hover { background: var(--surface-container-low); }
+    .table-num {
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    /* Adam (A.S.) & Sirat Diagram Section */
+    .diagram-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+
+    .diagram-panel {
+      background: var(--surface-paper);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+    .diagram-panel svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .verse-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .verse-card {
+      background: var(--surface-paper);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .verse-ref {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* Complete Surah An-Nas Summary & Translation */
+    .surah-two-parts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .part-box {
+      background: var(--surface-paper);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      box-shadow: var(--soft-shadow);
+    }
+    .part-box.part-one { border-top: 4px solid var(--tertiary); }
+    .part-box.part-two { border-top: 4px solid var(--primary); }
+
+    .ayah-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .ayah-row {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .ayah-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .ayah-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--secondary);
+      background: var(--surface-paper);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-full);
+      padding: 2px 10px;
+    }
+    .ayah-translation {
+      font-weight: 600;
+      color: var(--on-surface);
+      font-size: 0.98rem;
+    }
+    .ayah-note {
+      font-size: 0.88rem;
+      color: var(--on-surface-variant);
+    }
+
+    .hadith-callout {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-left: 4px solid var(--tertiary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    /* Final Assessment Quiz */
+    .quiz-shell {
+      background: var(--surface-paper);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--soft-shadow-raised);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .quiz-status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--warm-hairline);
+    }
+
+    .quiz-progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .quiz-progress-fill {
+      height: 100%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out);
+      width: 0%;
+    }
+
+    .quiz-question-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .quiz-q-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.42;
+      color: var(--on-surface);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .quiz-option {
+      width: 100%;
+      min-height: 52px;
+      text-align: left;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      font-size: 0.96rem;
+      line-height: 1.5;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option:hover:not(:disabled) {
+      background: var(--surface-container);
+      box-shadow: var(--soft-shadow);
+    }
+    .quiz-option.is-correct {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary);
+      color: var(--on-tertiary-container);
+      font-weight: 600;
+    }
+    .quiz-option.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .quiz-option:disabled {
+      cursor: default;
+    }
+
+    .option-letter {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-paper);
+      border: 1px solid var(--outline-variant);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .quiz-feedback {
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .quiz-feedback.is-correct {
+      background: var(--tertiary-container);
+      border-color: var(--emerald-border);
+      color: var(--on-tertiary-container);
+    }
+    .quiz-feedback.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error-border);
+      color: var(--on-surface);
+    }
+
+    .quiz-summary-panel {
+      background: var(--primary-container);
+      border: 1px solid var(--featured-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      align-items: flex-start;
+    }
+
+    .inline-notice {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+      min-height: 1.4em;
+    }
+
+    /* Footer / Source & Lecture Box */
+    .source-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-lg);
+    }
+    .source-info {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      max-width: 60ch;
+    }
+    .channel-code {
+      display: inline-block;
+      background: var(--surface-paper);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: 'Plus Jakarta Sans', monospace;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      margin-top: var(--space-xs);
+      word-break: break-all;
+    }
+
+    /* Reveal animation */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .arch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .explorer-layout { grid-template-columns: minmax(0, 1fr); }
+      .diagram-split { grid-template-columns: minmax(0, 1fr); }
+      .surah-two-parts { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .arch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm); }
+      .dual-compare { grid-template-columns: minmax(0, 1fr); }
+      .quiz-options { grid-template-columns: minmax(0, 1fr); }
+      .section-band, .spotlight-card, .quiz-shell, .source-card {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-on-scroll {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- Hero Section -->
+    <header class="hero">
+      <div class="hero-kicker-row">
+        <span class="kicker">পর্ব ৭ · উপসংহার · আল-বালাগুল মুবীন নোটস (পৃষ্ঠা ১৪–১৬)</span>
+        <span class="badge-emerald">কুরআনের সূচনা ও সমাপ্তির তাৎপর্য</span>
+      </div>
+      <h1 class="title">সূরা ফাতিহা ও সূরা আন-নাসের <em>মহামিলন</em></h1>
+      <p class="lede">
+        মহাগ্রন্থ আল-কুরআন শুরু হয়েছে হিদায়াত ও সরল পথ প্রার্থনার দু'আ দিয়ে (সূরা আল-ফাতিহা), আর সমাপ্ত হয়েছে সেই সরল পথে ওঁৎ পেতে থাকা শয়তানের কুমন্ত্রণা থেকে আশ্রয় প্রার্থনার দু'আ দিয়ে (সূরা আন-নাস)। শুরু ও শেষের এই দুই সূরার মধ্যে রয়েছে দশটি বিস্ময়কর কাঠামোগত ও অর্থগত সামঞ্জস্য।
+      </p>
+
+      <div class="ornament-rule" aria-hidden="true">◆ শুরু ও শেষের সমন্বয় ◆</div>
+
+      <section class="arch-grid" aria-label="মূল সারসংক্ষেপ সংখ্যা">
+        <div class="arch-card is-featured">
+          <span class="arch-label">তুলনামূলক সামঞ্জস্য</span>
+          <span class="arch-value">১০টি</span>
+          <span class="arch-caption">ফাতিহা বনাম আন-নাস</span>
+        </div>
+        <div class="arch-card">
+          <span class="arch-label">আল্লাহর ত্রয়ী নাম</span>
+          <span class="arch-value">৩টি</span>
+          <span class="arch-caption">রব · মালিক · ইলাহ</span>
+        </div>
+        <div class="arch-card">
+          <span class="arch-label">সূরা আন-নাস</span>
+          <span class="arch-value">৬ আয়াত</span>
+          <span class="arch-caption">দুটি মূল ভাগে বিন্যস্ত</span>
+        </div>
+        <div class="arch-card">
+          <span class="arch-label">সমগ্র সূরা মূল্যায়ন</span>
+          <span class="arch-value" id="hero-quiz-stat">০/১০</span>
+          <span class="arch-caption" id="hero-quiz-caption">ফাইনাল কুইজ স্কোর</span>
+        </div>
+      </section>
+    </header>
+
+    <!-- Section 1: 10-Point Interactive Comparative Chart -->
+    <section class="section-block reveal-on-scroll" id="comparison-section">
+      <div class="section-header">
+        <span class="kicker">প্রথম অংশ · ইন্টারএকটিভ তুলনামূলক চার্ট</span>
+        <h2 class="section-title">সূরা ফাতিহা বনাম সূরা আন-নাস: ১০টি তুলনা ও মিল</h2>
+        <p class="section-subtitle">
+          বাম দিকের তালিকা থেকে যেকোনো একটি পয়েন্ট নির্বাচন করে দুটি সূরার মধ্যকার আরবি আয়াত, বাংলা তাৎপর্য ও গভীর সম্পর্ক পাশাপাশি দেখুন। বিষয়ভিত্তিক ফিল্টার ব্যবহার করতে পারেন এবং প্রতিটি পয়েন্ট পড়া শেষে অগ্রগতি সংরক্ষণ করতে পারেন।
+        </p>
+      </div>
+
+      <div class="controls-row">
+        <div class="chip-group" role="group" aria-label="তুলনার বিষয়বস্তু ফিল্টার">
+          <button type="button" class="filter-chip is-active" onclick="filterComparison('all', this)">সবগুলো (১০)</button>
+          <button type="button" class="filter-chip" onclick="filterComparison('names', this)">আল্লাহর পরিচয় ও প্রার্থনা (৪)</button>
+          <button type="button" class="filter-chip" onclick="filterComparison('structure', this)">ভাষা ও কাঠামো (৩)</button>
+          <button type="button" class="filter-chip" onclick="filterComparison('protection', this)">শয়তানের চক্রান্ত ও সুরক্ষা (৩)</button>
+        </div>
+        <div class="progress-pill" id="study-progress-pill">অধ্যয়ন অগ্রগতি: ০ / ১০ সম্পন্ন</div>
+      </div>
+
+      <div class="explorer-layout">
+        <div class="point-list" id="comparison-list" role="listbox" aria-label="তুলনামূলক পয়েন্ট তালিকা"></div>
+
+        <article class="spotlight-card" id="comparison-spotlight" aria-live="polite">
+          <div class="spotlight-top">
+            <span class="badge-terracotta" id="spot-category">তুলনা নং ০১</span>
+            <button type="button" class="btn btn-secondary" id="spot-study-btn" onclick="toggleCurrentStudied()">পঠিত হিসেবে চিহ্নিত করুন</button>
+          </div>
+          <h3 class="spotlight-heading" id="spot-title"></h3>
+
+          <div class="dual-compare">
+            <div class="surah-pane fatihah">
+              <span class="pane-tag">সূরা আল-ফাতিহা (১ম সূরা · শুরু)</span>
+              <div class="pane-arabic">
+                <p class="arabic-text" dir="rtl" lang="ar" id="spot-fatihah-ar"></p>
+              </div>
+              <p class="pane-text" id="spot-fatihah-bn"></p>
+            </div>
+
+            <div class="surah-pane nas">
+              <span class="pane-tag">সূরা আন-নাস (১১৪তম সূরা · শেষ)</span>
+              <div class="pane-arabic">
+                <p class="arabic-text" dir="rtl" lang="ar" id="spot-nas-ar"></p>
+              </div>
+              <p class="pane-text" id="spot-nas-bn"></p>
+            </div>
+          </div>
+
+          <div class="insight-box">
+            <span class="insight-label">মহামিলনের মূল শিক্ষা</span>
+            <p id="spot-insight"></p>
+          </div>
+
+          <div class="spotlight-actions">
+            <div class="nav-btn-group">
+              <button type="button" class="btn btn-secondary" id="prev-point-btn" onclick="stepComparison(-1)">পূর্ববর্তী</button>
+              <button type="button" class="btn btn-primary" id="next-point-btn" onclick="stepComparison(1)">পরবর্তী পয়েন্ট</button>
+            </div>
+            <span class="inline-notice" id="study-notice"></span>
+          </div>
+        </article>
+      </div>
+
+      <!-- Full Scannable Comparison Table -->
+      <div class="table-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>ক্রম</th>
+              <th>তুলনার বিষয়</th>
+              <th>সূরা আল-ফাতিহা (শুরু)</th>
+              <th>সূরা আন-নাস (শেষ)</th>
+            </tr>
+          </thead>
+          <tbody id="comparison-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 2: Adam (A.S.), Sirat al-Mustaqim & Al-Fahsha -->
+    <section class="section-band section-block reveal-on-scroll">
+      <div class="section-header">
+        <span class="kicker">দ্বিতীয় অংশ · আদম (আ.)-এর কাহিনী, সরল পথ ও আল-ফাহশাআ</span>
+        <h2 class="section-title">কেন সরল পথ চাওয়ার পর সূরা আন-নাসেই আশ্রয় প্রয়োজন?</h2>
+        <p class="section-subtitle">
+          তাফসিরের নোটে সূরা আল-আ'রাফ ও সূরা আল-বাকারার আয়াতগুলোর আলোকে দেখানো হয়েছে—সূরা ফাতিহায় বান্দা যে 'সিরাতুল মুস্তাকিম' প্রার্থনা করে, ইবলিস ঠিক সেই সরল পথেই চারদিক থেকে ওঁৎ পেতে থাকার শপথ নিয়েছে। আর তার প্রথম ও প্রধান অস্ত্র হলো অন্তরে কুমন্ত্রণা দিয়ে অশ্লীলতা (আল-ফাহশাআ) ছড়ানো।
+        </p>
+      </div>
+
+      <div class="diagram-split">
+        <div class="diagram-panel">
+          <svg viewBox="0 0 560 410" role="img" aria-label="সরল পথে শয়তানের চারদিকের অবরোধ এবং আসমান থেকে আল্লাহর আশ্রয়ের চিত্র">
+            <rect x="8" y="8" width="544" height="394" rx="12" fill="var(--surface-paper)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+
+            <!-- Top Shelter from Allah (Above) -->
+            <rect x="130" y="24" width="300" height="62" rx="10" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="1.5"/>
+            <text x="280" y="49" text-anchor="middle" fill="var(--on-tertiary-container)" font-family="var(--font-body)" font-size="14" font-weight="700">উপরের দিক: আল্লাহর আশ্রয় (সূরা আন-নাস)</text>
+            <text x="280" y="71" text-anchor="middle" fill="var(--on-tertiary-container)" font-family="var(--font-body)" font-size="12">রব · মালিক · ইলাহের কাছে সুরক্ষা প্রার্থনা</text>
+
+            <!-- Vertical Light / Guidance Arrow -->
+            <line x1="280" y1="86" x2="280" y2="164" stroke="var(--tertiary)" stroke-width="2" stroke-dasharray="5 4"/>
+            <polygon points="280,168 274,157 286,157" fill="var(--tertiary)"/>
+
+            <!-- Straight Path (Sirat al-Mustaqim) -->
+            <rect x="76" y="176" width="408" height="58" rx="8" fill="var(--primary-container)" stroke="var(--featured-border)" stroke-width="1.5"/>
+            <text x="280" y="201" text-anchor="middle" fill="var(--on-primary-container)" font-family="var(--font-body)" font-size="15" font-weight="700">আস-সিরাতুল মুস্তাকিম (সরল পথ — সূরা ফাতিহা ১:৬)</text>
+            <text x="280" y="222" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="12">ইবলিসের শপথ: আমি আপনার সরল পথেই বসে থাকব (আ'রাফ ৭:১৬)</text>
+
+            <!-- 4 Directions of Attack -->
+            <!-- Front / Left -->
+            <rect x="24" y="256" width="122" height="52" rx="8" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1"/>
+            <text x="85" y="278" text-anchor="middle" fill="var(--primary)" font-family="var(--font-body)" font-size="13" font-weight="700">সামনে থেকে</text>
+            <text x="85" y="297" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="11">আখিরাত ভুলিয়ে দেওয়া</text>
+
+            <!-- Behind / Right -->
+            <rect x="156" y="256" width="122" height="52" rx="8" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1"/>
+            <text x="217" y="278" text-anchor="middle" fill="var(--primary)" font-family="var(--font-body)" font-size="13" font-weight="700">পেছন থেকে</text>
+            <text x="217" y="297" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="11">দুনিয়ার মোহে টানা</text>
+
+            <!-- Right Side -->
+            <rect x="288" y="256" width="122" height="52" rx="8" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1"/>
+            <text x="349" y="278" text-anchor="middle" fill="var(--primary)" font-family="var(--font-body)" font-size="13" font-weight="700">ডান দিক থেকে</text>
+            <text x="349" y="297" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="11">নেক আমলে সন্দেহ ঢোকানো</text>
+
+            <!-- Left Side -->
+            <rect x="420" y="256" width="116" height="52" rx="8" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1"/>
+            <text x="478" y="278" text-anchor="middle" fill="var(--primary)" font-family="var(--font-body)" font-size="13" font-weight="700">বাম দিক থেকে</text>
+            <text x="478" y="297" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="11">পাপ ও প্রবৃত্তিতে প্রলুব্ধ করা</text>
+
+            <!-- Weapon Box at Bottom -->
+            <rect x="40" y="328" width="480" height="58" rx="8" fill="var(--error-container)" stroke="var(--error-border)" stroke-width="1.2"/>
+            <text x="280" y="352" text-anchor="middle" fill="var(--error)" font-family="var(--font-body)" font-size="14" font-weight="700">প্রধান অস্ত্র: আল-ওয়াসওয়াস ও আল-ফাহশাআ (মন্দ ও অশ্লীলতা)</text>
+            <text x="280" y="373" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-body)" font-size="12">আদম (আ.)-এর লজ্জাস্থান উন্মোচন থেকে শুরু (৭:২০) এবং অশ্লীলতার নির্দেশ (২:১৬৯)</text>
+          </svg>
+        </div>
+
+        <div class="verse-stack">
+          <div class="verse-card">
+            <span class="verse-ref">সূরা আল-আ'রাফ (৭:১৬–১৭) — সরল পথে শয়তানের শপথ</span>
+            <p class="arabic-text" dir="rtl" lang="ar">قَالَ فَبِمَا أَغْوَيْتَنِي لَأَقْعُدَنَّ لَهُمْ صِرَاطَكَ الْمُسْتَقِيمَ ۝ ثُمَّ لَآتِيَنَّهُم مِّن بَيْنِ أَيْدِيهِمْ وَمِنْ خَلْفِهِمْ وَعَنْ أَيْمَانِهِمْ وَعَن شَمَائِلِهِمْ</text>
+            <p class="ayah-note">“সে বলল, আপনি আমাকে যেভাবে পথভ্রষ্ট করলেন, আমিও অবশ্যই তাদের জন্য আপনার সরল পথে বসে থাকব। এরপর তাদের কাছে আসব সামনে, পেছনে, ডান ও বাম দিক থেকে।”</p>
+          </div>
+
+          <div class="verse-card">
+            <span class="verse-ref">সূরা আল-আ'রাফ (৭:২০) — আদম (আ.)-কে প্রথম কুমন্ত্রণা</span>
+            <p class="arabic-text" dir="rtl" lang="ar">فَوَسْوَسَ لَهُمَا الشَّيْطَانُ لِيُبْدِيَ لَهُمَا مَا وُورِيَ عَنْهُمَا مِن سَوْآتِهِمَا</p>
+            <p class="ayah-note">“অতঃপর শয়তান উভয়কে কুমন্ত্রণা দিল, যাতে তাদের লজ্জাস্থান—যা তাদের থেকে গোপন ছিল—তা প্রকাশ করে দেয়।”</p>
+          </div>
+
+          <div class="verse-card">
+            <span class="verse-ref">সূরা আল-বাকারা (২:১৬৯) — শয়তানের প্রধান অস্ত্র আল-ফাহশাআ</span>
+            <p class="arabic-text" dir="rtl" lang="ar">إِنَّمَا يَأْمُرُكُم بِالسُّوءِ وَالْفَحْشَاءِ وَأَن تَقُولُوا عَلَى اللَّهِ مَا لَا تَعْلَمُونَ</p>
+            <p class="ayah-note">“সে তো তোমাদের কেবল মন্দ ও অশ্লীলতার (আল-ফাহশাআ) এবং আল্লাহর সম্পর্কে না জেনে কথা বলার নির্দেশ দেয়।”</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Complete Surah An-Nas Summary & Translation -->
+    <section class="section-block reveal-on-scroll">
+      <div class="section-header">
+        <span class="kicker">তৃতীয় অংশ · সম্পূর্ণ সূরার সারসংক্ষেপ ও অনুবাদ</span>
+        <h2 class="section-title">সূরা আন-নাস: দুই অংশে পূর্ণাঙ্গ পাঠ ও তাৎপর্য</h2>
+        <p class="section-subtitle">
+          ছয় আয়াতের এই সূরাটি দুটি সুবিন্যস্ত অংশে বিভক্ত। প্রথম তিন আয়াতে আশ্রয়দাতা মহান আল্লাহর তিনটি মহিমান্বিত পরিচয়, আর শেষ তিন আয়াতে কুমন্ত্রণাদানকারী শত্রু ও তার কার্যপদ্ধতির স্বরূপ উন্মোচিত হয়েছে।
+        </p>
+      </div>
+
+      <div class="surah-two-parts">
+        <!-- Part 1: Ayahs 1-3 -->
+        <div class="part-box part-one">
+          <div>
+            <span class="badge-emerald">প্রথম ভাগ · আয়াত ১–৩</span>
+            <h3 style="margin-top: var(--space-sm);">আশ্রয়দাতা আল্লাহর তিনটি পরিচয়</h3>
+          </div>
+          <div class="ayah-list">
+            <div class="ayah-row">
+              <div class="ayah-header">
+                <span class="ayah-badge">আয়াত ১</span>
+                <span class="ayah-note">রব্বিন নাস (সৃষ্টিকর্তা ও লালন-পালনকারী)</span>
+              </div>
+              <p class="arabic-text" dir="rtl" lang="ar">قُلْ أَعُوذُ بِرَبِّ النَّاسِ</p>
+              <p class="ayah-translation">বলুন, আমি আশ্রয় প্রার্থনা করছি মানুষের প্রতিপালকের (রবের) নিকট,</p>
+              <p class="ayah-note">যিনি মানুষকে সৃষ্টি করেছেন, জীবন-জীবিকা ও হেফাজতের ব্যবস্থা করেন—তাই বিপদে প্রথমেই তাঁর আশ্রয় নিতে হয়।</p>
+            </div>
+
+            <div class="ayah-row">
+              <div class="ayah-header">
+                <span class="ayah-badge">আয়াত ২</span>
+                <span class="ayah-note">মালিকিন নাস (সর্বময় ক্ষমতার অধিপতি)</span>
+              </div>
+              <p class="arabic-text" dir="rtl" lang="ar">مَلِكِ النَّاسِ</p>
+              <p class="ayah-translation">মানুষের প্রকৃত অধিপতির (মালিকের) নিকট,</p>
+              <p class="ayah-note">দুনিয়ার শাসকদের ক্ষমতা সীমিত; আল্লাহ মানুষের অন্তর, দেহ ও সমগ্র সৃষ্টির নিরঙ্কুশ মালিক।</p>
+            </div>
+
+            <div class="ayah-row">
+              <div class="ayah-header">
+                <span class="ayah-badge">আয়াত ৩</span>
+                <span class="ayah-note">ইলাহিন নাস (একমাত্র উপাস্য ও ভালোবাসার কেন্দ্র)</span>
+              </div>
+              <p class="arabic-text" dir="rtl" lang="ar">إِلَٰهِ النَّاسِ</p>
+              <p class="ayah-translation">মানুষের একমাত্র উপাস্যের (ইলাহের) নিকট—</p>
+              <p class="ayah-note">প্রবৃত্তি বা অহংকারকে ‘ইলাহ’ বানানো থেকেই শয়তান সুযোগ নেয়; কেবল আল্লাহকে ইলাহ মানলেই অন্তর নিরাপদ হয়।</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Part 2: Ayahs 4-6 -->
+        <div class="part-box part-two">
+          <div>
+            <span class="badge-terracotta">দ্বিতীয় ভাগ · আয়াত ৪–৬</span>
+            <h3 style="margin-top: var(--space-sm);">অনিষ্টকারীর পরিচয় ও আক্রমণের ক্ষেত্র</h3>
+          </div>
+          <div class="ayah-list">
+            <div class="ayah-row">
+              <div class="ayah-header">
+                <span class="ayah-badge">আয়াত ৪</span>
+                <span class="ayah-note">আল-ওয়াসওয়াস আল-খান্নাস</span>
+              </div>
+              <p class="arabic-text" dir="rtl" lang="ar">مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ</p>
+              <p class="ayah-translation">আত্মগোপনকারী কুমন্ত্রণাদাতার অনিষ্ট থেকে,</p>
+              <p class="ayah-note">‘ওয়াসওয়াস’ মানে বারবার ফিসফিস করে কুপ্ররোচনা দেওয়া; ‘খান্নাস’ মানে যে আল্লাহর জিকির ও স্মরণে গুটিয়ে পিছু হটে, কিন্তু গাফেল হলেই আবার ফিরে আসে।</p>
+            </div>
+
+            <div class="ayah-row">
+              <div class="ayah-header">
+                <span class="ayah-badge">আয়াত ৫</span>
+                <span class="ayah-note">সুদূরিন নাস (বক্ষস্থল ও অন্তর)</span>
+              </div>
+              <p class="arabic-text" dir="rtl" lang="ar">الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ</p>
+              <p class="ayah-translation">যে মানুষের অন্তরে (বক্ষস্থলে) কুমন্ত্রণা দেয়,</p>
+              <p class="ayah-note">‘ক্বলব’ বা মূল হৃদয়ের চারপাশে থাকা বক্ষস্থলে (‘সুদূর’) শয়তান আবেগ, সন্দেহ ও প্রবৃত্তির বীজ বপন করে।</p>
+            </div>
+
+            <div class="ayah-row">
+              <div class="ayah-header">
+                <span class="ayah-badge">আয়াত ৬</span>
+                <span class="ayah-note">জিন ও মানুষ শয়তান</span>
+              </div>
+              <p class="arabic-text" dir="rtl" lang="ar">مِنَ الْجِنَّةِ وَالنَّاسِ</p>
+              <p class="ayah-translation">জিনদের মধ্য থেকে হোক অথবা মানুষের মধ্য থেকে।</p>
+              <p class="ayah-note">মানুষ শয়তানরা দৃশ্যমান অসৎ সঙ্গ ও কুপরামর্শ দিয়ে ক্ষতি করে—কখনো কখনো তারা অদৃশ্য জিন শয়তানের চেয়েও বেশি বিভ্রান্তিকর হয়।</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hadith-callout">
+        <span class="kicker">তাফসির নোট থেকে প্রাসঙ্গিক হাদিস · সহীহ মুসলিম</span>
+        <p class="arabic-text" dir="rtl" lang="ar" style="font-size: 1.35rem;">مَا مِنْكُمْ مِنْ أَحَدٍ إِلَّا وَقَدْ وُكِّلَ بِهِ قَرِينُهُ مِنَ الْجِنِّ... وَإِيَّايَ إِلَّا أَنَّ اللَّهَ أَعَانَنِي عَلَيْهِ فَأَسْلَمَ فَلَا يَأْمُرُنِي إِلَّا بِخَيْرٍ</p>
+        <p>
+          রাসূলুল্লাহ (সা.) বলেছেন: “তোমাদের প্রত্যেকের সাথেই জিনদের মধ্য থেকে একজন সঙ্গী (ক্বারীন) নিযুক্ত রয়েছে।” সাহাবিরা জিজ্ঞেস করলেন, “আপনার সাথেও কি, হে আল্লাহর রাসূল?” তিনি বললেন: “হ্যাঁ, আমার সাথেও। তবে আল্লাহ আমাকে তার বিরুদ্ধে সাহায্য করেছেন, ফলে সে অনুগত হয়ে গেছে—এখন সে আমাকে কেবল ভালো কাজের কথাই বলে।” — তাই আল্লাহর সাহায্য ও সূরা আন-নাসের নিয়মিত আমল ছাড়া এই অভ্যন্তরীণ কুমন্ত্রণা থেকে কেউ নিরাপদ নয়।
+        </p>
+      </div>
+    </section>
+
+    <!-- Section 4: Interactive Final Assessment Quiz -->
+    <section class="section-block reveal-on-scroll" id="quiz-section">
+      <div class="section-header">
+        <span class="kicker">চতুর্থ অংশ · ফাইনাল অ্যাসেসমেন্ট কুইজ</span>
+        <h2 class="section-title">সম্পূর্ণ সূরা আন-নাস ও মহামিলন মূল্যায়ন</h2>
+        <p class="section-subtitle">
+          সূরা আন-নাসের শাব্দিক তাৎপর্য, তাফসির নোটের মূল শিক্ষা এবং সূরা আল-ফাতিহার সাথে এর ১০টি সামঞ্জস্যের ওপর ভিত্তি করে ১০টি প্রশ্নের ফাইনাল কুইজ। আপনার উত্তর ও স্কোর স্বয়ংক্রিয়ভাবে সংরক্ষিত হবে।
+        </p>
+      </div>
+
+      <div class="quiz-shell">
+        <div class="quiz-status-bar">
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center;">
+            <span class="badge-terracotta" id="quiz-q-counter">প্রশ্ন ১ / ১০</span>
+            <span class="badge-emerald" id="quiz-score-badge">সঠিক উত্তর: ০</span>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+            <button type="button" class="btn btn-secondary" id="quiz-reset-btn" onclick="handleQuizReset(this)">কুইজ রিসেট করুন</button>
+            <button type="button" class="btn btn-secondary" id="quiz-export-btn" onclick="exportStudyReport()">সারসংক্ষেপ ডাউনলোড</button>
+          </div>
+        </div>
+
+        <div class="quiz-progress-track" aria-hidden="true">
+          <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+        </div>
+
+        <div id="quiz-active-area" class="quiz-question-card">
+          <div class="quiz-q-title" id="quiz-question-text"></div>
+          <div class="quiz-options" id="quiz-options-grid"></div>
+          <div class="quiz-feedback" id="quiz-feedback-box" hidden>
+            <strong id="quiz-feedback-title"></strong>
+            <p id="quiz-feedback-desc"></p>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md);">
+            <div class="nav-btn-group">
+              <button type="button" class="btn btn-secondary" id="quiz-prev-btn" onclick="moveQuizQuestion(-1)">পূর্ববর্তী প্রশ্ন</button>
+              <button type="button" class="btn btn-primary" id="quiz-next-btn" onclick="moveQuizQuestion(1)">পরবর্তী প্রশ্ন</button>
+            </div>
+            <span class="inline-notice" id="quiz-inline-msg"></span>
+          </div>
+        </div>
+
+        <div id="quiz-summary-area" class="quiz-summary-panel" hidden>
+          <span class="badge-emerald">মূল্যায়ন সম্পন্ন হয়েছে</span>
+          <h3 id="summary-grade-title"></h3>
+          <p id="summary-grade-desc"></p>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-xs);">
+            <button type="button" class="btn btn-primary" onclick="reviewQuizFromStart()">উত্তরগুলো পর্যালোচনা করুন</button>
+            <button type="button" class="btn btn-secondary" onclick="handleQuizReset(this)">নতুন করে পরীক্ষা দিন</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Lecture Playlist & Source Attribution -->
+    <footer class="source-card reveal-on-scroll">
+      <div class="source-info">
+        <span class="kicker">তথ্যসূত্র ও মূল লেকচার প্লেলিস্ট</span>
+        <h3>আল-বালাগুল মুবীন — সূরা আন-নাস তাফসির সিরিজ</h3>
+        <p style="color: var(--on-surface-variant);">
+          এই উপসংহার অধ্যায়টি <strong>Surah An-Nas Notes from Al Balaghul Mubin (পৃষ্ঠা ১–১৬, বিশেষত পর্ব ৭: পৃষ্ঠা ১৪–১৬)</strong> অবলম্বনে নির্মিত। মূল অডিও-ভিডিও লেকচার প্লেলিস্ট ও সম্পূর্ণ তাফসির সিরিজ পেতে নিচের চ্যানেল রেফারেন্সটি ব্যবহার করুন:
+        </p>
+        <div>
+          <span class="channel-code" id="playlist-ref-text">youtube.com/channel/UCHsWfOl91OIuPUpjiEB8zpQ</span>
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: var(--space-xs); align-items: flex-start;">
+        <button type="button" class="btn btn-emerald" onclick="copyPlaylistRef()">চ্যানেল লিংক রেফারেন্স কপি করুন</button>
+        <span class="inline-notice" id="copy-playlist-msg"></span>
+      </div>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const COMPARISONS = [
+      {
+        id: 1,
+        category: `names`,
+        categoryLabel: `আল্লাহর পরিচয় ও প্রার্থনা`,
+        title: `ইসতিআনাহ বনাম ইসতিআযাহ (সাহায্য ও আশ্রয় প্রার্থনা)`,
+        fatihahAr: `إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ`,
+        fatihahBn: `“আমরা একমাত্র আপনারই ইবাদত করি এবং আপনারই সাহায্য (ইসতিআনাহ) চাই।” (আয়াত ৫) — এখানে ভালো কাজ, ইবাদত ও হিদায়াতের পথে অগ্রসর হওয়ার জন্য ইতিবাচক সাহায্য চাওয়া হয়েছে।`,
+        nasAr: `قُلْ أَعُوذُ بِرَبِّ النَّاسِ`,
+        nasBn: `“বলুন, আমি মানুষের রবের নিকট আশ্রয় (ইসতিআযাহ) প্রার্থনা করছি।” (আয়াত ১) — এখানে অদৃশ্য ও দৃশ্যমান শত্রুর আক্রমণ ও কুমন্ত্রণা থেকে বাঁচার জন্য সুরক্ষা চাওয়া হয়েছে।`,
+        shortFatihah: `ইসতিআনাহ: ইবাদত ও হিদায়াতে সাহায্য প্রার্থনা`,
+        shortNas: `ইসতিআযাহ: অনিষ্ট থেকে আশ্রয় ও সুরক্ষা প্রার্থনা`,
+        insight: `একটি সূরা মানুষকে কল্যাণের পথে শক্তি জোগায় (ইসতিআনাহ), আর অন্যটি সেই পথের বাধা ও কুমন্ত্রণা থেকে নিরাপত্তা দেয় (ইসতিআযাহ)। মুমিনের জীবনে উভয়টিই অবিচ্ছেদ্য।`
+      },
+      {
+        id: 2,
+        category: `names`,
+        categoryLabel: `আল্লাহর পরিচয় ও প্রার্থনা`,
+        title: `আল্লাহর তিনটি মহান নাম ও গুণের ধারাবাহিকতা`,
+        fatihahAr: `الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ۝ مَالِكِ يَوْمِ الدِّينِ`,
+        fatihahBn: `এখানে আল্লাহর তিনটি পরিচয় রয়েছে: ১) রব (সকল সৃষ্টির প্রতিপালক), ২) মালিক (বিচার দিনের অধিপতি), এবং ৩) আল্লাহ (যাঁর সমস্ত প্রশংসা ও ইবাদত করা হয়)।`,
+        nasAr: `بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ`,
+        nasBn: `এখানেও ঠিক একই ক্রমে তিনটি পরিচয় এসেছে: ১) রব্বিন নাস (মানুষের পালনকর্তা), ২) মালিকিন নাস (মানুষের অধিপতি), এবং ৩) ইলাহিন নাস (মানুষের উপাস্য)।`,
+        shortFatihah: `রব্বুল আলামীন, মালিকি ইয়াওমিদ্দীন, আল্লাহ`,
+        shortNas: `রব্বিন নাস, মালিকিন নাস, ইলাহিন নাস`,
+        insight: `উভয় সূরাতেই বান্দা যখন আল্লাহর কাছে ফরিয়াদ করে, তখন একই ক্রমে রবুবিয়্যাত (পালন), মালিকিয়্যাত (শাসন) ও উলুহিয়্যাত (ইবাদত ও ভালোবাসা)—এই তিনটি ভিত্তির মাধ্যমে আল্লাহর নৈকট্য খোঁজে।`
+      },
+      {
+        id: 3,
+        category: `names`,
+        categoryLabel: `আল্লাহর পরিচয় ও প্রার্থনা`,
+        title: `দয়া ও রহমতের থিম (প্রত্যক্ষ বনাম পরোক্ষ রহমত)`,
+        fatihahAr: `الرَّحْمَٰنِ الرَّحِيمِ`,
+        fatihahBn: `সূরা আল-ফাতিহায় ‘আর-রহমান’ ও ‘আর-রহীম’ গুণ দুটির মাধ্যমে আল্লাহর অসীম দয়া ও করুণার সরাসরি ও প্রত্যক্ষ উল্লেখ করা হয়েছে।`,
+        nasAr: `قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ`,
+        nasBn: `সূরা আন-নাসে ‘রহমান’ বা ‘রহীম’ শব্দটি সরাসরি নেই; কিন্তু অসহায় মানুষকে শয়তানের গোপন কুমন্ত্রণা থেকে নিজের আশ্রয়ে গ্রহণ করাই তাঁর বাস্তব ও পরোক্ষ রহমতের প্রকাশ।`,
+        shortFatihah: `‘আর-রহমান, আর-রহীম’ হিসেবে প্রত্যক্ষ দয়ার উল্লেখ`,
+        shortNas: `রব-মালিক-ইলাহের আশ্রয়ে রক্ষার মাধ্যমে পরোক্ষ দয়া`,
+        insight: `ফাতিহায় যে রব নিজের দয়ার ঘোষণা দিয়েছেন, আন-নাসে তিনি সেই দয়ার বাস্তব প্রয়োগ দেখিয়েছেন—যেন বান্দা শয়তানের কবল থেকে নিরাপদ আশ্রয় পায়।`
+      },
+      {
+        id: 4,
+        category: `structure`,
+        categoryLabel: `ভাষা ও কাঠামো`,
+        title: `একবচন বনাম বহুবচন (উম্মাহর ইবাদত বনাম একান্ত সুরক্ষা)`,
+        fatihahAr: `إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ۝ اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ`,
+        fatihahBn: `সমগ্র সূরা ফাতিহায় প্রার্থনা করা হয়েছে বহুবচনে—‘আমরা ইবাদত করি’, ‘আমরা সাহায্য চাই’, ‘আমাদেরকে সরল পথ দেখান’।`,
+        nasAr: `قُلْ أَعُوذُ بِرَبِّ النَّاسِ`,
+        nasBn: `সূরা আন-নাসে আদেশ এসেছে একবচনে—‘বলুন, আমি আশ্রয় চাইছি’। এখানে প্রতিটি ব্যক্তি নিজের জন্য আলাদাভাবে আশ্রয় প্রার্থনা করে।`,
+        shortFatihah: `বহুবচন (আমরা): সমগ্র উম্মাহর সম্মিলিত প্রার্থনা`,
+        shortNas: `একবচন (আমি): ব্যক্তিগত অন্তরের কুমন্ত্রণা থেকে সুরক্ষা`,
+        insight: `ইবাদত ও হিদায়াতের পথে চলা একটি সামষ্টিক ও জামাতবদ্ধ দায়িত্ব; কিন্তু শয়তানের ওয়াসওয়াসা আঘাত হানে প্রতিটি মানুষের একান্ত ব্যক্তিগত বক্ষস্থলে, তাই আশ্রয়ও চাইতে হয় একবচনে।`
+      },
+      {
+        id: 5,
+        category: `structure`,
+        categoryLabel: `ভাষা ও কাঠামো`,
+        title: `সর্বজনীনতা ও কল্যাণ লাভ বনাম মানবকেন্দ্রিকতা ও ক্ষতি রোধ`,
+        fatihahAr: `رَبِّ الْعَالَمِينَ ... صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ`,
+        fatihahBn: `এখানে আল্লাহ সমগ্র সৃষ্টিজগতের রব (রব্বুল আলামীন) এবং বান্দা নিয়ামত ও কল্যাণ লাভের আবেদন জানায়।`,
+        nasAr: `بِرَبِّ النَّاسِ ... مِنْ شَرِّ الْوَسْوَاسِ`,
+        nasBn: `এখানে সৃষ্টিজগৎ থেকে দৃষ্টি বিশেষভাবে মানুষের (আন-নাস) ওপর কেন্দ্রীভূত হয়েছে এবং অকল্যাণ ও ক্ষতি (শার) প্রতিহত করার আবেদন করা হয়েছে।`,
+        shortFatihah: `রব্বুল আলামীন ও নেয়ামত/কল্যাণ অর্জনের দু'আ`,
+        shortNas: `রব্বিন নাস ও অকল্যাণ/ক্ষতি প্রতিহত করার দু'আ`,
+        insight: `ইসলামি মূলনীতি অনুযায়ী কল্যাণ অর্জন এবং অকল্যাণ প্রতিহত করা—কুরআনের শুরু ও শেষ সূরা মিলে মানুষের আধ্যাত্মিক চাহিদার এই দুই দিককে পূর্ণতা দিয়েছে।`
+      },
+      {
+        id: 6,
+        category: `protection`,
+        categoryLabel: `শয়তানের চক্রান্ত ও সুরক্ষা`,
+        title: `দুটি নেতিবাচক প্রভাব (দুই ভ্রান্ত ধারা বনাম দুই শয়তানি উৎস)`,
+        fatihahAr: `غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ`,
+        fatihahBn: `দুটি নেতিবাচক পরিণতি থেকে মুক্তি চাওয়া হয়েছে: ১) যাদের ওপর ক্রোধ পতিত হয়েছে (জেনেও অবাধ্য), ২) যারা পথভ্রষ্ট হয়েছে (অজ্ঞতায় বিভ্রান্ত)।`,
+        nasAr: `مِنَ الْجِنَّةِ وَالنَّاسِ`,
+        nasBn: `দুটি নেতিবাচক উৎস থেকে আশ্রয় চাওয়া হয়েছে: ১) অদৃশ্য জিন শয়তান (অন্তরের প্ররোচনাদাতা), ২) দৃশ্যমান মানুষ শয়তান (অসৎ সঙ্গ ও বিভ্রান্তকারী)।`,
+        shortFatihah: `মাগদুব আলাইহিম ও দাল্লীন — দুটি বিভ্রান্ত পরিণতি`,
+        shortNas: `আল-জিন্নাহ ও আন-নাস — দুটি কুমন্ত্রণাদাতা উৎস`,
+        insight: `সূরা ফাতিহায় যে দুই ধরনের পথভ্রষ্টতা থেকে বেঁচে থাকার আবেদন করা হয়েছে, সূরা আন-নাসে সেই পথভ্রষ্টতা সৃষ্টিকারী দুই শ্রেণির শত্রুকেই চিহ্নিত করা হয়েছে।`
+      },
+      {
+        id: 7,
+        category: `structure`,
+        categoryLabel: `ভাষা ও কাঠামো`,
+        title: `দুটি স্পষ্ট ভাগ (উভয় সূরার কাঠামোগত প্রতিসাম্য)`,
+        fatihahAr: `الْحَمْدُ لِلَّهِ ... ۝ اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ`,
+        fatihahBn: `সূরা ফাতিহা দুটি ভাগে বিভক্ত: প্রথম অংশে আল্লাহর প্রশংসা ও গুণকীর্তন, দ্বিতীয় অংশে বান্দার দু'আ ও হিদায়াতের আবেদন।`,
+        nasAr: `بِرَبِّ النَّاسِ ... ۝ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ`,
+        nasBn: `সূরা আন-নাসও দুটি ভাগে বিভক্ত: প্রথম তিন আয়াতে আশ্রয়দাতা আল্লাহর তিনটি পরিচয়, আর শেষ তিন আয়াতে অনিষ্টকারী শয়তানের স্বরূপ বর্ণনা।`,
+        shortFatihah: `ভাগ ১: আল্লাহর প্রশংসা · ভাগ ২: বান্দার প্রার্থনা`,
+        shortNas: `ভাগ ১: আশ্রয়দাতার পরিচয় · ভাগ ২: অনিষ্টকারীর বিবরণ`,
+        insight: `উভয় সূরাই প্রথমে আল্লাহর মহিমা হৃদয়ে জাগ্রত করে, তারপর বান্দার মূল প্রয়োজন—হিদায়াত অথবা সুরক্ষা—পেশ করে।`
+      },
+      {
+        id: 8,
+        category: `protection`,
+        categoryLabel: `শয়তানের চক্রান্ত ও সুরক্ষা`,
+        title: `আদম (আ.)-এর কাহিনী ও সরল পথ (আস-সিরাতুল মুস্তাকিম)`,
+        fatihahAr: `اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ`,
+        fatihahBn: `বান্দা কুরআনের শুরুতে আল্লাহর কাছে একমাত্র ‘সরল পথ’ (আস-সিরাতুল মুস্তাকিম) লাভের জন্য দু'আ করে।`,
+        nasAr: `لَأَقْعُدَنَّ لَهُمْ صِرَاطَكَ الْمُسْتَقِيمَ`,
+        nasBn: `আদম (আ.)-কে সিজদা করতে অস্বীকার করে ইবলিস শপথ করেছিল (আ'রাফ ৭:১৬): “আমি অবশ্যই তাদের জন্য আপনার সরল পথেই বসে থাকব।”`,
+        shortFatihah: `সরল পথ (আস-সিরাতুল মুস্তাকিম) দেখানোর প্রার্থনা`,
+        shortNas: `সরল পথে ওঁৎ পেতে থাকা শয়তানের কুমন্ত্রণা থেকে আশ্রয়`,
+        insight: `বান্দা যে পথ চায়, শয়তান ঠিক সেই পথেই চারদিক থেকে অবরোধ গড়ে তোলে। তাই সরল পথ পাওয়ার পাশাপাশি সেই পথে টিকে থাকতে সূরা আন-নাসের আশ্রয় অপরিহার্য।`
+      },
+      {
+        id: 9,
+        category: `protection`,
+        categoryLabel: `শয়তানের চক্রান্ত ও সুরক্ষা`,
+        title: `শয়তানের প্রধান অস্ত্র: অশ্লীলতা / আল-ফাহশাআ`,
+        fatihahAr: `صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ`,
+        fatihahBn: `ফাতিহায় নবী, সিদ্দিক ও পবিত্র-চরিত্র নেয়ামতপ্রাপ্ত বান্দাদের পবিত্র পথে চলার আকুতি জানানো হয়েছে।`,
+        nasAr: `فَوَسْوَسَ لَهُمَا الشَّيْطَانُ ... إِنَّمَا يَأْمُرُكُم بِالسُّوءِ وَالْفَحْشَاءِ`,
+        nasBn: `আদম ও হাওয়া (আ.)-কে দেওয়া শয়তানের প্রথম ওয়াসওয়াসার লক্ষ্য ছিল লজ্জাস্থান উন্মোচন (আ'রাফ ৭:২০); আর বাকারা ২:১৬৯ অনুযায়ী তার প্রধান অস্ত্রই হলো মন্দ ও অশ্লীলতা (আল-ফাহশাআ)।`,
+        shortFatihah: `নেয়ামতপ্রাপ্তদের পবিত্র ও শালীন পথে চলার আকুতি`,
+        shortNas: `ওয়াসওয়াসার মাধ্যমে লজ্জা ও অশ্লীলতার (ফাহশাআ) আক্রমণ রোধ`,
+        insight: `শয়তান প্রথমে অন্তরে কুমন্ত্রণা দিয়ে লজ্জা ও শালীনতাকে আঘাত করে। সূরা আন-নাস অন্তরের সেই গোপন প্ররোচনা থেকে নৈতিক পবিত্রতা রক্ষা করে।`
+      },
+      {
+        id: 10,
+        category: `names`,
+        categoryLabel: `আল্লাহর পরিচয় ও প্রার্থনা`,
+        title: `দু'আ দিয়ে শুরু ও দু'আ দিয়ে শেষ (কুরআনের বৃত্ত পূর্ণতা)`,
+        fatihahAr: `بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ... اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ`,
+        fatihahBn: `সমগ্র আল-কুরআন শুরু হয়েছে একটি মহামূল্যবান দু'আ দিয়ে—যেখানে পাঠক আল্লাহর কাছে সঠিক জীবনপথ (হিদায়াত) ভিক্ষা চায়।`,
+        nasAr: `قُلْ أَعُوذُ بِرَبِّ النَّاسِ ... مِنَ الْجِنَّةِ وَالنَّاسِ`,
+        nasBn: `সমগ্র আল-কুরআন শেষ হয়েছে একটি সুরক্ষামূলক দু'আ দিয়ে—যেখানে পাঠক প্রাপ্ত হিদায়াতকে রক্ষা করার জন্য শয়তানের অনিষ্ট থেকে আশ্রয় চায়।`,
+        shortFatihah: `কুরআনের শুরু: হিদায়াত লাভের দু'আ`,
+        shortNas: `কুরআনের শেষ: প্রাপ্ত হিদায়াত রক্ষার দু'আ`,
+        insight: `কুরআনের সূচনা ও সমাপ্তি একটি পূর্ণাঙ্গ আধ্যাত্মিক বৃত্ত তৈরি করেছে: শুরুতে আল্লাহর কাছে পথ চাওয়া (ফাতিহা), মাঝে ১১২ সূরায় পথের দিশা লাভ, আর শেষে সেই পথ হারানোর ভয়ে আল্লাহর আশ্রয় চাওয়া (আন-নাস)।`
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        q: `সূরা আল-ফাতিহা ও সূরা আন-নাসের মূল প্রার্থনার ধরনে প্রধান পার্থক্য কী?`,
+        options: [
+          `ফাতিহায় ইসতিআনাহ (সাহায্য প্রার্থনা) এবং আন-নাসে ইসতিআযাহ (আশ্রয় প্রার্থনা)`,
+          `ফাতিহায় কেবল প্রশংসা এবং আন-নাসে কেবল আইনগত বিধান`,
+          `ফাতিহায় দুনিয়ার সম্পদ এবং আন-নাসে জান্নাতের বিবরণ`,
+          `উভয় সূরাতেই কেবল অতীত জাতির ইতিহাস বর্ণিত হয়েছে`
+        ],
+        correct: 0,
+        explanation: `সঠিক! সূরা আল-ফাতিহায় “ইয়্যাকা নাসতাঈন” দ্বারা সাহায্য প্রার্থনা (ইসতিআনাহ) এবং সূরা আন-নাসে “আউযু বিরাব্বিন নাস” দ্বারা অনিষ্ট থেকে আশ্রয় প্রার্থনা (ইসতিআযাহ) শেখানো হয়েছে।`
+      },
+      {
+        q: `সূরা আন-নাসের প্রথম তিন আয়াতে আল্লাহর কোন তিনটি পরিচয় ক্রমানুসারে এসেছে?`,
+        options: [
+          `খালিক, রাজ্জাক ও গাফফার`,
+          `রব (প্রতিপালক), মালিক (অধিপতি) ও ইলাহ (উপাস্য)`,
+          `রহমান, রহীম ও কারীম`,
+          `আলীম, হাকীম ও বাসীর`
+        ],
+        correct: 1,
+        explanation: `আয়াত ১–৩ অনুযায়ী ক্রমটি হলো: রব্বিন নাস, মালিকিন নাস এবং ইলাহিন নাস—যা সূরা ফাতিহার রব, মালিক ও আল্লাহর পরিচয়ের সাথে হুবহু সামঞ্জস্যপূর্ণ।`
+      },
+      {
+        q: `সূরা আল-ফাতিহায় ‘নাসতাঈন’ ও ‘ইহদিনা’ বহুবচন হলেও সূরা আন-নাসে ‘আউযু’ একবচন হওয়ার তাৎপর্য কী?`,
+        options: [
+          `সূরা আন-নাস কেবল একজনের ওপর নাজিল হয়েছিল`,
+          `হিদায়াত ও ইবাদত সামষ্টিক বিষয়, কিন্তু কুমন্ত্রণা ব্যক্তিগত অন্তরে আঘাত হানে`,
+          `বহুবচনে আশ্রয় চাওয়া আরবি ব্যাকরণে নিষিদ্ধ`,
+          `সূরা ফাতিহা কেবল মদীনায় নাজিল হয়েছিল`
+        ],
+        correct: 1,
+        explanation: `ইবাদত ও হিদায়াত উম্মাহর সম্মিলিত যাত্রা; পক্ষান্তরে শয়তানের ওয়াসওয়াসা প্রতিটি ব্যক্তির একান্ত বক্ষস্থলে (সুদূর) আসে—তাই প্রতিটি মানুষকে ব্যক্তিগতভাবে আশ্রয় চাইতে হয়।`
+      },
+      {
+        q: `‘আল-ওয়াসওয়াস আল-খান্নাস’ বলতে শয়তানের কোন স্বভাবটি বোঝানো হয়েছে?`,
+        options: [
+          `সে সর্বদা প্রকাশ্যে মানুষের সামনে যুদ্ধ করে`,
+          `সে গোপনে ফিসফিস করে কুমন্ত্রণা দেয় এবং আল্লাহর জিকির করলে গুটিয়ে সরে পড়ে`,
+          `সে কেবল ঘুমন্ত অবস্থায় মানুষকে ভয় দেখায়`,
+          `মানুষ তাওবা করলেও সে কখনো পিছু হটে না`
+        ],
+        correct: 1,
+        explanation: `‘ওয়াসওয়াস’ অর্থ বারবার গোপন কুমন্ত্রণা দেওয়া এবং ‘খান্নাস’ অর্থ যে আল্লাহর স্মরণের সাথে সাথে সঙ্কুচিত হয়ে পিছু হটে, কিন্তু মানুষ অসতর্ক হলেই আবার ফিরে আসে।`
+      },
+      {
+        q: `সূরা আন-নাসের ৫ম আয়াত অনুযায়ী শয়তান মানুষের ঠিক কোথায় কুমন্ত্রণা দেয়?`,
+        options: [
+          `মানুষের দৃষ্টিশক্তিতে (আবসার)`,
+          `মানুষের বক্ষস্থল বা অন্তরের বহির্ভাগে (সুদূরিন নাস)`,
+          `মানুষের কর্মক্ষেত্রে`,
+          `মানুষের শ্রবণেন্দ্রিয়ের বাইরে`
+        ],
+        correct: 1,
+        explanation: `আয়াত ৫-এ বলা হয়েছে: “আল্লাযী ইউওয়াসওয়িসু ফী সুদূরিন নাস” — অর্থাৎ সে মানুষের বক্ষস্থলে (সুদূর) কুমন্ত্রণা প্রবেশ করায়।`
+      },
+      {
+        q: `সূরা আল-আ'রাফের ৭:১৬ আয়াত অনুযায়ী ইবলিস মানুষের জন্য ঠিক কোথায় বসে থাকার শপথ নিয়েছে?`,
+        options: [
+          `বায়তুল্লাহর প্রবেশপথে`,
+          `আল্লাহর সরল পথে (সিরাতাকাল মুস্তাকিম)`,
+          `কেবল মরুভূমির নির্জন স্থানে`,
+          `কেবল রাতের অন্ধকারে`
+        ],
+        correct: 1,
+        explanation: `ইবলিস বলেছিল: “লা-আক্বউদান্না লাহুম সিরাতাকাল মুস্তাকিম”—আমি অবশ্যই আপনার সরল পথে বসে থাকব। আর সূরা ফাতিহায় বান্দা ঠিক সেই সরল পথই প্রার্থনা করে।`
+      },
+      {
+        q: `আদম ও হাওয়া (আ.)-কে দেওয়া শয়তানের প্রথম কুমন্ত্রণা (আ'রাফ ৭:২০) এবং সূরা বাকারা (২:১৬৯) অনুযায়ী তার প্রধান অস্ত্র কী?`,
+        options: [
+          `কেবল শারীরিক দুর্বলতা সৃষ্টি করা`,
+          `অশ্লীলতা (আল-ফাহশাআ), মন্দ কাজ ও লজ্জা-শালীনতা ধ্বংস করা`,
+          `কেবল ধন-সম্পদ বৃদ্ধি করে দেওয়া`,
+          `মানুষকে বিজ্ঞানচর্চায় বাধা দেওয়া`
+        ],
+        correct: 1,
+        explanation: `আদম (আ.)-এর ক্ষেত্রে প্রথম কুমন্ত্রণার লক্ষ্য ছিল লজ্জাস্থান উন্মোচন করা, আর সূরা বাকারা ২:১৬৯ স্পষ্ট বলে—শয়তান কেবল মন্দ (আস-সূ) ও অশ্লীলতার (আল-ফাহশাআ) নির্দেশ দেয়।`
+      },
+      {
+        q: `সূরা ফাতিহার দুটি নেতিবাচক পরিণতি (মাগদুব আলাইহিম ও দাল্লীন)-এর সাথে সূরা আন-নাসের কোন দুটি উৎসের মিল রয়েছে?`,
+        options: [
+          `রব ও মালিক`,
+          `জিন শয়তান ও মানুষ শয়তান (মিনাল জিন্নাতি ওয়ান নাস)`,
+          `দিন ও রাত`,
+          `দুনিয়া ও আখিরাত`
+        ],
+        correct: 1,
+        explanation: `সূরা ফাতিহায় যে দুই ভ্রান্ত ধারা থেকে মুক্তি চাওয়া হয়েছে, সূরা আন-নাসে সেই ভ্রষ্টতা সৃষ্টিকারী দুটি উৎস—অদৃশ্য জিন ও দৃশ্যমান মানুষ শয়তান—থেকে আশ্রয় চাওয়া হয়েছে।`
+      },
+      {
+        q: `সহীহ মুসলিমের হাদিস অনুযায়ী প্রত্যেক মানুষের সাথে থাকা জিন সঙ্গী (ক্বারীন) সম্পর্কে রাসূলুল্লাহ (সা.) কী জানিয়েছেন?`,
+        options: [
+          `কেবল কাফিরদের সাথে ক্বারীন থাকে`,
+          `প্রত্যেকের সাথেই ক্বারীন রয়েছে; তবে আল্লাহর সাহায্যে নবী (সা.)-এর ক্বারীন অনুগত হয়ে গিয়েছিল`,
+          `সাহাবিদের সাথে কোনো ক্বারীন ছিল না`,
+          `ক্বারীন কেবল মৃত্যুর সময় উপস্থিত হয়`
+        ],
+        correct: 1,
+        explanation: `সহীহ মুসলিমের হাদিসে রাসূল (সা.) বলেন: তোমাদের প্রত্যেকের সাথেই জিন ক্বারীন নিযুক্ত আছে; আল্লাহর সাহায্যে আমার ক্বারীন অনুগত হয়ে গেছে, সে কেবল ভালো কাজের কথাই বলে।`
+      },
+      {
+        q: `সমগ্র আল-কুরআন সূরা ফাতিহা দিয়ে শুরু ও সূরা আন-নাস দিয়ে শেষ হওয়ার সামগ্রিক শিক্ষা কী?`,
+        options: [
+          `কুরআন শুরু হয়েছে দু'আ দিয়ে (হিদায়াত প্রার্থনা) এবং শেষও হয়েছে দু'আ দিয়ে (হিদায়াত রক্ষার আশ্রয় প্রার্থনা)`,
+          `কুরআনের শুরু ও শেষ কেবল ছোট সূরার উদাহরণ`,
+          `সূরা আন-নাস পড়লে সূরা ফাতিহা পড়ার প্রয়োজন নেই`,
+          `উভয় সূরা কেবল বিশেষ মৌসুমে পঠিতব্য`
+        ],
+        correct: 0,
+        explanation: `কুরআন শুরু হয়েছে পথ চাওয়ার দু'আ (ফাতিহা) দিয়ে আর শেষ হয়েছে সেই পথ হারানোর চক্রান্ত থেকে আশ্রয় চাওয়ার দু'আ (আন-নাস) দিয়ে—এটিই কুরআনের পূর্ণাঙ্গ আধ্যাত্মিক বৃত্ত।`
+      }
+    ];
+
+    let appState = {
+      activeFilter: `all`,
+      selectedComparisonId: 1,
+      studiedIds: [],
+      quizCurrentIndex: 0,
+      quizAnswers: {},
+      quizCompleted: false
+    };
+
+    function getFilteredComparisons() {
+      if (appState.activeFilter === `all`) return COMPARISONS;
+      return COMPARISONS.filter(function(item) {
+        return item.category === appState.activeFilter;
+      });
+    }
+
+    function renderComparisonList() {
+      const listEl = document.getElementById(`comparison-list`);
+      if (!listEl) return;
+
+      const items = getFilteredComparisons();
+      if (!items.some(function(i) { return i.id === appState.selectedComparisonId; }) && items.length > 0) {
+        appState.selectedComparisonId = items[0].id;
+      }
+
+      listEl.innerHTML = items.map(function(item) {
+        const isSelected = item.id === appState.selectedComparisonId;
+        const isStudied = appState.studiedIds.indexOf(item.id) !== -1;
+        const numLabel = item.id < 10 ? `০` + toBanglaDigits(item.id) : toBanglaDigits(item.id);
+        return `
+          <button
+            type="button"
+            class="point-item ${isSelected ? `is-selected` : ``} ${isStudied ? `is-studied` : ``}"
+            role="option"
+            aria-selected="${isSelected ? `true` : `false`}"
+            onclick="selectComparison(${item.id})"
+          >
+            <span class="point-num">${isStudied ? `✓` : numLabel}</span>
+            <span class="point-meta">
+              <span class="point-title">${item.title}</span>
+              <span class="point-cat">${item.categoryLabel}</span>
+              ${isStudied ? `<span class="point-status">পঠিত ও সম্পন্ন</span>` : ``}
+            </span>
+          </button>
+        `;
+      }).join(``);
+    }
+
+    function renderSpotlight() {
+      const item = COMPARISONS.find(function(c) { return c.id === appState.selectedComparisonId; }) || COMPARISONS[0];
+      if (!item) return;
+
+      const numLabel = item.id < 10 ? `০` + toBanglaDigits(item.id) : toBanglaDigits(item.id);
+      const isStudied = appState.studiedIds.indexOf(item.id) !== -1;
+
+      setText(`spot-category`, `তুলনা নং ${numLabel} · ${item.categoryLabel}`);
+      setText(`spot-title`, item.title);
+      setText(`spot-fatihah-ar`, item.fatihahAr);
+      setText(`spot-fatihah-bn`, item.fatihahBn);
+      setText(`spot-nas-ar`, item.nasAr);
+      setText(`spot-nas-bn`, item.nasBn);
+      setText(`spot-insight`, item.insight);
+
+      const studyBtn = document.getElementById(`spot-study-btn`);
+      if (studyBtn) {
+        studyBtn.textContent = isStudied ? `পঠিত চিহ্নিত আছে ✓` : `পঠিত হিসেবে চিহ্নিত করুন`;
+        studyBtn.className = isStudied ? `btn btn-emerald` : `btn btn-secondary`;
+      }
+
+      const items = getFilteredComparisons();
+      const idx = items.findIndex(function(i) { return i.id === item.id; });
+      const prevBtn = document.getElementById(`prev-point-btn`);
+      const nextBtn = document.getElementById(`next-point-btn`);
+      if (prevBtn) prevBtn.disabled = idx <= 0;
+      if (nextBtn) nextBtn.disabled = idx === -1 || idx >= items.length - 1;
+
+      const pill = document.getElementById(`study-progress-pill`);
+      if (pill) {
+        pill.textContent = `অধ্যয়ন অগ্রগতি: ${toBanglaDigits(appState.studiedIds.length)} / ১০ সম্পন্ন`;
+      }
+    }
+
+    function renderComparisonTable() {
+      const tbody = document.getElementById(`comparison-table-body`);
+      if (!tbody) return;
+      tbody.innerHTML = COMPARISONS.map(function(item) {
+        const numLabel = item.id < 10 ? `০` + toBanglaDigits(item.id) : toBanglaDigits(item.id);
+        return `
+          <tr>
+            <td class="table-num">${numLabel}</td>
+            <td><strong>${item.title}</strong></td>
+            <td>${item.shortFatihah}</td>
+            <td>${item.shortNas}</td>
+          </tr>
+        `;
+      }).join(``);
+    }
+
+    function filterComparison(category, btnEl) {
+      appState.activeFilter = category;
+      const chips = document.querySelectorAll(`.filter-chip`);
+      chips.forEach(function(chip) { chip.classList.remove(`is-active`); });
+      if (btnEl) btnEl.classList.add(`is-active`);
+      renderComparisonList();
+      renderSpotlight();
+      saveState();
+    }
+
+    function selectComparison(id) {
+      appState.selectedComparisonId = id;
+      setText(`study-notice`, ``);
+      renderComparisonList();
+      renderSpotlight();
+      saveState();
+    }
+
+    function stepComparison(delta) {
+      const items = getFilteredComparisons();
+      const currentIdx = items.findIndex(function(i) { return i.id === appState.selectedComparisonId; });
+      const nextIdx = currentIdx + delta;
+      if (nextIdx >= 0 && nextIdx < items.length) {
+        selectComparison(items[nextIdx].id);
+      }
+    }
+
+    function toggleCurrentStudied() {
+      const id = appState.selectedComparisonId;
+      const idx = appState.studiedIds.indexOf(id);
+      if (idx === -1) {
+        appState.studiedIds.push(id);
+        setText(`study-notice`, `পয়েন্টটি অধ্যয়ন তালিকায় সংরক্ষিত হয়েছে।`);
+      } else {
+        appState.studiedIds.splice(idx, 1);
+        setText(`study-notice`, `পঠিত চিহ্ন সরানো হয়েছে।`);
+      }
+      renderComparisonList();
+      renderSpotlight();
+      saveState();
+    }
+
+    function calculateQuizScore() {
+      let score = 0;
+      QUIZ_QUESTIONS.forEach(function(q, idx) {
+        if (appState.quizAnswers[idx] === q.correct) {
+          score += 1;
+        }
+      });
+      return score;
+    }
+
+    function renderQuiz() {
+      const qIdx = appState.quizCurrentIndex;
+      const total = QUIZ_QUESTIONS.length;
+      const question = QUIZ_QUESTIONS[qIdx];
+      if (!question) return;
+
+      const answeredCount = Object.keys(appState.quizAnswers).length;
+      const score = calculateQuizScore();
+
+      setText(`quiz-q-counter`, `প্রশ্ন ${toBanglaDigits(qIdx + 1)} / ${toBanglaDigits(total)}`);
+      setText(`quiz-score-badge`, `সঠিক উত্তর: ${toBanglaDigits(score)}`);
+      setText(`hero-quiz-stat`, `${toBanglaDigits(score)}/${toBanglaDigits(total)}`);
+
+      const progressEl = document.getElementById(`quiz-progress-fill`);
+      if (progressEl) {
+        progressEl.style.width = `${Math.round((answeredCount / total) * 100)}%`;
+      }
+
+      const activeArea = document.getElementById(`quiz-active-area`);
+      const summaryArea = document.getElementById(`quiz-summary-area`);
+
+      if (appState.quizCompleted) {
+        if (activeArea) activeArea.hidden = true;
+        if (summaryArea) summaryArea.hidden = false;
+        renderQuizSummary(score, total);
+        return;
+      }
+
+      if (activeArea) activeArea.hidden = false;
+      if (summaryArea) summaryArea.hidden = true;
+
+      setText(`quiz-question-text`, `${toBanglaDigits(qIdx + 1)}. ${question.q}`);
+
+      const optionsGrid = document.getElementById(`quiz-options-grid`);
+      const userChoice = appState.quizAnswers[qIdx];
+      const hasAnswered = typeof userChoice === `number`;
+      const letters = [`ক`, `খ`, `গ`, `ঘ`];
+
+      if (optionsGrid) {
+        optionsGrid.innerHTML = question.options.map(function(opt, optIdx) {
+          let cls = `quiz-option`;
+          if (hasAnswered) {
+            if (optIdx === question.correct) cls += ` is-correct`;
+            else if (optIdx === userChoice) cls += ` is-wrong`;
+          }
+          return `
+            <button
+              type="button"
+              class="${cls}"
+              ${hasAnswered ? `disabled` : ``}
+              onclick="selectQuizOption(${optIdx})"
+            >
+              <span class="option-letter">${letters[optIdx]}</span>
+              <span>${opt}</span>
+            </button>
+          `;
+        }).join(``);
+      }
+
+      const feedbackBox = document.getElementById(`quiz-feedback-box`);
+      if (feedbackBox) {
+        if (hasAnswered) {
+          feedbackBox.hidden = false;
+          const isCorrect = userChoice === question.correct;
+          feedbackBox.className = `quiz-feedback ${isCorrect ? `is-correct` : `is-wrong`}`;
+          setText(`quiz-feedback-title`, isCorrect ? `সঠিক উত্তর!` : `ভুল উত্তর — সঠিক ব্যাখ্যা দেখুন:`);
+          setText(`quiz-feedback-desc`, question.explanation);
+        } else {
+          feedbackBox.hidden = true;
+        }
+      }
+
+      const prevBtn = document.getElementById(`quiz-prev-btn`);
+      const nextBtn = document.getElementById(`quiz-next-btn`);
+      if (prevBtn) prevBtn.disabled = qIdx <= 0;
+      if (nextBtn) {
+        if (qIdx === total - 1) {
+          nextBtn.textContent = answeredCount === total ? `ফলাফল দেখুন` : `সব প্রশ্নের উত্তর দিন`;
+        } else {
+          nextBtn.textContent = `পরবর্তী প্রশ্ন`;
+        }
+      }
+    }
+
+    function renderQuizSummary(score, total) {
+      let grade = ``;
+      let msg = ``;
+      if (score >= 9) {
+        grade = `মুমতাজ (অসাধারণ অর্জন: ${toBanglaDigits(score)}/${toBanglaDigits(total)})`;
+        msg = `আপনি সূরা আন-নাস এবং সূরা ফাতিহার মধ্যকার ১০টি মহামিলন ও তাফসিরের প্রতিটি সূক্ষ্ম শিক্ষা অত্যন্ত স্পষ্টভাবে আত্মস্থ করেছেন।`;
+      } else if (score >= 7) {
+        grade = `জায়্যিদ জিদ্দান (খুব ভালো: ${toBanglaDigits(score)}/${toBanglaDigits(total)})`;
+        msg = `আপনার ধারণা অত্যন্ত দৃঢ়। ভুল হওয়া পয়েন্টগুলো আরেকবার পর্যালোচনা করলে আপনার প্রস্তুতি শতভাগ পূর্ণাঙ্গ হবে।`;
+      } else {
+        grade = `পুনরালোচনা প্রয়োজন (স্কোর: ${toBanglaDigits(score)}/${toBanglaDigits(total)})`;
+        msg = `উপরের ১০-পয়েন্ট তুলনামূলক চার্ট ও সূরার অনুবাদ অংশটি আরেকবার মনোযোগ দিয়ে পড়ে পুনরায় কুইজটি দিয়ে দেখুন।`;
+      }
+      setText(`summary-grade-title`, grade);
+      setText(`summary-grade-desc`, msg);
+      setText(`hero-quiz-caption`, `ফাইনাল স্কোর সম্পন্ন`);
+    }
+
+    function selectQuizOption(optIdx) {
+      const qIdx = appState.quizCurrentIndex;
+      if (typeof appState.quizAnswers[qIdx] === `number`) return;
+      appState.quizAnswers[qIdx] = optIdx;
+      setText(`quiz-inline-msg`, ``);
+      renderQuiz();
+      saveState();
+    }
+
+    function moveQuizQuestion(delta) {
+      const total = QUIZ_QUESTIONS.length;
+      const nextIdx = appState.quizCurrentIndex + delta;
+
+      if (delta > 0 && appState.quizCurrentIndex === total - 1) {
+        const answeredCount = Object.keys(appState.quizAnswers).length;
+        if (answeredCount < total) {
+          setText(`quiz-inline-msg`, `ফলাফল দেখতে অনুগ্রহ করে বাকি প্রশ্নের উত্তরও নির্বাচন করুন।`);
+          return;
+        }
+        appState.quizCompleted = true;
+        renderQuiz();
+        saveState();
+        return;
+      }
+
+      if (nextIdx >= 0 && nextIdx < total) {
+        appState.quizCurrentIndex = nextIdx;
+        setText(`quiz-inline-msg`, ``);
+        renderQuiz();
+        saveState();
+      }
+    }
+
+    function reviewQuizFromStart() {
+      appState.quizCompleted = false;
+      appState.quizCurrentIndex = 0;
+      renderQuiz();
+      saveState();
+    }
+
+    function handleQuizReset(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `নিশ্চিত করতে আবার ক্লিক করুন`;
+        setText(`quiz-inline-msg`, `সব উত্তর মুছে ফেলতে বাটনটি আবার চাপুন।`);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `কুইজ রিসেট করুন`;
+      }
+      appState.quizCurrentIndex = 0;
+      appState.quizAnswers = {};
+      appState.quizCompleted = false;
+      setText(`hero-quiz-caption`, `ফাইনাল কুইজ স্কোর`);
+      setText(`quiz-inline-msg`, `কুইজ নতুন করে শুরু হয়েছে।`);
+      renderQuiz();
+      saveState();
+    }
+
+    function exportStudyReport() {
+      const score = calculateQuizScore();
+      const lines = [
+        `পর্ব ৭: উপসংহার — সূরা ফাতিহা ও সূরা আন-নাসের মহামিলন`,
+        `উৎস: Al Balaghul Mubin (পৃষ্ঠা ১৪–১৬)`,
+        `--------------------------------------------------`,
+        `অধ্যয়নকৃত তুলনা পয়েন্ট: ${appState.studiedIds.length} / 10`,
+        `ফাইনাল কুইজ স্কোর: ${score} / ${QUIZ_QUESTIONS.length}`,
+        ``,
+        `১০টি তুলনা ও মিলের সারসংক্ষেপ:`
+      ];
+      COMPARISONS.forEach(function(item) {
+        lines.push(`${item.id}. ${item.title}`);
+        lines.push(`   - সূরা ফাতিহা: ${item.shortFatihah}`);
+        lines.push(`   - সূরা আন-নাস: ${item.shortNas}`);
+      });
+
+      const reportText = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: reportText,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `surah-fatihah-nas-summary.txt`
+        });
+        setText(`quiz-inline-msg`, `সারসংক্ষেপ ফাইল ডাউনলোড শুরু হয়েছে।`);
+      } else {
+        setText(`quiz-inline-msg`, `রিপোর্ট তৈরি হয়েছে (${reportText.length} অক্ষর)।`);
+      }
+    }
+
+    function copyPlaylistRef() {
+      const refText = `youtube.com/channel/UCHsWfOl91OIuPUpjiEB8zpQ`;
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
+        navigator.clipboard.writeText(refText).then(function() {
+          setText(`copy-playlist-msg`, `চ্যানেল রেফারেন্স কপি করা হয়েছে!`);
+        }).catch(function() {
+          setText(`copy-playlist-msg`, `উপরের বক্স থেকে টেক্সট কপি করুন।`);
+        });
+      } else {
+        setText(`copy-playlist-msg`, `উপরের বক্স থেকে টেক্সট নির্বাচন করে কপি করুন।`);
+      }
+    }
+
+    function toBanglaDigits(num) {
+      const bnDigits = [`০`, `১`, `২`, `৩`, `৪`, `৫`, `৬`, `৭`, `৮`, `৯`];
+      return String(num).replace(/\d/g, function(d) {
+        return bnDigits[Number(d)];
+      });
+    }
+
+    function setText(id, value) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = value;
+    }
+
+    async function saveState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState({
+            activeFilter: appState.activeFilter,
+            selectedComparisonId: appState.selectedComparisonId,
+            studiedIds: appState.studiedIds,
+            quizCurrentIndex: appState.quizCurrentIndex,
+            quizAnswers: appState.quizAnswers,
+            quizCompleted: appState.quizCompleted
+          });
+        } catch (err) {
+          /* ignore persistence errors in offline preview */
+        }
+      }
+    }
+
+    function initRevealObserver() {
+      const targets = document.querySelectorAll(`.reveal-on-scroll`);
+      if (!(`IntersectionObserver` in window)) {
+        targets.forEach(function(el) { el.classList.add(`is-visible`); });
+        return;
+      }
+      const observer = new IntersectionObserver(function(entries, obs) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      targets.forEach(function(el) { observer.observe(el); });
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (typeof saved.activeFilter === `string`) appState.activeFilter = saved.activeFilter;
+            if (typeof saved.selectedComparisonId === `number`) appState.selectedComparisonId = saved.selectedComparisonId;
+            if (Array.isArray(saved.studiedIds)) appState.studiedIds = saved.studiedIds;
+            if (typeof saved.quizCurrentIndex === `number`) appState.quizCurrentIndex = saved.quizCurrentIndex;
+            if (saved.quizAnswers && typeof saved.quizAnswers === `object`) appState.quizAnswers = saved.quizAnswers;
+            if (typeof saved.quizCompleted === `boolean`) appState.quizCompleted = saved.quizCompleted;
+          }
+        } catch (err) {
+          /* fallback to default state */
+        }
+      }
+
+      /* Sync active filter chip visual */
+      const filterMap = { all: 0, names: 1, structure: 2, protection: 3 };
+      const chips = document.querySelectorAll(`.filter-chip`);
+      const activeIdx = filterMap[appState.activeFilter];
+      if (typeof activeIdx === `number` && chips[activeIdx]) {
+        chips.forEach(function(c) { c.classList.remove(`is-active`); });
+        chips[activeIdx].classList.add(`is-active`);
+      }
+
+      renderComparisonList();
+      renderSpotlight();
+      renderComparisonTable();
+      renderQuiz();
+      initRevealObserver();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>

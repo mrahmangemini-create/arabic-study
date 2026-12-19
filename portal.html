@@ -104,6 +104,48 @@
       line-height: 1.3;
     }
 
+    .subject-switcher {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      margin: 10px 0 8px;
+      padding: 4px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .subject-tab {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-muted);
+      border-radius: 7px;
+      padding: 7px 6px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.25;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      text-align: center;
+    }
+    .subject-tab:hover {
+      color: var(--primary-ink);
+      background: var(--surface-card);
+    }
+    .subject-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(139, 58, 30, 0.22);
+    }
+    .subject-tab:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 1px;
+    }
+    body.subject-tadabbur .sync-btn.builder-btn {
+      display: none !important;
+    }
+
     .lesson-count {
       font-size: 12px;
       color: var(--ink-muted);
@@ -973,7 +1015,11 @@
         </div>
       </div>
       <span class="portal-kicker" id="portalKicker">স্ব-শিক্ষণ সহায়িকা</span>
-      <div class="portal-title">আরবি ব্যাকরণ ও ভাষা শিক্ষা</div>
+      <div class="portal-title" id="portalTitle">আরবি ব্যাকরণ ও ভাষা শিক্ষা</div>
+      <div class="subject-switcher" role="tablist" aria-label="বিষয় নির্বাচন করুন">
+        <button type="button" class="subject-tab active" id="tab-grammar" role="tab" aria-selected="true" onclick="switchSubject('grammar')">আরবি ব্যাকরণ</button>
+        <button type="button" class="subject-tab" id="tab-tadabbur" role="tab" aria-selected="false" onclick="switchSubject('tadabbur')">কুরআন তাদাব্বুর</button>
+      </div>
       <div class="lesson-count" id="lessonCount">মোট পাঠ: লোড হচ্ছে...</div>
       <div class="course-progress-box" id="courseProgressBox">
         <div class="course-progress-top">
@@ -1087,7 +1133,7 @@
     const GITHUB_USER = "mrahmangemini-create";
     const GITHUB_REPO = "arabic-study";
     const LESSONS_FOLDER = "lessons";
-    const CACHE_KEY = "auto_lessons_cache_v13";
+    const ACTIVE_SUBJECT_KEY = "study_portal_active_subject";
     const TOKEN_KEY = "study_portal_gh_token";
 
     const DEFAULT_LESSONS = [
@@ -1098,6 +1144,65 @@
       }
     ];
 
+    const DEFAULT_TADABBUR_MENUS = [
+      {
+        menuId: "tadabbur-surah-nas",
+        menuTitle: "সূরা আন-নাস তাদাব্বুর (৭ পর্ব)",
+        subject: "tadabbur",
+        lessons: [
+          {
+            id: "surah-nas-01",
+            title: "পর্ব ১: ভূমিকা ও সূরা আল-ফালাকের সাথে সম্পর্ক",
+            file: "tadabbur/surah-nas-01.html"
+          },
+          {
+            id: "surah-nas-02",
+            title: "পর্ব ২: ‘কুল’ (বলুন) এর তাৎপর্য ও শব্দার্থ — সূরা আন-নাস (আয়াত ১)",
+            file: "tadabbur/surah-nas-02.html"
+          },
+          {
+            id: "surah-nas-03",
+            title: "পর্ব ৩: রাব্বু আন-নাস — একজন পরিপূর্ণ প্রভুর পরিচয়",
+            file: "tadabbur/surah-nas-03.html"
+          },
+          {
+            id: "surah-nas-04",
+            title: "পর্ব ৪: মালিক ও ইলাহ — মানবজাতির মনস্তাত্ত্বিক অগ্রগতি",
+            file: "tadabbur/surah-nas-04.html"
+          },
+          {
+            id: "surah-nas-05",
+            title: "পর্ব ৫: আল-ওয়াসওয়াস আল-খান্নাস — কুমন্ত্রণার স্বরূপ",
+            file: "tadabbur/surah-nas-05.html"
+          },
+          {
+            id: "surah-nas-06",
+            title: "পর্ব ৬: শয়তানের লক্ষ্যবস্তু ও মাধ্যম — সূরা আন-নাস (আয়াত ৫–৬)",
+            file: "tadabbur/surah-nas-06.html"
+          },
+          {
+            id: "surah-nas-07",
+            title: "পর্ব ৭: উপসংহার — সূরা ফাতিহা ও আন-নাসের মহামিলন",
+            file: "tadabbur/surah-nas-07.html"
+          }
+        ]
+      }
+    ];
+
+    const SUBJECT_CONFIG = {
+      grammar: {
+        key: "grammar",
+        title: "আরবি ব্যাকরণ ও ভাষা শিক্ষা",
+        cacheKey: "auto_lessons_cache_grammar_v1"
+      },
+      tadabbur: {
+        key: "tadabbur",
+        title: "কুরআন তাদাব্বুর — সূরা আন-নাস",
+        cacheKey: "auto_lessons_cache_tadabbur_v1"
+      }
+    };
+
+    let activeSubject = "grammar";
     let MENUS = [];
     let FLAT_LESSONS = [];
     let searchQuery = "";
@@ -1629,24 +1734,128 @@
       return resultMenus;
     }
 
-    async function syncLessons(forceRefresh = false) {
+    async function fetchTadabburMenus() {
+      try {
+        const res = await fetch(`tadabbur.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) return null;
+        const data = await res.json();
+        return Array.isArray(data) && data.length > 0 ? data : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function detectSubjectFromHash(hashId) {
+      if (!hashId) return "";
+      if (hashId.startsWith("surah-nas-")) return "tadabbur";
+      return "grammar";
+    }
+
+    function applySubjectChrome(subjectKey) {
+      activeSubject = subjectKey === "tadabbur" ? "tadabbur" : "grammar";
+      const cfg = SUBJECT_CONFIG[activeSubject];
+      const titleEl = document.getElementById("portalTitle");
+      const tabGrammar = document.getElementById("tab-grammar");
+      const tabTadabbur = document.getElementById("tab-tadabbur");
+      if (titleEl) titleEl.textContent = cfg.title;
+      if (tabGrammar) {
+        tabGrammar.classList.toggle("active", activeSubject === "grammar");
+        tabGrammar.setAttribute("aria-selected", String(activeSubject === "grammar"));
+      }
+      if (tabTadabbur) {
+        tabTadabbur.classList.toggle("active", activeSubject === "tadabbur");
+        tabTadabbur.setAttribute("aria-selected", String(activeSubject === "tadabbur"));
+      }
+      document.body.classList.toggle("subject-tadabbur", activeSubject === "tadabbur");
+      try {
+        localStorage.setItem(ACTIVE_SUBJECT_KEY, activeSubject);
+      } catch (e) {}
+    }
+
+    function loadSubjectMenusFromCacheOrFallback(subjectKey) {
+      const cfg = SUBJECT_CONFIG[subjectKey] || SUBJECT_CONFIG.grammar;
+      let loaded = null;
+      try {
+        const cached = localStorage.getItem(cfg.cacheKey);
+        if (cached) {
+          const parsed = JSON.parse(cached);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            loaded = parsed;
+          }
+        }
+      } catch (e) {}
+      if (!loaded) {
+        loaded = subjectKey === "tadabbur"
+          ? JSON.parse(JSON.stringify(DEFAULT_TADABBUR_MENUS))
+          : mergeMenusWithLessons(DEFAULT_LESSONS, null);
+      }
+      return loaded;
+    }
+
+    function switchSubject(subjectKey, preferredLessonId = "") {
+      const nextKey = subjectKey === "tadabbur" ? "tadabbur" : "grammar";
+      if (nextKey === activeSubject && !preferredLessonId) return;
+
+      if (pendingSaveLessonId) {
+        flushLessonProgress(pendingSaveLessonId);
+      }
+
+      searchQuery = "";
+      if (searchInputEl) searchInputEl.value = "";
+
+      applySubjectChrome(nextKey);
+      MENUS = loadSubjectMenusFromCacheOrFallback(nextKey);
+      rebuildFlatLessons();
+
+      let targetIdx = preferredLessonId
+        ? FLAT_LESSONS.findIndex(item => item.id === preferredLessonId)
+        : 0;
+      if (targetIdx < 0) targetIdx = 0;
+
+      openMenuIds.clear();
+      if (FLAT_LESSONS[targetIdx]) {
+        openMenuIds.add(FLAT_LESSONS[targetIdx].menuId);
+      }
+
+      loadLesson(targetIdx, false);
+      syncLessons(false, preferredLessonId || (FLAT_LESSONS[targetIdx]?.id || ""));
+    }
+
+    async function syncLessons(forceRefresh = false, preferredLessonId = "") {
+      const requestedSubject = activeSubject;
+      const cfg = SUBJECT_CONFIG[requestedSubject] || SUBJECT_CONFIG.grammar;
       if (forceRefresh) {
-        localStorage.removeItem(CACHE_KEY);
+        try { localStorage.removeItem(cfg.cacheKey); } catch (e) {}
       }
       if (syncTextEl) syncTextEl.textContent = "পাঠ লোড হচ্ছে...";
 
-      const [autoLessons, customMenus] = await Promise.all([
-        fetchAutoLessons(),
-        fetchCustomMenus()
-      ]);
+      let nextMenus = null;
+      if (requestedSubject === "tadabbur") {
+        const tadabburMenus = await fetchTadabburMenus();
+        if (tadabburMenus) {
+          nextMenus = tadabburMenus;
+        }
+      } else {
+        const [autoLessons, customMenus] = await Promise.all([
+          fetchAutoLessons(),
+          fetchCustomMenus()
+        ]);
+        if (autoLessons || customMenus) {
+          nextMenus = mergeMenusWithLessons(autoLessons, customMenus);
+        }
+      }
 
-      if (autoLessons || customMenus) {
+      if (requestedSubject !== activeSubject) return;
+
+      if (nextMenus && nextMenus.length > 0) {
         const activeFile = FLAT_LESSONS[currentIndex]?.file;
-        MENUS = mergeMenusWithLessons(autoLessons, customMenus);
-        localStorage.setItem(CACHE_KEY, JSON.stringify(MENUS));
+        MENUS = nextMenus;
+        try {
+          localStorage.setItem(cfg.cacheKey, JSON.stringify(MENUS));
+        } catch (e) {}
         rebuildFlatLessons();
 
-        const hashId = getCleanHashId();
+        const hashId = preferredLessonId || getCleanHashId();
         let targetIdx = FLAT_LESSONS.findIndex(l => l.id === hashId);
         if (targetIdx < 0 && activeFile) {
           targetIdx = FLAT_LESSONS.findIndex(l => l.file === activeFile);
@@ -1718,28 +1927,22 @@
         }
       });
 
-      for (let i = 1; i <= 12; i++) {
+      for (let i = 1; i <= 13; i++) {
         try { localStorage.removeItem(`auto_lessons_cache_v${i}`); } catch (e) {}
       }
 
+      const initialHashId = getCleanHashId();
+      let savedSubject = "grammar";
       try {
-        const cached = localStorage.getItem(CACHE_KEY);
-        if (cached) {
-          const parsed = JSON.parse(cached);
-          if (Array.isArray(parsed) && parsed.length > 0) {
-            MENUS = parsed;
-          }
-        }
+        savedSubject = localStorage.getItem(ACTIVE_SUBJECT_KEY) || "grammar";
       } catch (e) {}
-
-      if (MENUS.length === 0) {
-        MENUS = mergeMenusWithLessons(DEFAULT_LESSONS, null);
-      }
+      const initialSubject = detectSubjectFromHash(initialHashId) || savedSubject;
+      applySubjectChrome(initialSubject);
+      MENUS = loadSubjectMenusFromCacheOrFallback(initialSubject);
 
       rebuildFlatLessons();
 
-      const hashId = getCleanHashId();
-      const foundIdx = FLAT_LESSONS.findIndex(item => item.id === hashId);
+      const foundIdx = FLAT_LESSONS.findIndex(item => item.id === initialHashId);
       const startIdx = foundIdx >= 0 ? foundIdx : 0;
 
       openMenuIds.clear();
@@ -1945,6 +2148,7 @@
     }
 
     function openMenuBuilder() {
+      if (activeSubject !== "grammar") return;
       draftMenus = JSON.parse(JSON.stringify(MENUS));
       const savedToken = localStorage.getItem(TOKEN_KEY) || "";
       document.getElementById("ghTokenInput").value = savedToken;

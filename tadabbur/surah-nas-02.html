@@ -1,0 +1,1481 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="terracotta">
+  <title>পর্ব ২: ‘কুল’ (বলুন) এর তাৎপর্য ও শব্দার্থ — সূরা আন-নাস (আয়াত ১)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Terracotta style palette and effects */
+      --background: #f9f3eb;
+      --surface-container-low: #f3e9dc;
+      --surface-container: #ede0d0;
+      --surface-container-high: #e4d4c0;
+
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+
+      --primary: #b84a24;
+      --on-primary: #ffffff;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+      --primary-border-warm: #c98a6b;
+      --secondary: #8f6524;
+      --tertiary: #1d6356;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+      --tertiary-border-mint: #b5d6c9;
+      --secondary-button-border: #c4b29e;
+      --error: #b82929;
+      --on-error: #ffffff;
+      --error-container: #fbe8e6;
+
+      --data-1: #b84a24;
+      --data-2: #1d6356;
+      --data-3: #b5893e;
+      --data-4: #8c3838;
+      --data-context: #a39384;
+
+      /* Fonts (Bangla & Arabic prioritized before Latin fallbacks) */
+      --font-headline: 'Noto Serif Bengali', 'Cormorant Garamond', serif;
+      --font-body: 'Noto Sans Bengali', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Noto Sans Bengali', 'Plus Jakarta Sans', sans-serif;
+      --font-arabic: 'Amiri', serif;
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-arch: 28px 28px 6px 6px;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.04);
+      --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.07);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-gradient: linear-gradient(90deg, #d8c3b0, #b5893e, #d8c3b0);
+
+      /* 3. Shared Foundation Tokens */
+      --positive: var(--tertiary);
+      --warning: var(--secondary);
+      --focus: var(--primary);
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.125rem, 1.35rem + 3.2vw, 3.5rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.5vw, 2.25rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
+      --body-size: clamp(1.03125rem, 0.98rem + 0.25vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+
+      /* Spacing Scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Layout Container */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg);
+      max-width: 960px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography Helpers */
+    .kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0;
+    }
+    .badge-emerald {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--tertiary-border-mint);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+    .badge-brass {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--primary-border-warm);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.2;
+      letter-spacing: 0;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+    }
+    .title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+    .lede {
+      font-size: var(--subhead-size);
+      line-height: 1.65;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: 0;
+    }
+
+    h2.section-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      letter-spacing: 0;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    h2.section-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+    .section-intro {
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: 0 0 var(--space-lg) 0;
+    }
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.35;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 65ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    /* Brass Diamond Ornamental Rule */
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      margin-block: var(--space-lg) var(--space-md);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    /* Arabic Script Styling */
+    .arabic-text {
+      font-family: var(--font-arabic);
+      direction: rtl;
+      unicode-bidi: isolate;
+      letter-spacing: 0;
+      line-height: 1.95;
+      font-weight: 700;
+    }
+    .arabic-inline {
+      font-family: var(--font-arabic);
+      font-size: 1.32em;
+      line-height: 1.2;
+      color: var(--primary);
+      padding-inline: var(--space-xs);
+      unicode-bidi: isolate;
+    }
+
+    /* Hero Summary Arch Cards */
+    .hero-arches {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+    .arch-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .arch-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .arch-card.is-featured {
+      background: var(--primary-container);
+      border-color: var(--primary-border-warm);
+    }
+    .arch-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .arch-figure {
+      font-family: var(--font-arabic);
+      font-size: 2rem;
+      line-height: 1.5;
+      font-weight: 700;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+    .arch-card.is-featured .arch-figure {
+      color: var(--on-primary-container);
+    }
+    .arch-caption {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+      line-height: 1.5;
+    }
+
+    /* Section Banding */
+    .plaster-band {
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      border: var(--warm-hairline);
+    }
+
+    /* Word-by-Word Explorer */
+    .explorer-shell {
+      container-type: inline-size;
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+    .ayah-banner {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg) var(--space-md);
+      text-align: center;
+      margin-bottom: var(--space-lg);
+    }
+    .ayah-full-arabic {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-sm) var(--space-md);
+      direction: rtl;
+      margin-bottom: var(--space-sm);
+    }
+    .ayah-span-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-arabic);
+      font-size: clamp(2rem, 1.5rem + 2vw, 2.85rem);
+      line-height: 1.7;
+      font-weight: 700;
+      color: var(--on-surface);
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .ayah-span-btn:hover {
+      background: var(--surface-container);
+      color: var(--primary);
+    }
+    .ayah-span-btn[aria-pressed="true"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: inset 0 -3px 0 var(--primary);
+    }
+    .ayah-translation-line {
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+      margin: 0 auto;
+    }
+
+    .explorer-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+
+    .tiles-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .tiles-hint {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+
+    /* RTL Tile Grid so word 1 starts on the right naturally, with clear step badges */
+    .word-tiles-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      direction: rtl;
+      gap: var(--space-md);
+    }
+    .word-tile {
+      direction: ltr;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-md) var(--space-sm);
+      min-height: 132px;
+      cursor: pointer;
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .word-tile:hover {
+      background: var(--surface-container);
+      transform: translateY(-2px);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .word-tile.is-active {
+      background: var(--primary-container);
+      border-color: var(--primary-border-warm);
+      box-shadow: 0 0 0 2px var(--primary), var(--soft-shadow-raised);
+    }
+    .tile-step {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 24px;
+      padding-inline: var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .word-tile.is-active .tile-step {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .tile-arabic {
+      font-family: var(--font-arabic);
+      font-size: 2rem;
+      line-height: 1.55;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .word-tile.is-active .tile-arabic {
+      color: var(--on-primary-container);
+    }
+    .tile-bangla {
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: var(--tertiary);
+      line-height: 1.35;
+    }
+
+    /* Word Detail Card */
+    .word-detail-panel {
+      background: var(--background);
+      border: 1px solid var(--primary-border-warm);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .detail-word-showcase {
+      background: var(--primary-container);
+      border: 1px solid var(--primary-border-warm);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md);
+      text-align: center;
+    }
+    .detail-arabic {
+      font-family: var(--font-arabic);
+      font-size: 3rem;
+      line-height: 1.55;
+      font-weight: 700;
+      color: var(--on-primary-container);
+      margin-bottom: var(--space-xs);
+    }
+    .detail-translit {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+    }
+    .detail-meaning {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .detail-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .meta-box {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .meta-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .meta-value {
+      font-weight: 600;
+      color: var(--on-surface);
+      font-size: 0.95rem;
+    }
+    .detail-tafsir {
+      color: var(--on-surface);
+      line-height: 1.72;
+      margin-bottom: var(--space-md);
+    }
+    .detail-nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--warm-hairline);
+    }
+
+    /* Buttons */
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--on-primary-container);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--on-surface);
+      border: 1px solid var(--secondary-button-border);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+    }
+    .btn-pill:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    /* Summary Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      margin-top: var(--space-lg);
+    }
+    table.word-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    table.word-table th {
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-md);
+      border-bottom: var(--warm-hairline);
+    }
+    table.word-table td {
+      padding: var(--space-md);
+      border-bottom: var(--warm-hairline);
+      vertical-align: top;
+    }
+    table.word-table tr:last-child td {
+      border-bottom: none;
+    }
+    table.word-table tr.is-highlighted td {
+      background: var(--primary-container);
+    }
+
+    /* Three Pillars of Qul */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-bottom: var(--space-xl);
+    }
+    .pillar-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-xl) var(--space-lg) var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .pillar-card.is-featured {
+      background: var(--primary-container);
+      border-color: var(--primary-border-warm);
+    }
+    .pillar-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: var(--rounded-full);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      margin-bottom: var(--space-xs);
+    }
+    .pillar-card.is-featured .pillar-num {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Evidence & Contrast Blocks */
+    .contrast-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-md);
+    }
+    .contrast-card {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .contrast-card.is-istighna {
+      border-left: 4px solid var(--primary);
+    }
+    .contrast-card.is-ubudiyyah {
+      border-left: 4px solid var(--tertiary);
+    }
+    .verse-quote {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin-block: var(--space-md);
+    }
+    .verse-quote .arabic-text {
+      font-size: 1.55rem;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+      text-align: right;
+    }
+    .verse-quote .verse-bn {
+      font-size: 0.95rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Interactive Psychological Lens Switcher */
+    .lens-box {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-top: var(--space-xl);
+    }
+    .lens-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .lens-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--secondary-button-border);
+      background: var(--background);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .lens-btn:hover {
+      background: var(--surface-container);
+    }
+    .lens-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .lens-output {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .lens-pane {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .lens-pane-title {
+      font-size: var(--label-size);
+      font-weight: 700;
+      margin-bottom: var(--space-xs);
+    }
+    .lens-pane-title.is-warn { color: var(--primary); }
+    .lens-pane-title.is-good { color: var(--tertiary); }
+
+    /* Musa (AS) Interactive Verse Breakdown (40:27) */
+    .musa-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--primary-border-warm);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+    .musa-verse-tokens {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-sm);
+      direction: rtl;
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg) var(--space-md);
+      margin-block: var(--space-md);
+    }
+    .musa-token-btn {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-arabic);
+      font-size: clamp(1.45rem, 1.1rem + 1.2vw, 1.95rem);
+      line-height: 1.75;
+      font-weight: 700;
+      color: var(--on-surface);
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .musa-token-btn:hover {
+      background: var(--surface-container);
+    }
+    .musa-token-btn[aria-pressed="true"] {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-color: var(--tertiary-border-mint);
+      box-shadow: inset 0 -3px 0 var(--tertiary);
+    }
+    .musa-token-static {
+      font-family: var(--font-arabic);
+      font-size: clamp(1.45rem, 1.1rem + 1.2vw, 1.95rem);
+      line-height: 1.75;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      padding: var(--space-xs) var(--space-xs);
+    }
+    .musa-insight-panel {
+      background: var(--background);
+      border-left: 4px solid var(--tertiary);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+
+    /* Self-Check Reflection */
+    .quiz-list {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .quiz-item {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .quiz-question {
+      font-weight: 700;
+      margin-bottom: var(--space-md);
+      color: var(--on-surface);
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-opt {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      text-align: left;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .quiz-opt.is-correct {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary);
+      color: var(--on-tertiary-container);
+      font-weight: 700;
+    }
+    .quiz-opt.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .quiz-feedback {
+      margin-top: var(--space-sm);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      min-height: 1.4em;
+    }
+    .quiz-feedback.is-positive { color: var(--tertiary); }
+    .quiz-feedback.is-negative { color: var(--error); }
+
+    /* Footer */
+    .source-footer {
+      border-top: var(--warm-hairline);
+      padding-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+    }
+
+    /* Container Queries & Responsive Rules */
+    @container (max-width: 680px) {
+      .word-tiles-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .word-detail-panel {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-lg) var(--space-md);
+        gap: var(--space-lg);
+      }
+      .plaster-band,
+      .explorer-shell,
+      .musa-card {
+        padding: var(--space-lg) var(--space-md);
+      }
+      .word-tiles-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .word-detail-panel {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- Hero / Opening -->
+    <header>
+      <div class="kicker-row">
+        <span class="kicker">সূরা আন-নাস নোটস — আল-বালাগুল মুবীন</span>
+        <span class="badge-emerald">পর্ব ২ • পৃষ্ঠা ২</span>
+      </div>
+      <h1 class="title"><em>‘কুল’</em> (বলুন) এর তাৎপর্য ও আয়াত ১-এর শব্দার্থ</h1>
+      <p class="lede">
+        সূরা আন-নাসের প্রথম শব্দটি কেবল একটি বাক্যের সূচনা নয়; এটি মানুষের ভেতরকার অহংকার ও মিথ্যা স্বয়ংসম্পূর্ণতা ভেঙে দিয়ে মহান প্রতিপালকের সামনে নতশির হয়ে আশ্রয় প্রার্থনার এক প্রকাশ্য অঙ্গীকার।
+      </p>
+
+      <div class="ornament-rule" aria-hidden="true">◆ আয়াত ১-এর কাঠামো ও মূল দর্শন ◆</div>
+
+      <div class="hero-arches">
+        <div class="arch-card is-featured">
+          <div class="arch-label">প্রথম নির্দেশ</div>
+          <div class="arch-figure arabic-text" lang="ar" dir="rtl">قُلْ</div>
+          <div class="arch-caption">নীরবে নয়—কণ্ঠে উচ্চারণ করে দুর্বলতা স্বীকার</div>
+        </div>
+        <div class="arch-card">
+          <div class="arch-label">আশ্রয় প্রার্থনা</div>
+          <div class="arch-figure arabic-text" lang="ar" dir="rtl">أَعُوذُ</div>
+          <div class="arch-caption">আল্লাহর দিকে ধাবিত হয়ে তাঁর সুরক্ষা আঁকড়ে ধরা</div>
+        </div>
+        <div class="arch-card">
+          <div class="arch-label">যাঁর আশ্রয়</div>
+          <div class="arch-figure arabic-text" lang="ar" dir="rtl">بِرَبِّ النَّاسِ</div>
+          <div class="arch-caption">সমগ্র মানবজাতির প্রতিপালক ও সর্বময় মালিক</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Section 1: Word-by-Word Explorer -->
+    <section aria-labelledby="sec-word-explorer">
+      <div class="kicker-row">
+        <span class="kicker">অংশ ১ • শব্দভিত্তিক বিশ্লেষণ</span>
+        <span class="badge-brass">সূরা আন-নাস ১১৪:১</span>
+      </div>
+      <h2 id="sec-word-explorer" class="section-title">আয়াত ১-এর শব্দার্থ: <em>ক্লিকযোগ্য শব্দ-অন্বেষক</em></h2>
+      <p class="section-intro">
+        আরবি আয়াতটি ডান দিক থেকে বাম দিকে পড়া হয়। নিচের প্রতিটি আরবি শব্দ-টাইলস বা উপরের আয়াতের যেকোনো শব্দে ক্লিক করে এর আক্ষরিক অর্থ, মূল ধাতু ও তাফসীরি তাৎপর্য দেখুন।
+      </p>
+
+      <div class="explorer-shell">
+        <div class="ayah-banner">
+          <div class="ayah-full-arabic" role="group" aria-label="সূরা আন-নাস আয়াত ১-এর শব্দসমূহ">
+            <button type="button" class="ayah-span-btn" id="banner-word-0" onclick="selectWord(0)" aria-pressed="true" lang="ar">قُلْ</button>
+            <button type="button" class="ayah-span-btn" id="banner-word-1" onclick="selectWord(1)" aria-pressed="false" lang="ar">أَعُوذُ</button>
+            <button type="button" class="ayah-span-btn" id="banner-word-2" onclick="selectWord(2)" aria-pressed="false" lang="ar">بِرَبِّ</button>
+            <button type="button" class="ayah-span-btn" id="banner-word-3" onclick="selectWord(3)" aria-pressed="false" lang="ar">النَّاسِ</button>
+          </div>
+          <p class="ayah-translation-line">
+            “বলুন: আমি আশ্রয় প্রার্থনা করছি মানুষের প্রতিপালকের (রবের) নিকট।” — (সূরা আন-নাস ১১৪:১)
+          </p>
+        </div>
+
+        <div class="explorer-layout">
+          <div>
+            <div class="tiles-header">
+              <span class="tiles-hint">পড়ার ক্রম (ডান থেকে বামে: ১ → ৪)</span>
+              <span class="badge-emerald" id="active-word-badge">নির্বাচিত শব্দ: ১ / ৪</span>
+            </div>
+            <div class="word-tiles-grid" role="list">
+              <button type="button" class="word-tile is-active" id="tile-0" onclick="selectWord(0)" role="listitem">
+                <span class="tile-step">১</span>
+                <span class="tile-arabic" lang="ar" dir="rtl">قُلْ</span>
+                <span class="tile-bangla">বলুন</span>
+              </button>
+              <button type="button" class="word-tile" id="tile-1" onclick="selectWord(1)" role="listitem">
+                <span class="tile-step">২</span>
+                <span class="tile-arabic" lang="ar" dir="rtl">أَعُوذُ</span>
+                <span class="tile-bangla">আমি আশ্রয় চাই</span>
+              </button>
+              <button type="button" class="word-tile" id="tile-2" onclick="selectWord(2)" role="listitem">
+                <span class="tile-step">৩</span>
+                <span class="tile-arabic" lang="ar" dir="rtl">بِرَبِّ</span>
+                <span class="tile-bangla">প্রতিপালকের কাছে</span>
+              </button>
+              <button type="button" class="word-tile" id="tile-3" onclick="selectWord(3)" role="listitem">
+                <span class="tile-step">৪</span>
+                <span class="tile-arabic" lang="ar" dir="rtl">النَّاسِ</span>
+                <span class="tile-bangla">মানুষের</span>
+              </button>
+            </div>
+          </div>
+
+          <article class="word-detail-panel" id="word-detail-panel" aria-live="polite">
+            <div class="detail-word-showcase">
+              <div class="detail-arabic" id="detail-arabic" lang="ar" dir="rtl">قُلْ</div>
+              <div class="detail-translit" id="detail-translit">উচ্চারণ: কুল</div>
+              <div class="detail-meaning" id="detail-meaning">বলুন</div>
+            </div>
+            <div>
+              <div class="detail-meta-grid">
+                <div class="meta-box">
+                  <div class="meta-label">ব্যাকরণগত পরিচয়</div>
+                  <div class="meta-value" id="detail-grammar">আদেশসূচক ক্রিয়া (ফে‘লে আমর)</div>
+                </div>
+                <div class="meta-box">
+                  <div class="meta-label">মূল ধাতু ও রূপান্তর</div>
+                  <div class="meta-value" id="detail-root">ق - و - ل (বলা, ঘোষণা করা)</div>
+                </div>
+              </div>
+              <p class="detail-tafsir" id="detail-tafsir">
+                আল্লাহ তাআলা তাঁর রাসূল (সা.)-কে এবং তাঁর মাধ্যমে প্রতিটি মুমিনকে সরাসরি নির্দেশ দিচ্ছেন—"বলুন"। এটি কেবল হৃদয়ে অনুভব করার বিষয় নয়; বরং স্পষ্ট ভাষায় ঘোষণা করে অহংকার ও স্বয়ংসম্পূর্ণতার মিথ্যা ধারণা ভেঙে দেওয়ার নির্দেশ।
+              </p>
+              <div class="detail-nav-row">
+                <button type="button" class="btn-pill btn-secondary" id="prev-word-btn" onclick="stepWord(-1)" disabled>পূর্ববর্তী শব্দ</button>
+                <button type="button" class="btn-pill btn-primary" id="next-word-btn" onclick="stepWord(1)">পরবর্তী শব্দ দেখুন</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="table-wrap">
+          <table class="word-table" aria-label="আয়াত ১-এর শব্দার্থ সারণি">
+            <thead>
+              <tr>
+                <th>ক্রম</th>
+                <th>আরবি শব্দ</th>
+                <th>বাংলা শব্দার্থ</th>
+                <th>সংক্ষিপ্ত ব্যাকরণ ও নোট</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr id="row-0" class="is-highlighted">
+                <td>১</td>
+                <td class="arabic-text" lang="ar" dir="rtl">قُلْ</td>
+                <td>বলুন</td>
+                <td>আদেশসূচক ক্রিয়া; আনুগত্য ও স্পষ্ট স্বীকৃতির নির্দেশ</td>
+              </tr>
+              <tr id="row-1">
+                <td>২</td>
+                <td class="arabic-text" lang="ar" dir="rtl">أَعُوذُ</td>
+                <td>আমি আশ্রয় প্রার্থনা করছি</td>
+                <td>আল-মুসতা‘আযু বিহি (আল্লাহ) ও আল-মুসতা‘আযু মিনহু (অনিষ্ট)—দুই পক্ষের সংযোগ</td>
+              </tr>
+              <tr id="row-2">
+                <td>৩</td>
+                <td class="arabic-text" lang="ar" dir="rtl">بِـ + رَبِّ</td>
+                <td>রবের / প্রতিপালকের নিকট</td>
+                <td>সৃষ্টিকর্তা, লালন-পালনকারী ও সর্বময় মালিক (Absolute Owner)</td>
+              </tr>
+              <tr id="row-3">
+                <td>৪</td>
+                <td class="arabic-text" lang="ar" dir="rtl">النَّاسِ</td>
+                <td>মানুষের</td>
+                <td>‘ইনসান’ (إِنْسَان) থেকে বহুবচন ‘নাস’ (نَاس); সমগ্র মানবজাতি</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Literary & Spiritual Significance of Qul -->
+    <section class="plaster-band" aria-labelledby="sec-qul-significance">
+      <div class="kicker-row">
+        <span class="kicker">অংশ ২ • সাহিত্যিক ও আত্মিক তাৎপর্য</span>
+        <span class="badge-emerald">তিনটি মূল স্তম্ভ</span>
+      </div>
+      <h2 id="sec-qul-significance" class="section-title">কেন সরাসরি “আমি আশ্রয় চাই” না বলে <em>‘কুল’ (বলুন)</em> বলা হলো?</h2>
+      <p class="section-intro">
+        আল্লাহ চাইলে আয়াতটি “আঊযু বিরাব্বিন নাস” দিয়েও শুরু করতে পারতেন। কিন্তু শুরুতে <strong>“কুল” (বলুন)</strong> যুক্ত করার পেছনে গভীর সাহিত্যিক সৌন্দর্য ও আত্মিক মনস্তত্ত্ব কাজ করেছে।
+      </p>
+
+      <div class="pillars-grid">
+        <article class="pillar-card is-featured">
+          <div class="pillar-num">১</div>
+          <h3>অহংকার ও ‘ইসতিগনা’ দূর করা</h3>
+          <p>
+            মানুষের পতনের মূল কারণ হলো <strong>‘ইসতিগনা’</strong>—অর্থাৎ নিজেকে অভাবমুক্ত ও স্বয়ংসম্পূর্ণ ভাবা। ‘বলুন: আমি আশ্রয় চাই’ উচ্চারণ করার মাধ্যমে মানুষ স্বীকার করে যে সে মোটেও স্বয়ংসম্পূর্ণ নয়; বরং প্রতি মুহূর্তে স্রষ্টার মুখাপেক্ষী।
+          </p>
+        </article>
+        <article class="pillar-card">
+          <div class="pillar-num">২</div>
+          <h3>উচ্চস্বরে দুর্বলতা স্বীকার করা</h3>
+          <p>
+            মনে মনে কোনো প্রয়োজন অনুভব করা সহজ, কিন্তু কণ্ঠে তা প্রকাশ করা অহংকারের ওপর আঘাত হানে। ‘কুল’ বান্দাকে তার অসহায়ত্ব কেবল অন্তরে চেপে না রেখে স্পষ্ট শব্দে, উচ্চস্বরে স্বীকার করতে শেখায়।
+          </p>
+        </article>
+        <article class="pillar-card">
+          <div class="pillar-num">৩</div>
+          <h3>আনুগত্যের শর্ত ও বাস্তব চর্চা</h3>
+          <p>
+            ‘কুল’ একটি নির্দেশ—এখানে বান্দার আনুগত্যের শর্ত নিহিত। এমনকি রাসূলুল্লাহ (সা.)-কেও সরাসরি এই নির্দেশ দেওয়া হয়েছে, যাতে কোনো মানুষই নিজেকে শয়তানের চক্রান্ত ও আল্লাহর আশ্রয়ের ঊর্ধ্বে মনে না করে।
+          </p>
+        </article>
+      </div>
+
+      <div class="contrast-grid">
+        <div class="contrast-card is-istighna">
+          <span class="badge-brass">রোগ: স্বয়ংসম্পূর্ণতার ভ্রান্তি</span>
+          <h3 style="margin-top: var(--space-sm);">সীমালঙ্ঘন ও ইবলিসের অহংকার</h3>
+          <p>
+            কুরআন দেখিয়েছে, মানুষ যখন নিজেকে কারও মুখাপেক্ষী নয় বলে ভাবে, তখনই সে সীমালঙ্ঘন ও ধ্বংসের দিকে এগোয়। ইবলিসের প্রথম পাপও ছিল এই অহংবোধ।
+          </p>
+          <div class="verse-quote">
+            <div class="arabic-text" lang="ar" dir="rtl">كَلَّا إِنَّ الْإِنسَانَ لَيَطْغَىٰ ۝ أَن رَّآهُ اسْتَغْنَىٰ</div>
+            <p class="verse-bn">“কখনোই নয়! নিশ্চয়ই মানুষ সীমালঙ্ঘন করে, যখন সে নিজেকে অভাবমুক্ত (স্বয়ংসম্পূর্ণ) মনে করে।” — (সূরা আল-আলাক ৯৬:৬–৭)</p>
+          </div>
+          <div class="verse-quote">
+            <div class="arabic-text" lang="ar" dir="rtl">قَالَ أَنَا خَيْرٌ مِّنْهُ خَلَقْتَنِي مِن نَّارٍ وَخَلَقْتَهُ مِن طِينٍ</div>
+            <p class="verse-bn">“সে (ইবলিস) বলল: আমি তার চেয়ে শ্রেষ্ঠ; আমাকে সৃষ্টি করেছেন আগুন থেকে আর তাকে মাটি থেকে।” — (সূরা আল-আ‘রাফ ৭:১২)</p>
+          </div>
+        </div>
+
+        <div class="contrast-card is-ubudiyyah">
+          <span class="badge-emerald">নিরাময়: ইসতি‘আযাহ ও দাসত্ব</span>
+          <h3 style="margin-top: var(--space-sm);">‘কুল’ উচ্চারণের মাধ্যমে সুরক্ষা</h3>
+          <p>
+            বিপরীতে, আশ্রয় প্রার্থনা হলো নিজের অক্ষমতা স্বীকার করে একমাত্র শক্তিমান রবের দিকে ছুটে যাওয়া। এই প্রক্রিয়ায় <strong>আল-মুসতা‘আযু বিহি</strong> (যাঁর কাছে আশ্রয় চাওয়া হয়—আল্লাহ) এবং <strong>আল-মুসতা‘আযু মিনহু</strong> (যার অনিষ্ট থেকে আশ্রয় চাওয়া হয়—শয়তান ও তার প্ররোচনা)—দুটিই স্পষ্ট হয়।
+          </p>
+          <div class="verse-quote">
+            <div class="arabic-text" lang="ar" dir="rtl">فَإِذَا قَرَأْتَ الْقُرْآنَ فَاسْتَعِذْ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ</div>
+            <p class="verse-bn">“অতএব যখন তুমি কুরআন পাঠ করবে, তখন বিতাড়িত শয়তান থেকে আল্লাহর আশ্রয় প্রার্থনা করো।” — (সূরা আন-নাহল ১৬:৯৮)</p>
+          </div>
+          <p>
+            তাই তিলাওয়াতের শুরুতেও যেমন আশ্রয় চাওয়া বাধ্যতামূলক, তেমনি কুরআনের সর্বশেষ সূরাতেও ‘কুল’ নির্দেশের মাধ্যমে আনুগত্যের সাথে সেই সুরক্ষা প্রার্থনার শিক্ষা সমাপ্ত করা হয়েছে।
+          </p>
+        </div>
+      </div>
+
+      <!-- Interactive Mindset Contrast Explorer -->
+      <div class="lens-box" aria-labelledby="lens-heading">
+        <h3 id="lens-heading">মনস্তাত্ত্বিক রূপান্তর: ‘কুল’ কীভাবে ভেতরের দৃষ্টিভঙ্গি বদলে দেয়</h3>
+        <p style="margin-bottom: var(--space-md); color: var(--on-surface-variant);">
+          নিচের যেকোনো একটি অবস্থায় ক্লিক করে দেখুন—‘কুল’ নির্দেশহীন অবস্থান বনাম ‘কুল’ মেনে আশ্রয় নেওয়ার মধ্যে কী পার্থক্য তৈরি হয়।
+        </p>
+        <div class="lens-buttons" role="group" aria-label="মানসিক অবস্থার তুলনা">
+          <button type="button" class="lens-btn" id="lens-btn-0" onclick="selectLens(0)" aria-pressed="true">১. আত্ম-নির্ভরতা (ইসতিগনা)</button>
+          <button type="button" class="lens-btn" id="lens-btn-1" onclick="selectLens(1)" aria-pressed="false">২. নীরব ভাবনা বনাম উচ্চারণ</button>
+          <button type="button" class="lens-btn" id="lens-btn-2" onclick="selectLens(2)" aria-pressed="false">৩. প্ররোচনার মুহূর্তে আনুগত্য</button>
+        </div>
+        <div class="lens-output" aria-live="polite">
+          <div class="lens-pane">
+            <div class="lens-pane-title is-warn" id="lens-left-title">‘কুল’ ছাড়া প্রবণতা (অহংকারের ফাঁদ)</div>
+            <p id="lens-left-body">মানুষ ভাবে—“আমার বুদ্ধি, সম্পদ বা জ্ঞানই যথেষ্ট; আমাকে কারও কাছে নত হতে হবে না।” এই ‘ইসতিগনা’ বা ভ্রান্ত স্বয়ংসম্পূর্ণতাই মানুষকে শয়তানের ধোঁকার জন্য অরক্ষিত করে তোলে।</p>
+          </div>
+          <div class="lens-pane">
+            <div class="lens-pane-title is-good" id="lens-right-title">‘কুল’ পালনের প্রভাব (সুরক্ষার বর্ম)</div>
+            <p id="lens-right-body">যখনই বান্দা বলে “আমি মানুষের রবের আশ্রয় চাই”, তখনই সে নিজের অহমিকা চূর্ণ করে ঘোষণা করে—আমার কোনো স্বতন্ত্র শক্তি নেই; আমার অস্তিত্ব ও নিরাপত্তা কেবল আমার রবের হাতে।</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Example of Musa (AS) -->
+    <section aria-labelledby="sec-musa-example">
+      <div class="kicker-row">
+        <span class="kicker">অংশ ৩ • কুরআনিক দৃষ্টান্ত</span>
+        <span class="badge-brass">সূরা আল-মু'মিন ৪০:২৭</span>
+      </div>
+      <h2 id="sec-musa-example" class="section-title">মূসা (আ.)-এর আশ্রয় প্রার্থনা: <em>অহংকারের বিরুদ্ধে ঘোষণা</em></h2>
+      <p class="section-intro">
+        ‘কুল’ বা প্রকাশ্যে আশ্রয় ঘোষণার সর্বোত্তম নবী-দৃষ্টান্ত পাওয়া যায় হযরত মূসা (আ.)-এর ঘটনায়। অত্যাচারী ও অহংকারী ফিরআউন যখন নিজেকে রব দাবি করে বসেছিল, তখন মূসা (আ.) চুপ থাকেননি—প্রকাশ্যে রবের আশ্রয়ের ঘোষণা দিয়েছিলেন।
+      </p>
+
+      <div class="musa-card">
+        <div class="tiles-header">
+          <span class="tiles-hint">নিচের রঙিন আরবি অংশগুলোতে ক্লিক করে সূরা আন-নাসের সাথে সংযোগ দেখুন</span>
+          <span class="badge-emerald" id="musa-badge">অংশ ১ / ৪ নির্বাচিত</span>
+        </div>
+
+        <div class="musa-verse-tokens" role="group" aria-label="সূরা আল-মু'মিন ৪০:২৭-এর বিশ্লেষণ">
+          <span class="musa-token-static" lang="ar">وَقَالَ مُوسَىٰ</span>
+          <button type="button" class="musa-token-btn" id="musa-btn-0" onclick="selectMusaToken(0)" aria-pressed="true" lang="ar">إِنِّي عُذْتُ</button>
+          <button type="button" class="musa-token-btn" id="musa-btn-1" onclick="selectMusaToken(1)" aria-pressed="false" lang="ar">بِرَبِّي وَرَبِّكُم</button>
+          <button type="button" class="musa-token-btn" id="musa-btn-2" onclick="selectMusaToken(2)" aria-pressed="false" lang="ar">مِّن كُلِّ مُتَكَبِّرٍ</button>
+          <button type="button" class="musa-token-btn" id="musa-btn-3" onclick="selectMusaToken(3)" aria-pressed="false" lang="ar">لَّا يُؤْمِنُ بِيَوْمِ الْحِسَابِ</button>
+        </div>
+
+        <p style="text-align: center; font-weight: 600; color: var(--on-surface-variant); margin-inline: auto; margin-bottom: var(--space-lg);">
+          “এবং মূসা বললেন: নিশ্চয়ই আমি আমার রব ও তোমাদের রবের আশ্রয় গ্রহণ করেছি প্রত্যেক অহংকারী ব্যক্তি থেকে, যে হিসাব দিবসের প্রতি ঈমান রাখে না।” — (সূরা আল-মু'মিন ৪০:২৭)
+        </p>
+
+        <div class="musa-insight-panel" aria-live="polite">
+          <h3 id="musa-insight-title" style="color: var(--tertiary);">প্রকাশ্য ঘোষণা: إِنِّي عُذْتُ (নিশ্চয়ই আমি আশ্রয় নিয়েছি)</h3>
+          <p id="musa-insight-body">
+            খেয়াল করুন—আয়াতের শুরুতেই বলা হয়েছে <strong>“ওয়া ক্বালা মূসা”</strong> (এবং মূসা বললেন)। অর্থাৎ তিনি কেবল মনের ভেতর ভয় বা প্রার্থনা সীমাবদ্ধ রাখেননি; বরং সূরা নাসের <strong>“কুল”</strong>-এর আদর্শ অনুযায়ী উচ্চস্বরে, স্পষ্ট ভাষায় নিজের আশ্রয় প্রার্থনা ঘোষণা করেছিলেন।
+          </p>
+        </div>
+
+        <p>
+          ফিরআউন ও তার সভাসদদের সামনে দাঁড়িয়ে মূসা (আ.) বুঝিয়ে দিয়েছিলেন যে অহংকারী (<strong>মুতাকাব্বির</strong>) শক্তি যত বড়ই হোক, তাদের ক্ষমতার ঊর্ধ্বে একজন সর্বময় প্রতিপালক আছেন। যখন মানুষ <em>হিসাব দিবস</em> ভুলে গিয়ে নিজেকে স্বয়ংসম্পূর্ণ ভাবে, তখন মুমিনের একমাত্র জবাব হলো—উচ্চকণ্ঠে সেই রবের আশ্রয় ঘোষণা করা।
+        </p>
+      </div>
+    </section>
+
+    <!-- Section 4: Quick Self-Check -->
+    <section class="plaster-band" aria-labelledby="sec-self-check">
+      <div class="kicker-row">
+        <span class="kicker">অংশ ৪ • পাঠ-পরবর্তী পর্যালোচনা</span>
+        <span class="badge-emerald" id="quiz-score-badge">অর্জিত: ০ / ৩</span>
+      </div>
+      <h2 id="sec-self-check" class="section-title">সংক্ষিপ্ত অনুশীলন: <em>পর্ব ২ যাচাই</em></h2>
+      <p class="section-intro">
+        এই পৃষ্ঠার মূল শিক্ষাগুলো ঝালিয়ে নিতে নিচের তিনটি প্রশ্নের সঠিক উত্তর নির্বাচন করুন।
+      </p>
+
+      <div class="quiz-list">
+        <div class="quiz-item">
+          <div class="quiz-question">১. সূরা আন-নাস সরাসরি ‘আঊযু’ দিয়ে শুরু না হয়ে ‘কুল’ (বলুন) দিয়ে শুরু হওয়ার অন্যতম প্রধান আত্মিক উদ্দেশ্য কী?</div>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" onclick="answerQuiz(0, 0, this)">কেবল ছন্দ ও কাব্যিক মিল বজায় রাখা</button>
+            <button type="button" class="quiz-opt" onclick="answerQuiz(0, 1, this)">মানুষের অহংকার ও ‘ইসতিগনা’ (স্বয়ংসম্পূর্ণ ভাবা) ভেঙে উচ্চস্বরে দুর্বলতা স্বীকার করানো</button>
+            <button type="button" class="quiz-opt" onclick="answerQuiz(0, 2, this)">শুধুমাত্র নবী (সা.)-এর জন্য ব্যক্তিগত দোয়া নির্ধারণ করা</button>
+          </div>
+          <div class="quiz-feedback" id="quiz-fb-0" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-item">
+          <div class="quiz-question">২. সূরা আল-আলাক (৯৬:৬–৭) অনুযায়ী মানুষ কখন সীমালঙ্ঘন করে?</div>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" onclick="answerQuiz(1, 0, this)">যখন সে নিজেকে অভাবমুক্ত ও স্বয়ংসম্পূর্ণ (ইসতিগনা) মনে করে</button>
+            <button type="button" class="quiz-opt" onclick="answerQuiz(1, 1, this)">যখন সে অন্যের কাছে সাহায্য চায়</button>
+            <button type="button" class="quiz-opt" onclick="answerQuiz(1, 2, this)">যখন সে নিজের দুর্বলতা প্রকাশ্যে স্বীকার করে</button>
+          </div>
+          <div class="quiz-feedback" id="quiz-fb-1" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-item">
+          <div class="quiz-question">৩. সূরা আল-মু'মিন (৪০:২৭)-এ হযরত মূসা (আ.) কাদের অনিষ্ট থেকে নিজের ও সবার রবের আশ্রয় ঘোষণা করেছিলেন?</div>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" onclick="answerQuiz(2, 0, this)">প্রত্যেক দরিদ্র ও অসহায় মানুষের থেকে</button>
+            <button type="button" class="quiz-opt" onclick="answerQuiz(2, 1, this)">প্রত্যেক অহংকারী (মুতাকাব্বির) ব্যক্তি থেকে, যে হিসাব দিবসে বিশ্বাস করে না</button>
+            <button type="button" class="quiz-opt" onclick="answerQuiz(2, 2, this)">কেবল জাদুকরদের কৌশল থেকে</button>
+          </div>
+          <div class="quiz-feedback" id="quiz-fb-2" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div style="margin-top: var(--space-lg); display: flex; justify-content: flex-end;">
+        <button type="button" class="btn-pill btn-secondary" onclick="resetQuiz()">অনুশীলন পুনরায় শুরু করুন</button>
+      </div>
+    </section>
+
+    <footer class="source-footer">
+      <p>
+        <strong>উৎস নির্দেশ:</strong> সূরা আন-নাস নোটস — আল-বালাগুল মুবীন (পর্ব ২, পৃষ্ঠা ২); এবং সংশ্লিষ্ট কুরআনিক আয়াতসমূহ: সূরা আন-নাস (১১৪:১), সূরা আল-আলাক (৯৬:৬–৭), সূরা আল-আ‘রাফ (৭:১২), সূরা আন-নাহল (১৬:৯৮) ও সূরা আল-মু'মিন / গাফির (৪০:২৭)।
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    const WORD_DATA = [
+      {
+        step: `১`,
+        arabic: `قُلْ`,
+        translit: `উচ্চারণ: কুল`,
+        meaning: `বলুন`,
+        grammar: `আদেশসূচক ক্রিয়া (ফে‘লে আমর)`,
+        root: `ق - و - ل (বলা, ঘোষণা করা)`,
+        tafsir: `আল্লাহ তাআলা তাঁর রাসূল (সা.)-কে এবং তাঁর মাধ্যমে প্রতিটি মুমিনকে সরাসরি নির্দেশ দিচ্ছেন—“বলুন”। এটি কেবল হৃদয়ে অনুভব করার বিষয় নয়; বরং স্পষ্ট ভাষায় ঘোষণা করে অহংকার ও স্বয়ংসম্পূর্ণতার মিথ্যা ধারণা ভেঙে দেওয়ার নির্দেশ।`
+      },
+      {
+        step: `২`,
+        arabic: `أَعُوذُ`,
+        translit: `উচ্চারণ: আঊযু`,
+        meaning: `আমি আশ্রয় প্রার্থনা করছি`,
+        grammar: `বর্তমান/ভবিষ্যৎ ক্রিয়া (ফে‘লে মুদারি), উত্তম পুরুষ একবচন`,
+        root: `ع - و - ذ (আশ্রয় নেওয়া, আঁকড়ে ধরা)`,
+        tafsir: `ইসতি‘আযাহ বা আশ্রয় প্রার্থনার অর্থ হলো—বিপদ বা অনিষ্ট থেকে পালিয়ে এমন এক আশ্রয়স্থলকে শক্তভাবে আঁকড়ে ধরা, যিনি রক্ষা করতে সক্ষম। এতে দুটি দিক থাকে: আল-মুসতা‘আযু বিহি (যাঁর কাছে আশ্রয় চাওয়া হয়—আল্লাহ) এবং আল-মুসতা‘আযু মিনহু (যার থেকে আশ্রয় চাওয়া হয়—শয়তান)।`
+      },
+      {
+        step: `৩`,
+        arabic: `بِرَبِّ`,
+        translit: `উচ্চারণ: বিরাব্বি`,
+        meaning: `প্রতিপালকের নিকট`,
+        grammar: `সম্বন্ধ অব্যয় (بِـ) + ইসম (رَبِّ — মুদাফ)`,
+        root: `ر - ب - ب (লালন-পালন, মালিকানা, নিয়ন্ত্রণ)`,
+        tafsir: `‘রব’ শব্দের অর্থ কেবল সৃষ্টিকর্তা নয়; বরং যিনি সৃষ্টি করার পর ক্রমবিকাশ ঘটান, লালন-পালন করেন এবং যাঁর নিরঙ্কুশ মালিকানা ও নিয়ন্ত্রণ রয়েছে (Absolute Owner)। ‘بِـ’ যুক্ত হয়ে বোঝানো হয়েছে—তাঁর সাথে সম্পৃক্ত হয়েই আশ্রয় গ্রহণ করছি।`
+      },
+      {
+        step: `৪`,
+        arabic: `النَّاسِ`,
+        translit: `উচ্চারণ: আন-নাস`,
+        meaning: `সমগ্র মানুষের`,
+        grammar: `বিশেষ্য (ইসম), বহুবচন (মুদাফ ইলাইহি)`,
+        root: `ইনসান (إِنْسَان) থেকে ‘নাস’ (نَاس)`,
+        tafsir: `‘নাস’ বলতে সকল মানুষকে বোঝায়। মানুষ স্বভাবগতভাবেই দুর্বল, বিস্মৃতিপ্রবণ ও মুখাপেক্ষী। তাই নিজের দুর্বলতা স্বীকার করে সমগ্র মানবজাতির প্রতিপালকের আশ্রয় চাওয়াই তার প্রকৃত নিরাপত্তার পথ।`
+      }
+    ];
+
+    const LENS_DATA = [
+      {
+        leftTitle: `‘কুল’ ছাড়া প্রবণতা (ইসতিগনা ও অহংকার)`,
+        leftBody: `মানুষ ভাবে—“আমার বুদ্ধি, সম্পদ বা জ্ঞানই যথেষ্ট; আমাকে কারও কাছে নত হতে হবে না।” সূরা আল-আলাক (৯৬:৬–৭) অনুযায়ী, এই ‘ইসতিগনা’ বা নিজেকে স্বয়ংসম্পূর্ণ ভাবাই মানুষকে সীমালঙ্ঘনকারী করে তোলে।`,
+        rightTitle: `‘কুল’ পালনের প্রভাব (নির্ভরতার স্বীকৃতি)`,
+        rightBody: `যখনই বান্দা বলে “আমি মানুষের রবের আশ্রয় চাই”, তখনই সে নিজের ভেতরের মিথ্যা অহমিকা চূর্ণ করে ঘোষণা করে—আমার কোনো স্বতন্ত্র শক্তি নেই; আমার নিরাপত্তা কেবল আমার রবের হাতে।`
+      },
+      {
+        leftTitle: `মনে মনে চাওয়া (অস্পষ্ট ও অপ্রকাশিত)`,
+        leftBody: `অনেক সময় অহংবোধের কারণে মানুষ নিজের অসহায়ত্ব মুখে প্রকাশ করতে দ্বিধা করে। ভেতরে ভয় বা সংশয় থাকলেও বাইরে স্বনির্ভরতার ভাব ধরে রাখে।`,
+        rightTitle: `উচ্চস্বরে উচ্চারণ (বাস্তব স্বীকৃতি)`,
+        rightBody: `‘কুল’ নির্দেশ দেয়—কণ্ঠে উচ্চারণ করে বলো! নিজের কানে নিজের অসহায়ত্বের ঘোষণা শুনলে অন্তরের অহংকার নত হয় এবং বান্দার বিনয় (উবুদিয়্যাত) বাস্তব রূপ পায়।`
+      },
+      {
+        leftTitle: `নিজস্ব যুক্তির ওপর ভরসা (শয়তানের পথ)`,
+        leftBody: `ইবলিস আল্লাহর আদেশ মানার বদলে নিজস্ব যুক্তিতে বলেছিল—“আমি তার চেয়ে শ্রেষ্ঠ” (৭:১২)। আদেশের সামনে নিজস্ব অজুহাত দাঁড় করানোই প্ররোচনার শুরু।`,
+        rightTitle: `শর্তহীন আনুগত্য (নবী-রাহবারদের পথ)`,
+        rightBody: `‘কুল’ একটি সরাসরি নির্দেশ। আল্লাহ যেভাবে বলতে বলেছেন, কোনো প্রশ্ন বা অহংকার ছাড়াই ঠিক সেভাবে বলাটাই আনুগত্যের শর্ত এবং শয়তানের বিরুদ্ধে প্রথম প্রতিরক্ষা।`
+      }
+    ];
+
+    const MUSA_DATA = [
+      {
+        title: `প্রকাশ্য ঘোষণা: إِنِّي عُذْتُ (নিশ্চয়ই আমি আশ্রয় নিয়েছি)`,
+        body: `খেয়াল করুন—আয়াতের শুরুতেই বলা হয়েছে “ওয়া ক্বালা মূসা” (এবং মূসা বললেন)। অর্থাৎ তিনি কেবল মনের ভেতর প্রার্থনা সীমাবদ্ধ রাখেননি; বরং সূরা নাসের “কুল”-এর আদর্শ অনুযায়ী উচ্চস্বরে, স্পষ্ট ভাষায় নিজের আশ্রয় প্রার্থনা ঘোষণা করেছিলেন।`
+      },
+      {
+        title: `অভিন্ন প্রতিপালক: بِرَبِّي وَرَبِّكُم (আমার রব ও তোমাদের রব)`,
+        body: `ফিরআউন নিজেকে রব দাবি করত। মূসা (আ.) স্পষ্ট করে দিলেন—তিনি কোনো কাল্পনিক ক্ষমতার নয়, বরং তাঁর নিজের এবং তাঁর বিরোধীদেরও প্রকৃত রবের আশ্রয় নিয়েছেন। এটি সূরা নাসের “বِرَبِّ النَّاسِ”-এর সাথে সরাসরি সামঞ্জস্যপূর্ণ।`
+      },
+      {
+        title: `প্রকৃত শত্রু: مِّن كُلِّ مُتَكَبِّرٍ (প্রত্যেক অহংকারী থেকে)`,
+        body: `‘মুতাকাব্বির’ হলো সেই ব্যক্তি যে নিজেকে বড় ও স্বয়ংসম্পূর্ণ ভাবে (কিবর ও ইসতিগনা)। ঠিক যেমন ইবলিস অহংকার করেছিল, তেমনি ফিরআউনও অহংকারের প্রতীক ছিল। তাদের অনিষ্ট থেকে বাঁচার উপায় হলো রবের আশ্রয়।`
+      },
+      {
+        title: `অহংকারের মূল উৎস: لَّا يُؤْمِنُ بِيَوْمِ الْحِسَابِ (যে হিসাব দিবসে বিশ্বাস করে না)`,
+        body: `মানুষ কেন অহংকারী ও বেপরোয়া হয়ে ওঠে? কারণ সে ভুলে যায় যে একদিন তাকে রবের সামনে দাঁড়িয়ে হিসাব দিতে হবে। হিসাব দিবসের প্রতি বিশ্বাসই মানুষের অহংকার ভেঙে বিনয়ী হতে শেখায়।`
+      }
+    ];
+
+    const QUIZ_ANSWERS = [1, 0, 1];
+    const QUIZ_EXPLANATIONS = [
+      `সঠিক! ‘কুল’ নির্দেশের মাধ্যমে আল্লাহ মানুষের অহংকার ও স্বয়ংসম্পূর্ণতার ধারণা (ইসতিগনা) দূর করে তাকে প্রকাশ্যে দুর্বলতা স্বীকার ও আনুগত্যের শিক্ষা দিয়েছেন।`,
+      `সঠিক! সূরা আল-আলাক (৯৬:৬–৭)-এ স্পষ্টভাবে বলা হয়েছে, মানুষ যখন নিজেকে অভাবমুক্ত বা স্বয়ংসম্পূর্ণ মনে করে, তখনই সে সীমালঙ্ঘন করে।`,
+      `সঠিক! সূরা আল-মু'মিন (৪০:২৭)-এ মূসা (আ.) হিসাব দিবসে অবিশ্বাসী প্রত্যেক অহংকারী (মুতাকাব্বির) ব্যক্তির অনিষ্ট থেকে তাঁর ও সবার রবের আশ্রয় ঘোষণা করেছিলেন।`
+    ];
+
+    let currentWordIdx = 0;
+    let quizState = [false, false, false];
+
+    function selectWord(index) {
+      if (index < 0 || index >= WORD_DATA.length) return;
+      currentWordIdx = index;
+      const item = WORD_DATA[index];
+
+      for (let i = 0; i < WORD_DATA.length; i++) {
+        const bannerBtn = document.getElementById('banner-word-' + i);
+        const tileBtn = document.getElementById('tile-' + i);
+        const tableRow = document.getElementById('row-' + i);
+        const isCurrent = i === index;
+
+        if (bannerBtn) bannerBtn.setAttribute('aria-pressed', isCurrent ? 'true' : 'false');
+        if (tileBtn) tileBtn.classList.toggle('is-active', isCurrent);
+        if (tableRow) tableRow.classList.toggle('is-highlighted', isCurrent);
+      }
+
+      const badge = document.getElementById('active-word-badge');
+      const arabic = document.getElementById('detail-arabic');
+      const translit = document.getElementById('detail-translit');
+      const meaning = document.getElementById('detail-meaning');
+      const grammar = document.getElementById('detail-grammar');
+      const root = document.getElementById('detail-root');
+      const tafsir = document.getElementById('detail-tafsir');
+      const prevBtn = document.getElementById('prev-word-btn');
+      const nextBtn = document.getElementById('next-word-btn');
+
+      if (badge) badge.textContent = `নির্বাচিত শব্দ: ${item.step} / ৪`;
+      if (arabic) arabic.textContent = item.arabic;
+      if (translit) translit.textContent = item.translit;
+      if (meaning) meaning.textContent = item.meaning;
+      if (grammar) grammar.textContent = item.grammar;
+      if (root) root.textContent = item.root;
+      if (tafsir) tafsir.textContent = item.tafsir;
+      if (prevBtn) prevBtn.disabled = index === 0;
+      if (nextBtn) nextBtn.disabled = index === WORD_DATA.length - 1;
+    }
+
+    function stepWord(delta) {
+      const nextIdx = currentWordIdx + delta;
+      if (nextIdx >= 0 && nextIdx < WORD_DATA.length) {
+        selectWord(nextIdx);
+      }
+    }
+
+    function selectLens(index) {
+      if (index < 0 || index >= LENS_DATA.length) return;
+      const data = LENS_DATA[index];
+
+      for (let i = 0; i < LENS_DATA.length; i++) {
+        const btn = document.getElementById('lens-btn-' + i);
+        if (btn) btn.setAttribute('aria-pressed', i === index ? 'true' : 'false');
+      }
+
+      const leftTitle = document.getElementById('lens-left-title');
+      const leftBody = document.getElementById('lens-left-body');
+      const rightTitle = document.getElementById('lens-right-title');
+      const rightBody = document.getElementById('lens-right-body');
+
+      if (leftTitle) leftTitle.textContent = data.leftTitle;
+      if (leftBody) leftBody.textContent = data.leftBody;
+      if (rightTitle) rightTitle.textContent = data.rightTitle;
+      if (rightBody) rightBody.textContent = data.rightBody;
+    }
+
+    function selectMusaToken(index) {
+      if (index < 0 || index >= MUSA_DATA.length) return;
+      const data = MUSA_DATA[index];
+      const bnDigits = [`১`, `২`, `৩`, `৪`];
+
+      for (let i = 0; i < MUSA_DATA.length; i++) {
+        const btn = document.getElementById('musa-btn-' + i);
+        if (btn) btn.setAttribute('aria-pressed', i === index ? 'true' : 'false');
+      }
+
+      const badge = document.getElementById('musa-badge');
+      const title = document.getElementById('musa-insight-title');
+      const body = document.getElementById('musa-insight-body');
+
+      if (badge) badge.textContent = `অংশ ${bnDigits[index]} / ৪ নির্বাচিত`;
+      if (title) title.textContent = data.title;
+      if (body) body.textContent = data.body;
+    }
+
+    function updateQuizScore() {
+      const score = quizState.filter(Boolean).length;
+      const bnDigits = [`০`, `১`, `২`, `৩`];
+      const badge = document.getElementById('quiz-score-badge');
+      if (badge) badge.textContent = `অর্জিত: ${bnDigits[score]} / ৩`;
+    }
+
+    function answerQuiz(qIndex, optIndex, btnEl) {
+      if (qIndex < 0 || qIndex >= QUIZ_ANSWERS.length) return;
+      const parent = btnEl ? btnEl.closest('.quiz-options') : null;
+      const fb = document.getElementById('quiz-fb-' + qIndex);
+      const isCorrect = optIndex === QUIZ_ANSWERS[qIndex];
+
+      if (parent) {
+        const buttons = parent.querySelectorAll('.quiz-opt');
+        buttons.forEach(function (b, idx) {
+          b.classList.remove('is-correct', 'is-wrong');
+          if (idx === QUIZ_ANSWERS[qIndex] && isCorrect) {
+            b.classList.add('is-correct');
+          }
+        });
+      }
+
+      if (btnEl) {
+        if (isCorrect) {
+          btnEl.classList.add('is-correct');
+          quizState[qIndex] = true;
+          if (fb) {
+            fb.textContent = QUIZ_EXPLANATIONS[qIndex];
+            fb.className = 'quiz-feedback is-positive';
+          }
+        } else {
+          btnEl.classList.add('is-wrong');
+          if (fb) {
+            fb.textContent = `এটি সঠিক উত্তর নয়—আরেকবার ভেবে অন্য বিকল্পটি চেষ্টা করুন।`;
+            fb.className = 'quiz-feedback is-negative';
+          }
+        }
+      }
+      updateQuizScore();
+    }
+
+    function resetQuiz() {
+      quizState = [false, false, false];
+      const allBtns = document.querySelectorAll('.quiz-opt');
+      allBtns.forEach(function (b) {
+        b.classList.remove('is-correct', 'is-wrong');
+      });
+      for (let i = 0; i < QUIZ_ANSWERS.length; i++) {
+        const fb = document.getElementById('quiz-fb-' + i);
+        if (fb) {
+          fb.textContent = ``;
+          fb.className = 'quiz-feedback';
+        }
+      }
+      updateQuizScore();
+    }
+  </script>
+</body>
+</html>

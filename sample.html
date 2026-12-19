@@ -266,7 +266,7 @@
       </div>
     </div>
     <div class="topbar-actions">
-      <a href="lessons/1-arabic-words.html" target="_blank" rel="noopener" class="back-btn" title="নতুন ট্যাবে খুলুন">নতুন ট্যাবে ↗</a>
+      <a href="lessons/1-arabic-words.html" target="_blank" rel="noopener" class="back-btn" id="sampleNewTabDesktop" title="নতুন ট্যাবে খুলুন">নতুন ট্যাবে ↗</a>
       <a href="index.html#authCard" class="cta-btn" id="sampleAuthCta">সব পাঠ পেতে লগইন করুন →</a>
     </div>
   </header>
@@ -282,16 +282,40 @@
   </main>
 
   <nav class="mobile-bottom-bar" aria-label="মোবাইল নমুনা পাঠ নেভিগেশন">
-    <a href="lessons/1-arabic-words.html" target="_blank" rel="noopener" class="back-btn" aria-label="নতুন ট্যাবে খুলুন">↗</a>
+    <a href="lessons/1-arabic-words.html" target="_blank" rel="noopener" class="back-btn" id="sampleNewTabMobile" aria-label="নতুন ট্যাবে খুলুন">↗</a>
     <a href="index.html#authCard" class="cta-btn" id="sampleMobileCta">সব পাঠ ও প্রগ্রেস পেতে লগইন করুন →</a>
   </nav>
 
   <script>
     (function () {
-      const SAMPLE_LESSON_FILE = "lessons/1-arabic-words.html";
-      const SAMPLE_STORAGE_KEY = "bayyinah_sample_preview_1_arabic_words";
+      const ALLOWED_SAMPLES = {
+        "1-arabic-words": {
+          id: "1-arabic-words",
+          title: "১. তিন ধরনের আরবি শব্দ: ইসম, ফি‘ল ও হরফ",
+          file: "lessons/1-arabic-words.html",
+          storageKey: "bayyinah_sample_preview_1_arabic_words"
+        },
+        "surah-nas-01": {
+          id: "surah-nas-01",
+          title: "পর্ব ১: ভূমিকা ও সূরা আল-ফালাকের সাথে সম্পর্ক",
+          file: "tadabbur/surah-nas-01.html",
+          storageKey: "bayyinah_sample_preview_surah_nas_01"
+        }
+      };
+
+      const params = new URLSearchParams(window.location.search);
+      const requestedId = params.get("lesson") || "";
+      const activeSample = ALLOWED_SAMPLES[requestedId] || ALLOWED_SAMPLES["1-arabic-words"];
+      const SAMPLE_LESSON_FILE = activeSample.file;
+      const SAMPLE_STORAGE_KEY = activeSample.storageKey;
       const viewer = document.getElementById("sampleViewer");
       const loader = document.getElementById("sampleLoader");
+
+      document.getElementById("sampleTitle").textContent = activeSample.title;
+      const newTabDesktop = document.getElementById("sampleNewTabDesktop");
+      const newTabMobile = document.getElementById("sampleNewTabMobile");
+      if (newTabDesktop) newTabDesktop.href = SAMPLE_LESSON_FILE;
+      if (newTabMobile) newTabMobile.href = SAMPLE_LESSON_FILE;
 
       // Update CTA if the visitor is already signed in
       const session = window.AuthService ? window.AuthService.getSession() : null;
@@ -299,26 +323,28 @@
         const desktopCta = document.getElementById("sampleAuthCta");
         const mobileCta = document.getElementById("sampleMobileCta");
         if (desktopCta) {
-          desktopCta.href = "portal.html#1-arabic-words";
+          desktopCta.href = `portal.html#${activeSample.id}`;
           desktopCta.textContent = "পূর্ণ পোর্টালে যান →";
         }
         if (mobileCta) {
-          mobileCta.href = "portal.html#1-arabic-words";
+          mobileCta.href = `portal.html#${activeSample.id}`;
           mobileCta.textContent = "পূর্ণ পোর্টালে যান →";
         }
       }
 
-      // Load real lesson title from lessons.json if available
-      fetch(`lessons.json?t=${Date.now()}`, { cache: "no-store" })
-        .then((res) => (res.ok ? res.json() : null))
-        .then((list) => {
-          if (!Array.isArray(list)) return;
-          const match = list.find((item) => item && item.file === SAMPLE_LESSON_FILE);
-          if (match && match.title) {
-            document.getElementById("sampleTitle").textContent = `১. ${match.title}`;
-          }
-        })
-        .catch(() => {});
+      // Load real lesson title from lessons.json when viewing grammar sample
+      if (activeSample.id === "1-arabic-words") {
+        fetch(`lessons.json?t=${Date.now()}`, { cache: "no-store" })
+          .then((res) => (res.ok ? res.json() : null))
+          .then((list) => {
+            if (!Array.isArray(list)) return;
+            const match = list.find((item) => item && item.file === SAMPLE_LESSON_FILE);
+            if (match && match.title) {
+              document.getElementById("sampleTitle").textContent = `১. ${match.title}`;
+            }
+          })
+          .catch(() => {});
+      }
 
       function attachSampleBridge() {
         try {

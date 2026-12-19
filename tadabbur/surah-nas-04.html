@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="terracotta">
+  <title>পর্ব ৪: মালিক ও ইলাহ — মানবজাতির মনস্তাত্ত্বিক অগ্রগতি | সূরা আন-নাস নোটস</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Terracotta) */
+      --background: #f9f3eb;
+      --surface-container-low: #f3e9dc;
+      --surface-container: #ede0d0;
+      --surface-container-high: #e4d4c0;
+
+      /* Ink */
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+
+      /* Borders */
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+      --primary-border: #c98a6b;
+      --tertiary-border: #b5d6c9;
+      --secondary-btn-border: #c4b29e;
+
+      /* Accents */
+      --primary: #b84a24;
+      --on-primary: #ffffff;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+      --secondary: #8f6524;
+      --secondary-wash: #f5ebd8;
+      --tertiary: #1d6356;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+      --error: #b82929;
+      --on-error: #ffffff;
+      --error-container: #fbe8e8;
+
+      /* Semantic & Focus */
+      --positive: #1d6356;
+      --warning: #8f6524;
+      --focus: #b84a24;
+
+      /* Data series */
+      --data-1: #b84a24;
+      --data-2: #1d6356;
+      --data-3: #b5893e;
+      --data-4: #8c3838;
+      --data-context: #a39384;
+
+      /* Fonts (Bangla + Arabic + Terracotta Serif/Sans) */
+      --font-headline: 'Noto Serif Bengali', 'Cormorant Garamond', serif;
+      --font-body: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif;
+      --font-arabic: 'Amiri', serif;
+
+      /* Type Scale (Narrative) */
+      --display-size: clamp(2.25rem, 1.35rem + 3.2vw, 3.6rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.35rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.25vw, 1.15rem);
+      --label-size: clamp(0.8125rem, 0.78rem + 0.15vw, 0.875rem);
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-arch: 28px 28px 6px 6px;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --shadow-tint: rgba(38, 27, 21, 0.04);
+      --shadow-tint-raised: rgba(38, 27, 21, 0.08);
+      --soft-shadow: 0 4px 18px var(--shadow-tint);
+      --soft-shadow-raised: 0 8px 28px var(--shadow-tint-raised);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-edge: #d8c3b0;
+      --brass-mid: #b5893e;
+      --brass-gradient: linear-gradient(90deg, var(--brass-edge), var(--brass-mid), var(--brass-edge));
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg);
+      max-width: 1160px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      letter-spacing: 0;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0;
+      margin-bottom: var(--space-sm);
+    }
+
+    .hero-block {
+      padding-top: var(--space-md);
+      padding-bottom: var(--space-md);
+    }
+
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .badge-emerald {
+      display: inline-block;
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--tertiary-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .badge-brass {
+      display: inline-block;
+      background: var(--secondary-wash);
+      color: var(--secondary);
+      border: 1px solid var(--brass-edge);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.22;
+      color: var(--on-surface);
+      max-width: 24ch;
+    }
+
+    .title em {
+      font-style: normal;
+      color: var(--primary);
+      border-bottom: 2px solid var(--primary-border);
+      padding-bottom: 2px;
+    }
+
+    .lede {
+      font-size: var(--subhead-size);
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      margin-top: var(--space-md);
+      margin-bottom: 0;
+    }
+
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      margin-block: var(--space-lg);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    /* Riad Arch Triad */
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-md);
+    }
+
+    .arch-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .arch-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--soft-shadow-raised);
+    }
+
+    .arch-card.is-featured {
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+    }
+
+    .arch-step {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+    }
+
+    .arabic-verse {
+      font-family: var(--font-arabic);
+      direction: rtl;
+      unicode-bidi: isolate;
+      letter-spacing: 0;
+      line-height: 1.9;
+    }
+
+    .arch-arabic {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+    }
+
+    .arch-card.is-featured .arch-arabic {
+      color: var(--on-primary-container);
+    }
+
+    .arch-title {
+      font-family: var(--font-headline);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .arch-caption {
+      font-size: 0.95rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      max-width: 28ch;
+    }
+
+    .arch-domain {
+      margin-top: auto;
+      padding-top: var(--space-xs);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--tertiary);
+    }
+
+    /* Narrative sections */
+    .section-band {
+      padding: var(--space-xl) 0;
+      border-top: var(--warm-hairline);
+    }
+
+    .section-plaster {
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      border: var(--warm-hairline);
+    }
+
+    .section-heading {
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.28;
+      margin-bottom: var(--space-sm);
+      max-width: 34ch;
+    }
+
+    .section-heading em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .section-sub {
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin-top: 0;
+      margin-bottom: var(--space-lg);
+    }
+
+    .prose {
+      max-width: 65ch;
+    }
+
+    .prose p {
+      margin-top: 0;
+      margin-bottom: var(--space-md);
+    }
+
+    /* Asymmetric split layout */
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Progression ladder card */
+    .ladder-panel {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .ladder-title {
+      font-family: var(--font-headline);
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: var(--space-md);
+      color: var(--on-surface);
+    }
+
+    .ladder-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .ladder-item {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+    }
+
+    .ladder-item.is-peak {
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+    }
+
+    .ladder-num {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.125rem;
+    }
+
+    .ladder-item.is-peak .ladder-num {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .ladder-item h4 {
+      font-size: 1.05rem;
+      margin-bottom: var(--space-xs);
+    }
+
+    .ladder-item p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--on-surface-variant);
+      line-height: 1.55;
+    }
+
+    /* Interactive Samarrai Pyramid Module */
+    .pyramid-container-wrap {
+      container-type: inline-size;
+    }
+
+    .pyramid-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: var(--space-xl);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      align-items: center;
+    }
+
+    @container (max-width: 740px) {
+      .pyramid-workspace {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .pyramid-controls {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .slider-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .slider-label {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+    }
+
+    .slider-readout {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .range-input {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .step-btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .pill-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--secondary-btn-border);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .pill-btn:hover {
+      background: var(--surface-container-high);
+    }
+
+    .pill-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .pill-btn-secondary {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-color: var(--tertiary-border);
+    }
+
+    .pill-btn-secondary:hover {
+      background: var(--surface-container-high);
+    }
+
+    .svg-stage {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 330px;
+      justify-content: center;
+    }
+
+    .pyramid-svg {
+      width: 100%;
+      max-width: 440px;
+      height: auto;
+      display: block;
+    }
+
+    .tier-shape {
+      cursor: pointer;
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out), filter var(--dur-short) var(--ease-out);
+      transform-origin: center;
+    }
+
+    .tier-shape.is-dimmed {
+      opacity: 0.45;
+    }
+
+    .tier-shape.is-selected {
+      opacity: 1;
+      filter: drop-shadow(0 6px 12px var(--shadow-tint-raised));
+    }
+
+    .tier-text-ar {
+      font-family: var(--font-arabic);
+      font-size: 22px;
+      font-weight: 700;
+      pointer-events: none;
+    }
+
+    .tier-text-bn {
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 700;
+      pointer-events: none;
+    }
+
+    .tier-count-label {
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 600;
+      pointer-events: none;
+    }
+
+    /* Pyramid Inspector Card */
+    .inspector-card {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .inspector-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      border-bottom: var(--warm-hairline);
+      padding-bottom: var(--space-sm);
+    }
+
+    .inspector-arabic {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .ratio-meter {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .ratio-bar-track {
+      width: 100%;
+      height: 12px;
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+
+    .ratio-bar-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+
+    .quran-quote-box {
+      background: var(--primary-container);
+      border-left: 4px solid var(--primary);
+      padding: var(--space-md);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+    }
+
+    .quran-quote-box .arabic-verse {
+      font-size: 1.4rem;
+      line-height: 2;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .quran-quote-box p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Comparative Table & Arrogance Explorer */
+    .filter-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+      align-items: center;
+    }
+
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .comp-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      min-width: 680px;
+    }
+
+    .comp-table thead th {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline);
+    }
+
+    .comp-table tbody td {
+      padding: var(--space-md);
+      border-bottom: var(--warm-hairline);
+      vertical-align: top;
+      font-size: 0.96rem;
+      line-height: 1.6;
+    }
+
+    .comp-table tbody tr {
+      transition: background-color var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+    }
+
+    .comp-table tbody tr.is-highlighted {
+      background: var(--primary-container);
+    }
+
+    .comp-table tbody tr.is-muted {
+      opacity: 0.45;
+    }
+
+    .comp-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .entity-name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.12rem;
+      color: var(--on-surface);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    .entity-detail-card {
+      margin-top: var(--space-lg);
+      background: var(--surface-container-low);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+
+    .modern-pharaoh-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+
+    .disease-card {
+      background: var(--background);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .disease-card .arabic-verse {
+      font-size: 1.45rem;
+      margin-bottom: var(--space-sm);
+      color: var(--primary);
+    }
+
+    /* Nas & Nasiya Interactive Explorer */
+    .nasiya-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .nasiya-selector-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .nasiya-btn {
+      width: 100%;
+      text-align: left;
+      padding: var(--space-md);
+      border-radius: var(--rounded-lg);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .nasiya-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .nasiya-btn.is-active {
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .nasiya-btn-title {
+      display: block;
+      font-family: var(--font-headline);
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: var(--space-xs);
+    }
+
+    .nasiya-btn-ref {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--tertiary);
+    }
+
+    .nasiya-display-panel {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .nasiya-display-panel .arabic-verse {
+      font-size: 1.55rem;
+      line-height: 2.05;
+      color: var(--on-surface);
+      margin-bottom: var(--space-md);
+    }
+
+    /* Ilah vs Mabud cards */
+    .duality-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+
+    .duality-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .duality-card.is-emerald {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary-border);
+    }
+
+    .duality-card h3 {
+      font-size: 1.35rem;
+      margin-bottom: var(--space-sm);
+    }
+
+    /* Footer */
+    .footer-note {
+      border-top: var(--warm-hairline);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: 0.92rem;
+    }
+
+    /* Reveal animation */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 820px) {
+      .split-layout,
+      .entity-detail-card,
+      .nasiya-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md);
+        gap: var(--space-lg);
+      }
+      .section-plaster {
+        padding: var(--space-lg) var(--space-md);
+      }
+      .pyramid-workspace {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-item {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- HERO SECTION -->
+    <header class="hero-block">
+      <div class="hero-meta-row">
+        <span class="badge-emerald">পর্ব ৪ • পৃষ্ঠা ৫–৮</span>
+        <span class="badge-brass">সূরা আন-নাস : তাফসীর ও মনস্তাত্ত্বিক বিশ্লেষণ</span>
+      </div>
+      <h1 class="title">
+        মালিক ও ইলাহ: মানবজাতির <em>মনস্তাত্ত্বিক</em> অগ্রগতি
+      </h1>
+      <p class="lede">
+        সূরা আন-নাসের প্রথম তিন আয়াতে ‘আন-নাস’ (মানুষ) শব্দের তিনবার পুনরাবৃত্তি কেবল ছন্দবদ্ধ অলঙ্কার নয়; এটি মানুষের শৈশবের অভিভাবকত্ব (<strong>রব্ব</strong>) থেকে রাষ্ট্রিক শাসন (<strong>মালিক</strong>) এবং চূড়ান্ত আধ্যাত্মিক আশ্রয় (<strong>ইলাহ</strong>)-এর দিকে অগ্রসর হওয়ার এক নিখুঁত মনস্তাত্ত্বিক মানচিত্র।
+      </p>
+
+      <div class="ornament-rule">◆ সূরা আন-নাসের প্রথম তিনটি আশ্রয়স্তর ◆</div>
+
+      <section class="arch-grid" aria-label="সূরা আন-নাসের প্রথম তিন আয়াত">
+        <article class="arch-card">
+          <span class="arch-step">আয়াত ১ • স্তর ১</span>
+          <p class="arabic-verse arch-arabic" lang="ar" dir="rtl">قُلْ أَعُوذُ بِرَبِّ النَّاسِ</p>
+          <h2 class="arch-title">রব্বিন-নাস (প্রতিপালক)</h2>
+          <p class="arch-caption">সৃষ্টিকর্তা, লালন-পালনকারী ও নিকটতম ঊর্ধ্বতন অভিভাবক।</p>
+          <span class="arch-domain">ব্যক্তি ও পারিবারিক পরিসর</span>
+        </article>
+
+        <article class="arch-card">
+          <span class="arch-step">আয়াত ২ • স্তর ২</span>
+          <p class="arabic-verse arch-arabic" lang="ar" dir="rtl">مَلِكِ النَّاسِ</p>
+          <h2 class="arch-title">মালিকিন-নাস (অধিপতি)</h2>
+          <p class="arch-caption">আইনদাতা, শাসক, সরকার বা রাষ্ট্রের সার্বভৌম রাজা।</p>
+          <span class="arch-domain">সামাজিক ও রাষ্ট্রীয় পরিসর</span>
+        </article>
+
+        <article class="arch-card is-featured">
+          <span class="arch-step">আয়াত ৩ • চূড়ান্ত স্তর</span>
+          <p class="arabic-verse arch-arabic" lang="ar" dir="rtl">إِلَٰهِ النَّاسِ</p>
+          <h2 class="arch-title">ইলাহিন-নাস (উপাস্য)</h2>
+          <p class="arch-caption">সর্বশক্তিমান, চিরস্থায়ী ও একচ্ছত্র উপাসনার যোগ্য প্রকৃত মা‘বুদ।</p>
+          <span class="arch-domain">অস্তিত্বগত ও আধ্যাত্মিক শীর্ষ</span>
+        </article>
+      </section>
+    </header>
+
+    <!-- CHAPTER 1: PSYCHOLOGICAL PROGRESSION & REPETITION OF AN-NAS -->
+    <section class="section-band reveal-item" aria-labelledby="ch1-heading">
+      <div class="kicker">০১ • মনস্তাত্ত্বিক ক্রমবিকাশ</div>
+      <h2 id="ch1-heading" class="section-heading">
+        কেন সর্বনাম বাদ দিয়ে তিনবার <em>‘আন-নাস’</em> পুনরাবৃত্তি করা হলো?
+      </h2>
+      <p class="section-sub">
+        আরবি ভাষার সাধারণ রীতি অনুযায়ী দ্বিতীয় ও তৃতীয় আয়াতে ‘মালিকিহিম’ (তাদের রাজা) ও ‘ইলাহিহিম’ (তাদের ইলাহ) বলা যেত। তা না করে তিনবারই স্পষ্টভাবে ‘আন-নাস’ (মানুষ) ব্যবহার করা হয়েছে।
+      </p>
+
+      <div class="split-layout">
+        <div class="prose">
+          <p>
+            তাফসীর ও বালাগাতের পণ্ডিতগণ ব্যাখ্যা করেন যে, মানবমনের বেড়ে ওঠা ও নিরাপত্তাবোধের স্তর তিনটি ধাপে বিকশিত হয়। শিশু বা অসহায় অবস্থায় মানুষ প্রথমে তার <strong>‘রব্ব’</strong> বা প্রতিপালক-অভিভাবকের (যেমন পিতামাতা, শিক্ষক বা কর্মক্ষেত্রের কর্তা) ওপর নির্ভর করে। সেই ব্যক্তিগত পরিসরে মানুষ ভাবতে পারে, তার অভিভাবকই হয়তো সব ক্ষমতার কেন্দ্র।
+          </p>
+          <p>
+            কিন্তু মানুষ যখন সমাজ ও রাষ্ট্রের বৃহত্তর পরিসরে প্রবেশ করে, তখন সে উপলব্ধি করে যে তার ব্যক্তিগত অভিভাবকের ওপরেও এক শাসক বা সরকার (<strong>‘মালিক’</strong>) রয়েছে—যার আইন ও ক্ষমতার সামনে সাধারণ মানুষ ও অভিভাবকেরা অসহায়। এখানেই মানুষের দৃষ্টি ঊর্ধ্বতন ব্যক্তি থেকে উঠে রাষ্ট্রিক সার্বভৌমত্বের দিকে যায়।
+          </p>
+          <p>
+            অবশেষে গভীর মনস্তাত্ত্বিক পরিপক্বতায় মানুষ দেখতে পায়—পৃথিবীর রাজা বা সরকারগুলোও ক্ষণস্থায়ী, ভঙ্গুর এবং নিজ নিজ প্রবৃত্তি বা শক্তির সীমায় আবদ্ধ। তখন মানবাত্মা এক <strong>‘ইলাহ’</strong>-এর (সর্বশক্তিমান উপাস্যের) অনুসন্ধান করে, যাঁর ক্ষমতা অসীম এবং যিনি অন্তরের গহীনেও বিরাজমান। এই তিনটি ভিন্ন সম্পর্কের স্বতন্ত্র মর্যাদা ও মানুষের অসহায়ত্ব তুলে ধরতেই প্রতিবার <strong>‘আন-নাস’</strong> শব্দটি পুনরাবৃত্তি হয়েছে।
+          </p>
+        </div>
+
+        <aside class="ladder-panel" aria-label="মনস্তাত্ত্বিক অগ্রগতির তিনটি ধাপ">
+          <h3 class="ladder-title">মানুষের নিরাপত্তাবোধের তিনটি ক্রমধাপ</h3>
+          <div class="ladder-list">
+            <div class="ladder-item">
+              <div class="ladder-num">১</div>
+              <div>
+                <h4>ঊর্ধ্বতন / প্রতিপালক (রব্ব)</h4>
+                <p>শৈশব ও প্রাত্যহিক জীবনের নির্ভরতা—লালন-পালন ও নিকটতম তত্ত্বাবধান।</p>
+              </div>
+            </div>
+            <div class="ladder-item">
+              <div class="ladder-num">২</div>
+              <div>
+                <h4>সরকার / রাজা (মালিক)</h4>
+                <p>সামাজিক ও রাজনৈতিক শৃঙ্খলা—ব্যক্তিগত অভিভাবকের ঊর্ধ্বে সার্বভৌম আইন ও শাসন।</p>
+              </div>
+            </div>
+            <div class="ladder-item is-peak">
+              <div class="ladder-num">৩</div>
+              <div>
+                <h4>সর্বশক্তিমান / মা‘বুদ (ইলাহ)</h4>
+                <p>সকল জাগতিক রাজত্বের ঊর্ধ্বে চূড়ান্ত আশ্রয়, ভয়, আশা ও ভালোবাসার একমাত্র কেন্দ্র।</p>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- CHAPTER 2: INTERACTIVE SAMARRAI TRIANGLE DIAGRAM (PAGE 6) -->
+    <section class="section-band section-plaster reveal-item" aria-labelledby="ch2-heading">
+      <div class="kicker">০২ • ড. ফাআদিল হাসান আস-সামুরাই-এর বিশ্লেষণ (পৃষ্ঠা ৬)</div>
+      <h2 id="ch2-heading" class="section-heading">
+        অনেক রব্ব → কম মালিক → <em>মাত্র একজন</em> ইলাহ
+      </h2>
+      <p class="section-sub">
+        বিশিষ্ট আরবি ভাষাবিদ ও তাফসীরকার ড. ফাআদিল হাসান আস-সামুরাই দেখিয়েছেন যে, প্রথম তিন আয়াতে গুণবাচক নামগুলো সংখ্যা ও পরিধির দিক থেকে প্রশস্ত ভিত্তি থেকে ক্রমশ সংকুচিত হয়ে এক অদ্বিতীয় শীর্ষবিন্দুতে গিয়ে মিলিত হয়। নিচের স্লাইডার বা স্তরে ক্লিক করে এই রূপান্তর দেখুন।
+      </p>
+
+      <div class="pyramid-container-wrap">
+        <div class="pyramid-controls">
+          <div class="slider-label-row">
+            <label for="pyramid-slider" class="slider-label">সংকোচন স্তর নির্বাচন করুন (রব্ব → মালিক → ইলাহ):</label>
+            <span id="slider-readout" class="slider-readout">স্তর ৩: মাত্র একজন ইলাহ</span>
+          </div>
+          <input
+            type="range"
+            id="pyramid-slider"
+            class="range-input"
+            min="1"
+            max="3"
+            step="1"
+            value="3"
+            oninput="handlePyramidSlider(this.value)"
+          >
+          <div class="step-btn-group" role="group" aria-label="স্তর বাছাইয়ের বোতাম">
+            <button type="button" id="btn-tier-1" class="pill-btn" onclick="selectTier(1)">১. অনেক রব্ব (رَبّ)</button>
+            <button type="button" id="btn-tier-2" class="pill-btn" onclick="selectTier(2)">২. কম মালিক (مَلِك)</button>
+            <button type="button" id="btn-tier-3" class="pill-btn is-active" onclick="selectTier(3)">৩. মাত্র একজন ইলাহ (إِلَٰه)</button>
+            <button type="button" id="btn-autoplay" class="pill-btn pill-btn-secondary" onclick="togglePyramidWalkthrough()">ক্রমান্বয়ে দেখুন</button>
+          </div>
+        </div>
+
+        <div class="pyramid-workspace">
+          <div class="svg-stage">
+            <svg class="pyramid-svg" viewBox="0 0 420 290" role="img" aria-label="রব্ব, মালিক ও ইলাহ-এর ত্রিভুজাকৃতির সংকোচন ডায়াগ্রাম">
+              <!-- Guide lines -->
+              <line x1="210" y1="20" x2="210" y2="265" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4"></line>
+
+              <!-- Tier 3: Top Triangle (Ilah) -->
+              <g id="svg-tier-3" class="tier-shape is-selected" onclick="selectTier(3)">
+                <polygon points="210,24 146,102 274,102" fill="var(--primary)" stroke="var(--background)" stroke-width="2"></polygon>
+                <text x="210" y="64" text-anchor="middle" fill="var(--on-primary)" class="tier-text-ar">إِلَٰهِ النَّاسِ</text>
+                <text x="210" y="88" text-anchor="middle" fill="var(--on-primary)" class="tier-count-label">মাত্র ১ জন</text>
+              </g>
+
+              <!-- Tier 2: Middle Trapezoid (Malik) -->
+              <g id="svg-tier-2" class="tier-shape is-dimmed" onclick="selectTier(2)">
+                <polygon points="140,108 280,108 326,182 94,182" fill="var(--tertiary)" stroke="var(--background)" stroke-width="2"></polygon>
+                <text x="210" y="142" text-anchor="middle" fill="var(--on-primary)" class="tier-text-ar">مَلِكِ النَّاسِ</text>
+                <text x="210" y="167" text-anchor="middle" fill="var(--on-primary)" class="tier-count-label">সংখ্যায় অনেক কম (শাসকবৃন্দ)</text>
+              </g>
+
+              <!-- Tier 1: Base Trapezoid (Rabb) -->
+              <g id="svg-tier-1" class="tier-shape is-dimmed" onclick="selectTier(1)">
+                <polygon points="88,188 332,188 386,264 34,264" fill="var(--secondary)" stroke="var(--background)" stroke-width="2"></polygon>
+                <text x="210" y="222" text-anchor="middle" fill="var(--on-primary)" class="tier-text-ar">رَبِّ النَّاسِ</text>
+                <text x="210" y="248" text-anchor="middle" fill="var(--on-primary)" class="tier-count-label">অসংখ্য রব্ব / অভিভাবক (প্রশস্ত ভিত্তি)</text>
+              </g>
+
+              <!-- Axis annotations -->
+              <text x="210" y="283" text-anchor="middle" fill="var(--on-surface-variant)" class="tier-count-label">প্রস্থ = রূপক অর্থে অংশীদার বা দাবিদারের সংখ্যা</text>
+            </svg>
+          </div>
+
+          <div class="inspector-card" id="pyramid-inspector" aria-live="polite">
+            <div class="inspector-header">
+              <div>
+                <span id="insp-badge" class="badge-emerald">স্তর ৩ • চূড়ান্ত একত্ববাদ</span>
+                <h3 id="insp-title" style="margin-top: var(--space-xs);">ইলাহ (إِلَٰه) — মাত্র একজন</h3>
+              </div>
+              <span id="insp-arabic" class="arabic-verse inspector-arabic" lang="ar" dir="rtl">إِلَٰهِ النَّاسِ</span>
+            </div>
+
+            <div class="ratio-meter">
+              <div class="slider-label-row">
+                <span style="font-size: 0.9rem; font-weight: 600;">জাগতিক দাবিদার/অংশীদারের আপেক্ষিক বিস্তৃতি:</span>
+                <span id="insp-ratio-text" style="font-size: 0.9rem; font-weight: 700; color: var(--primary);">অদ্বিতীয় (১)</span>
+              </div>
+              <div class="ratio-bar-track">
+                <div id="insp-ratio-bar" class="ratio-bar-fill" style="width: 14%;"></div>
+              </div>
+            </div>
+
+            <p id="insp-desc" style="margin: 0; color: var(--on-surface);">
+              মানুষের অভিভাবক (রব্ব) অনেক হতে পারে, রাষ্ট্রের শাসক (মালিক) হাতেগোনা কয়েকজন; কিন্তু প্রকৃত ইলাহ ও উপাস্য কেবল একজনই—আল্লাহ। অন্য যে কেউ ইলাহ হওয়ার দাবি করলে তা মিথ্যা ও শিরক।
+            </p>
+
+            <div class="quran-quote-box">
+              <p id="insp-ayah-ar" class="arabic-verse" lang="ar" dir="rtl">وَإِلَٰهُكُمْ إِلَٰهٌ وَاحِدٌ ۖ لَّا إِلَٰهَ إِلَّا هُوَ الرَّحْمَٰنُ الرَّحِيمُ</p>
+              <p id="insp-ayah-bn">“আর তোমাদের ইলাহ তো এক ইলাহ; তিনি ছাড়া কোনো ইলাহ নেই, তিনি পরম করুণাময়, অতি দয়ালু।” — সূরা আল-বাকারা ২:১৬৩</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 3: SHAYTAN, PHARAOH, DAJJAL & MODERN MINI-PHARAOHS -->
+    <section class="section-band reveal-item" aria-labelledby="ch3-heading">
+      <div class="kicker">০৩ • রুবুবিয়াত ও উলুহিয়াতের অবৈধ দাবি</div>
+      <h2 id="ch3-heading" class="section-heading">
+        শয়তান, ফিরাউন, দাজ্জাল এবং আধুনিক যুগের <em>‘মিনি ফিরাউন’</em> রোগ
+      </h2>
+      <p class="section-sub">
+        যখন কোনো সত্তা নিজের সীমা অতিক্রম করে মানুষের ওপর ‘রব্ব’, ‘মালিক’ বা ‘ইলাহ’-এর আসন দখল করতে চায়, তখনই জন্ম নেয় জুলুম ও পথভ্রষ্টতা। নিচের তুলনামূলক সারণিতে এদের দাবি ও মনস্তাত্ত্বিক কৌশল পরীক্ষা করুন।
+      </p>
+
+      <div class="filter-toolbar" role="group" aria-label="শয়তান, ফিরাউন ও দাজ্জাল তুলনামূলক ফিল্টার">
+        <button type="button" id="cmp-btn-all" class="pill-btn is-active" onclick="filterClaimant('all')">সবগুলো তুলনা</button>
+        <button type="button" id="cmp-btn-shaytan" class="pill-btn" onclick="filterClaimant('shaytan')">শয়তান (ইবলিস)</button>
+        <button type="button" id="cmp-btn-firaun" class="pill-btn" onclick="filterClaimant('firaun')">ফিরাউন</button>
+        <button type="button" id="cmp-btn-dajjal" class="pill-btn" onclick="filterClaimant('dajjal')">দাজ্জাল</button>
+        <button type="button" id="cmp-btn-modern" class="pill-btn" onclick="filterClaimant('modern')">আধুনিক ‘মিনি ফিরাউন’</button>
+      </div>
+
+      <div class="table-scroll">
+        <table class="comp-table">
+          <thead>
+            <tr>
+              <th>সত্তা / প্রবণতা</th>
+              <th>মূল দাবি ও স্তর</th>
+              <th>কুরআনিক / ঐতিহাসিক দলিল</th>
+              <th>প্ররোচনা ও বশীভূত করার কৌশল</th>
+              <th>আশ্রয় ও প্রতিকার</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr id="row-shaytan">
+              <td>
+                <span class="entity-name">শয়তান (ইবলিস)</span>
+                <span class="badge-brass">অদৃশ্য কুমন্ত্রণা</span>
+              </td>
+              <td>শ্রেষ্ঠত্বের অহংকার ও নিজেকে অনুসরণীয় নেতা হিসেবে প্রতিষ্ঠা করা।</td>
+              <td>
+                <span class="arabic-verse" lang="ar" dir="rtl" style="font-size: 1.15rem; display: block;">أَنَا خَيْرٌ مِّنْهُ خَلَقْتَنِي مِن نَّارٍ</span>
+                আ‘রাফ ৭:১২; বাকারা ২:১৬৮
+              </td>
+              <td>সন্দেহ, ওয়াসওয়াসা ও ধাপে ধাপে পদাঙ্ক অনুসরণের মাধ্যমে মনকে নিয়ন্ত্রণ করা।</td>
+              <td>সচেতনভাবে আল্লাহর স্মরণ (যিকির) ও তাআওউয (আশ্রয় প্রার্থনা)।</td>
+            </tr>
+            <tr id="row-firaun">
+              <td>
+                <span class="entity-name">ফিরাউন</span>
+                <span class="badge-brass">রাজনৈতিক দম্ভ</span>
+              </td>
+              <td>সরাসরি নিজেকে মানুষের <strong>সর্বোচ্চ রব্ব</strong> ও একমাত্র <strong>ইলাহ</strong> দাবি করা।</td>
+              <td>
+                <span class="arabic-verse" lang="ar" dir="rtl" style="font-size: 1.15rem; display: block;">أَنَا رَبُّكُمُ الْأَعْلَىٰ</span>
+                নাযিআত ৭৯:২৪; কাসাস ২৮:৩৮; যুখরুফ ৪৩:৫১
+              </td>
+              <td>রাষ্ট্রক্ষমতা, মিশরের নদ-নদী ও ভয়ভীতির প্রদর্শনী দিয়ে প্রজাদের দাসত্বে আবদ্ধ করা।</td>
+              <td>সকল অহংকারীর বিপরীতে রবের আশ্রয় (গাফির ৪০:২৭ — মূসা আ.-এর দুআ)।</td>
+            </tr>
+            <tr id="row-dajjal">
+              <td>
+                <span class="entity-name">দাজ্জাল</span>
+                <span class="badge-brass">ভ্রম ও ভেল্কিবাজি</span>
+              </td>
+              <td>শেষ যুগে কৃত্রিম মুজিযার ভেল্কিতে নিজেকে <strong>রব্ব ও ইলাহ</strong> দাবি করা।</td>
+              <td>হাদিসে বর্ণিত মহা-ফিতনা (বৃষ্টি বর্ষণ, শস্য উৎপাদন ও জান্নাত-জাহান্নামের ভ্রম)।</td>
+              <td>ক্ষুধা, তৃষ্ণা ও জাদুময় প্রলোভনের মাধ্যমে মানুষের বস্তুগত দুর্বলতাকে কাজে লাগানো।</td>
+              <td>সূরা কাহফের প্রথম ১০ আয়াত, দৃঢ় ঈমান ও দাজ্জালের ফিতনা থেকে আশ্রয় প্রার্থনা।</td>
+            </tr>
+            <tr id="row-modern">
+              <td>
+                <span class="entity-name">আধুনিক ‘মিনি ফিরাউন’</span>
+                <span class="badge-emerald">আত্মিক ব্যাধি</span>
+              </td>
+              <td>নিজেকে অভাবমুক্ত (‘ইসতিগনা’) ভাবা ও নিজ প্রবৃত্তিকে <strong>ইলাহ</strong> বানানো।</td>
+              <td>
+                <span class="arabic-verse" lang="ar" dir="rtl" style="font-size: 1.15rem; display: block;">أَن رَّآهُ اسْتَغْنَىٰ</span>
+                আলাক ৯৬:৬–৭; জাছিয়াহ ৪৫:২৩
+              </td>
+              <td>অর্থ, প্রযুক্তি, পদমর্যাদা বা অহংবোধের দম্ভে জবাবদিহিহীন স্বেচ্ছাচারিতা।</td>
+              <td>নিজের দাসত্ব ও অসহায়ত্ব স্বীকার করে একমাত্র রব্ব-মালিক-ইলাহের কাছে বিনীত হওয়া।</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div id="claimant-spotlight" class="entity-detail-card" aria-live="polite">
+        <div>
+          <span id="spot-tag" class="badge-emerald">তুলনামূলক পর্যবেক্ষণ</span>
+          <h3 id="spot-title" style="margin-top: var(--space-sm); margin-bottom: var(--space-sm);">সকল দাবিদারের মূল মনস্তাত্ত্বিক যোগসূত্র</h3>
+          <p id="spot-body" style="margin: 0; color: var(--on-surface-variant);">
+            শয়তান ভেতর থেকে প্ররোচনা দেয়, ফিরাউন বাইরে থেকে রাজনৈতিক ও অর্থনৈতিক ভীতি দেখায়, দাজ্জাল উভয়ের সমন্বয়ে চূড়ান্ত প্রতারণা ঘটায়—আর আধুনিক মানুষ অজ্ঞাতসারে নিজের অহংকার ও প্রবৃত্তির পূজা করে ছোট ছোট ‘মিনি ফিরাউনে’ পরিণত হয়।
+          </p>
+        </div>
+        <div class="quran-quote-box">
+          <p id="spot-ar" class="arabic-verse" lang="ar" dir="rtl">وَقَالَ مُوسَىٰ إِنِّي عُذْتُ بِرَبِّي وَرَبِّكُم مِّن كُلِّ مُتَكَبِّرٍ لَّا يُؤْمِنُ بِيَوْمِ الْحِسَابِ</p>
+          <p id="spot-tr">“আর মূসা বলল, নিশ্চয় আমি আমার রব ও তোমাদের রবের নিকট আশ্রয় প্রার্থনা করেছি এমন প্রত্যেক অহংকারী থেকে, যে হিসাব দিবসে বিশ্বাস করে না।” — সূরা আল-মুমিন (গাফির) ৪০:২৭</p>
+        </div>
+      </div>
+
+      <div class="modern-pharaoh-grid">
+        <article class="disease-card">
+          <p class="arabic-verse" lang="ar" dir="rtl">كَلَّا إِنَّ الْإِنسَانَ لَيَطْغَىٰ ۝ أَن رَّآهُ اسْتَغْنَىٰ</p>
+          <h4>দাম্ভিকতা রোগ ও ‘ইসতিগনা’ (সূরা আলাক ৯৬:৬–৭)</h4>
+          <p style="margin: 0; color: var(--on-surface-variant); font-size: 0.96rem;">
+            মানুষ যখন সম্পদ, জ্ঞান বা ক্ষমতার কারণে নিজেকে ‘স্বয়ংসম্পূর্ণ’ ও কারও মুখাপেক্ষী নয় বলে ভাবতে শুরু করে, তখনই সে সীমালঙ্ঘন করে এবং নিজের ভেতর এক ক্ষুদ্র ফিরাউন লালন করে।
+          </p>
+        </article>
+        <article class="disease-card">
+          <p class="arabic-verse" lang="ar" dir="rtl">أَفَرَأَيْتَ مَنِ اتَّخَذَ إِلَٰهَهُ هَوَاهُ وَأَضَلَّهُ اللَّهُ عَلَىٰ عِلْمٍ</p>
+          <h4>প্রবৃত্তিকে ইলাহ বানানো (সূরা জাছিয়াহ ৪৫:২৩)</h4>
+          <p style="margin: 0; color: var(--on-surface-variant); font-size: 0.96rem;">
+            আধুনিক যুগে মূর্তি পূজার চেয়েও সূক্ষ্ম শিরক হলো নিজের ‘হাওয়া’ বা প্রবৃত্তির পূজা। মানুষ যখন আল্লাহর নির্দেশের বদলে কেবল নিজের খেয়ালখুশিকে চূড়ান্ত আইন মানে, তখন প্রবৃত্তিই তার ইলাহ হয়ে দাঁড়ায়।
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- CHAPTER 4: NAS & NASIYA + ILAH VS MABUD -->
+    <section class="section-band reveal-item" aria-labelledby="ch4-heading">
+      <div class="kicker">০৪ • ভাষাতত্ত্ব ও আকিদার মূল ভিত্তি</div>
+      <h2 id="ch4-heading" class="section-heading">
+        ‘নাস’ ও ‘নাসিয়া’ (ভুলে যাওয়া)-এর সম্পর্ক এবং <em>ইলাহ</em> বনাম <em>মা‘বুদ</em>
+      </h2>
+      <p class="section-sub">
+        মানুষ কেন বারবার নিজের প্রকৃত রব্ব, মালিক ও ইলাহকে হারিয়ে মিথ্যা সত্তার পেছনে ছোটে? এর উত্তর লুকিয়ে আছে ‘নাস’ শব্দের ব্যুৎপত্তি ও বিস্মৃতির মনস্তত্ত্বে।
+      </p>
+
+      <div class="nasiya-grid">
+        <div class="nasiya-selector-list" role="tablist" aria-label="বিস্মৃতি সংক্রান্ত কুরআনের তিনটি আয়াত">
+          <button type="button" id="nasiya-btn-0" class="nasiya-btn is-active" onclick="selectNasiya(0)">
+            <span class="nasiya-btn-title">১. আদিম অঙ্গীকার ও বিস্মৃতির সূচনা</span>
+            <span class="nasiya-btn-ref">সূরা আল-আ‘রাফ ৭:১৭২ • আহদে আলাস্তু</span>
+          </button>
+          <button type="button" id="nasiya-btn-1" class="nasiya-btn" onclick="selectNasiya(1)">
+            <span class="nasiya-btn-title">২. শয়তানের আধিপত্য ও আল্লাহর স্মরণ ভুলে যাওয়া</span>
+            <span class="nasiya-btn-ref">সূরা আল-মুজাদালাহ ৫৮:১৯ • হিযবুশ শয়তান</span>
+          </button>
+          <button type="button" id="nasiya-btn-2" class="nasiya-btn" onclick="selectNasiya(2)">
+            <span class="nasiya-btn-title">৩. দৈনন্দিন স্মরণ ভুলিয়ে দেওয়ার পেছনে শয়তান</span>
+            <span class="nasiya-btn-ref">সূরা আল-কাহফ ১৮:৬৩ • মূসা (আ.)-এর সফরসঙ্গী</span>
+          </button>
+        </div>
+
+        <div class="nasiya-display-panel" id="nasiya-panel" aria-live="polite">
+          <span id="nasiya-badge" class="badge-emerald">সূরা আল-আ‘রাফ ৭:১৭২</span>
+          <p id="nasiya-ar" class="arabic-verse" lang="ar" dir="rtl" style="margin-top: var(--space-md);">
+            وَإِذْ أَخَذَ رَبُّكَ مِن بَنِي آدَمَ مِن ظُهُورِهِمْ ذُرِّيَّتَهُمْ وَأَشْهَدَهُمْ عَلَىٰ أَنفُسِهِمْ أَلَسْتُ بِرَبِّكُمْ ۖ قَالُوا بَلَىٰ ۛ شَهِدْنَا
+          </p>
+          <p id="nasiya-tr" style="font-weight: 600; margin-bottom: var(--space-sm);">
+            “আর স্মরণ করুন, যখন আপনার রব আদম-সন্তানের পৃষ্ঠদেশ থেকে তাদের বংশধরদের বের করলেন এবং তাদের নিজেদের ওপর সাক্ষী রাখলেন: ‘আমি কি তোমাদের রব নই?’ তারা বলল, ‘হ্যাঁ, আমরা সাক্ষ্য দিলাম’...”
+          </p>
+          <p id="nasiya-note" style="margin: 0; color: var(--on-surface-variant);">
+            ‘নাস’ (النَّاس) শব্দের একটি তাৎপর্য ‘নাসিয়া’ (نَسِيَ — ভুলে যাওয়া)-এর সাথে যুক্ত। সৃষ্টিলগ্নে প্রতিটি মানুষ আল্লাহকে রব্ব বলে সাক্ষ্য দিয়েছিল; কিন্তু দুনিয়ার মোহে পড়ে সে সেই আদিম অঙ্গীকার ভুলে যায়।
+          </p>
+        </div>
+      </div>
+
+      <div class="duality-grid">
+        <article class="duality-card">
+          <span class="badge-brass" style="margin-bottom: var(--space-sm);">আরবি ব্যুৎপত্তি ও অর্থ</span>
+          <h3>‘ইলাহ’ (إِلَٰه) শব্দের মর্মার্থ</h3>
+          <p style="margin: 0; color: var(--on-surface-variant);">
+            আরবি ‘আলিহা’ (أَلِهَ) ধাতু থেকে ‘ইলাহ’ শব্দের উৎপত্তি—যার অর্থ পরম শ্রদ্ধা, ভালোবাসা, ভয়, আশা ও অসহায়ত্বে কোনো সত্তার দিকে হৃদয়ের ধাবিত হওয়া এবং প্রশান্তি খোঁজা। যে সত্তার প্রতি মানুষের চূড়ান্ত ভক্তি ও আত্মসমর্পণ নিবেদিত হয়, তিনিই ইলাহ।
+          </p>
+        </article>
+
+        <article class="duality-card is-emerald">
+          <span class="badge-emerald" style="margin-bottom: var(--space-sm);">আকিদাগত বাস্তবতা</span>
+          <h3>‘মা‘বুদ’ (مَعْبُود) ও ইবাদতের একচ্ছত্র অধিকার</h3>
+          <p style="margin: 0; color: var(--on-surface);">
+            ‘ইলাহ’-এর চূড়ান্ত রূপ হলো <strong>‘মা‘বুদ’</strong>—অর্থাৎ প্রকৃত উপাস্য। শুধু আল্লাহকে সৃষ্টিকর্তা বা রব হিসেবে মানাই যথেষ্ট নয় (যা মক্কার মুশরিকরাও স্বীকার করত); বরং সকল আইন, আনুগত্য, দুআ ও উপাসনায় কেবল তাঁকেই একচ্ছত্র মা‘বুদ হিসেবে গ্রহণ করাই <strong>ইলাহিন-নাস</strong>-এর প্রকৃত দাবি।
+          </p>
+        </article>
+      </div>
+
+      <div class="quran-quote-box" style="margin-top: var(--space-lg);">
+        <p class="arabic-verse" lang="ar" dir="rtl">فَإِذَا قَرَأْتَ الْقُرْآنَ فَاسْتَعِذْ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ</p>
+        <p><strong>কুরআন ও স্মরণের সুরক্ষা (সূরা আন-নাহল ১৬:৯৮):</strong> “অতএব যখন তুমি কুরআন পাঠ করবে, তখন বিতাড়িত শয়তান থেকে আল্লাহর নিকট আশ্রয় প্রার্থনা করো।” — কারণ কুরআন মানুষের বিস্মৃত অঙ্গীকারকে জাগিয়ে তোলে, আর শয়তান তা ভুলিয়ে দিতে চায়।</p>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      <p style="margin: 0;">
+        <strong>উৎস ও টীকা:</strong> সূরা আন-নাস নোটস — আল-বালাগুল মুবিন (Al-Balaghul Mubin), পর্ব ৪ (পৃষ্ঠা ৫–৮); ড. ফাআদিল হাসান আস-সামুরাই-এর ভাষাতাত্ত্বিক ও তাফসীরমূলক বিশ্লেষণ অবলম্বনে নির্মিত।
+      </p>
+    </footer>
+
+  </main>
+
+  <script>
+    const pyramidData = {
+      1: {
+        badge: `স্তর ১ • প্রশস্ত ভিত্তি`,
+        title: `রব্ব (رَبّ) — অনেক অভিভাবক`,
+        arabic: `رَبِّ النَّاسِ`,
+        ratioText: `বিস্তৃত (অনেকজন)`,
+        ratioWidth: `92%`,
+        ratioColor: `var(--secondary)`,
+        desc: `পৃথিবীর জীবনে মানুষের অনেক ‘রব্ব’ (তত্ত্বাবধায়ক, অভিভাবক, পিতামাতা, শিক্ষক বা কর্মক্ষেত্রের কর্তা) থাকে। এঁরা মানুষের লালন-পালন ও দৈনন্দিন চাহিদা পূরণে রূপক অর্থে রব্বের ভূমিকা পালন করেন। তবে এই সকল অভিভাবকের মূল প্রতিপালক ও স্রষ্টা একমাত্র আল্লাহ।`,
+        ayahAr: `قُلْ أَعُوذُ بِرَبِّ النَّاسِ`,
+        ayahBn: `“বলুন, আমি আশ্রয় প্রার্থনা করছি মানুষের রবের (প্রতিপালকের) নিকট।” — সূরা আন-নাস ১১৪:১`
+      },
+      2: {
+        badge: `স্তর ২ • মধ্যবর্তী সংকোচন`,
+        title: `মালিক (مَلِك) — কম সংখ্যক শাসক`,
+        arabic: `مَلِكِ النَّاسِ`,
+        ratioText: `সীমিত (অনেক কম)`,
+        ratioWidth: `48%`,
+        ratioColor: `var(--tertiary)`,
+        desc: `একজন মানুষের জীবনে অনেক রব্ব বা অভিভাবক থাকলেও, সেই সব অভিভাবকের ওপরে রাষ্ট্রের রাজা, সরকার বা অধিপতি (মালিক) সংখ্যায় অনেক কম। একটি জাতির সকল রব্বই কোনো একজন শাসক বা রাষ্ট্রের আইনের অধীন। কিন্তু আসল ও চিরস্থায়ী মালিক একমাত্র আল্লাহ।`,
+        ayahAr: `مَلِكِ النَّاسِ`,
+        ayahBn: `“যিনি মানুষের (একচ্ছত্র) অধিপতি ও সার্বভৌম শাসক।” — সূরা আন-নাস ১১৪:২`
+      },
+      3: {
+        badge: `স্তর ৩ • চূড়ান্ত শীর্ষবিন্দু`,
+        title: `ইলাহ (إِلَٰه) — মাত্র একজন`,
+        arabic: `إِلَٰهِ النَّاسِ`,
+        ratioText: `অদ্বিতীয় (১)`,
+        ratioWidth: `14%`,
+        ratioColor: `var(--primary)`,
+        desc: `মানুষের অভিভাবক (রব্ব) অনেক হতে পারে, রাষ্ট্রের শাসক (মালিক) হাতেগোনা কয়েকজন; কিন্তু প্রকৃত ইলাহ ও উপাস্য কেবল একজনই—আল্লাহ। জাগতিক রাজা বা শক্তি কখনোই চূড়ান্ত উপাস্য হতে পারে না। মানুষ যখন সর্বশেষ আশ্রয় খোঁজে, তখন সে একমাত্র ইলাহের কাছেই ফিরে আসে।`,
+        ayahAr: `وَإِلَٰهُكُمْ إِلَٰهٌ وَاحِدٌ ۖ لَّا إِلَٰهَ إِلَّا هُوَ الرَّحْمَٰنُ الرَّحِيمُ`,
+        ayahBn: `“আর তোমাদের ইলাহ তো এক ইলাহ; তিনি ছাড়া কোনো ইলাহ নেই, তিনি পরম করুণাময়, অতি দয়ালু।” — সূরা আল-বাকারা ২:১৬৩`
+      }
+    };
+
+    const claimantSpotlights = {
+      all: {
+        tag: `তুলনামূলক পর্যবেক্ষণ`,
+        title: `সকল দাবিদারের মূল মনস্তাত্ত্বিক যোগসূত্র`,
+        body: `শয়তান ভেতর থেকে প্ররোচনা দেয়, ফিরাউন বাইরে থেকে রাজনৈতিক ও অর্থনৈতিক ভীতি দেখায়, দাজ্জাল উভয়ের সমন্বয়ে চূড়ান্ত প্রতারণা ঘটায়—আর আধুনিক মানুষ অজ্ঞাতসারে নিজের অহংকার ও প্রবৃত্তির পূজা করে ছোট ছোট ‘মিনি ফিরাউনে’ পরিণত হয়।`,
+        ar: `وَقَالَ مُوسَىٰ إِنِّي عُذْتُ بِرَبِّي وَرَبِّكُم مِّن كُلِّ مُتَكَبِّرٍ لَّا يُؤْمِنُ بِيَوْمِ الْحِسَابِ`,
+        tr: `“আর মূসা বলল, নিশ্চয় আমি আমার রব ও তোমাদের রবের নিকট আশ্রয় প্রার্থনা করেছি এমন প্রত্যেক অহংকারী থেকে, যে হিসাব দিবসে বিশ্বাস করে না।” — সূরা আল-মুমিন (গাফির) ৪০:২৭`
+      },
+      shaytan: {
+        tag: `মনস্তাত্ত্বিক অনুপ্রবেশকারী`,
+        title: `শয়তান: অহংকার থেকে আনুগত্য ছিনতাই`,
+        body: `শয়তান নিজেকে আল্লাহর সমকক্ষ দাবি করেনি, বরং আদম (আ.)-এর তুলনায় নিজেকে ‘শ্রেষ্ঠ’ দাবি করে স্রষ্টার আদেশ অমান্য করেছিল। তার লক্ষ্য হলো মানুষকে ধাপে ধাপে নিজের পদাঙ্ক (খুতুওয়াতিশ শয়তান) অনুসরণ করিয়ে প্রকৃত ইলাহের স্মরণ থেকে দূরে সরিয়ে নেওয়া।`,
+        ar: `قَالَ مَا مَنَعَكَ أَلَّا تَسْجُدَ إِذْ أَمَرْتُكَ ۖ قَالَ أَنَا خَيْرٌ مِّنْهُ خَلَقْتَنِي مِن نَّارٍ وَخَلَقْتَهُ مِن طِينٍ`,
+        tr: `“তিনি বললেন, আমি যখন তোমাকে আদেশ করলাম, তখন কিসে তোমাকে সিজদা করতে বাধা দিল? সে বলল, আমি তার চেয়ে শ্রেষ্ঠ; আমাকে সৃষ্টি করেছেন আগুন থেকে আর তাকে সৃষ্টি করেছেন মাটি থেকে।” — সূরা আল-আ‘রাফ ৭:১২`
+      },
+      firaun: {
+        tag: `রাষ্ট্রীয় ও ক্ষমতাকেন্দ্রিক দম্ভ`,
+        title: `ফিরাউন: রব্ব ও ইলাহ-এর আসনে দখলদারিত্ব`,
+        body: `ফিরাউন ক্ষমতার দম্ভে প্রজাদের সামনে নিজেকে মিশরের একচ্ছত্র মালিক হিসেবে তুলে ধরেছিল এবং ‘আমি তোমাদের সর্বোচ্চ রব্ব’ ও ‘আমি ছাড়া তোমাদের কোনো ইলাহ নেই’ বলে চূড়ান্ত সীমালঙ্ঘন করেছিল।`,
+        ar: `وَقَالَ فِرْعَوْنُ يَا أَيُّهَا الْمَلَأُ مَا عَلِمْتُ لَكُم مِّنْ إِلَٰهٍ غَيْرِي`,
+        tr: `“আর ফিরাউন বলল, হে পরিষদবর্গ! আমি আমার ছাড়া তোমাদের কোনো ইলাহ আছে বলে জানি না।” — সূরা আল-কাসাস ২৮:৩৮`
+      },
+      dajjal: {
+        tag: `শেষ যুগের মহা-ফিতনা`,
+        title: `দাজ্জাল: প্রতারণা ও বস্তুগত প্রলোভনের পরীক্ষা`,
+        body: `দাজ্জাল মানুষের জাগতিক অভাব ও ক্ষুধার দুর্বলতাকে কাজে লাগিয়ে বৃষ্টি, ফসল ও জীবন-মৃত্যুর কৃত্রিম ভ্রম প্রদর্শন করবে এবং এর বিনিময়ে নিজেকে রব্ব ও ইলাহ হিসেবে মেনে নিতে বলবে। কেবল প্রকৃত ইলাহের প্রতি অবিচল বিশ্বাসই এই ফিতনা থেকে বাঁচাতে পারে।`,
+        ar: `مَا مِنكُم مِّنْ أَحَدٍ إِلَّا وَقَدْ وُكِّلَ بِهِ قَرِينُهُ مِنَ الْجِنِّ`,
+        tr: `সতর্কতামূলক হাদিস: প্রতিটি মানুষের সাথেই জিন-শয়তানের একজন সঙ্গী (কারীন) নিযুক্ত রয়েছে—আর শেষ যুগের মহা-পরীক্ষায় শয়তানি শক্তি দাজ্জালের পক্ষে বিভ্রান্তি ছড়াবে।`
+      },
+      modern: {
+        tag: `আধুনিক আত্মিক ব্যাধি`,
+        title: `আধুনিক ‘মিনি ফিরাউন’ ও ‘ইসতিগনা’ রোগ`,
+        body: `আজ কেউ প্রকাশ্যে নিজেকে খোদা দাবি না করলেও সম্পদ, ডিগ্রি বা প্রযুক্তির কারণে নিজেকে কারও মুখাপেক্ষী নয় (‘ইসতিগনা’) মনে করে। নিজের প্রবৃত্তি বা ইগো-কে (হাওয়া) চূড়ান্ত মানদণ্ড বানিয়ে ফেলাই আধুনিক যুগের ‘মিনি ফিরাউন’ হয়ে ওঠার লক্ষণ।`,
+        ar: `كَلَّا إِنَّ الْإِنسَانَ لَيَطْغَىٰ ۝ أَن رَّآهُ اسْتَغْنَىٰ`,
+        tr: `“কখনোই না, মানুষ অবশ্যই সীমালঙ্ঘন করে, যখন সে নিজেকে অভাবমুক্ত ও স্বয়ংসম্পূর্ণ মনে করে।” — সূরা আল-আলাক ৯৬:৬–৭`
+      }
+    };
+
+    const nasiyaList = [
+      {
+        badge: `সূরা আল-আ‘রাফ ৭:১৭২`,
+        ar: `وَإِذْ أَخَذَ رَبُّكَ مِن بَنِي آدَمَ مِن ظُهُورِهِمْ ذُرِّيَّتَهُمْ وَأَشْهَدَهُمْ عَلَىٰ أَنفُسِهِمْ أَلَسْتُ بِرَبِّكُمْ ۖ قَالُوا بَلَىٰ ۛ شَهِدْنَا`,
+        tr: `“আর স্মরণ করুন, যখন আপনার রব আদম-সন্তানের পৃষ্ঠদেশ থেকে তাদের বংশধরদের বের করলেন এবং তাদের নিজেদের ওপর সাক্ষী রাখলেন: ‘আমি কি তোমাদের রব নই?’ তারা বলল, ‘হ্যাঁ, আমরা সাক্ষ্য দিলাম’...”`,
+        note: `‘নাস’ (النَّاس) শব্দের একটি তাৎপর্য ‘নাসিয়া’ (نَسِيَ — ভুলে যাওয়া)-এর সাথে যুক্ত। সৃষ্টিলগ্নে প্রতিটি মানুষ আল্লাহকে রব্ব বলে সাক্ষ্য দিয়েছিল; কিন্তু দুনিয়ার মোহে পড়ে সে সেই আদিম অঙ্গীকার ভুলে যায়।`
+      },
+      {
+        badge: `সূরা আল-মুজাদালাহ ৫৮:১৯`,
+        ar: `اسْتَحْوَذَ عَلَيْهِمُ الشَّيْطَانُ فَأَنسَاهُمْ ذِكْرَ اللَّهِ ۚ أُولَٰئِكَ حِزْبُ الشَّيْطَانِ ۚ أَلَا إِنَّ حِزْبَ الشَّيْطَانِ هُمُ الْخَاسِرُونَ`,
+        tr: `“শয়তান তাদের ওপর আধিপত্য বিস্তার করেছে, ফলে সে তাদেরকে আল্লাহর স্মরণ ভুলিয়ে দিয়েছে। তারাই শয়তানের দল। জেনে রেখো, শয়তানের দলই ক্ষতিগ্রস্ত।”`,
+        note: `মানুষ যখন শয়তানের কুমন্ত্রণার কাছে আত্মসমর্পণ করে, তখন প্রথম যে ক্ষতিটি হয় তা হলো ‘আল্লাহর স্মরণ ভুলে যাওয়া’। আর স্মরণ হারিয়ে ফেললেই মানুষ জাগতিক রব্ব বা প্রবৃত্তির গোলাম হয়ে পড়ে।`
+      },
+      {
+        badge: `সূরা আল-কাহফ ১৮:৬৩`,
+        ar: `قَالَ أَرَأَيْتَ إِذْ أَوَيْنَا إِلَى الصَّخْرَةِ فَإِنِّي نَسِيتُ الْحُوتَ وَمَا أَنسَانِيهُ إِلَّا الشَّيْطَانُ أَنْ أَذْكُرَهُ`,
+        tr: `“সে বলল, আপনি কি দেখেছেন, আমরা যখন পাথরটির কাছে আশ্রয় নিয়েছিলাম, তখন আমি মাছটির কথা ভুলে গিয়েছিলাম? আর তা স্মরণ রাখতে আমাকে শয়তানই ভুলিয়ে দিয়েছিল...”`,
+        note: `এমনকি নেককার ও সৎ মানুষদেরও গুরুত্বপূর্ণ বিষয় ভুলিয়ে দেওয়ার পেছনে শয়তানের প্রত্যক্ষ ভূমিকা থাকে। তাই ভুলে যাওয়ার প্রবণতা থেকে বাঁচতে সার্বক্ষণিক আল্লাহর আশ্রয় প্রয়োজন।`
+      }
+    ];
+
+    let walkthroughTimer = null;
+    let currentTier = 3;
+
+    function updatePyramidUI(tierNum) {
+      const tier = Number(tierNum);
+      currentTier = tier;
+      const data = pyramidData[tier];
+      if (!data) return;
+
+      const slider = document.getElementById('pyramid-slider');
+      if (slider) slider.value = String(tier);
+
+      const readout = document.getElementById('slider-readout');
+      if (readout) readout.textContent = data.title;
+
+      for (let i = 1; i <= 3; i++) {
+        const btn = document.getElementById(`btn-tier-${i}`);
+        if (btn) {
+          if (i === tier) btn.classList.add('is-active');
+          else btn.classList.remove('is-active');
+        }
+        const svgTier = document.getElementById(`svg-tier-${i}`);
+        if (svgTier) {
+          if (i === tier) {
+            svgTier.classList.add('is-selected');
+            svgTier.classList.remove('is-dimmed');
+          } else {
+            svgTier.classList.remove('is-selected');
+            svgTier.classList.add('is-dimmed');
+          }
+        }
+      }
+
+      const badge = document.getElementById('insp-badge');
+      const title = document.getElementById('insp-title');
+      const arabic = document.getElementById('insp-arabic');
+      const ratioText = document.getElementById('insp-ratio-text');
+      const ratioBar = document.getElementById('insp-ratio-bar');
+      const desc = document.getElementById('insp-desc');
+      const ayahAr = document.getElementById('insp-ayah-ar');
+      const ayahBn = document.getElementById('insp-ayah-bn');
+
+      if (badge) badge.textContent = data.badge;
+      if (title) title.textContent = data.title;
+      if (arabic) arabic.textContent = data.arabic;
+      if (ratioText) ratioText.textContent = data.ratioText;
+      if (ratioBar) {
+        ratioBar.style.width = data.ratioWidth;
+        ratioBar.style.backgroundColor = data.ratioColor;
+      }
+      if (desc) desc.textContent = data.desc;
+      if (ayahAr) ayahAr.textContent = data.ayahAr;
+      if (ayahBn) ayahBn.textContent = data.ayahBn;
+    }
+
+    function stopWalkthrough() {
+      if (walkthroughTimer !== null) {
+        clearInterval(walkthroughTimer);
+        walkthroughTimer = null;
+        const autoBtn = document.getElementById('btn-autoplay');
+        if (autoBtn) autoBtn.textContent = `ক্রমান্বয়ে দেখুন`;
+      }
+    }
+
+    function handlePyramidSlider(val) {
+      stopWalkthrough();
+      updatePyramidUI(val);
+    }
+
+    function selectTier(tier) {
+      stopWalkthrough();
+      updatePyramidUI(tier);
+    }
+
+    function togglePyramidWalkthrough() {
+      const autoBtn = document.getElementById('btn-autoplay');
+      if (walkthroughTimer !== null) {
+        stopWalkthrough();
+        return;
+      }
+      if (autoBtn) autoBtn.textContent = `থামান`;
+      let step = 1;
+      updatePyramidUI(step);
+      walkthroughTimer = setInterval(function() {
+        step = step >= 3 ? 1 : step + 1;
+        updatePyramidUI(step);
+      }, 2200);
+    }
+
+    function filterClaimant(key) {
+      const keys = ['all', 'shaytan', 'firaun', 'dajjal', 'modern'];
+      keys.forEach(function(k) {
+        const btn = document.getElementById(`cmp-btn-${k}`);
+        if (btn) {
+          if (k === key) btn.classList.add('is-active');
+          else btn.classList.remove('is-active');
+        }
+      });
+
+      const rowKeys = ['shaytan', 'firaun', 'dajjal', 'modern'];
+      rowKeys.forEach(function(rk) {
+        const row = document.getElementById(`row-${rk}`);
+        if (!row) return;
+        row.classList.remove('is-highlighted', 'is-muted');
+        if (key !== 'all') {
+          if (rk === key) row.classList.add('is-highlighted');
+          else row.classList.add('is-muted');
+        }
+      });
+
+      const spot = claimantSpotlights[key];
+      if (!spot) return;
+      const tagEl = document.getElementById('spot-tag');
+      const titleEl = document.getElementById('spot-title');
+      const bodyEl = document.getElementById('spot-body');
+      const arEl = document.getElementById('spot-ar');
+      const trEl = document.getElementById('spot-tr');
+
+      if (tagEl) tagEl.textContent = spot.tag;
+      if (titleEl) titleEl.textContent = spot.title;
+      if (bodyEl) bodyEl.textContent = spot.body;
+      if (arEl) arEl.textContent = spot.ar;
+      if (trEl) trEl.textContent = spot.tr;
+    }
+
+    function selectNasiya(index) {
+      const item = nasiyaList[index];
+      if (!item) return;
+
+      for (let i = 0; i < nasiyaList.length; i++) {
+        const btn = document.getElementById(`nasiya-btn-${i}`);
+        if (btn) {
+          if (i === index) btn.classList.add('is-active');
+          else btn.classList.remove('is-active');
+        }
+      }
+
+      const badgeEl = document.getElementById('nasiya-badge');
+      const arEl = document.getElementById('nasiya-ar');
+      const trEl = document.getElementById('nasiya-tr');
+      const noteEl = document.getElementById('nasiya-note');
+
+      if (badgeEl) badgeEl.textContent = item.badge;
+      if (arEl) arEl.textContent = item.ar;
+      if (trEl) trEl.textContent = item.tr;
+      if (noteEl) noteEl.textContent = item.note;
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      const items = document.querySelectorAll('.reveal-item');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(function(entries, obs) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1 });
+        items.forEach(function(el) {
+          observer.observe(el);
+        });
+      } else {
+        items.forEach(function(el) {
+          el.classList.add('is-visible');
+        });
+      }
+    });
+  </script>
+</body>
+</html>
