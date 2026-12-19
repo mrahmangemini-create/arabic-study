@@ -142,9 +142,6 @@
       outline: 2px solid var(--primary);
       outline-offset: 1px;
     }
-    body.subject-tadabbur .sync-btn.builder-btn {
-      display: none !important;
-    }
 
     .lesson-count {
       font-size: 12px;
@@ -1018,7 +1015,7 @@
       <div class="portal-title" id="portalTitle">আরবি ব্যাকরণ ও ভাষা শিক্ষা</div>
       <div class="subject-switcher" role="tablist" aria-label="বিষয় নির্বাচন করুন">
         <button type="button" class="subject-tab active" id="tab-grammar" role="tab" aria-selected="true" onclick="switchSubject('grammar')">আরবি ব্যাকরণ</button>
-        <button type="button" class="subject-tab" id="tab-tadabbur" role="tab" aria-selected="false" onclick="switchSubject('tadabbur')">কুরআন তাদাব্বুর</button>
+        <button type="button" class="subject-tab" id="tab-tadabbur" role="tab" aria-selected="false" onclick="switchSubject('tadabbur')">তাদাব্বুরে কুরআন</button>
       </div>
       <div class="lesson-count" id="lessonCount">মোট পাঠ: লোড হচ্ছে...</div>
       <div class="course-progress-box" id="courseProgressBox">
@@ -1095,7 +1092,7 @@
   <div class="modal-backdrop" id="menuManagerModal">
     <div class="modal-box">
       <div class="modal-header">
-        <h2>⚙️ মেনু ও সাব-মেনু সাজান (অ্যাডমিন প্যানেল)</h2>
+        <h2 id="menuBuilderModalTitle">⚙️ মেনু ও সাব-মেনু সাজান (অ্যাডমিন প্যানেল)</h2>
         <button type="button" class="modal-close" onclick="closeMenuBuilder()">✕</button>
       </div>
       <div class="modal-body">
@@ -1193,12 +1190,14 @@
       grammar: {
         key: "grammar",
         title: "আরবি ব্যাকরণ ও ভাষা শিক্ষা",
-        cacheKey: "auto_lessons_cache_grammar_v1"
+        cacheKey: "auto_lessons_cache_grammar_v1",
+        menusFile: "menus.json"
       },
       tadabbur: {
         key: "tadabbur",
-        title: "কুরআন তাদাব্বুর — সূরা আন-নাস",
-        cacheKey: "auto_lessons_cache_tadabbur_v1"
+        title: "তাদাব্বুরে কুরআন — সূরা আন-নাস",
+        cacheKey: "auto_lessons_cache_tadabbur_v1",
+        menusFile: "tadabbur.json"
       }
     };
 
@@ -2148,7 +2147,11 @@
     }
 
     function openMenuBuilder() {
-      if (activeSubject !== "grammar") return;
+      const cfg = SUBJECT_CONFIG[activeSubject] || SUBJECT_CONFIG.grammar;
+      const modalTitleEl = document.getElementById("menuBuilderModalTitle");
+      if (modalTitleEl) {
+        modalTitleEl.textContent = `⚙️ মেনু ও সাব-মেনু সাজান — ${cfg.title} (${cfg.menusFile})`;
+      }
       draftMenus = JSON.parse(JSON.stringify(MENUS));
       const savedToken = localStorage.getItem(TOKEN_KEY) || "";
       document.getElementById("ghTokenInput").value = savedToken;
@@ -2276,9 +2279,13 @@
     }
 
     async function saveAndPublishMenus() {
+      const cfg = SUBJECT_CONFIG[activeSubject] || SUBJECT_CONFIG.grammar;
+      const targetFile = cfg.menusFile || "menus.json";
       const cleanMenus = draftMenus.filter(m => m.menuTitle && m.menuTitle.trim());
       MENUS = JSON.parse(JSON.stringify(cleanMenus));
-      localStorage.setItem(CACHE_KEY, JSON.stringify(MENUS));
+      try {
+        localStorage.setItem(cfg.cacheKey, JSON.stringify(MENUS));
+      } catch (e) {}
       rebuildFlatLessons();
       renderList();
 
@@ -2292,9 +2299,9 @@
 
       const publishBtn = document.getElementById("publishBtn");
       publishBtn.disabled = true;
-      setFeedback("⏳ GitHub-এ অটোমেটিক সেভ ও পাবলিশ হচ্ছে...");
+      setFeedback(`⏳ GitHub-এ (${targetFile}) অটোমেটিক সেভ ও পাবলিশ হচ্ছে...`);
 
-      const apiUrl = `https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/menus.json`;
+      const apiUrl = `https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/${targetFile}`;
 
       try {
         let existingSha = null;
@@ -2310,7 +2317,7 @@
         }
 
         const bodyPayload = {
-          message: "Update menus from study portal UI",
+          message: `Update ${targetFile} from study portal UI`,
           content: utf8ToBase64(JSON.stringify(cleanMenus, null, 2)),
           branch: "main"
         };
