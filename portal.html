@@ -1505,9 +1505,15 @@
       }
     }
 
+    function fromBanglaDigits(str) {
+      const map = { "০": "0", "১": "1", "২": "2", "৩": "3", "৪": "4", "৫": "5", "৬": "6", "৭": "7", "৮": "8", "৯": "9" };
+      return String(str || "").replace(/[০-৯]/g, d => map[d] || d);
+    }
+
     function readInternalLessonProgress(doc) {
       if (!doc) return 0;
       let maxPct = 0;
+      const win = doc.defaultView || window;
 
       const bars = doc.querySelectorAll('[role="progressbar"]');
       bars.forEach((bar) => {
@@ -1520,8 +1526,21 @@
         }
       });
 
-      const fills = doc.querySelectorAll('#progress-fill-el, .progress-fill');
-      fills.forEach((fill) => {
+      const fillSelector = [
+        "#progress-fill-el",
+        ".progress-fill",
+        ".progress-bar-fill",
+        ".quiz-progress-fill",
+        ".track-fill",
+        "#total-progress-bar",
+        "#progress-fill-bar",
+        "#ex-progress-fill",
+        "#drill-progress-fill",
+        "#overall-progress-fill",
+        "#progress-fill"
+      ].join(", ");
+
+      doc.querySelectorAll(fillSelector).forEach((fill) => {
         const w = fill.style && fill.style.width ? fill.style.width : "";
         if (w.endsWith("%")) {
           const pct = Math.round(parseFloat(w));
@@ -1530,6 +1549,110 @@
           }
         }
       });
+
+      ["#total-progress-val", "#mastery-summary-pill", "#progress-pct"].forEach((sel) => {
+        const el = doc.querySelector(sel);
+        if (!el) return;
+        const m = fromBanglaDigits(el.textContent).match(/(\d+)\s*%/);
+        if (m) {
+          const pct = Math.max(0, Math.min(100, parseInt(m[1], 10)));
+          if (pct > maxPct) maxPct = pct;
+        }
+      });
+
+      [
+        "#overall-progress-val",
+        "#stat-done",
+        "#quiz-progress-badge",
+        "#ex38-progress-text",
+        "#ex38a-progress-text",
+        "#badge-38-progress",
+        "#badge-38a-progress",
+        "#stat-393-progress",
+        "#stat-394-progress"
+      ].forEach((sel) => {
+        const el = doc.querySelector(sel);
+        if (!el) return;
+        const m = fromBanglaDigits(el.textContent).match(/(\d+)\s*\/\s*(\d+)/);
+        if (m) {
+          const done = parseInt(m[1], 10);
+          const total = parseInt(m[2], 10);
+          if (total > 0) {
+            const pct = Math.max(0, Math.min(100, Math.round((done / total) * 100)));
+            if (pct > maxPct) maxPct = pct;
+          }
+        }
+      });
+
+      const quizScoreTextEl = doc.querySelector("#quiz-score-text");
+      if (quizScoreTextEl) {
+        const txt = fromBanglaDigits(quizScoreTextEl.textContent);
+        const totalM = txt.match(/\/\s*(\d+)/);
+        const tryM = txt.match(/চেষ্টা:\s*(\d+)/);
+        if (totalM && tryM) {
+          const total = parseInt(totalM[1], 10);
+          const tried = parseInt(tryM[1], 10);
+          if (total > 0 && tried >= total) maxPct = 100;
+        }
+      }
+
+      const summaryTextEl = doc.querySelector("#quiz-summary-text");
+      if (summaryTextEl && summaryTextEl.textContent.includes("সম্পূর্ণ ফলাফল:")) {
+        maxPct = 100;
+      }
+      const summaryTitleEl = doc.querySelector("#quiz-summary-title");
+      if (summaryTitleEl && summaryTitleEl.textContent.includes("টির মধ্যে")) {
+        maxPct = 100;
+      }
+      const quizProgressEl = doc.querySelector("#quiz-progress");
+      if (quizProgressEl && quizProgressEl.textContent.trim().startsWith("সম্পন্ন (")) {
+        maxPct = 100;
+      }
+      const quizFbAreaEl = doc.querySelector("#quiz-feedback-area");
+      if (quizFbAreaEl && quizFbAreaEl.textContent.includes("এই সেটটি পুনরায় দেখুন")) {
+        maxPct = 100;
+      }
+      const summaryBannerEl = doc.querySelector("#quiz-summary-banner");
+      if (summaryBannerEl) {
+        try {
+          if (win.getComputedStyle(summaryBannerEl).display !== "none") {
+            maxPct = 100;
+          }
+        } catch (e) {}
+      }
+      if (doc.querySelector("#quiz-summary-view.is-visible")) {
+        maxPct = 100;
+      }
+      const summaryAreaEl = doc.querySelector("#quiz-summary-area");
+      if (summaryAreaEl && !summaryAreaEl.hidden && !summaryAreaEl.hasAttribute("hidden")) {
+        maxPct = 100;
+      }
+
+      if (maxPct < 100) {
+        const quizGridSelectors = ["#term-quiz-grid", "#quiz-container", "#quiz-list", ".quiz-grid", ".quiz-list"];
+        for (const sel of quizGridSelectors) {
+          const container = doc.querySelector(sel);
+          if (!container) continue;
+          if (sel === "#quiz-container" && doc.querySelector("#stat-done")) continue;
+          const cards = container.querySelectorAll(".quiz-card, .quiz-item");
+          if (cards.length < 2) continue;
+          let answeredCards = 0;
+          cards.forEach((card) => {
+            const hasStateClass = card.classList.contains("state-correct") ||
+              card.classList.contains("state-wrong") ||
+              Boolean(card.querySelector(".is-right, .is-wrong-pick, .is-correct, .is-wrong, .chosen-yes, .chosen-no"));
+            const fbNode = card.querySelector(".quiz-feedback, .feedback-banner, .feedback-note");
+            const hasFeedback = Boolean(fbNode && fbNode.textContent.trim().length > 0);
+            if (hasStateClass || hasFeedback) {
+              answeredCards += 1;
+            }
+          });
+          if (answeredCards >= cards.length) {
+            maxPct = 100;
+            break;
+          }
+        }
+      }
 
       return maxPct;
     }
@@ -1567,6 +1690,14 @@
                 appState: state,
                 internalPercent: internalPct
               }, false);
+              setTimeout(() => {
+                if (viewerEl.contentDocument && FLAT_LESSONS[currentIndex]?.id === lessonId) {
+                  const delayedPct = readInternalLessonProgress(viewerEl.contentDocument);
+                  if (delayedPct > 0) {
+                    updateLessonProgressState(lessonId, { internalPercent: delayedPct }, false);
+                  }
+                }
+              }, 80);
             },
             notifyAppReady: () => {
               const internalPct = readInternalLessonProgress(viewerEl.contentDocument);
@@ -1609,10 +1740,23 @@
             }, 350);
           };
 
+          let interactionThrottle = null;
+          const onInteraction = () => {
+            if (interactionThrottle) clearTimeout(interactionThrottle);
+            interactionThrottle = setTimeout(() => {
+              interactionThrottle = null;
+              syncScrollAndInternal();
+            }, 120);
+          };
+
           win.addEventListener("scroll", onScroll, { passive: true });
+          doc.addEventListener("click", onInteraction, { passive: true });
+          doc.addEventListener("change", onInteraction, { passive: true });
 
           let mutationObserver = null;
-          const progressNodes = doc.querySelectorAll('[role="progressbar"], #progress-fill-el, .progress-fill');
+          const progressNodes = doc.querySelectorAll(
+            '[role="progressbar"], #progress-fill-el, .progress-fill, .progress-bar-fill, .quiz-progress-fill, .track-fill, #quiz-summary-area, #quiz-summary-view, #quiz-summary-banner'
+          );
           if (progressNodes.length > 0 && typeof MutationObserver !== "undefined") {
             mutationObserver = new MutationObserver(() => {
               const internalPct = readInternalLessonProgress(doc);
@@ -1621,7 +1765,7 @@
               }
             });
             progressNodes.forEach((node) => {
-              mutationObserver.observe(node, { attributes: true, attributeFilter: ["aria-valuenow", "style"] });
+              mutationObserver.observe(node, { attributes: true, attributeFilter: ["aria-valuenow", "style", "class", "hidden"] });
             });
           }
 
@@ -1631,7 +1775,10 @@
           activeBridgeCleanup = () => {
             clearTimeout(initialTimer);
             if (scrollThrottle) clearTimeout(scrollThrottle);
+            if (interactionThrottle) clearTimeout(interactionThrottle);
             try { win.removeEventListener("scroll", onScroll); } catch (e) {}
+            try { doc.removeEventListener("click", onInteraction); } catch (e) {}
+            try { doc.removeEventListener("change", onInteraction); } catch (e) {}
             if (mutationObserver) mutationObserver.disconnect();
           };
         }
