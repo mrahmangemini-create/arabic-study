@@ -4,29 +4,73 @@ rules_version = '2';
 // Assumed Data Model (Database: arabic-study-db, Edition: Enterprise)
 // ===============================================================
 //
-// This security rules file assumes the following data structures
-// used by auth.js with Firebase Anonymous Authentication:
+// This security rules file assumes the following data structures:
+//   - Student portal accounts use Firebase Anonymous Authentication
+//     (auth.js) for cross-device login and progress sync.
+//   - Admin accounts use Firebase Email/Password Authentication with
+//     verified email addresses and role docs in `adminRoles/{email}`.
+//
+// Collection: adminRoles
+// Document ID: {email} (lowercase email string, 5-160 chars)
+// Fields:
+//   - email: string (required, immutable, matches doc ID, lowercase email regex, 5-160 chars)
+//   - displayName: string (required, 1-80 chars)
+//   - role: string (required, enum: 'super_admin' | 'admin' | 'editor')
+//   - permissions: map (required, exact bool keys: students, content, settings, roles)
+//   - active: bool (required)
+//   - addedBy: string (required, immutable, 1-160 chars)
+//   - createdAt: string (required, immutable, 20-40 chars, ISO 8601 date string)
+//   - updatedAt: string (required, 20-40 chars, ISO 8601 date string)
+//
+// Collection: adminSecrets
+// Document ID: 'github' only
+// Fields:
+//   - token: string (required, 10-250 chars)
+//   - repoOwner: string (required, 1-80 chars)
+//   - repoName: string (required, 1-100 chars)
+//   - branch: string (required, 1-60 chars)
+//   - updatedAt: string (required, 20-40 chars, ISO 8601 date string)
+//   - updatedBy: string (required, 1-160 chars, == callerEmail() on write)
+//
+// Collection: siteConfig
+// Document ID: 'public' only
+// Fields:
+//   - announcementEnabled: bool (required)
+//   - announcementTitle: string (required, 0-120 chars)
+//   - announcementText: string (required, 0-600 chars)
+//   - announcementType: string (required, enum: 'info' | 'success' | 'warning')
+//   - announcementLink: string (required, 0-300 chars; empty, http(s)://, or safe relative path)
+//   - registrationOpen: bool (required)
+//   - maintenanceMode: bool (required)
+//   - maintenanceMessage: string (required, 0-500 chars)
+//   - portalNotice: string (required, 0-400 chars)
+//   - updatedAt: string (required, 20-40 chars, ISO 8601 date string)
+//   - updatedBy: string (required, 1-160 chars, == callerEmail() on write)
+//
+// Collection: adminAuditLogs
+// Document ID: {logId} (auto-generated or unique ID)
+// Fields (immutable — create only):
+//   - action: string (required, 1-80 chars)
+//   - target: string (required, 0-160 chars)
+//   - details: string (required, 0-500 chars)
+//   - actorEmail: string (required, 1-160 chars, == callerEmail() on create)
+//   - createdAt: string (required, 20-40 chars, ISO 8601 date string)
 //
 // Collection: portalUsers
 // Document ID: {username} (lowercase string, 3-30 chars: ^[a-z0-9._-]{3,30}$)
 // Fields:
 //   - id: string (required, immutable, 1-64 chars) - generated user ID (e.g. usr_...)
-//   - fullName: string (required, immutable, 2-80 chars) - user's full name
+//   - fullName: string (required, student immutable / admin mutable, 2-80 chars) - user's full name
 //   - username: string (required, immutable, matches doc ID, ^[a-z0-9._-]{3,30}$)
 //   - mobile: string (required, immutable, ^[0-9]{10,15}$) - normalized mobile number
 //   - salt: string (required, mutable on password reset, 32 hex chars)
 //   - passwordHash: string (required, mutable on password reset, 64 hex chars)
 //   - ownerAuthUid: string (required, immutable, 1-128 chars, == request.auth.uid on create)
 //   - createdAt: string (required, immutable, 20-40 chars, ISO 8601 date string)
-//   - updatedAt: string (required, mutable on password reset, 20-40 chars, ISO 8601 date string)
-//
-// Collection: mobileLookups
-// Document ID: {mobile} (string, 10-15 digits: ^[0-9]{10,15}$)
-// Fields:
-//   - username: string (required, immutable, ^[a-z0-9._-]{3,30}$) - linked portalUsers doc ID
-//   - mobile: string (required, immutable, matches doc ID, ^[0-9]{10,15}$)
-//   - ownerAuthUid: string (required, immutable, 1-128 chars, == request.auth.uid on create)
-//   - createdAt: string (required, immutable, 20-40 chars, ISO 8601 date string)
+//   - updatedAt: string (required, mutable on password reset / admin edit, 20-40 chars, ISO 8601 date string)
+//   - status: string (optional, admin-only, enum: 'active' | 'blocked')
+//   - blockedReason: string (optional, admin-only, 0-300 chars)
+//   - adminNote: string (optional, admin-only, 0-300 chars)
 //
 // Collection: portalUsers/{username}/lessonProgress (Subcollection)
 // Document ID: {lessonId} (string, 1-80 chars: ^[a-zA-Z0-9._-]{1,80}$)
@@ -38,6 +82,14 @@ rules_version = '2';
 //   - scrollPercent: int/number (required, 0 <= scrollPercent <= 100)
 //   - appStateJson: string (required, size <= 100000)
 //   - updatedAt: string (required, 20-40 chars, ISO 8601 date string)
+//
+// Collection: mobileLookups
+// Document ID: {mobile} (string, 10-15 digits: ^[0-9]{10,15}$)
+// Fields:
+//   - username: string (required, immutable, ^[a-z0-9._-]{3,30}$) - linked portalUsers doc ID
+//   - mobile: string (required, immutable, matches doc ID, ^[0-9]{10,15}$)
+//   - ownerAuthUid: string (required, immutable, 1-128 chars, == request.auth.uid on create)
+//   - createdAt: string (required, immutable, 20-40 chars, ISO 8601 date string)
 //
 // ===============================================================
 
@@ -51,6 +103,57 @@ service cloud.firestore {
     // Check if the user is authenticated (including Firebase Anonymous Auth)
     function isAuthenticated() {
       return request.auth != null;
+    }
+
+    // Check if the caller is a verified email/password admin session
+    function isAdminSignedIn() {
+      return request.auth != null &&
+             ('firebase' in request.auth.token) &&
+             ('sign_in_provider' in request.auth.token.firebase) &&
+             request.auth.token.firebase.sign_in_provider == 'password' &&
+             ('email' in request.auth.token) &&
+             request.auth.token.email is string &&
+             request.auth.token.email.size() >= 3 &&
+             request.auth.token.email.size() <= 160 &&
+             ('email_verified' in request.auth.token) &&
+             request.auth.token.email_verified == true;
+    }
+
+    // Return the caller's normalized lowercase email address
+    function callerEmail() {
+      return request.auth.token.email.lower();
+    }
+
+    // Check if the caller has an active role document in adminRoles
+    function hasActiveAdminRole() {
+      return isAdminSignedIn() &&
+             exists(/databases/$(database)/documents/adminRoles/$(callerEmail())) &&
+             get(/databases/$(database)/documents/adminRoles/$(callerEmail())).data.active == true;
+    }
+
+    // Check if the caller is an active Super Admin
+    function isSuperAdmin() {
+      return hasActiveAdminRole() &&
+             get(/databases/$(database)/documents/adminRoles/$(callerEmail())).data.role == 'super_admin';
+    }
+
+    // Check if the caller is a Super Admin or has a specific permission flag enabled
+    function hasAdminPerm(perm) {
+      return isSuperAdmin() ||
+             (
+               hasActiveAdminRole() &&
+               ('permissions' in get(/databases/$(database)/documents/adminRoles/$(callerEmail())).data) &&
+               get(/databases/$(database)/documents/adminRoles/$(callerEmail())).data.permissions is map &&
+               (perm in get(/databases/$(database)/documents/adminRoles/$(callerEmail())).data.permissions) &&
+               get(/databases/$(database)/documents/adminRoles/$(callerEmail())).data.permissions[perm] == true
+             );
+    }
+
+    // Check if public student registration is currently open (defaults to open if unset)
+    function isRegistrationOpen() {
+      return !exists(/databases/$(database)/documents/siteConfig/public) ||
+             !('registrationOpen' in get(/databases/$(database)/documents/siteConfig/public).data) ||
+             get(/databases/$(database)/documents/siteConfig/public).data.registrationOpen == true;
     }
 
     // Verify ownerAuthUid matches the caller's Firebase Auth UID on create
@@ -98,6 +201,41 @@ service cloud.firestore {
              dateStr.matches("^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?(Z|[+-][0-9]{2}:[0-9]{2})?$");
     }
 
+    // Validate lowercase email format (5-160 chars)
+    function isValidLowercaseEmail(email) {
+      return email is string &&
+             email.size() >= 5 &&
+             email.size() <= 160 &&
+             email.matches("^[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,}$");
+    }
+
+    // Validate announcement link: empty, http(s) URL, or safe relative path (blocks javascript:/data:/vbscript:///)
+    function isValidAnnouncementLink(link) {
+      return link is string &&
+             link.size() <= 300 &&
+             (
+               link == '' ||
+               link.matches("^https?://[^\\s<>\"']+$") ||
+               (
+                 !link.matches("^//.*") &&
+                 !link.lower().matches("^\\s*[a-z][a-z0-9+.-]*:.*") &&
+                 link.matches("^(\\.\\.?/|/|#|[a-zA-Z0-9])[a-zA-Z0-9._/#?=&%~+-]*$")
+               )
+             );
+    }
+
+    // Validate exact permissions map structure for adminRoles documents
+    function isValidAdminPermissions(perms) {
+      let permKeys = ['students', 'content', 'settings', 'roles'];
+      return perms is map &&
+             perms.keys().hasAll(permKeys) &&
+             perms.keys().hasOnly(permKeys) &&
+             perms.students is bool &&
+             perms.content is bool &&
+             perms.settings is bool &&
+             perms.roles is bool;
+    }
+
     // Validate normalized username format (3-30 lowercase alphanumeric, dot, underscore, hyphen)
     function isValidUsernameFormat(username) {
       return username is string &&
@@ -140,8 +278,100 @@ service cloud.firestore {
     // Domain Validators (Called in both create and update rules)
     // ===============================================================
 
-    function isValidPortalUser(data, usernameDocId) {
+    function isValidAdminRole(data, emailDocId) {
       let allowedFields = [
+        'email',
+        'displayName',
+        'role',
+        'permissions',
+        'active',
+        'addedBy',
+        'createdAt',
+        'updatedAt'
+      ];
+      return hasOnlyAllowedFields(allowedFields) &&
+             hasRequiredFields(allowedFields) &&
+             isValidLowercaseEmail(emailDocId) &&
+             isValidLowercaseEmail(data.email) &&
+             data.email == emailDocId &&
+             validStringLength(data.displayName, 1, 80) &&
+             data.role is string &&
+             data.role in ['super_admin', 'admin', 'editor'] &&
+             isValidAdminPermissions(data.permissions) &&
+             data.active is bool &&
+             validStringLength(data.addedBy, 1, 160) &&
+             isValidDateString(data.createdAt) &&
+             isValidDateString(data.updatedAt);
+    }
+
+    function isValidGithubSecret(data) {
+      let allowedFields = [
+        'token',
+        'repoOwner',
+        'repoName',
+        'branch',
+        'updatedAt',
+        'updatedBy'
+      ];
+      return hasOnlyAllowedFields(allowedFields) &&
+             hasRequiredFields(allowedFields) &&
+             validStringLength(data.token, 10, 250) &&
+             validStringLength(data.repoOwner, 1, 80) &&
+             validStringLength(data.repoName, 1, 100) &&
+             validStringLength(data.branch, 1, 60) &&
+             isValidDateString(data.updatedAt) &&
+             validStringLength(data.updatedBy, 1, 160);
+    }
+
+    function isValidPublicSiteConfig(data) {
+      let allowedFields = [
+        'announcementEnabled',
+        'announcementTitle',
+        'announcementText',
+        'announcementType',
+        'announcementLink',
+        'registrationOpen',
+        'maintenanceMode',
+        'maintenanceMessage',
+        'portalNotice',
+        'updatedAt',
+        'updatedBy'
+      ];
+      return hasOnlyAllowedFields(allowedFields) &&
+             hasRequiredFields(allowedFields) &&
+             data.announcementEnabled is bool &&
+             validStringLength(data.announcementTitle, 0, 120) &&
+             validStringLength(data.announcementText, 0, 600) &&
+             data.announcementType is string &&
+             data.announcementType in ['info', 'success', 'warning'] &&
+             isValidAnnouncementLink(data.announcementLink) &&
+             data.registrationOpen is bool &&
+             data.maintenanceMode is bool &&
+             validStringLength(data.maintenanceMessage, 0, 500) &&
+             validStringLength(data.portalNotice, 0, 400) &&
+             isValidDateString(data.updatedAt) &&
+             validStringLength(data.updatedBy, 1, 160);
+    }
+
+    function isValidAuditLog(data) {
+      let allowedFields = [
+        'action',
+        'target',
+        'details',
+        'actorEmail',
+        'createdAt'
+      ];
+      return hasOnlyAllowedFields(allowedFields) &&
+             hasRequiredFields(allowedFields) &&
+             validStringLength(data.action, 1, 80) &&
+             validStringLength(data.target, 0, 160) &&
+             validStringLength(data.details, 0, 500) &&
+             validStringLength(data.actorEmail, 1, 160) &&
+             isValidDateString(data.createdAt);
+    }
+
+    function isValidPortalUser(data, usernameDocId) {
+      let requiredFields = [
         'id',
         'fullName',
         'username',
@@ -152,8 +382,22 @@ service cloud.firestore {
         'createdAt',
         'updatedAt'
       ];
+      let allowedFields = [
+        'id',
+        'fullName',
+        'username',
+        'mobile',
+        'salt',
+        'passwordHash',
+        'ownerAuthUid',
+        'createdAt',
+        'updatedAt',
+        'status',
+        'blockedReason',
+        'adminNote'
+      ];
       return hasOnlyAllowedFields(allowedFields) &&
-             hasRequiredFields(allowedFields) &&
+             hasRequiredFields(requiredFields) &&
              validStringLength(data.id, 1, 64) &&
              validStringLength(data.fullName, 2, 80) &&
              isValidUsernameFormat(data.username) &&
@@ -163,7 +407,10 @@ service cloud.firestore {
              isValidPasswordHash(data.passwordHash) &&
              validStringLength(data.ownerAuthUid, 1, 128) &&
              isValidDateString(data.createdAt) &&
-             isValidDateString(data.updatedAt);
+             isValidDateString(data.updatedAt) &&
+             (!('status' in data) || (data.status is string && data.status in ['active', 'blocked'])) &&
+             (!('blockedReason' in data) || validStringLength(data.blockedReason, 0, 300)) &&
+             (!('adminNote' in data) || validStringLength(data.adminNote, 0, 300));
     }
 
     function isValidMobileLookup(data, mobileDocId) {
@@ -214,29 +461,150 @@ service cloud.firestore {
     // Collection Rules
     // ===============================================================
 
+    // Admin role & permission assignments keyed by lowercase email address
+    match /adminRoles/{email} {
+      // Super Admins can read any role doc; password-signed-in users may read their own
+      // role doc so the UI can report whether they are registered or need email verification.
+      allow get: if isSuperAdmin() ||
+                    (request.auth != null &&
+                     ('firebase' in request.auth.token) &&
+                     ('sign_in_provider' in request.auth.token.firebase) &&
+                     request.auth.token.firebase.sign_in_provider == 'password' &&
+                     ('email' in request.auth.token) &&
+                     request.auth.token.email is string &&
+                     request.auth.token.email.lower() == email);
+
+      allow list: if isSuperAdmin() || hasAdminPerm('roles');
+
+      allow create: if isSuperAdmin() &&
+                       isValidAdminRole(request.resource.data, email);
+
+      // Prevent Super Admin from demoting or deactivating their own account
+      allow update: if isSuperAdmin() &&
+                       isValidAdminRole(request.resource.data, email) &&
+                       areImmutableFieldsUnchanged(['email', 'createdAt', 'addedBy']) &&
+                       (callerEmail() != email ||
+                        (request.resource.data.role == 'super_admin' &&
+                         request.resource.data.active == true));
+
+      // Prevent Super Admin from deleting their own account
+      allow delete: if isSuperAdmin() && callerEmail() != email;
+    }
+
+    // Admin cloud secrets (currently GitHub publishing token only)
+    match /adminSecrets/{secretId} {
+      allow get: if secretId == 'github' &&
+                    (isSuperAdmin() || hasAdminPerm('content'));
+      allow list: if false;
+
+      allow create, update: if secretId == 'github' &&
+                               isSuperAdmin() &&
+                               isValidGithubSecret(request.resource.data) &&
+                               request.resource.data.updatedBy == callerEmail();
+
+      allow delete: if secretId == 'github' && isSuperAdmin();
+    }
+
+    // Public site configuration & announcements (index.html reads siteConfig/public)
+    match /siteConfig/{configId} {
+      // Intentionally public single-document read for announcements, maintenance, and registration flags
+      allow get: if configId == 'public';
+      allow list: if false;
+
+      allow create, update: if configId == 'public' &&
+                               hasAdminPerm('settings') &&
+                               isValidPublicSiteConfig(request.resource.data) &&
+                               request.resource.data.updatedBy == callerEmail();
+
+      allow delete: if false;
+    }
+
+    // Immutable admin audit logs
+    match /adminAuditLogs/{logId} {
+      allow read: if isSuperAdmin() || hasAdminPerm('roles');
+
+      allow create: if hasActiveAdminRole() &&
+                       isValidAuditLog(request.resource.data) &&
+                       request.resource.data.actorEmail == callerEmail();
+
+      allow update, delete: if false;
+    }
+
     // Portal user records keyed by normalized username
     match /portalUsers/{username} {
       // Single-document lookup allowed for authenticated sessions (cross-device login/reset);
-      // collection listing is strictly denied to prevent user enumeration.
+      // collection listing is restricted to admins with the 'students' permission.
       allow get: if isAuthenticated();
-      allow list: if false;
+      allow list: if hasAdminPerm('students');
 
       // Registration: must be authenticated, document must not already exist,
-      // caller UID must match ownerAuthUid, and full schema must be valid.
+      // caller UID must match ownerAuthUid, payload must contain only the 9 base fields
+      // (preventing students from setting status/blockedReason/adminNote), and registration
+      // must be open (unless created by an admin with 'students' permission).
       allow create: if isAuthenticated() &&
                        !exists(/databases/$(database)/documents/portalUsers/$(username)) &&
                        uidUnchanged() &&
-                       isValidPortalUser(request.resource.data, username);
+                       isValidPortalUser(request.resource.data, username) &&
+                       hasOnlyAllowedFields([
+                         'id',
+                         'fullName',
+                         'username',
+                         'mobile',
+                         'salt',
+                         'passwordHash',
+                         'ownerAuthUid',
+                         'createdAt',
+                         'updatedAt'
+                       ]) &&
+                       (isRegistrationOpen() || hasAdminPerm('students'));
 
-      // Password reset only: must be authenticated, only salt/passwordHash/updatedAt may change,
-      // all identity/metadata fields must remain unchanged, and resulting document must be valid.
-      allow update: if isAuthenticated() &&
-                       uidNotModified() &&
-                       request.resource.data.diff(resource.data).affectedKeys().hasOnly(['salt', 'passwordHash', 'updatedAt']) &&
-                       areImmutableFieldsUnchanged(['id', 'fullName', 'username', 'mobile', 'ownerAuthUid', 'createdAt']) &&
-                       isValidPortalUser(request.resource.data, username);
+      // Either student password reset (unblocked accounts only, salt/passwordHash/updatedAt)
+      // OR admin student management (admins with 'students' permission).
+      allow update: if (
+                         isAuthenticated() &&
+                         uidNotModified() &&
+                         (!('status' in resource.data) || resource.data.status != 'blocked') &&
+                         request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+                           'salt',
+                           'passwordHash',
+                           'updatedAt'
+                         ]) &&
+                         areImmutableFieldsUnchanged([
+                           'id',
+                           'fullName',
+                           'username',
+                           'mobile',
+                           'ownerAuthUid',
+                           'createdAt',
+                           'status',
+                           'blockedReason',
+                           'adminNote'
+                         ]) &&
+                         isValidPortalUser(request.resource.data, username)
+                       ) ||
+                       (
+                         hasAdminPerm('students') &&
+                         uidNotModified() &&
+                         request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+                           'fullName',
+                           'salt',
+                           'passwordHash',
+                           'status',
+                           'blockedReason',
+                           'adminNote',
+                           'updatedAt'
+                         ]) &&
+                         areImmutableFieldsUnchanged([
+                           'id',
+                           'username',
+                           'mobile',
+                           'ownerAuthUid',
+                           'createdAt'
+                         ]) &&
+                         isValidPortalUser(request.resource.data, username)
+                       );
 
-      allow delete: if false;
+      allow delete: if hasAdminPerm('students');
 
       // Per-user lesson progress subcollection synced across PC and Mobile
       match /lessonProgress/{lessonId} {
@@ -258,25 +626,28 @@ service cloud.firestore {
                          areImmutableFieldsUnchanged(['lessonId']) &&
                          isValidLessonProgress(request.resource.data, lessonId);
 
-        allow delete: if false;
+        allow delete: if hasAdminPerm('students');
       }
     }
 
     // Mobile-to-username lookup index keyed by normalized mobile number
     match /mobileLookups/{mobile} {
       // Single-document lookup allowed for authenticated sessions;
-      // collection listing is strictly denied to prevent phone number enumeration.
+      // collection listing is restricted to admins with the 'students' permission.
       allow get: if isAuthenticated();
-      allow list: if false;
+      allow list: if hasAdminPerm('students');
 
       // Registration: must be authenticated, document must not already exist,
-      // caller UID must match ownerAuthUid, and full schema must be valid.
+      // caller UID must match ownerAuthUid, full schema must be valid, and registration
+      // must be open (unless created by an admin with 'students' permission).
       allow create: if isAuthenticated() &&
                        !exists(/databases/$(database)/documents/mobileLookups/$(mobile)) &&
                        uidUnchanged() &&
-                       isValidMobileLookup(request.resource.data, mobile);
+                       isValidMobileLookup(request.resource.data, mobile) &&
+                       (isRegistrationOpen() || hasAdminPerm('students'));
 
-      allow update, delete: if false;
+      allow update: if false;
+      allow delete: if hasAdminPerm('students');
     }
 
     // Default deny all other collections and paths

@@ -20,8 +20,22 @@
   const USERS_COLLECTION = "portalUsers";
   const MOBILE_LOOKUPS_COLLECTION = "mobileLookups";
   const PROGRESS_SUBCOLLECTION = "lessonProgress";
+  const SITE_CONFIG_COLLECTION = "siteConfig";
+  const PUBLIC_CONFIG_DOC_ID = "public";
   const SESSION_KEY = "bayyinah_study_session_v1";
   const PROGRESS_CACHE_PREFIX = "bayyinah_progress_";
+
+  const DEFAULT_SITE_CONFIG = {
+    announcementEnabled: false,
+    announcementTitle: "",
+    announcementText: "",
+    announcementType: "info",
+    announcementLink: "",
+    registrationOpen: true,
+    maintenanceMode: false,
+    maintenanceMessage: "",
+    portalNotice: ""
+  };
 
   let firebaseClientPromise = null;
 
@@ -140,6 +154,31 @@
     return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16).padStart(64, "0");
   }
 
+  async function loadPublicSiteConfig() {
+    if (!isCloudEnabled()) return { ...DEFAULT_SITE_CONFIG };
+    try {
+      const [appMod, fsMod] = await Promise.all([
+        import("https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js"),
+        import("https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js")
+      ]);
+      const existingApps = appMod.getApps();
+      const app = existingApps.length > 0 ? existingApps[0] : appMod.initializeApp(FIREBASE_CONFIG);
+      const db = fsMod.getFirestore(app, FIRESTORE_DATABASE_ID);
+      const snap = await fsMod.getDoc(fsMod.doc(db, SITE_CONFIG_COLLECTION, PUBLIC_CONFIG_DOC_ID));
+      if (!snap.exists()) return { ...DEFAULT_SITE_CONFIG };
+      const data = snap.data() || {};
+      return {
+        ...DEFAULT_SITE_CONFIG,
+        ...data,
+        registrationOpen: data.registrationOpen !== false,
+        announcementEnabled: Boolean(data.announcementEnabled),
+        maintenanceMode: Boolean(data.maintenanceMode)
+      };
+    } catch (e) {
+      return { ...DEFAULT_SITE_CONFIG };
+    }
+  }
+
   function saveSession(user, remember) {
     const session = {
       userId: user.id,
@@ -201,6 +240,11 @@
     }
 
     try {
+      const publicConfig = await loadPublicSiteConfig();
+      if (publicConfig.registrationOpen === false) {
+        throw new Error("নতুন শিক্ষার্থী নিবন্ধন বর্তমানে বন্ধ রয়েছে। প্রয়োজনে অ্যাডমিনের সাথে যোগাযোগ করুন।");
+      }
+
       const { db, auth, fsMod } = await getFirebaseClients();
       const userRef = fsMod.doc(db, USERS_COLLECTION, cleanUser);
       const mobileRef = fsMod.doc(db, MOBILE_LOOKUPS_COLLECTION, cleanMobile);
@@ -298,6 +342,10 @@
       }
 
       const userData = userSnap.data();
+      if (userData.status === "blocked") {
+        const reason = userData.blockedReason ? ` কারণ: ${userData.blockedReason}` : "";
+        throw new Error(`আপনার অ্যাকাউন্টটি সাময়িকভাবে স্থগিত করা হয়েছে।${reason}`);
+      }
       const computedHash = await hashPassword(rawPassword, userData.salt);
       if (computedHash !== userData.passwordHash) {
         throw new Error("পাসওয়ার্ডটি সঠিক নয়। আবার চেষ্টা করুন।");
@@ -336,6 +384,9 @@
 
       if (!userSnap.exists() || userSnap.data().mobile !== cleanMobile) {
         throw new Error("সংরক্ষিত অ্যাকাউন্টের সাথে Username ও Mobile No মিলেনি।");
+      }
+      if (userSnap.data().status === "blocked") {
+        throw new Error("এই অ্যাকাউন্টটি স্থগিত রয়েছে। পাসওয়ার্ড পরিবর্তনের জন্য অ্যাডমিনের সাথে যোগাযোগ করুন।");
       }
 
       const salt = generateSalt();
@@ -498,11 +549,43 @@
     return null;
   }
 
+  async function verifySessionStatus(username) {
+    const cleanUser = normalizeUsername(username);
+    if (!isValidUsername(cleanUser) || !isCloudEnabled()) {
+      return { valid: true, status: "active" };
+    }
+    try {
+      const { db, fsMod } = await getFirebaseClients();
+      const snap = await fsMod.getDoc(fsMod.doc(db, USERS_COLLECTION, cleanUser));
+      if (!snap.exists()) {
+        return { valid: false, status: "deleted", reason: "অ্যাকাউন্টটি আর সক্রিয় নেই।" };
+      }
+      const data = snap.data() || {};
+      if (data.status === "blocked") {
+        return {
+          valid: false,
+          status: "blocked",
+          reason: data.blockedReason || "অ্যাডমিন কর্তৃক অ্যাকাউন্টটি সাময়িকভাবে স্থগিত করা হয়েছে।"
+        };
+      }
+      return { valid: true, status: "active", fullName: data.fullName };
+    } catch (e) {
+      // Offline / network issue: keep user logged in rather than locking out falsely
+      return { valid: true, status: "active" };
+    }
+  }
+
   global.AuthService = {
+    FIREBASE_CONFIG,
+    FIRESTORE_DATABASE_ID,
     isCloudEnabled,
     toEnglishDigits,
     normalizeUsername,
     normalizeMobile,
+    generateSalt,
+    hashPassword,
+    loadPublicSiteConfig,
+    verifySessionStatus,
     register,
     login,
     resetPassword,

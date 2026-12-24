@@ -1,0 +1,2703 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>সুপার অ্যাডমিন প্যানেল — বাইয়্যানা ড্রিম বাঙলা</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet">
+  <script src="auth.js"></script>
+  <script src="admin-service.js"></script>
+  <style>
+    :root {
+      --bg: #f9f3eb;
+      --surface-low: #f3e9dc;
+      --surface-mid: #ede0d0;
+      --surface-card: #fcf8f3;
+      --surface-white: #ffffff;
+      --ink: #261b15;
+      --ink-muted: #57483f;
+      --border: #dfd0be;
+      --border-strong: #cbb69e;
+      --primary: #b84a24;
+      --primary-hover: #9c3b19;
+      --primary-ink: #963716;
+      --primary-container: #f7ebe0;
+      --primary-border: #c98a6b;
+      --secondary: #8f6524;
+      --secondary-bg: #f6ebd5;
+      --tertiary: #1d6356;
+      --tertiary-light: #e6f2ef;
+      --tertiary-border: #b5d6ce;
+      --danger: #b42318;
+      --danger-bg: #fef3f2;
+      --danger-border: #fecdca;
+      --warn: #8f5600;
+      --warn-bg: #fff8e7;
+      --warn-border: #f3d28f;
+      --shadow-sm: 0 2px 10px rgba(38, 27, 21, 0.04);
+      --shadow-md: 0 10px 28px rgba(38, 27, 21, 0.08);
+      --container-max: 1320px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    body {
+      font-family: 'Noto Sans Bengali', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      min-height: 100dvh;
+      line-height: 1.55;
+      display: flex;
+      flex-direction: column;
+    }
+
+    [hidden] { display: none !important; }
+
+    /* ===== Buttons & Inputs ===== */
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-white);
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
+      white-space: nowrap;
+    }
+    .btn:hover:not(:disabled) { background: var(--surface-low); border-color: var(--primary-border); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); border-color: var(--primary-hover); }
+    .btn-tertiary {
+      background: var(--tertiary);
+      border-color: var(--tertiary);
+      color: #fff;
+    }
+    .btn-tertiary:hover:not(:disabled) { background: #164f45; border-color: #164f45; }
+    .btn-danger {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+    .btn-danger:hover:not(:disabled) { background: #fee4e2; border-color: #fda29b; }
+    .btn-danger-solid {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+    }
+    .btn-danger-solid:hover:not(:disabled) { background: #912018; }
+    .btn-sm {
+      min-height: 32px;
+      padding: 4px 10px;
+      font-size: 12px;
+      border-radius: 7px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .field label, .field-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-white);
+      color: var(--ink);
+      font-size: 14px;
+    }
+    .input:focus, .select:focus, .textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(184, 74, 36, 0.14);
+    }
+    .textarea {
+      min-height: 92px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+    .textarea.code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+      min-height: 220px;
+      direction: ltr;
+    }
+
+    /* ===== Header ===== */
+    .admin-header {
+      background: rgba(252, 248, 243, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .header-inner {
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding: 12px clamp(14px, 3vw, 28px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+    }
+    .brand-title {
+      font-family: 'Noto Serif Bengali', serif;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .role-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-low);
+      color: var(--ink);
+    }
+    .role-pill.super_admin {
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+      color: var(--primary-ink);
+    }
+    .role-pill.admin {
+      background: var(--tertiary-light);
+      border-color: var(--tertiary-border);
+      color: var(--tertiary);
+    }
+    .role-pill.editor {
+      background: var(--secondary-bg);
+      border-color: #d9be83;
+      color: var(--secondary);
+    }
+
+    /* ===== Auth / Setup Gate ===== */
+    .gate-container {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      padding: 28px 16px;
+    }
+    .gate-card {
+      width: 100%;
+      max-width: 520px;
+      background: var(--surface-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: clamp(20px, 4vw, 32px);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .gate-card h1 {
+      font-family: 'Noto Serif Bengali', serif;
+      font-size: 23px;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+    .gate-subtitle {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+    .notice-box {
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      line-height: 1.55;
+      border: 1px solid var(--border);
+      background: var(--surface-low);
+      color: var(--ink);
+    }
+    .notice-box.error {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+    .notice-box.success {
+      background: var(--tertiary-light);
+      border-color: var(--tertiary-border);
+      color: var(--tertiary);
+    }
+    .notice-box.warn {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: var(--warn);
+    }
+    .setup-details {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-white);
+      padding: 10px 14px;
+      font-size: 12.5px;
+    }
+    .setup-details summary {
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--primary-ink);
+    }
+    .setup-details ol {
+      margin: 10px 0 0 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .code-block {
+      margin-top: 8px;
+      padding: 10px;
+      border-radius: 8px;
+      background: #231a15;
+      color: #f9efe5;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      overflow-x: auto;
+      white-space: pre;
+      direction: ltr;
+    }
+
+    /* ===== Main Dashboard Shell ===== */
+    .main-shell {
+      max-width: var(--container-max);
+      width: 100%;
+      margin-inline: auto;
+      padding: 18px clamp(14px, 3vw, 28px) 48px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Tabs (Modern Web Guidance: single scrolling row, aria-selected, border underline on ::after) */
+    .tabs-bar {
+      background: var(--surface-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0 8px;
+      box-shadow: var(--shadow-sm);
+    }
+    .tablist {
+      display: flex;
+      overflow-x: auto;
+      gap: 4px;
+      scrollbar-width: none;
+      scroll-snap-type: inline proximity;
+    }
+    .tablist::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      position: relative;
+      flex: none;
+      scroll-snap-align: start;
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 13px 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+    }
+    .tab-btn:hover { color: var(--ink); }
+    .tab-btn[aria-selected="true"] {
+      color: var(--primary-ink);
+    }
+    .tab-btn[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 8px 0;
+      border-block-end: 3px solid var(--primary);
+      border-radius: 3px 3px 0 0;
+    }
+
+    .panel-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: clamp(16px, 2.5vw, 22px);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .panel-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .panel-head h2 {
+      font-family: 'Noto Serif Bengali', serif;
+      font-size: 19px;
+      color: var(--ink);
+    }
+    .panel-desc {
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+    }
+    .kpi-card {
+      background: var(--surface-white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .kpi-label { font-size: 12.5px; color: var(--ink-muted); font-weight: 600; }
+    .kpi-value {
+      font-family: 'Noto Serif Bengali', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+    .kpi-sub { font-size: 11.5px; color: var(--ink-muted); }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+    .quick-action {
+      border: 1px solid var(--border);
+      background: var(--surface-white);
+      border-radius: 11px;
+      padding: 13px 14px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: border-color 0.16s, background 0.16s;
+      text-decoration: none;
+      color: inherit;
+    }
+    .quick-action:hover { border-color: var(--primary-border); background: var(--primary-container); }
+    .quick-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--surface-low);
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .quick-title { font-size: 13.5px; font-weight: 700; }
+    .quick-sub { font-size: 12px; color: var(--ink-muted); }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .toolbar .input { flex: 1; min-width: 200px; max-width: 360px; }
+    .toolbar .select { width: auto; min-width: 140px; }
+
+    /* Responsive Table (Modern Web Guidance: container query stacked layout + sticky headers) */
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      max-block-size: min(560px, 72vh);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-white);
+      container-type: inline-size;
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 13.5px;
+    }
+    .data-table caption {
+      text-align: left;
+      padding: 10px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      background: var(--surface-low);
+      border-bottom: 1px solid var(--border);
+    }
+    .data-table thead {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 2;
+      background: var(--surface-low);
+    }
+    .data-table th, .data-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: middle;
+    }
+    .data-table thead th {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      background: var(--surface-low);
+    }
+    .data-table tbody th {
+      position: sticky;
+      inset-inline-start: 0;
+      background: var(--surface-white);
+      font-weight: 700;
+      z-index: 1;
+      min-width: 150px;
+    }
+    .data-table tbody tr:hover td,
+    .data-table tbody tr:hover th {
+      background: #fbf5ee;
+    }
+    .row-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .status-chip.active { background: var(--tertiary-light); color: var(--tertiary); border: 1px solid var(--tertiary-border); }
+    .status-chip.blocked { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger-border); }
+    .status-chip.inactive { background: var(--surface-mid); color: var(--ink-muted); border: 1px solid var(--border-strong); }
+
+    @container (width < 680px) {
+      .data-table, .data-table thead, .data-table tbody, .data-table tr, .data-table th, .data-table td {
+        display: block;
+      }
+      .data-table thead { display: none; }
+      .data-table tbody tr {
+        margin: 10px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        overflow: hidden;
+        background: var(--surface-white);
+      }
+      .data-table tbody th {
+        position: sticky;
+        inset-block-start: 0;
+        background: var(--surface-low);
+        border-bottom: 1px solid var(--border);
+      }
+      .data-table tbody td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        border-bottom: 1px solid #f0e6d9;
+      }
+      .data-table tbody td:last-child {
+        border-bottom: none;
+        flex-wrap: wrap;
+      }
+      .data-table tbody td[data-label]::before {
+        content: attr(data-label) ": ";
+        font-weight: 700;
+        font-size: 12px;
+        color: var(--ink-muted);
+        flex-shrink: 0;
+      }
+    }
+
+    /* Form grids */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-white);
+    }
+    .switch-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .perm-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 8px;
+    }
+    .perm-check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface-white);
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .perm-check input { width: 16px; height: 16px; accent-color: var(--primary); }
+
+    /* Sub-tabs for Content */
+    .sub-switcher {
+      display: inline-flex;
+      background: var(--surface-low);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 4px;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .sub-tab {
+      border: none;
+      background: transparent;
+      padding: 7px 14px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      cursor: pointer;
+    }
+    .sub-tab.active {
+      background: var(--surface-white);
+      color: var(--primary-ink);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Builder Cards */
+    .builder-menu-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-white);
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .builder-menu-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      background: var(--surface-low);
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .builder-menu-top input { flex: 1; min-width: 180px; }
+    .builder-lesson-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      border-bottom: 1px solid #f2e8db;
+      flex-wrap: wrap;
+    }
+    .builder-lesson-row:last-child { border-bottom: none; }
+    .builder-lesson-name { flex: 1; min-width: 180px; font-size: 13px; font-weight: 600; }
+
+    /* File Cards */
+    .file-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 10px;
+    }
+    .file-card {
+      background: var(--surface-white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .file-name {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      word-break: break-all;
+    }
+    .file-meta { font-size: 11.5px; color: var(--ink-muted); }
+
+    /* Progress List inside Dialog */
+    .prog-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface-white);
+      font-size: 13px;
+    }
+    .prog-bar {
+      width: 84px;
+      height: 7px;
+      border-radius: 99px;
+      background: var(--surface-mid);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .prog-bar > span { display: block; height: 100%; background: var(--tertiary); }
+
+    /* Native Dialog (Modern Web Guidance) */
+    dialog {
+      margin: auto;
+      width: min(640px, calc(100vw - 24px));
+      max-height: calc(100dvh - 32px);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      background: var(--surface-card);
+      color: var(--ink);
+      padding: 0;
+      box-shadow: 0 24px 60px rgba(38, 27, 21, 0.24);
+    }
+    dialog.dialog-wide { width: min(880px, calc(100vw - 24px)); }
+    dialog[open] {
+      display: flex;
+      flex-direction: column;
+    }
+    dialog:modal {
+      overscroll-behavior: contain;
+    }
+    dialog::backdrop {
+      background: rgba(38, 27, 21, 0.48);
+      backdrop-filter: blur(2px);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+    .dialog-head {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-white);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .dialog-head h2 {
+      font-family: 'Noto Serif Bengali', serif;
+      font-size: 17px;
+      color: var(--ink);
+    }
+    .dialog-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+    .dialog-foot {
+      padding: 12px 18px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-white);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Toast */
+    .toast-host {
+      position: fixed;
+      inset: auto 16px 16px auto;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: min(380px, calc(100vw - 32px));
+    }
+    .toast {
+      background: #261b15;
+      color: #fff;
+      padding: 11px 15px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      border-left: 4px solid var(--tertiary);
+    }
+    .toast.error { background: #7a271a; border-left-color: #fda29b; }
+    .toast.warn { background: #7a4c00; border-left-color: #f3d28f; }
+
+    .banner-preview {
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--tertiary-border);
+      background: var(--tertiary-light);
+      color: var(--ink);
+      font-size: 13.5px;
+    }
+    .banner-preview.warning { border-color: var(--warn-border); background: var(--warn-bg); color: var(--warn); }
+    .banner-preview.info { border-color: var(--primary-border); background: var(--primary-container); color: var(--ink); }
+
+    .muted-empty {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--ink-muted);
+      font-size: 13.5px;
+      border: 1px dashed var(--border-strong);
+      border-radius: 10px;
+      background: var(--surface-white);
+    }
+
+    @media (max-width: 640px) {
+      .brand-title { font-size: 16px; }
+      .header-actions .btn { min-height: 36px; padding: 6px 10px; font-size: 12.5px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="admin-header">
+    <div class="header-inner">
+      <div class="brand-wrap">
+        <div class="brand-mark" aria-hidden="true">👑</div>
+        <div>
+          <div class="brand-title">সুপার অ্যাডমিন প্যানেল</div>
+          <div class="brand-sub">
+            <span>বাইয়্যানা ড্রিম বাঙলা • study.deepayah.com</span>
+            <span class="role-pill" id="headerRolePill" hidden>—</span>
+          </div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a class="btn btn-sm" href="index.html">🏠 হোম</a>
+        <a class="btn btn-sm" href="portal.html">📖 পোর্টাল</a>
+        <button type="button" class="btn btn-sm btn-danger" id="adminLogoutBtn" hidden onclick="handleAdminLogout()">লগআউট</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Gate: Loading -->
+  <main class="gate-container" id="gateLoading">
+    <div class="gate-card" style="text-align:center;">
+      <p style="font-weight:700; color:var(--ink-muted);">সুপার অ্যাডমিন সেশন যাচাই হচ্ছে...</p>
+    </div>
+  </main>
+
+  <!-- Gate: Email/Password Login -->
+  <main class="gate-container" id="gateLogin" hidden>
+    <div class="gate-card">
+      <div>
+        <h1>সুপার অ্যাডমিন লগইন</h1>
+        <p class="gate-subtitle">যেকোনো ফোন বা কম্পিউটার থেকে আপনার ভেরিফায়েড অ্যাডমিন ইমেইল ও পাসওয়ার্ড দিয়ে নিরাপদে লগইন করুন।</p>
+      </div>
+
+      <div class="notice-box error" id="loginErrorBox" hidden role="alert"></div>
+      <div class="notice-box success" id="loginSuccessBox" hidden role="status"></div>
+
+      <form id="adminLoginForm" style="display:flex; flex-direction:column; gap:13px;">
+        <div class="field">
+          <label for="adminEmailInput">অ্যাডমিন ইমেইল</label>
+          <input class="input" type="email" id="adminEmailInput" required autocomplete="username" placeholder="you@example.com" />
+        </div>
+        <div class="field">
+          <label for="adminPasswordInput">পাসওয়ার্ড</label>
+          <input class="input" type="password" id="adminPasswordInput" required autocomplete="current-password" placeholder="••••••••" />
+        </div>
+        <button type="submit" class="btn btn-primary" id="adminLoginSubmitBtn">🔐 অ্যাডমিন প্যানেলে প্রবেশ করুন</button>
+        <button type="button" class="btn" onclick="handleAdminForgotPassword()">পাসওয়ার্ড ভুলে গেছেন? রিসেট লিংক পাঠান</button>
+      </form>
+
+      <details class="setup-details">
+        <summary>প্রথমবার সুপার অ্যাডমিন সেটআপ গাইড (একবার করলেই হবে)</summary>
+        <ol>
+          <li>Firebase Console-এ যান → প্রোজেক্ট <strong>arabic-study-auth</strong> খুলুন।</li>
+          <li><strong>Authentication → Sign-in method</strong> থেকে <strong>Email/Password</strong> চালু (Enable) করুন।</li>
+          <li><strong>Authentication → Users</strong> থেকে আপনার ইমেইল ও শক্তিশালী পাসওয়ার্ড দিয়ে একটি ইউজার তৈরি করুন।</li>
+          <li><strong>Firestore Database → arabic-study-db</strong> খুলে <code>adminRoles</code> কালেকশনে আপনার ছোট হাতের ইমেইলকে Document ID দিয়ে নিচের ফিল্ডগুলো যুক্ত করুন:
+            <div class="code-block">{
+  "email": "you@example.com",
+  "displayName": "Super Admin",
+  "role": "super_admin",
+  "active": true,
+  "permissions": {
+    "students": true,
+    "content": true,
+    "settings": true,
+    "roles": true
+  },
+  "addedBy": "console-bootstrap",
+  "createdAt": "2026-12-24T00:00:00.000Z",
+  "updatedAt": "2026-12-24T00:00:00.000Z"
+}</div>
+          </li>
+          <li>এরপর এখানে লগইন করে আপনার ইমেইল ভেরিফাই করলেই সব সুপার অ্যাডমিন সুবিধা চালু হয়ে যাবে।</li>
+        </ol>
+      </details>
+    </div>
+  </main>
+
+  <!-- Gate: Verification / Missing Role -->
+  <main class="gate-container" id="gateStatus" hidden>
+    <div class="gate-card">
+      <h1 id="gateStatusTitle">অ্যাক্সেস যাচাই প্রয়োজন</h1>
+      <p class="gate-subtitle" id="gateStatusDesc"></p>
+      <div class="notice-box warn" id="gateStatusInfo"></div>
+      <div id="gateBootstrapCodeWrap" hidden>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <span class="field-label">Firestore Document (adminRoles কালেকশন)</span>
+          <button type="button" class="btn btn-sm" onclick="copyBootstrapEmail()">ইমেইল কপি করুন</button>
+        </div>
+        <div class="code-block" id="gateBootstrapJson"></div>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary" id="btnSendVerify" hidden onclick="handleSendVerification()">📧 ভেরিফিকেশন ইমেইল পাঠান</button>
+        <button type="button" class="btn btn-tertiary" onclick="handleRefreshAuthState()">↻ পুনরায় যাচাই করুন</button>
+        <button type="button" class="btn btn-danger" onclick="handleAdminLogout()">অন্য অ্যাকাউন্ট দিয়ে লগইন</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Authenticated Super Admin Dashboard -->
+  <main class="main-shell" id="adminDashboard" hidden>
+
+    <nav class="tabs-bar" aria-label="সুপার অ্যাডমিন বিভাগসমূহ">
+      <div class="tablist" role="tablist" id="adminTablist">
+        <button type="button" class="tab-btn" role="tab" id="tab-overview" aria-selected="true" onclick="switchTab('overview')">📊 ওভারভিউ</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-students" aria-selected="false" onclick="switchTab('students')">👥 শিক্ষার্থী</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-content" aria-selected="false" onclick="switchTab('content')">📚 পাঠ ও মেনু</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-settings" aria-selected="false" onclick="switchTab('settings')">📢 নোটিশ ও সেটিংস</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-roles" aria-selected="false" onclick="switchTab('roles')">🛡️ রোল ও লগ</button>
+      </div>
+    </nav>
+
+    <!-- TAB 1: Overview -->
+    <section role="tabpanel" id="panel-overview" aria-labelledby="tab-overview" tabindex="0">
+      <div class="panel-card">
+        <div class="panel-head">
+          <div>
+            <h2>সিস্টেম সারসংক্ষেপ</h2>
+            <p class="panel-desc" id="welcomeText">সুপার অ্যাডমিন ড্যাশবোর্ডে স্বাগতম।</p>
+          </div>
+          <button type="button" class="btn btn-sm" onclick="refreshAllData()">↻ সব তথ্য রিফ্রেশ</button>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-label">মোট শিক্ষার্থী</span>
+            <span class="kpi-value" id="kpiTotalStudents">—</span>
+            <span class="kpi-sub" id="kpiStudentBreakdown">লোড হচ্ছে...</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">মোট পাঠ</span>
+            <span class="kpi-value" id="kpiTotalLessons">—</span>
+            <span class="kpi-sub" id="kpiLessonsBreakdown">ব্যাকরণ ও তাদাব্বুর</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">অ্যাডমিন / এডিটর</span>
+            <span class="kpi-value" id="kpiTotalAdmins">—</span>
+            <span class="kpi-sub">ভেরিফায়েড স্টাফ রোল</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">সাইট স্ট্যাটাস</span>
+            <span class="kpi-value" id="kpiSiteMode" style="font-size:21px; padding-top:6px;">স্বাভাবিক</span>
+            <span class="kpi-sub" id="kpiRegStatus">নিবন্ধন: চালু</span>
+          </div>
+        </div>
+
+        <div class="quick-grid">
+          <button type="button" class="quick-action" onclick="switchTab('students')">
+            <span class="quick-icon">👥</span>
+            <span><span class="quick-title">শিক্ষার্থী পরিচালনা</span><br><span class="quick-sub">তালিকা, অগ্রগতি, পাসওয়ার্ড ও ব্লক</span></span>
+          </button>
+          <button type="button" class="quick-action" onclick="switchTab('content')">
+            <span class="quick-icon">📚</span>
+            <span><span class="quick-title">পাঠ ও মেনু ম্যানেজার</span><br><span class="quick-sub">HTML আপলোড, এডিট ও লাইভ পাবলিশ</span></span>
+          </button>
+          <button type="button" class="quick-action" onclick="switchTab('settings')">
+            <span class="quick-icon">📢</span>
+            <span><span class="quick-title">নোটিশ ও সাইট সেটিংস</span><br><span class="quick-sub">ব্যানার, নিবন্ধন ও মেইনটেন্যান্স</span></span>
+          </button>
+          <button type="button" class="quick-action" onclick="switchTab('roles')">
+            <span class="quick-icon">🛡️</span>
+            <span><span class="quick-title">রোল ও অডিট লগ</span><br><span class="quick-sub">সাব-অ্যাডমিন যুক্ত ও কার্যক্রম দেখা</span></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="panel-card" style="margin-top:16px;">
+        <div class="panel-head">
+          <h2>সাম্প্রতিক অ্যাডমিন কার্যক্রম</h2>
+          <button type="button" class="btn btn-sm" onclick="loadAuditLogsUI()">↻ রিফ্রেশ</button>
+        </div>
+        <div id="overviewAuditList" class="muted-empty">অডিট লগ লোড হচ্ছে...</div>
+      </div>
+    </section>
+
+    <!-- TAB 2: Students -->
+    <section role="tabpanel" id="panel-students" aria-labelledby="tab-students" hidden>
+      <div class="panel-card">
+        <div class="panel-head">
+          <div>
+            <h2>শিক্ষার্থী ম্যানেজমেন্ট</h2>
+            <p class="panel-desc">সব নিবন্ধিত শিক্ষার্থী দেখুন, পাঠের অগ্রগতি যাচাই করুন, পাসওয়ার্ড রিসেট করুন অথবা প্রয়োজন হলে ব্লক/ডিলিট করুন।</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm" onclick="exportStudentsCsv()">⬇ CSV এক্সপোর্ট</button>
+            <button type="button" class="btn btn-sm" onclick="loadStudentsUI()">↻ রিফ্রেশ</button>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <input type="search" class="input" id="studentSearchInput" placeholder="নাম, ইউজারনেম বা মোবাইল দিয়ে খুঁজুন..." oninput="renderStudentsTable()" />
+          <select class="select" id="studentStatusFilter" aria-label="অবস্থা অনুযায়ী ফিল্টার" onchange="renderStudentsTable()">
+            <option value="all">সব শিক্ষার্থী</option>
+            <option value="active">শুধু সক্রিয়</option>
+            <option value="blocked">শুধু স্থগিত (ব্লকড)</option>
+          </select>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="studentsTableCaption" class="table-wrapper">
+          <table class="data-table">
+            <caption id="studentsTableCaption">নিবন্ধিত শিক্ষার্থীদের তালিকা</caption>
+            <thead>
+              <tr>
+                <th>শিক্ষার্থী</th>
+                <th>মোবাইল</th>
+                <th>অবস্থা</th>
+                <th>নিবন্ধন তারিখ</th>
+                <th>অ্যাকশন</th>
+              </tr>
+            </thead>
+            <tbody id="studentsTableBody">
+              <tr><td colspan="5" style="text-align:center; padding:24px; color:var(--ink-muted);">লোড হচ্ছে...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: Content & Menus -->
+    <section role="tabpanel" id="panel-content" aria-labelledby="tab-content" hidden>
+      <div class="panel-card">
+        <div class="panel-head">
+          <div>
+            <h2>ক্লাউড GitHub সংযোগ</h2>
+            <p class="panel-desc">একবার GitHub টোকেন ক্লাউডে সেভ করলে যেকোনো ফোন বা কম্পিউটার থেকে সরাসরি মেনু পাবলিশ ও নতুন পাঠ আপলোড করতে পারবেন।</p>
+          </div>
+          <span class="status-chip inactive" id="ghStatusChip">যাচাই হচ্ছে...</span>
+        </div>
+
+        <div id="ghConfigBox" class="form-grid">
+          <div class="field">
+            <label for="ghRepoOwner">Repository Owner</label>
+            <input class="input" id="ghRepoOwner" value="mrahmangemini-create" />
+          </div>
+          <div class="field">
+            <label for="ghRepoName">Repository Name</label>
+            <input class="input" id="ghRepoName" value="arabic-study" />
+          </div>
+          <div class="field">
+            <label for="ghBranch">Branch</label>
+            <input class="input" id="ghBranch" value="main" />
+          </div>
+          <div class="field">
+            <label for="ghCloudToken">GitHub Personal Access Token (<code>repo</code> স্কোপ)</label>
+            <input class="input" type="password" id="ghCloudToken" autocomplete="new-password" placeholder="ghp_xxxxxxxxxxxx..." />
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <button type="button" class="btn btn-primary btn-sm" id="btnSaveGhSecret" onclick="handleSaveGithubSecret()">☁ ক্লাউডে সেভ করুন</button>
+          <button type="button" class="btn btn-sm" onclick="handleVerifyGithubSecret()">✓ সংযোগ যাচাই করুন</button>
+          <button type="button" class="btn btn-danger btn-sm" id="btnDeleteGhSecret" onclick="confirmDeleteGithubSecret()">টোকেন মুছে ফেলুন</button>
+          <a class="btn btn-sm" href="https://github.com/settings/tokens/new?description=ArabicStudySuperAdmin&scopes=repo" target="_blank" rel="noopener">টোকেন তৈরি করুন ↗</a>
+        </div>
+      </div>
+
+      <div class="panel-card" style="margin-top:16px;">
+        <div class="panel-head">
+          <div class="sub-switcher" role="group" aria-label="কন্টেন্ট বিভাগ">
+            <button type="button" class="sub-tab active" id="subtab-menus" onclick="switchContentSubtab('menus')">🗂️ মেনু ও অধ্যায় সাজান</button>
+            <button type="button" class="sub-tab" id="subtab-files" onclick="switchContentSubtab('files')">📄 পাঠ HTML ফাইল ম্যানেজার</button>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <select class="select" id="contentSubjectSelect" aria-label="বিষয় নির্বাচন করুন" onchange="handleSubjectChange()">
+              <option value="grammar">আরবি ব্যাকরণ (lessons / menus.json)</option>
+              <option value="tadabbur">তাদাব্বুরে কুরআন (tadabbur / tadabbur.json)</option>
+            </select>
+            <button type="button" class="btn btn-sm" onclick="refreshContentTab()">↻ রিফ্রেশ</button>
+          </div>
+        </div>
+
+        <!-- Subpanel: Menu Builder -->
+        <div id="contentSubMenus">
+          <div class="toolbar" style="margin-bottom:14px;">
+            <input class="input" id="adminNewMenuTitle" placeholder="নতুন অধ্যায়/মেনুর নাম লিখুন..." />
+            <button type="button" class="btn btn-primary btn-sm" onclick="adminAddMenu()">+ নতুন মেনু যোগ করুন</button>
+            <button type="button" class="btn btn-tertiary btn-sm" id="btnPublishMenusCloud" onclick="handlePublishMenus()">💾 সেভ ও লাইভ পাবলিশ</button>
+          </div>
+          <div id="adminMenuBuilderHost" class="muted-empty">মেনু লোড হচ্ছে...</div>
+        </div>
+
+        <!-- Subpanel: HTML File Manager -->
+        <div id="contentSubFiles" hidden>
+          <div class="toolbar" style="margin-bottom:14px; justify-content:space-between;">
+            <p class="panel-desc" id="filesFolderHint">ফোল্ডারে থাকা সব HTML পাঠ এখানে দেখা যাবে।</p>
+            <button type="button" class="btn btn-primary btn-sm" onclick="openLessonEditorModal(null)">+ নতুন পাঠ আপলোড/তৈরি করুন</button>
+          </div>
+          <div id="adminFilesHost" class="muted-empty">ফাইল তালিকা লোড করতে “↻ রিফ্রেশ” চাপুন।</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: Settings & Notices -->
+    <section role="tabpanel" id="panel-settings" aria-labelledby="tab-settings" hidden>
+      <div class="panel-card">
+        <div class="panel-head">
+          <div>
+            <h2>সাইট নোটিশ ও সেটিংস</h2>
+            <p class="panel-desc">হোমপেইজ ঘোষণা ব্যানার, নতুন নিবন্ধন চালু/বন্ধ এবং মেইনটেন্যান্স মোড এখান থেকে সরাসরি নিয়ন্ত্রণ করুন।</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="btnSaveSettings" onclick="handleSaveSiteConfig()">💾 সেটিংস সংরক্ষণ করুন</button>
+        </div>
+
+        <div class="switch-row">
+          <div>
+            <strong>হোমপেইজ ঘোষণা ব্যানার</strong>
+            <div class="panel-desc">চালু করলে <code>index.html</code>-এর উপরের অংশে ব্যানারটি দেখা যাবে।</div>
+          </div>
+          <input type="checkbox" id="cfgAnnouncementEnabled" onchange="updateSettingsPreview()" />
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="cfgAnnouncementTitle">ঘোষণার শিরোনাম</label>
+            <input class="input" id="cfgAnnouncementTitle" maxlength="120" placeholder="যেমন: নতুন পাঠ যুক্ত হয়েছে!" oninput="updateSettingsPreview()" />
+          </div>
+          <div class="field">
+            <label for="cfgAnnouncementType">ব্যানারের ধরন</label>
+            <select class="select" id="cfgAnnouncementType" onchange="updateSettingsPreview()">
+              <option value="info">তথ্য (উষ্ণ কমলা)</option>
+              <option value="success">সুখবর (সবুজ)</option>
+              <option value="warning">সতর্কতা (হলুদ)</option>
+            </select>
+          </div>
+          <div class="field" style="grid-column: 1 / -1;">
+            <label for="cfgAnnouncementText">ঘোষণার বিস্তারিত বার্তা</label>
+            <textarea class="textarea" id="cfgAnnouncementText" maxlength="600" placeholder="শিক্ষার্থীদের জন্য গুরুত্বপূর্ণ তথ্য লিখুন..." oninput="updateSettingsPreview()"></textarea>
+          </div>
+          <div class="field" style="grid-column: 1 / -1;">
+            <label for="cfgAnnouncementLink">ঐচ্ছিক লিংক (যেমন: <code>portal.html</code> বা <code>https://...</code>)</label>
+            <input class="input" id="cfgAnnouncementLink" maxlength="300" placeholder="খালি রাখলে কোনো লিংক বাটন থাকবে না" />
+          </div>
+        </div>
+
+        <div>
+          <span class="field-label" style="display:block; margin-bottom:6px;">ব্যানার প্রিভিউ</span>
+          <div class="banner-preview info" id="cfgPreviewBox">ব্যানার বন্ধ রয়েছে বা লেখা খালি আছে।</div>
+        </div>
+
+        <hr style="border:none; border-top:1px solid var(--border); margin:4px 0;">
+
+        <div class="field">
+          <label for="cfgPortalNotice">পোর্টালের অভ্যন্তরীণ নোটিশ (<code>portal.html</code>)</label>
+          <input class="input" id="cfgPortalNotice" maxlength="400" placeholder="খালি রাখলে পোর্টালে কোনো নোটিশ দেখাবে না..." />
+        </div>
+
+        <div class="switch-row">
+          <div>
+            <strong>নতুন শিক্ষার্থী নিবন্ধন চালু রাখুন</strong>
+            <div class="panel-desc">বন্ধ করলে নতুন কেউ অ্যাকাউন্ট তৈরি করতে পারবে না (Firebase Rules-সহ)।</div>
+          </div>
+          <input type="checkbox" id="cfgRegistrationOpen" checked />
+        </div>
+
+        <div class="switch-row">
+          <div>
+            <strong>মেইনটেন্যান্স মোড</strong>
+            <div class="panel-desc">চালু করলে হোমপেইজে সতর্কবার্তা দেখানো হবে।</div>
+          </div>
+          <input type="checkbox" id="cfgMaintenanceMode" />
+        </div>
+
+        <div class="field">
+          <label for="cfgMaintenanceMessage">মেইনটেন্যান্স বার্তা</label>
+          <textarea class="textarea" id="cfgMaintenanceMessage" maxlength="500" placeholder="যেমন: ওয়েবসাইটে আপডেট চলছে। কিছুক্ষণ পর আবার চেষ্টা করুন।"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: Roles & Audit Logs -->
+    <section role="tabpanel" id="panel-roles" aria-labelledby="tab-roles" hidden>
+      <div class="panel-card">
+        <div class="panel-head">
+          <div>
+            <h2>সাব-অ্যাডমিন ও রোল ম্যানেজমেন্ট</h2>
+            <p class="panel-desc">অন্য কাউকে অ্যাডমিন বা এডিটর হিসেবে যুক্ত করুন এবং নির্ধারণ করুন কে কোন কাজ করতে পারবেন।</p>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn btn-primary btn-sm" id="btnAddRole" onclick="openRoleModal(null)">+ নতুন রোল যুক্ত করুন</button>
+            <button type="button" class="btn btn-sm" onclick="loadRolesUI()">↻ রিফ্রেশ</button>
+          </div>
+        </div>
+
+        <div class="notice-box info">
+          নতুন কাউকে যুক্ত করলে তাঁকে Firebase Console → <strong>Authentication → Users</strong>-এ একই ইমেইল দিয়ে অ্যাকাউন্ট তৈরি করে দিতে হবে এবং লগইনের পর ইমেইল ভেরিফাই করতে হবে।
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="rolesTableCaption" class="table-wrapper">
+          <table class="data-table">
+            <caption id="rolesTableCaption">অ্যাডমিন ও এডিটর তালিকা</caption>
+            <thead>
+              <tr>
+                <th>নাম ও ইমেইল</th>
+                <th>রোল</th>
+                <th>অনুমতি</th>
+                <th>অবস্থা</th>
+                <th>অ্যাকশন</th>
+              </tr>
+            </thead>
+            <tbody id="rolesTableBody">
+              <tr><td colspan="5" style="text-align:center; padding:24px; color:var(--ink-muted);">লোড হচ্ছে...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel-card" style="margin-top:16px;">
+        <div class="panel-head">
+          <h2>সম্পূর্ণ অডিট লগ</h2>
+          <button type="button" class="btn btn-sm" onclick="loadAuditLogsUI()">↻ রিফ্রেশ</button>
+        </div>
+        <div tabindex="0" role="region" aria-labelledby="auditTableCaption" class="table-wrapper">
+          <table class="data-table">
+            <caption id="auditTableCaption">অ্যাডমিন কার্যক্রমের রেকর্ড (অপরিবর্তনযোগ্য)</caption>
+            <thead>
+              <tr>
+                <th>কাজ</th>
+                <th>লক্ষ্য</th>
+                <th>বিস্তারিত</th>
+                <th>সম্পাদনকারী</th>
+                <th>সময়</th>
+              </tr>
+            </thead>
+            <tbody id="auditTableBody">
+              <tr><td colspan="5" style="text-align:center; padding:24px; color:var(--ink-muted);">লোড হচ্ছে...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Dialog: Student Progress -->
+  <dialog id="studentProgressDialog" closedby="any" aria-labelledby="dlgProgTitle">
+    <div class="dialog-head">
+      <h2 id="dlgProgTitle">শিক্ষার্থীর পাঠ অগ্রগতি</h2>
+      <button type="button" class="btn btn-sm" onclick="this.closest('dialog').close()">✕</button>
+    </div>
+    <div class="dialog-body" id="dlgProgBody"></div>
+    <div class="dialog-foot">
+      <button type="button" class="btn btn-danger btn-sm" id="btnResetStudentProgress" onclick="handleResetProgressFromDialog()">সব অগ্রগতি রিসেট করুন</button>
+      <button type="button" class="btn" onclick="this.closest('dialog').close()">বন্ধ করুন</button>
+    </div>
+  </dialog>
+
+  <!-- Dialog: Edit Student -->
+  <dialog id="studentEditDialog" closedby="closerequest" aria-labelledby="dlgEditStudentTitle">
+    <div class="dialog-head">
+      <h2 id="dlgEditStudentTitle">শিক্ষার্থীর তথ্য সম্পাদনা</h2>
+      <button type="button" class="btn btn-sm" onclick="this.closest('dialog').close()">✕</button>
+    </div>
+    <form id="studentEditForm">
+      <div class="dialog-body">
+        <div class="field">
+          <label for="editStuUsername">ইউজারনেম (অপরিবর্তনযোগ্য)</label>
+          <input class="input" id="editStuUsername" readonly style="background:var(--surface-low);" />
+        </div>
+        <div class="field">
+          <label for="editStuFullName">পূর্ণ নাম</label>
+          <input class="input" id="editStuFullName" required minlength="2" maxlength="80" />
+        </div>
+        <div class="field">
+          <label for="editStuStatus">অবস্থা</label>
+          <select class="select" id="editStuStatus">
+            <option value="active">সক্রিয়</option>
+            <option value="blocked">স্থগিত (ব্লকড)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="editStuBlockedReason">স্থগিত করার কারণ (ঐচ্ছিক)</label>
+          <input class="input" id="editStuBlockedReason" maxlength="300" placeholder="স্থগিত হলে শিক্ষার্থী এই কারণটি দেখবে" />
+        </div>
+        <div class="field">
+          <label for="editStuAdminNote">অভ্যন্তরীণ অ্যাডমিন নোট (শিক্ষার্থী দেখবে না)</label>
+          <textarea class="textarea" id="editStuAdminNote" maxlength="300"></textarea>
+        </div>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" class="btn" onclick="this.closest('dialog').close()">বাতিল</button>
+        <button type="submit" class="btn btn-primary" id="btnSaveStudentEdit">সংরক্ষণ করুন</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Dialog: Reset Student Password -->
+  <dialog id="studentPwdDialog" closedby="closerequest" aria-labelledby="dlgPwdTitle">
+    <div class="dialog-head">
+      <h2 id="dlgPwdTitle">শিক্ষার্থীর পাসওয়ার্ড রিসেট</h2>
+      <button type="button" class="btn btn-sm" onclick="this.closest('dialog').close()">✕</button>
+    </div>
+    <form id="studentPwdForm">
+      <div class="dialog-body">
+        <p class="panel-desc" id="dlgPwdTargetDesc"></p>
+        <div class="field">
+          <label for="resetStuNewPwd">নতুন পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)</label>
+          <input class="input" type="password" id="resetStuNewPwd" minlength="6" required autocomplete="new-password" />
+        </div>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" class="btn" onclick="this.closest('dialog').close()">বাতিল</button>
+        <button type="submit" class="btn btn-primary">পাসওয়ার্ড আপডেট করুন</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Dialog: Add/Edit Role -->
+  <dialog id="roleEditDialog" closedby="closerequest" aria-labelledby="dlgRoleTitle">
+    <div class="dialog-head">
+      <h2 id="dlgRoleTitle">অ্যাডমিন রোল যুক্ত করুন</h2>
+      <button type="button" class="btn btn-sm" onclick="this.closest('dialog').close()">✕</button>
+    </div>
+    <form id="roleEditForm">
+      <div class="dialog-body">
+        <div class="field">
+          <label for="roleEmailInput">ইমেইল ঠিকানা</label>
+          <input class="input" type="email" id="roleEmailInput" required placeholder="editor@example.com" />
+        </div>
+        <div class="field">
+          <label for="roleNameInput">নাম / পরিচয়</label>
+          <input class="input" id="roleNameInput" required maxlength="80" placeholder="যেমন: সহ-সম্পাদক" />
+        </div>
+        <div class="field">
+          <label for="roleTypeSelect">রোল</label>
+          <select class="select" id="roleTypeSelect" onchange="syncRolePermCheckboxes()">
+            <option value="editor">এডিটর (Editor)</option>
+            <option value="admin">অ্যাডমিন (Admin)</option>
+            <option value="super_admin">সুপার অ্যাডমিন (Super Admin)</option>
+          </select>
+        </div>
+        <div>
+          <span class="field-label" style="display:block; margin-bottom:6px;">অনুমতিসমূহ</span>
+          <div class="perm-grid">
+            <label class="perm-check"><input type="checkbox" id="permStudents" /> শিক্ষার্থী পরিচালনা</label>
+            <label class="perm-check"><input type="checkbox" id="permContent" /> পাঠ ও মেনু</label>
+            <label class="perm-check"><input type="checkbox" id="permSettings" /> নোটিশ ও সেটিংস</label>
+            <label class="perm-check"><input type="checkbox" id="permRoles" /> রোল ও লগ দেখা</label>
+          </div>
+        </div>
+        <label class="perm-check">
+          <input type="checkbox" id="roleActiveCheck" checked />
+          এই রোলটি সক্রিয় রাখুন
+        </label>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" class="btn" onclick="this.closest('dialog').close()">বাতিল</button>
+        <button type="submit" class="btn btn-primary">সংরক্ষণ করুন</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Dialog: Upload / Edit Lesson HTML -->
+  <dialog id="lessonEditorDialog" class="dialog-wide" closedby="closerequest" aria-labelledby="dlgLessonTitle">
+    <div class="dialog-head">
+      <h2 id="dlgLessonTitle">নতুন পাঠ আপলোড / তৈরি করুন</h2>
+      <button type="button" class="btn btn-sm" onclick="this.closest('dialog').close()">✕</button>
+    </div>
+    <form id="lessonEditorForm">
+      <div class="dialog-body">
+        <div class="form-grid">
+          <div class="field">
+            <label for="lessonFileNameInput">ফাইলের নাম (<code>.html</code>)</label>
+            <input class="input" id="lessonFileNameInput" required placeholder="যেমন: 23-new-lesson.html" pattern="^[a-zA-Z0-9._\-]+\.html$" />
+          </div>
+          <div class="field">
+            <label for="lessonFilePicker">কম্পিউটার/ফোন থেকে HTML ফাইল বাছুন</label>
+            <input class="input" type="file" id="lessonFilePicker" accept=".html,text/html" onchange="handleLessonFilePick(event)" />
+          </div>
+        </div>
+        <div class="form-grid" id="newLessonMenuAttachRow">
+          <div class="field">
+            <label for="lessonTitleInput">পাঠের শিরোনাম (ঐচ্ছিক — মেনুতে যুক্ত করতে)</label>
+            <input class="input" id="lessonTitleInput" placeholder="যেমন: পাঠ ২৩: হরফে জার বিস্তারিত" />
+          </div>
+          <div class="field">
+            <label for="lessonTargetMenuSelect">মেনুতে সরাসরি যুক্ত করুন (ঐচ্ছিক)</label>
+            <select class="select" id="lessonTargetMenuSelect">
+              <option value="">এখনই মেনুতে যুক্ত করবেন না</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="lessonHtmlContent">HTML কন্টেন্ট</label>
+          <textarea class="textarea code" id="lessonHtmlContent" required placeholder="<!DOCTYPE html>..."></textarea>
+        </div>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" class="btn" onclick="this.closest('dialog').close()">বাতিল</button>
+        <button type="submit" class="btn btn-primary" id="btnSaveLessonFile">☁ GitHub-এ সেভ ও পাবলিশ</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Dialog: Destructive Confirmation (Modern Web Guidance: autofocus on safe Cancel button) -->
+  <dialog id="confirmDialog" closedby="closerequest" aria-labelledby="dlgConfirmTitle">
+    <div class="dialog-head">
+      <h2 id="dlgConfirmTitle">নিশ্চিত করুন</h2>
+    </div>
+    <div class="dialog-body">
+      <p id="dlgConfirmMessage"></p>
+    </div>
+    <div class="dialog-foot">
+      <form method="dialog" style="display:flex; gap:8px;">
+        <button value="cancel" class="btn" autofocus>বাতিল</button>
+        <button value="confirm" class="btn btn-danger-solid" id="dlgConfirmOkBtn">হ্যাঁ, নিশ্চিত করুন</button>
+      </form>
+    </div>
+  </dialog>
+
+  <div class="toast-host" id="toastHost" aria-live="polite" aria-atomic="true"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ===== Fallback for <dialog closedby="any"> where unsupported (Safari) ===== */
+      if (typeof HTMLDialogElement !== "undefined" && !("closedBy" in HTMLDialogElement.prototype)) {
+        const outside = (e, dialog) => {
+          const r = dialog.getBoundingClientRect();
+          return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+        for (const dialog of document.querySelectorAll('dialog[closedby="any"]')) {
+          let pressedOutside = false;
+          dialog.addEventListener("pointerdown", (e) => { pressedOutside = outside(e, dialog); });
+          dialog.addEventListener("pointerup", (e) => { if (pressedOutside && outside(e, dialog)) dialog.close(); });
+        }
+      }
+
+      const state = {
+        auth: null,
+        students: [],
+        roles: [],
+        auditLogs: [],
+        siteConfig: null,
+        githubSecret: null,
+        subject: "grammar",
+        draftMenus: [],
+        menuFileSha: null,
+        repoFiles: [],
+        allLessonCatalog: [],
+        editingStudentUsername: null,
+        pwdStudentUsername: null,
+        progressStudentUsername: null,
+        editingRoleIsNew: true,
+        editingLessonPath: null,
+        editingLessonSha: null,
+        activeTab: "overview"
+      };
+
+      const ROLE_LABELS = {
+        super_admin: "সুপার অ্যাডমিন",
+        admin: "অ্যাডমিন",
+        editor: "এডিটর"
+      };
+
+      const ACTION_LABELS = {
+        STUDENT_BLOCKED: "শিক্ষার্থী স্থগিত",
+        STUDENT_UPDATED: "শিক্ষার্থী আপডেট",
+        STUDENT_PASSWORD_RESET: "পাসওয়ার্ড রিসেট",
+        STUDENT_DELETED: "শিক্ষার্থী ডিলিট",
+        STUDENT_PROGRESS_RESET: "অগ্রগতি রিসেট",
+        SITE_CONFIG_UPDATED: "সাইট সেটিংস আপডেট",
+        ROLE_CREATED: "রোল যুক্ত",
+        ROLE_UPDATED: "রোল আপডেট",
+        ROLE_DELETED: "রোল বাতিল",
+        GITHUB_SECRET_SAVED: "GitHub টোকেন সেভ",
+        GITHUB_SECRET_DELETED: "GitHub টোকেন ডিলিট",
+        GITHUB_FILE_SAVED: "ফাইল পাবলিশ",
+        GITHUB_FILE_DELETED: "ফাইল ডিলিট"
+      };
+
+      /* ===== Utilities ===== */
+      function esc(str) {
+        return String(str == null ? "" : str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function bnDigits(val) {
+        const d = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
+        return String(val).replace(/\d/g, (ch) => d[Number(ch)]);
+      }
+
+      function fmtDate(iso) {
+        if (!iso) return "—";
+        try {
+          const dt = new Date(iso);
+          if (Number.isNaN(dt.getTime())) return iso;
+          return dt.toLocaleString("bn-BD", {
+            year: "numeric",
+            month: "short",
+            day: "numeric",
+            hour: "2-digit",
+            minute: "2-digit"
+          });
+        } catch (e) {
+          return iso;
+        }
+      }
+
+      function showToast(msg, type = "ok") {
+        const host = document.getElementById("toastHost");
+        const el = document.createElement("div");
+        el.className = "toast" + (type === "error" ? " error" : type === "warn" ? " warn" : "");
+        el.textContent = msg;
+        host.appendChild(el);
+        setTimeout(() => { el.remove(); }, 4200);
+      }
+
+      function askConfirm(title, message, okLabel = "হ্যাঁ, নিশ্চিত করুন") {
+        const dlg = document.getElementById("confirmDialog");
+        document.getElementById("dlgConfirmTitle").textContent = title;
+        document.getElementById("dlgConfirmMessage").textContent = message;
+        document.getElementById("dlgConfirmOkBtn").textContent = okLabel;
+        dlg.returnValue = "";
+        return new Promise((resolve) => {
+          const onClose = () => {
+            const val = dlg.returnValue;
+            dlg.returnValue = "";
+            dlg.removeEventListener("close", onClose);
+            resolve(val === "confirm");
+          };
+          dlg.addEventListener("close", onClose);
+          dlg.showModal();
+        });
+      }
+
+      function setGate(mode) {
+        document.getElementById("gateLoading").hidden = mode !== "loading";
+        document.getElementById("gateLogin").hidden = mode !== "login";
+        document.getElementById("gateStatus").hidden = mode !== "status";
+        document.getElementById("adminDashboard").hidden = mode !== "dashboard";
+        document.getElementById("adminLogoutBtn").hidden = mode !== "dashboard" && mode !== "status";
+      }
+
+      /* ===== Auth Rendering ===== */
+      function renderAuthState(authState) {
+        state.auth = authState;
+        const rolePill = document.getElementById("headerRolePill");
+
+        if (!authState || !authState.signedIn) {
+          rolePill.hidden = true;
+          setGate("login");
+          return;
+        }
+
+        if (!authState.roleDoc || authState.roleDoc.active !== true) {
+          rolePill.hidden = true;
+          setGate("status");
+          const isInactive = authState.roleDoc && authState.roleDoc.active === false;
+          document.getElementById("gateStatusTitle").textContent = isInactive
+            ? "আপনার অ্যাডমিন অ্যাক্সেস নিষ্ক্রিয় আছে"
+            : "অ্যাডমিন রোল কনফিগার করা হয়নি";
+          document.getElementById("gateStatusDesc").textContent = `আপনি ${authState.email} দিয়ে লগইন করেছেন।`;
+          document.getElementById("gateStatusInfo").textContent = isInactive
+            ? "সুপার অ্যাডমিন আপনার অ্যাকাউন্টটি সাময়িকভাবে নিষ্ক্রিয় করেছেন।"
+            : "নিরাপত্তার জন্য শুধুমাত্র Firestore-এর adminRoles কালেকশনে নিবন্ধিত ইমেইলই অ্যাডমিন প্যানেলে প্রবেশ করতে পারে।";
+          document.getElementById("btnSendVerify").hidden = true;
+
+          const wrap = document.getElementById("gateBootstrapCodeWrap");
+          wrap.hidden = isInactive;
+          if (!isInactive) {
+            const nowIso = new Date().toISOString();
+            document.getElementById("gateBootstrapJson").textContent = JSON.stringify({
+              email: authState.email,
+              displayName: "Super Admin",
+              role: "super_admin",
+              active: true,
+              permissions: { students: true, content: true, settings: true, roles: true },
+              addedBy: "console-bootstrap",
+              createdAt: nowIso,
+              updatedAt: nowIso
+            }, null, 2);
+          }
+          return;
+        }
+
+        if (!authState.emailVerified) {
+          rolePill.hidden = true;
+          setGate("status");
+          document.getElementById("gateStatusTitle").textContent = "ইমেইল ভেরিফাই করুন";
+          document.getElementById("gateStatusDesc").textContent = `${authState.email} অ্যাডমিন হিসেবে নিবন্ধিত আছে, তবে নিরাপত্তার জন্য ইমেইল ভেরিফিকেশন বাধ্যতামূলক।`;
+          document.getElementById("gateStatusInfo").textContent = "নিচের বাটনে ক্লিক করে ভেরিফিকেশন ইমেইল পাঠান, ইমেইলের লিংকে ক্লিক করুন এবং তারপর “পুনরায় যাচাই করুন” চাপুন।";
+          document.getElementById("btnSendVerify").hidden = false;
+          document.getElementById("gateBootstrapCodeWrap").hidden = true;
+          return;
+        }
+
+        // Full Verified Access!
+        rolePill.hidden = false;
+        rolePill.className = "role-pill " + (authState.roleDoc.role || "");
+        rolePill.textContent = ROLE_LABELS[authState.roleDoc.role] || "অ্যাডমিন";
+        document.getElementById("welcomeText").textContent =
+          `${authState.roleDoc.displayName || authState.email} (${ROLE_LABELS[authState.roleDoc.role] || "অ্যাডমিন"}) — ${authState.email}`;
+
+        applyPermissionsUI(authState);
+        setGate("dashboard");
+        refreshAllData();
+      }
+
+      function applyPermissionsUI(a) {
+        document.getElementById("tab-students").hidden = !a.permissions.students;
+        document.getElementById("tab-content").hidden = !a.permissions.content;
+        document.getElementById("tab-settings").hidden = !a.permissions.settings;
+        document.getElementById("tab-roles").hidden = !(a.isSuperAdmin || a.permissions.roles);
+        document.getElementById("btnAddRole").hidden = !a.isSuperAdmin;
+        document.getElementById("btnSaveGhSecret").hidden = !a.isSuperAdmin;
+        document.getElementById("btnDeleteGhSecret").hidden = !a.isSuperAdmin;
+        document.getElementById("ghCloudToken").disabled = !a.isSuperAdmin;
+      }
+
+      /* ===== Tabs + Keyboard Nav ===== */
+      window.switchTab = function (tabKey) {
+        state.activeTab = tabKey;
+        const tabs = Array.from(document.querySelectorAll("#adminTablist .tab-btn"));
+        tabs.forEach((btn) => {
+          const isMatch = btn.id === `tab-${tabKey}`;
+          btn.setAttribute("aria-selected", String(isMatch));
+          const panel = document.getElementById(`panel-${btn.id.replace("tab-", "")}`);
+          if (panel) panel.hidden = !isMatch;
+          if (isMatch) {
+            try { btn.scrollIntoView({ block: "nearest", inline: "nearest" }); } catch (e) {}
+          }
+        });
+        if (tabKey === "students" && state.students.length === 0) loadStudentsUI();
+        if (tabKey === "content") initContentTab();
+        if (tabKey === "settings") loadSettingsUI();
+        if (tabKey === "roles") { loadRolesUI(); loadAuditLogsUI(); }
+      };
+
+      document.getElementById("adminTablist").addEventListener("keydown", (e) => {
+        if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+        const visibleTabs = Array.from(document.querySelectorAll("#adminTablist .tab-btn")).filter((b) => !b.hidden);
+        const curIdx = visibleTabs.indexOf(document.activeElement);
+        if (curIdx === -1) return;
+        e.preventDefault();
+        const nextIdx = e.key === "ArrowRight"
+          ? (curIdx + 1) % visibleTabs.length
+          : (curIdx - 1 + visibleTabs.length) % visibleTabs.length;
+        visibleTabs[nextIdx].focus();
+        window.switchTab(visibleTabs[nextIdx].id.replace("tab-", ""));
+      });
+
+      /* ===== Login Actions ===== */
+      document.getElementById("adminLoginForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const errBox = document.getElementById("loginErrorBox");
+        const okBox = document.getElementById("loginSuccessBox");
+        errBox.hidden = true;
+        okBox.hidden = true;
+        const btn = document.getElementById("adminLoginSubmitBtn");
+        btn.disabled = true;
+        try {
+          const email = document.getElementById("adminEmailInput").value;
+          const password = document.getElementById("adminPasswordInput").value;
+          const nextState = await window.AdminService.signIn(email, password);
+          renderAuthState(nextState);
+        } catch (err) {
+          errBox.textContent = err.message || "লগইন করা যায়নি।";
+          errBox.hidden = false;
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      window.handleAdminForgotPassword = async function () {
+        const errBox = document.getElementById("loginErrorBox");
+        const okBox = document.getElementById("loginSuccessBox");
+        errBox.hidden = true;
+        okBox.hidden = true;
+        const email = document.getElementById("adminEmailInput").value.trim();
+        try {
+          await window.AdminService.sendAdminPasswordReset(email);
+          okBox.textContent = `${email} ঠিকানায় পাসওয়ার্ড রিসেট ইমেইল পাঠানো হয়েছে। ইনবক্স/স্প্যাম চেক করুন।`;
+          okBox.hidden = false;
+        } catch (err) {
+          errBox.textContent = err.message;
+          errBox.hidden = false;
+        }
+      };
+
+      window.handleSendVerification = async function () {
+        try {
+          await window.AdminService.sendVerificationEmail();
+          showToast("ভেরিফিকেশন ইমেইল পাঠানো হয়েছে! ইনবক্স চেক করুন।");
+        } catch (err) {
+          showToast(err.message, "error");
+        }
+      };
+
+      window.handleRefreshAuthState = async function () {
+        try {
+          const nextState = await window.AdminService.reloadAuthUser();
+          renderAuthState(nextState);
+          if (nextState.hasAccess) showToast("ইমেইল ভেরিফাই সফল হয়েছে!");
+        } catch (err) {
+          showToast(err.message, "error");
+        }
+      };
+
+      window.handleAdminLogout = async function () {
+        await window.AdminService.signOutAdmin();
+        state.students = [];
+        state.roles = [];
+        state.auditLogs = [];
+        state.githubSecret = null;
+        showToast("সফলভাবে লগআউট হয়েছে।");
+      };
+
+      window.copyBootstrapEmail = async function () {
+        if (!state.auth || !state.auth.email) return;
+        try {
+          await navigator.clipboard.writeText(state.auth.email);
+          showToast("ইমেইল কপি হয়েছে: " + state.auth.email);
+        } catch (e) {
+          showToast(state.auth.email);
+        }
+      };
+
+      /* ===== Data Loading ===== */
+      window.refreshAllData = async function () {
+        const jobs = [loadLessonCatalog()];
+        if (state.auth && state.auth.permissions.students) jobs.push(loadStudentsUI());
+        if (state.auth && state.auth.permissions.settings) jobs.push(loadSettingsUI());
+        else jobs.push(loadPublicSettingsForOverview());
+        if (state.auth && (state.auth.isSuperAdmin || state.auth.permissions.roles)) {
+          jobs.push(loadRolesUI());
+          jobs.push(loadAuditLogsUI());
+        }
+        if (state.auth && state.auth.permissions.content) {
+          jobs.push(loadGithubSecretUI());
+        }
+        await Promise.allSettled(jobs);
+      };
+
+      async function loadLessonCatalog() {
+        try {
+          const [menusRes, tadRes] = await Promise.all([
+            fetch(`menus.json?t=${Date.now()}`, { cache: "no-store" }),
+            fetch(`tadabbur.json?t=${Date.now()}`, { cache: "no-store" })
+          ]);
+          const menus = menusRes.ok ? await menusRes.json() : [];
+          const tad = tadRes.ok ? await tadRes.json() : [];
+          const gLessons = [];
+          (menus || []).forEach((m) => (m.lessons || []).forEach((l) => gLessons.push({ ...l, subject: "আরবি ব্যাকরণ" })));
+          const tLessons = [];
+          (tad || []).forEach((m) => (m.lessons || []).forEach((l) => tLessons.push({ ...l, subject: "তাদাব্বুরে কুরআন" })));
+          state.allLessonCatalog = [...gLessons, ...tLessons];
+          document.getElementById("kpiTotalLessons").textContent = bnDigits(state.allLessonCatalog.length);
+          document.getElementById("kpiLessonsBreakdown").textContent =
+            `ব্যাকরণ ${bnDigits(gLessons.length)}টি • তাদাব্বুর ${bnDigits(tLessons.length)}টি`;
+        } catch (e) {}
+      }
+
+      /* ===== Students UI ===== */
+      window.loadStudentsUI = async function () {
+        if (!state.auth || !state.auth.permissions.students) return;
+        try {
+          state.students = await window.AdminService.listStudents();
+          const activeCount = state.students.filter((s) => s.status !== "blocked").length;
+          const blockedCount = state.students.length - activeCount;
+          document.getElementById("kpiTotalStudents").textContent = bnDigits(state.students.length);
+          document.getElementById("kpiStudentBreakdown").textContent =
+            `সক্রিয় ${bnDigits(activeCount)} • স্থগিত ${bnDigits(blockedCount)}`;
+          renderStudentsTable();
+        } catch (err) {
+          showToast(err.message, "error");
+        }
+      };
+
+      window.renderStudentsTable = function () {
+        const tbody = document.getElementById("studentsTableBody");
+        const q = (document.getElementById("studentSearchInput").value || "").toLowerCase().trim();
+        const filter = document.getElementById("studentStatusFilter").value;
+
+        const filtered = state.students.filter((s) => {
+          if (filter !== "all" && s.status !== filter) return false;
+          if (!q) return true;
+          return (
+            String(s.fullName).toLowerCase().includes(q) ||
+            String(s.username).toLowerCase().includes(q) ||
+            String(s.mobile).toLowerCase().includes(q)
+          );
+        });
+
+        if (filtered.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:24px; color:var(--ink-muted);">কোনো শিক্ষার্থী পাওয়া যায়নি।</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = filtered.map((s) => {
+          const isBlocked = s.status === "blocked";
+          return `
+            <tr>
+              <th>
+                <div>${esc(s.fullName)}</div>
+                <div style="font-size:11.5px; color:var(--ink-muted); font-weight:500;">@${esc(s.username)}</div>
+              </th>
+              <td data-label="মোবাইল">${esc(s.mobile || "—")}</td>
+              <td data-label="অবস্থা">
+                <span class="status-chip ${isBlocked ? "blocked" : "active"}">${isBlocked ? "স্থগিত" : "সক্রিয়"}</span>
+              </td>
+              <td data-label="নিবন্ধন তারিখ" style="font-size:12px; color:var(--ink-muted);">${esc(fmtDate(s.createdAt))}</td>
+              <td data-label="অ্যাকশন">
+                <div class="row-actions">
+                  <button type="button" class="btn btn-sm" onclick="openStudentProgress('${esc(s.username)}')">অগ্রগতি</button>
+                  <button type="button" class="btn btn-sm" onclick="openStudentEdit('${esc(s.username)}')">এডিট</button>
+                  <button type="button" class="btn btn-sm" onclick="openStudentPwd('${esc(s.username)}')">পাসওয়ার্ড</button>
+                  <button type="button" class="btn btn-sm ${isBlocked ? "btn-tertiary" : ""}" onclick="toggleStudentBlock('${esc(s.username)}')">${isBlocked ? "আনব্লক" : "ব্লক"}</button>
+                  <button type="button" class="btn btn-sm btn-danger" onclick="handleDeleteStudent('${esc(s.username)}')">ডিলিট</button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join("");
+      };
+
+      window.openStudentProgress = async function (username) {
+        const stu = state.students.find((s) => s.username === username);
+        state.progressStudentUsername = username;
+        const body = document.getElementById("dlgProgBody");
+        document.getElementById("dlgProgTitle").textContent = `অগ্রগতি — ${stu ? stu.fullName : username}`;
+        body.innerHTML = `<p style="color:var(--ink-muted);">অগ্রগতির তথ্য লোড হচ্ছে...</p>`;
+        document.getElementById("studentProgressDialog").showModal();
+
+        try {
+          const map = await window.AdminService.loadStudentProgress(username);
+          const catalog = state.allLessonCatalog.length > 0 ? state.allLessonCatalog : Object.keys(map).map((k) => ({ id: k, title: k, subject: "পাঠ" }));
+          let completed = 0;
+          let sumPct = 0;
+          const itemsHtml = catalog.map((l) => {
+            const rec = map[l.id];
+            const pct = rec ? Math.max(0, Math.min(100, Math.round(Number(rec.percent) || 0))) : 0;
+            const done = Boolean(rec && (rec.completed || rec.manualCompleted || pct >= 100));
+            const finalPct = done ? 100 : pct;
+            if (done) completed++;
+            sumPct += finalPct;
+            return `
+              <div class="prog-item">
+                <div style="min-width:0; flex:1;">
+                  <div style="font-weight:600;">${done ? "✓ " : ""}${esc(l.title)}</div>
+                  <div style="font-size:11px; color:var(--ink-muted);">${esc(l.subject)}${rec && rec.updatedAt ? " • " + esc(fmtDate(rec.updatedAt)) : ""}</div>
+                </div>
+                <div class="prog-bar" aria-hidden="true"><span style="width:${finalPct}%"></span></div>
+                <strong style="min-width:42px; text-align:right; font-size:12px;">${bnDigits(finalPct)}%</strong>
+              </div>
+            `;
+          }).join("");
+
+          const avgPct = catalog.length ? Math.round(sumPct / catalog.length) : 0;
+          body.innerHTML = `
+            <div class="kpi-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));">
+              <div class="kpi-card">
+                <span class="kpi-label">গড় অগ্রগতি</span>
+                <span class="kpi-value" style="font-size:22px;">${bnDigits(avgPct)}%</span>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label">সম্পন্ন পাঠ</span>
+                <span class="kpi-value" style="font-size:22px;">${bnDigits(completed)} / ${bnDigits(catalog.length)}</span>
+              </div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:7px; margin-top:4px;">${itemsHtml}</div>
+          `;
+        } catch (err) {
+          body.innerHTML = `<div class="notice-box error">${esc(err.message)}</div>`;
+        }
+      };
+
+      window.handleResetProgressFromDialog = async function () {
+        const username = state.progressStudentUsername;
+        if (!username) return;
+        const ok = await askConfirm(
+          "সব অগ্রগতি রিসেট করবেন?",
+          `@${username} এর সকল পাঠের অগ্রগতির তথ্য স্থায়ীভাবে মুছে যাবে।`,
+          "হ্যাঁ, রিসেট করুন"
+        );
+        if (!ok) return;
+        try {
+          const count = await window.AdminService.resetStudentProgress(username);
+          showToast(`${bnDigits(count)}টি পাঠের অগ্রগতি রিসেট হয়েছে।`);
+          openStudentProgress(username);
+        } catch (err) {
+          showToast(err.message, "error");
+        }
+      };
+
+      window.openStudentEdit = function (username) {
+        const stu = state.students.find((s) => s.username === username);
+        if (!stu) return;
+        state.editingStudentUsername = username;
+        document.getElementById("editStuUsername").value = stu.username;
+        document.getElementById("editStuFullName").value = stu.fullName;
+        document.getElementById("editStuStatus").value = stu.status;
+        document.getElementById("editStuBlockedReason").value = stu.blockedReason || "";
+        document.getElementById("editStuAdminNote").value = stu.adminNote || "";
+        document.getElementById("studentEditDialog").showModal();
+      };
+
+      document.getElementById("studentEditForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (!state.editingStudentUsername) return;
+        try {
+          await window.AdminService.updateStudent(state.editingStudentUsername, {
+            fullName: document.getElementById("editStuFullName").value,
+            status: document.getElementById("editStuStatus").value,
+            blockedReason: document.getElementById("editStuBlockedReason").value,
+            adminNote: document.getElementById("editStuAdminNote").value
+          });
+          document.getElementById("studentEditDialog").close();
+          showToast("শিক্ষার্থীর তথ্য সফলভাবে আপডেট হয়েছে।");
+          loadStudentsUI();
+        } catch (err) {
+          showToast(err.message, "error");
+        }
+      });
+
+      window.openStudentPwd = function (username) {
+        const stu = state.students.find((s) => s.username === username);
+        if (!stu) return;
+        state.pwdStudentUsername = username;
+        document.getElementById("dlgPwdTargetDesc").textContent =
+          `${stu.fullName} (@${stu.username}) এর জন্য নতুন পাসওয়ার্ড নির্ধারণ করুন।`;
+        document.getElementById("resetStuNewPwd").value = "";
+        document.getElementById("studentPwdDialog").showModal();
+      };
+
+      document.getElementById("studentPwdForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (!state.pwdStudentUsername) return;
+        try {
+          await window.AdminService.resetStudentPassword(
+            state.pwdStudentUsername,
+            document.getElementById("resetStuNewPwd").value
+          );
+          document.getElementById("studentPwdDialog").close();
+          showToast("পাসওয়ার্ড সফলভাবে পরিবর্তন হয়েছে।");
+        } catch (err) {
+          showToast(err.message, "error");
+        }
+      });
+
+      window.toggleStudentBlock = async function (username) {
+        const stu = state.students.find((s) => s.username === username);
+        if (!stu) return;
+        const willBlock = stu.status !== "blocked";
+        const ok = await askConfirm(
+          willBlock ? "শিক্ষার্থীকে ব্লক করবেন?" : "অ্যাকাউন্ট আনব্লক করবেন?",
+          willBlock
+            ? `${stu.fullName} (@${stu.username}) সাময়িকভাবে লগইন করতে পারবেন না।`
+            : `${stu.fullName} (@${stu.username}) পুনরায় লগইন করতে পারবেন।`,
+          willBlock ? "হ্যাঁ, ব্লক করুন" : "হ্যাঁ, আনব্লক করুন"
+        );
+        if (!ok) return;
+        try {
+          await window.AdminService.updateStudent(username, {
+            fullName: stu.fullName,
+            status: willBlock ? "blocked" : "active",
+            blockedReason: willBlock ? "অ্যাডমিন কর্তৃক স্থগিত" : "",
+            adminNote: stu.adminNote || ""
+          });
+          showToast(willBlock ? "অ্যাকাউন্ট স্থগিত করা হয়েছে।" : "অ্যাকাউন্ট সক্রিয় করা হয়েছে।");
+          loadStudentsUI();
+        } catch (err) {
+          showToast(err.message, "error");
+        }
+      };
+
+      window.handleDeleteStudent = async function (username) {
+        const stu = state.students.find((s) => s.username === username);
+        if (!stu) return;
+        const ok = await askConfirm(
+          "শিক্ষার্থী স্থায়ীভাবে ডিলিট করবেন?",
+          `${stu.fullName} (@${stu.username}, মোবাইল: ${stu.mobile}) এবং তার সকল অগ্রগতির রেকর্ড স্থায়ীভাবে মুছে যাবে। এই কাজটি ফিরিয়ে আনা যাবে না।`,
+          "হ্যাঁ, ডিলিট করুন"
+        );
+        if (!ok) return;
+        try {
+          await window.AdminService.deleteStudent(username, stu.mobile);
+          showToast("শিক্ষার্থী এবং তার ডেটা মুছে ফেলা হয়েছে।");
+          loadStudentsUI();
+        } catch (err) {
+          showToast(err.message, "error");
+        }
+      };
+
+      window.exportStudentsCsv = function () {
+        if (!state.students.length) {
+          showToast("এক্সপোর্ট করার মতো কোনো শিক্ষার্থী নেই।", "warn");
+          return;
+        }
+        const csvEsc = (v) => `"${String(v == null ? "" : v).replace(/"/g, '""')}"`;
+        const lines = [
+          ["FullName", "Username", "Mobile", "Status", "CreatedAt", "AdminNote"].join(",")
+        ];
+        state.students.forEach((s) => {
+          lines.push([s.fullName, s.username, s.mobile, s.status, s.createdAt, s.adminNote].map(csvEsc).join(","));
+        });
+        const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `arabic-study-students-${new Date().toISOString().slice(0, 10)}.csv`;
+        a.click();
+        URL.revokeObjectURL(url);
+      };
+
+      /* ===== Cloud GitHub Secret & Content Management ===== */
+      async function loadGithubSecretUI() {
+        const chip = document.getElementById("ghStatusChip");
+        try {
+          state.githubSecret = await window.AdminService.loadGithubSecret();
+          if (state.githubSecret && state.githubSecret.token) {
+            document.getElementById("ghRepoOwner").value = state.githubSecret.repoOwner || window.AdminService.DEFAULT_REPO_OWNER;
+            document.getElementById("ghRepoName").value = state.githubSecret.repoName || window.AdminService.DEFAULT_REPO_NAME;
+            document.getElementById("ghBranch").value = state.githubSecret.branch || window.AdminService.DEFAULT_BRANCH;
+            document.getElementById("ghCloudToken").value = "";
+            document.getElementById("ghCloudToken").placeholder = "ক্লাউডে সেভ করা আছে (পরিবর্তন করতে নতুন টোকেন লিখুন)";
+            chip.className = "status-chip active";
+            chip.textContent = "ক্লাউডে সংযুক্ত";
+          } else {
+            chip.className = "status-chip inactive";
+            chip.textContent = "টোকেন সেভ করা নেই";
+          }
+        } catch (err) {
+          chip.className = "status-chip blocked";
+          chip.textContent = "লোড ত্রুটি";
+        }
+      }
+
+      window.handleSaveGithubSecret = async function () {
+        const token = document.getElementById("ghCloudToken").value.trim();
+        if (!token) {
+          showToast("নতুন GitHub টোকেন পেস্ট করুন।", "warn");
+          return;
+        }
+        try {
+          state.githubSecret = await window.AdminService.saveGithubSecret({
+            token,
+            repoOwner: document.getElementById("ghRepoOwner").value.trim(),
+            repoName: document.getElementById("ghRepoName").value.trim(),
+            branch: document.getElementById("ghBranch").value.trim()
+          });
+          document.getElementById("ghCloudToken").value = "";
+          document.getElementById("ghCloudToken").placeholder = "ক্লাউডে সেভ করা আছে (পরিবর্তন করতে নতুন টোকেন লিখুন)";
+          const chip = document.getElementById("ghStatusChip");
+          chip.className = "status-chip active";
+          chip.textContent = "ক্লাউডে সংযুক্ত";
+          showToast("GitHub টোকেন নিরাপদে ক্লাউডে সেভ হয়েছে!");
+        } catch (err) {
+          showToast(err.message, "error");
+        }
+      };
+
+      window.handleVerifyGithubSecret = async function () {
+        try {
+          if (!state.githubSecret || !state.githubSecret.token) {
+            throw new Error("আগে ক্লাউডে GitHub টোকেন সেভ করুন।");
+          }
+          const repo = await window.AdminService.githubVerifyToken(state.githubSecret);
+          const canPush = Boolean(repo.permissions && repo.permissions.push);
+          showToast(canPush ? `সংযোগ সফল! (${repo.full_name} — Write অ্যাক্সেস চালু)` : `সংযুক্ত হয়েছে, তবে Push/Write অনুমতি নেই।`, canPush ? "ok" : "warn");
+        } catch (err) {
+          showToast("যাচাই ব্যর্থ: " + err.message, "error");
+        }
+      };
+
+      window.confirmDeleteGithubSecret = async function () {
+        const ok = await askConfirm(
+          "ক্লাউড GitHub টোকেন মুছবেন?",
+          "মুছে ফেললে আবার টোকেন না দেওয়া পর্যন্ত এখান থেকে লাইভ পাবলিশ করা যাবে না।",
+          "হ্যাঁ, মুছুন"
+        );
+        if (!ok) return;
+        try {
+          await window.AdminService.deleteGithubSecret();
+          state.githubSecret = null;
+          loadGithubSecretUI();
+          showToast("GitHub টোকেন মুছে ফেলা হয়েছে।");
+        } catch (err) {
+          showToast(err.message, "error");
+        }
+      };
+
+      function getContentTarget() {
+        return state.subject === "tadabbur"
+          ? { menusFile: "tadabbur.json", folder: "tadabbur" }
+          : { menusFile: "menus.json", folder: "lessons" };
+      }
+
+      window.initContentTab = async function () {
+        await loadGithubSecretUI();
+        await loadAdminMenus();
+      };
+
+      window.switchContentSubtab = function (sub) {
+        document.getElementById("subtab-menus").classList.toggle("active", sub === "menus");
+        document.getElementById("subtab-files").classList.toggle("active", sub === "files");
+        document.getElementById("contentSubMenus").hidden = sub !== "menus";
+        document.getElementById("contentSubFiles").hidden = sub !== "files";
+        if (sub === "files") loadRepoFilesUI();
+      };
+
+      window.handleSubjectChange = function () {
+        state.subject = document.getElementById("contentSubjectSelect").value;
+        refreshContentTab();
+      };
+
+      window.refreshContentTab = function () {
+        if (!document.getElementById("contentSubMenus").hidden) {
+          loadAdminMenus();
+        } else {
+          loadRepoFilesUI();
+        }
+      };
+
+      async function loadAdminMenus() {
+        const host = document.getElementById("adminMenuBuilderHost");
+        const { menusFile } = getContentTarget();
+        host.className = "muted-empty";
+        host.textContent = `${menusFile} লোড হচ্ছে...`;
+        try {
+          if (state.githubSecret && state.githubSecret.token) {
+            const file = await window.AdminService.githubGetFile(state.githubSecret, menusFile);
+            state.draftMenus = JSON.parse(file.content || "[]");
+            state.menuFileSha = file.sha;
+          } else {
+            const res = await fetch(`${menusFile}?t=${Date.now()}`, { cache: "no-store" });
+            state.draftMenus = res.ok ? await res.json() : [];
+            state.menuFileSha = null;
+          }
+          renderAdminMenuBuilder();
+        } catch (err) {
+          host.textContent = `মেনু লোড করা যায়নি: ${err.message}`;
+        }
+      }
+
+      function renderAdminMenuBuilder() {
+        const host = document.getElementById("adminMenuBuilderHost");
+        if (!Array.isArray(state.draftMenus) || state.draftMenus.length === 0) {
+          host.className = "muted-empty";
+          host.textContent = "কোনো মেনু নেই। উপরে নতুন মেনু যোগ করুন।";
+          return;
+        }
+        host.className = "";
+        host.innerHTML = state.draftMenus.map((menu, mIdx) => {
+          const opts = state.draftMenus.map((om, oi) =>
+            `<option value="${oi}" ${oi === mIdx ? "selected" : ""}>${esc(om.menuTitle)}</option>`
+          ).join("");
+          const lessonsHtml = (menu.lessons || []).length === 0
+            ? `<div style="padding:10px 12px; font-size:12.5px; color:var(--ink-muted);">এই মেনুতে কোনো পাঠ নেই।</div>`
+            : menu.lessons.map((l, lIdx) => `
+                <div class="builder-lesson-row">
+                  <span class="builder-lesson-name">${esc(l.title)} <small style="color:var(--ink-muted); font-weight:400;">(${esc(l.id)})</small></span>
+                  <select class="select" style="width:auto; max-width:210px; font-size:12.5px; padding:5px 8px;" onchange="adminMoveLesson(${mIdx}, ${lIdx}, this.value)">${opts}</select>
+                  <button type="button" class="btn btn-sm" onclick="adminReorderLesson(${mIdx}, ${lIdx}, -1)" title="উপরে">↑</button>
+                  <button type="button" class="btn btn-sm" onclick="adminReorderLesson(${mIdx}, ${lIdx}, 1)" title="নিচে">↓</button>
+                  <button type="button" class="btn btn-sm btn-danger" onclick="adminRemoveLessonFromMenu(${mIdx}, ${lIdx})" title="মেনু থেকে সরান">✕</button>
+                </div>
+              `).join("");
+          return `
+            <div class="builder-menu-card">
+              <div class="builder-menu-top">
+                <span aria-hidden="true">📁</span>
+                <input class="input" value="${esc(menu.menuTitle)}" onchange="adminRenameMenu(${mIdx}, this.value)" />
+                <button type="button" class="btn btn-sm" onclick="adminMoveMenu(${mIdx}, -1)" title="উপরে">↑</button>
+                <button type="button" class="btn btn-sm" onclick="adminMoveMenu(${mIdx}, 1)" title="নিচে">↓</button>
+                <button type="button" class="btn btn-sm btn-danger" onclick="adminDeleteMenu(${mIdx})" title="মেনু মুছুন">🗑️</button>
+              </div>
+              <div>${lessonsHtml}</div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      window.adminAddMenu = function () {
+        const input = document.getElementById("adminNewMenuTitle");
+        const title = input.value.trim();
+        if (!title) return;
+        const entry = { menuId: "menu-" + Date.now(), menuTitle: title, lessons: [] };
+        if (state.subject === "tadabbur") entry.subject = "tadabbur";
+        state.draftMenus.push(entry);
+        input.value = "";
+        renderAdminMenuBuilder();
+      };
+      window.adminRenameMenu = function (mIdx, val) {
+        if (state.draftMenus[mIdx]) state.draftMenus[mIdx].menuTitle = val;
+      };
+      window.adminMoveMenu = function (mIdx, dir) {
+        const t = mIdx + dir;
+        if (t < 0 || t >= state.draftMenus.length) return;
+        [state.draftMenus[mIdx], state.draftMenus[t]] = [state.draftMenus[t], state.draftMenus[mIdx]];
+        renderAdminMenuBuilder();
+      };
+      window.adminDeleteMenu = function (mIdx) {
+        const m = state.draftMenus[mIdx];
+        if (!m) return;
+        if (m.lessons && m.lessons.length > 0) {
+          if (state.draftMenus.length === 1) {
+            showToast("সবশেষ মেনুটি মুছে ফেলা যাবে না।", "warn");
+            return;
+          }
+          const fb = mIdx === 0 ? 1 : 0;
+          state.draftMenus[fb].lessons.push(...m.lessons);
+        }
+        state.draftMenus.splice(mIdx, 1);
+        renderAdminMenuBuilder();
+      };
+      window.adminMoveLesson = function (fromIdx, lIdx, toIdx) {
+        toIdx = Number(toIdx);
+        if (fromIdx === toIdx) return;
+        const [moved] = state.draftMenus[fromIdx].lessons.splice(lIdx, 1);
+        state.draftMenus[toIdx].lessons.push(moved);
+        renderAdminMenuBuilder();
+      };
+      window.adminReorderLesson = function (mIdx, lIdx, dir) {
+        const arr = state.draftMenus[mIdx].lessons;
+        const t = lIdx + dir;
+        if (t < 0 || t >= arr.length) return;
+        [arr[lIdx], arr[t]] = [arr[t], arr[lIdx]];
+        renderAdminMenuBuilder();
+      };
+      window.adminRemoveLessonFromMenu = function (mIdx, lIdx) {
+        state.draftMenus[mIdx].lessons.splice(lIdx, 1);
+        renderAdminMenuBuilder();
+      };
+
+      window.handlePublishMenus = async function () {
+        const { menusFile } = getContentTarget();
+        const btn = document.getElementById("btnPublishMenusCloud");
+        btn.disabled = true;
+        try {
+          const clean = state.draftMenus.filter((m) => m.menuTitle && m.menuTitle.trim());
+          await window.AdminService.githubPutFile(
+            state.githubSecret,
+            menusFile,
+            JSON.stringify(clean, null, 2),
+            `Update ${menusFile} via Super Admin panel`,
+            state.menuFileSha
+          );
+          showToast(`${menusFile} সফলভাবে লাইভ পাবলিশ হয়েছে! ১–২ মিনিটে আপডেট হবে।`);
+          loadAdminMenus();
+        } catch (err) {
+          showToast("পাবলিশ ব্যর্থ: " + err.message, "error");
+        } finally {
+          btn.disabled = false;
+        }
+      };
+
+      async function loadRepoFilesUI() {
+        const host = document.getElementById("adminFilesHost");
+        const { folder } = getContentTarget();
+        document.getElementById("filesFolderHint").textContent = `ফোল্ডার: ${folder}/ (GitHub লাইভ ফাইলসমূহ)`;
+        host.className = "muted-empty";
+        if (!state.githubSecret || !state.githubSecret.token) {
+          host.textContent = "ফাইল ম্যানেজার ব্যবহারের জন্য উপরে একবার ক্লাউড GitHub টোকেন সেভ করুন।";
+          return;
+        }
+        host.textContent = `${folder}/ ফোল্ডার লোড হচ্ছে...`;
+        try {
+          state.repoFiles = await window.AdminService.githubListDir(state.githubSecret, folder);
+          if (!state.repoFiles.length) {
+            host.textContent = "এই ফোল্ডারে কোনো HTML পাঠ নেই।";
+            return;
+          }
+          host.className = "file-list";
+          host.innerHTML = state.repoFiles.map((f) => `
+            <div class="file-card">
+              <div class="file-name">📄 ${esc(f.name)}</div>
+              <div class="file-meta">সাইজ: ${bnDigits(Math.round((f.size || 0) / 1024))} KB</div>
+              <div class="row-actions">
+                <a class="btn btn-sm" href="${esc(f.path)}" target="_blank" rel="noopener">প্রিভিউ ↗</a>
+                <button type="button" class="btn btn-sm" onclick="openLessonEditorModal('${esc(f.path)}')">এডিট</button>
+                <button type="button" class="btn btn-sm btn-danger" onclick="handleDeleteLessonFile('${esc(f.path)}', '${esc(f.sha)}')">ডিলিট</button>
+              </div>
+            </div>
+          `).join("");
+        } catch (err) {
+          host.textContent = `ফাইল তালিকা লোড ব্যর্থ: ${err.message}`;
+        }
+      }
+
+      window.openLessonEditorModal = async function (path) {
+        if (!state.githubSecret || !state.githubSecret.token) {
+          showToast("আগে উপরে ক্লাউড GitHub টোকেন সেভ করুন।", "warn");
+          return;
+        }
+        const dlg = document.getElementById("lessonEditorDialog");
+        const isEdit = Boolean(path);
+        state.editingLessonPath = path || null;
+        state.editingLessonSha = null;
+        document.getElementById("dlgLessonTitle").textContent = isEdit ? `পাঠ সম্পাদনা — ${path}` : "নতুন পাঠ আপলোড / তৈরি করুন";
+        document.getElementById("lessonFileNameInput").readOnly = isEdit;
+        document.getElementById("lessonFileNameInput").value = isEdit ? path.split("/").pop() : "";
+        document.getElementById("lessonFilePicker").value = "";
+        document.getElementById("lessonHtmlContent").value = "";
+        document.getElementById("lessonTitleInput").value = "";
+        document.getElementById("newLessonMenuAttachRow").hidden = isEdit;
+
+        const targetSelect = document.getElementById("lessonTargetMenuSelect");
+        targetSelect.innerHTML = `<option value="">এখনই মেনুতে যুক্ত করবেন না</option>` +
+          state.draftMenus.map((m, idx) => `<option value="${idx}">${esc(m.menuTitle)}</option>`).join("");
+
+        dlg.showModal();
+
+        if (isEdit) {
+          document.getElementById("lessonHtmlContent").value = "লোড হচ্ছে...";
+          try {
+            const file = await window.AdminService.githubGetFile(state.githubSecret, path);
+            state.editingLessonSha = file.sha;
+            document.getElementById("lessonHtmlContent").value = file.content || "";
+          } catch (err) {
+            showToast(err.message, "error");
+            dlg.close();
+          }
+        }
+      };
+
+      window.handleLessonFilePick = async function (e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const text = await file.text();
+        document.getElementById("lessonHtmlContent").value = text;
+        const nameInput = document.getElementById("lessonFileNameInput");
+        if (!nameInput.readOnly && !nameInput.value) {
+          const safeName = file.name.toLowerCase().replace(/[^a-z0-9._\-]/g, "-");
+          nameInput.value = safeName.endsWith(".html") ? safeName : safeName + ".html";
+        }
+        const titleInput = document.getElementById("lessonTitleInput");
+        if (!titleInput.value) {
+          const match = text.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || text.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i);
+          if (match) titleInput.value = match[1].replace(/<[^>]+>/g, "").trim();
+        }
+      };
+
+      document.getElementById("lessonEditorForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const { folder, menusFile } = getContentTarget();
+        const btn = document.getElementById("btnSaveLessonFile");
+        btn.disabled = true;
+        try {
+          const fileName = document.getElementById("lessonFileNameInput").value.trim();
+          const targetPath = state.editingLessonPath || `${folder}/${fileName}`;
+          const html = document.getElementById("lessonHtmlContent").value;
+          await window.AdminService.githubPutFile(
+            state.githubSecret,
+            targetPath,
+            html,
+            state.editingLessonPath ? `Edit ${targetPath} via Super Admin` : `Add ${targetPath} via Super Admin`,
+            state.editingLessonSha
+          );
+
+          // Optionally attach new lesson directly into selected menu
+          const attachIdx = document.getElementById("lessonTargetMenuSelect").value;
+          if (!state.editingLessonPath && attachIdx !== "" && state.draftMenus[Number(attachIdx)]) {
+            const slug = fileName.replace(/\.html$/i, "");
+            const lessonId = slug.toLowerCase().replace(/[^a-z0-9_\-]+/g, "-").replace(/^-+|-+$/g, "") || slug;
+            const title = document.getElementById("lessonTitleInput").value.trim() || slug;
+            state.draftMenus[Number(attachIdx)].lessons.push({
+              id: lessonId,
+              title,
+              file: targetPath
+            });
+            await window.AdminService.githubPutFile(
+              state.githubSecret,
+              menusFile,
+              JSON.stringify(state.draftMenus, null, 2),
+              `Attach ${lessonId} to ${menusFile} via Super Admin`,
+              null
+            );
+          }
+
+          document.getElementById("lessonEditorDialog").close();
+          showToast(`${targetPath} সফলভাবে পাবলিশ হয়েছে!`);
+          loadRepoFilesUI();
+        } catch (err) {
+          showToast("সেভ ব্যর্থ: " + err.message, "error");
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      window.handleDeleteLessonFile = async function (path, sha) {
+        const ok = await askConfirm(
+          "পাঠটি GitHub থেকে ডিলিট করবেন?",
+          `${path} ফাইলটি রিপোজিটরি থেকে স্থায়ীভাবে মুছে যাবে। (মেনু তালিকা থেকেও সরিয়ে দিতে মেনু সাজান অংশে সেভ করুন।)`,
+          "হ্যাঁ, ডিলিট করুন"
+        );
+        if (!ok) return;
+        try {
+          await window.AdminService.githubDeleteFile(state.githubSecret, path, sha, `Delete ${path} via Super Admin`);
+          showToast("পাঠ ফাইলটি ডিলিট হয়েছে।");
+          loadRepoFilesUI();
+        } catch (err) {
+          showToast(err.message, "error");
+        }
+      };
+
+      /* ===== Site Settings & Announcements ===== */
+      async function loadPublicSettingsForOverview() {
+        try {
+          const cfg = await window.AuthService.loadPublicSiteConfig();
+          renderSettingsKPI(cfg);
+        } catch (e) {}
+      }
+
+      function renderSettingsKPI(cfg) {
+        if (!cfg) return;
+        document.getElementById("kpiSiteMode").textContent = cfg.maintenanceMode ? "মেইনটেন্যান্স" : "স্বাভাবিক";
+        document.getElementById("kpiRegStatus").textContent =
+          `নিবন্ধন: ${cfg.registrationOpen !== false ? "চালু" : "বন্ধ"} • নোটিশ: ${cfg.announcementEnabled ? "চালু" : "বন্ধ"}`;
+      }
+
+      window.loadSettingsUI = async function () {
+        if (!state.auth || !state.auth.permissions.settings) return;
+        try {
+          const cfg = await window.AdminService.loadSiteConfig();
+          state.siteConfig = cfg;
+          document.getElementById("cfgAnnouncementEnabled").checked = Boolean(cfg.announcementEnabled);
+          document.getElementById("cfgAnnouncementTitle").value = cfg.announcementTitle || "";
+          document.getElementById("cfgAnnouncementType").value = cfg.announcementType || "info";
+          document.getElementById("cfgAnnouncementText").value = cfg.announcementText || "";
+          document.getElementById("cfgAnnouncementLink").value = cfg.announcementLink || "";
+          document.getElementById("cfgPortalNotice").value = cfg.portalNotice || "";
+          document.getElementById("cfgRegistrationOpen").checked = cfg.registrationOpen !== false;
+          document.getElementById("cfgMaintenanceMode").checked = Boolean(cfg.maintenanceMode);
+          document.getElementById("cfgMaintenanceMessage").value = cfg.maintenanceMessage || "";
+          updateSettingsPreview();
+          renderSettingsKPI(cfg);
+        } catch (err) {
+          showToast(err.message, "error");
+        }
+      };
+
+      window.updateSettingsPreview = function () {
+        const enabled = document.getElementById("cfgAnnouncementEnabled").checked;
+        const title = document.getElementById("cfgAnnouncementTitle").value.trim();
+        const text = document.getElementById("cfgAnnouncementText").value.trim();
+        const type = document.getElementById("cfgAnnouncementType").value;
+        const box = document.getElementById("cfgPreviewBox");
+        box.className = "banner-preview " + type;
+        if (!enabled || (!title && !text)) {
+          box.textContent = "ব্যানার বন্ধ রয়েছে বা লেখা খালি আছে।";
+          return;
+        }
+        box.innerHTML = `${title ? `<strong>${esc(title)}:</strong> ` : ""}${esc(text)}`;
+      };
+
+      window.handleSaveSiteConfig = async function () {
+        const btn = document.getElementById("btnSaveSettings");
+        btn.disabled = true;
+        try {
+          const saved = await window.AdminService.saveSiteConfig({
+            announcementEnabled: document.getElementById("cfgAnnouncementEnabled").checked,
+            announcementTitle: document.getElementById("cfgAnnouncementTitle").value,
+            announcementType: document.getElementById("cfgAnnouncementType").value,
+            announcementText: document.getElementById("cfgAnnouncementText").value,
+            announcementLink: document.getElementById("cfgAnnouncementLink").value,
+            portalNotice: document.getElementById("cfgPortalNotice").value,
+            registrationOpen: document.getElementById("cfgRegistrationOpen").checked,
+            maintenanceMode: document.getElementById("cfgMaintenanceMode").checked,
+            maintenanceMessage: document.getElementById("cfgMaintenanceMessage").value
+          });
+          state.siteConfig = saved;
+          renderSettingsKPI(saved);
+          showToast("সাইট সেটিংস ও নোটিশ সফলভাবে সংরক্ষিত হয়েছে!");
+        } catch (err) {
+          showToast(err.message, "error");
+        } finally {
+          btn.disabled = false;
+        }
+      };
+
+      /* ===== Roles & Audit Logs ===== */
+      window.loadRolesUI = async function () {
+        if (!state.auth || !(state.auth.isSuperAdmin || state.auth.permissions.roles)) return;
+        try {
+          state.roles = await window.AdminService.listAdminRoles();
+          document.getElementById("kpiTotalAdmins").textContent = bnDigits(state.roles.filter((r) => r.active !== false).length);
+          const tbody = document.getElementById("rolesTableBody");
+          const isSuper = state.auth.isSuperAdmin;
+          const myEmail = state.auth.email;
+
+          tbody.innerHTML = state.roles.map((r) => {
+            const perms = [];
+            if (r.role === "super_admin") {
+              perms.push("সব অনুমতি");
+            } else if (r.permissions) {
+              if (r.permissions.students) perms.push("শিক্ষার্থী");
+              if (r.permissions.content) perms.push("পাঠ ও মেনু");
+              if (r.permissions.settings) perms.push("সেটিংস");
+              if (r.permissions.roles) perms.push("রোল/লগ");
+            }
+            const isSelf = r.email === myEmail;
+            return `
+              <tr>
+                <th>
+                  <div>${esc(r.displayName || r.email)}</div>
+                  <div style="font-size:11.5px; color:var(--ink-muted); font-weight:500;">${esc(r.email)}</div>
+                </th>
+                <td data-label="রোল"><span class="role-pill ${esc(r.role)}">${esc(ROLE_LABELS[r.role] || r.role)}</span></td>
+                <td data-label="অনুমতি" style="font-size:12.5px;">${esc(perms.join(", ") || "—")}</td>
+                <td data-label="অবস্থা"><span class="status-chip ${r.active !== false ? "active" : "inactive"}">${r.active !== false ? "সক্রিয়" : "নিষ্ক্রিয়"}</span></td>
+                <td data-label="অ্যাকশন">
+                  ${isSuper ? `
+                    <div class="row-actions">
+                      <button type="button" class="btn btn-sm" onclick="openRoleModal('${esc(r.email)}')">এডিট</button>
+                      ${!isSelf ? `<button type="button" class="btn btn-sm btn-danger" onclick="handleDeleteRole('${esc(r.email)}')">বাতিল</button>` : `<span style="font-size:11.5px; color:var(--ink-muted);">(আপনি)</span>`}
+                    </div>
+                  ` : `<span style="font-size:12px; color:var(--ink-muted);">শুধু দেখা যাবে</span>`}
+                </td>
+              </tr>
+            `;
+          }).join("");
+        } catch (err) {
+          showToast(err.message, "error");
+        }
+      };
+
+      window.syncRolePermCheckboxes = function () {
+        const isSuper = document.getElementById("roleTypeSelect").value === "super_admin";
+        ["permStudents", "permContent", "permSettings", "permRoles"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (isSuper) el.checked = true;
+          el.disabled = isSuper;
+        });
+      };
+
+      window.openRoleModal = function (email) {
+        const isEdit = Boolean(email);
+        state.editingRoleIsNew = !isEdit;
+        document.getElementById("dlgRoleTitle").textContent = isEdit ? "অ্যাডমিন রোল সম্পাদনা" : "নতুন রোল যুক্ত করুন";
+        const emailInput = document.getElementById("roleEmailInput");
+        emailInput.readOnly = isEdit;
+
+        if (isEdit) {
+          const r = state.roles.find((x) => x.email === email);
+          if (!r) return;
+          emailInput.value = r.email;
+          document.getElementById("roleNameInput").value = r.displayName || "";
+          document.getElementById("roleTypeSelect").value = r.role || "editor";
+          document.getElementById("permStudents").checked = Boolean(r.permissions && r.permissions.students);
+          document.getElementById("permContent").checked = Boolean(r.permissions && r.permissions.content);
+          document.getElementById("permSettings").checked = Boolean(r.permissions && r.permissions.settings);
+          document.getElementById("permRoles").checked = Boolean(r.permissions && r.permissions.roles);
+          document.getElementById("roleActiveCheck").checked = r.active !== false;
+          document.getElementById("roleTypeSelect").disabled = r.email === state.auth.email;
+          document.getElementById("roleActiveCheck").disabled = r.email === state.auth.email;
+        } else {
+          emailInput.value = "";
+          document.getElementById("roleNameInput").value = "";
+          document.getElementById("roleTypeSelect").value = "editor";
+          document.getElementById("roleTypeSelect").disabled = false;
+          document.getElementById("roleActiveCheck").disabled = false;
+          document.getElementById("permStudents").checked = false;
+          document.getElementById("permContent").checked = true;
+          document.getElementById("permSettings").checked = false;
+          document.getElementById("permRoles").checked = false;
+          document.getElementById("roleActiveCheck").checked = true;
+        }
+        syncRolePermCheckboxes();
+        document.getElementById("roleEditDialog").showModal();
+      };
+
+      document.getElementById("roleEditForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        try {
+          await window.AdminService.saveAdminRole({
+            email: document.getElementById("roleEmailInput").value,
+            displayName: document.getElementById("roleNameInput").value,
+            role: document.getElementById("roleTypeSelect").value,
+            permissions: {
+              students: document.getElementById("permStudents").checked,
+              content: document.getElementById("permContent").checked,
+              settings: document.getElementById("permSettings").checked,
+              roles: document.getElementById("permRoles").checked
+            },
+            active: document.getElementById("roleActiveCheck").checked
+          }, state.editingRoleIsNew);
+          document.getElementById("roleEditDialog").close();
+          showToast("রোল সফলভাবে সংরক্ষিত হয়েছে।");
+          loadRolesUI();
+          loadAuditLogsUI();
+        } catch (err) {
+          showToast(err.message, "error");
+        }
+      });
+
+      window.handleDeleteRole = async function (email) {
+        const ok = await askConfirm(
+          "অ্যাডমিন রোল বাতিল করবেন?",
+          `${email} এর অ্যাডমিন প্যানেল অ্যাক্সেস বাতিল হয়ে যাবে।`,
+          "হ্যাঁ, বাতিল করুন"
+        );
+        if (!ok) return;
+        try {
+          await window.AdminService.deleteAdminRole(email);
+          showToast("রোল বাতিল করা হয়েছে।");
+          loadRolesUI();
+          loadAuditLogsUI();
+        } catch (err) {
+          showToast(err.message, "error");
+        }
+      };
+
+      window.loadAuditLogsUI = async function () {
+        if (!state.auth || !(state.auth.isSuperAdmin || state.auth.permissions.roles)) return;
+        try {
+          state.auditLogs = await window.AdminService.listAuditLogs(60);
+          const ov = document.getElementById("overviewAuditList");
+          const tbody = document.getElementById("auditTableBody");
+          if (state.auditLogs.length === 0) {
+            ov.className = "muted-empty";
+            ov.textContent = "এখনো কোনো কার্যক্রম রেকর্ড হয়নি।";
+            tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:24px; color:var(--ink-muted);">কোনো লগ নেই।</td></tr>`;
+            return;
+          }
+          ov.className = "";
+          ov.innerHTML = state.auditLogs.slice(0, 6).map((l) => `
+            <div class="prog-item" style="margin-bottom:6px;">
+              <div>
+                <strong>${esc(ACTION_LABELS[l.action] || l.action)}</strong>
+                ${l.target ? ` — <code>${esc(l.target)}</code>` : ""}
+                <div style="font-size:11.5px; color:var(--ink-muted);">${esc(l.details || "")} • ${esc(l.actorEmail || "")}</div>
+              </div>
+              <span style="font-size:11.5px; color:var(--ink-muted); white-space:nowrap;">${esc(fmtDate(l.createdAt))}</span>
+            </div>
+          `).join("");
+
+          tbody.innerHTML = state.auditLogs.map((l) => `
+            <tr>
+              <th>${esc(ACTION_LABELS[l.action] || l.action)}</th>
+              <td data-label="লক্ষ্য"><code>${esc(l.target || "—")}</code></td>
+              <td data-label="বিস্তারিত">${esc(l.details || "—")}</td>
+              <td data-label="সম্পাদনকারী" style="font-size:12px;">${esc(l.actorEmail || "—")}</td>
+              <td data-label="সময়" style="font-size:12px; color:var(--ink-muted); white-space:nowrap;">${esc(fmtDate(l.createdAt))}</td>
+            </tr>
+          `).join("");
+        } catch (err) {
+          showToast(err.message, "error");
+        }
+      };
+
+      /* ===== Boot ===== */
+      if (window.AdminService) {
+        window.AdminService.subscribeAuthState(renderAuthState);
+      } else {
+        setGate("login");
+      }
+    })();
+  </script>
+</body>
+</html>

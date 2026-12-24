@@ -1172,6 +1172,50 @@
         gap: 6px;
       }
     }
+    .site-notice-bar {
+      padding: 10px clamp(16px, 4vw, 56px);
+      font-size: 13.5px;
+      border-bottom: 1px solid var(--primary-border);
+      background: var(--primary-container);
+      color: var(--ink);
+    }
+    .site-notice-bar.success {
+      background: var(--tertiary-light);
+      border-color: var(--tertiary-border);
+      color: var(--ink);
+    }
+    .site-notice-bar.warning {
+      background: #fff8e7;
+      border-color: #f3d28f;
+      color: #7a4c00;
+    }
+    .site-notice-inner {
+      max-width: var(--container-max);
+      margin-inline: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .site-notice-link {
+      font-weight: 700;
+      text-decoration: underline;
+      white-space: nowrap;
+      color: var(--primary-ink);
+    }
+    .footer-admin-link {
+      color: var(--ink-muted);
+      text-decoration: none;
+      font-weight: 600;
+      opacity: 0.78;
+      margin-inline-start: 10px;
+    }
+    .footer-admin-link:hover {
+      opacity: 1;
+      text-decoration: underline;
+      color: var(--primary-ink);
+    }
   </style>
 </head>
 <body>
@@ -1201,6 +1245,9 @@
       </div>
     </div>
   </header>
+
+  <div id="siteMaintenanceBanner" class="site-notice-bar warning" role="alert" hidden></div>
+  <div id="siteAnnouncementBanner" class="site-notice-bar info" role="status" hidden></div>
 
   <main id="mainContent">
     <!-- Hero + Auth Split Band -->
@@ -1681,6 +1728,7 @@
     <div class="container footer-inner">
       <span>© বাইয়্যানা ড্রিম বাঙলা — আরবি ব্যাকরণ ও তাদাব্বুরে কুরআন পোর্টাল</span>
       <span id="authStorageModeNote">study.deepayah.com • সব ডিভাইসে নিরাপদ লগইন</span>
+      <a href="admin.html" class="footer-admin-link">অ্যাডমিন প্যানেল</a>
     </div>
   </footer>
 
@@ -2160,6 +2208,55 @@
         ? "study.deepayah.com • অ্যাকাউন্ট ও অগ্রগতি Firebase ক্লাউড ও ব্রাউজার ক্যাশে সংরক্ষিত থাকে"
         : "study.deepayah.com • অ্যাকাউন্ট ও অগ্রগতি এই ব্রাউজারে সংরক্ষিত থাকে";
     }
+
+    (async function applyPublicSiteConfig() {
+      if (!window.AuthService || !window.AuthService.loadPublicSiteConfig) return;
+      try {
+        const cfg = await window.AuthService.loadPublicSiteConfig();
+        if (!cfg) return;
+
+        const maintEl = document.getElementById("siteMaintenanceBanner");
+        if (maintEl && cfg.maintenanceMode) {
+          const msg = cfg.maintenanceMessage || "ওয়েবসাইটে রক্ষণাবেক্ষণ কাজ চলছে। কিছুক্ষণ পর আবার চেষ্টা করুন।";
+          maintEl.innerHTML = `<div class="site-notice-inner"><span><strong>🛠️ রক্ষণাবেক্ষণ চলছে:</strong> ${escapeHTML(msg)}</span></div>`;
+          maintEl.hidden = false;
+        }
+
+        const annEl = document.getElementById("siteAnnouncementBanner");
+        if (annEl && cfg.announcementEnabled && (cfg.announcementTitle || cfg.announcementText)) {
+          const typeClass = ["info", "success", "warning"].includes(cfg.announcementType) ? cfg.announcementType : "info";
+          annEl.className = `site-notice-bar ${typeClass}`;
+          const linkVal = String(cfg.announcementLink || "").trim();
+          const safeLink = (linkVal && !linkVal.startsWith("//") && /^(https?:\/\/|[a-zA-Z0-9._\-\/#?=&]+$)/.test(linkVal))
+            ? linkVal
+            : "";
+          annEl.innerHTML = `
+            <div class="site-notice-inner">
+              <span>${cfg.announcementTitle ? `<strong>${escapeHTML(cfg.announcementTitle)}:</strong> ` : ""}${escapeHTML(cfg.announcementText || "")}</span>
+              ${safeLink ? `<a class="site-notice-link" href="${escapeHTML(safeLink)}" ${safeLink.startsWith("http") ? 'target="_blank" rel="noopener"' : ""}>বিস্তারিত →</a>` : ""}
+            </div>
+          `;
+          annEl.hidden = false;
+        }
+
+        if (cfg.registrationOpen === false) {
+          const regBtn = document.getElementById("registerSubmitBtn");
+          if (regBtn) {
+            regBtn.disabled = true;
+            regBtn.textContent = "নতুন নিবন্ধন বর্তমানে বন্ধ";
+          }
+          const regPanel = document.getElementById("panelRegister");
+          if (regPanel && !document.getElementById("regClosedNotice")) {
+            const p = document.createElement("div");
+            p.id = "regClosedNotice";
+            p.className = "feedback-banner visible error";
+            p.style.marginBottom = "12px";
+            p.textContent = "নতুন শিক্ষার্থী নিবন্ধন বর্তমানে অ্যাডমিন কর্তৃক সাময়িকভাবে বন্ধ রাখা হয়েছে।";
+            regPanel.prepend(p);
+          }
+        }
+      } catch (e) {}
+    })();
   </script>
 </body>
 </html>

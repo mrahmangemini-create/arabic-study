@@ -200,9 +200,19 @@
       background: var(--primary-container);
       border-color: var(--primary-border);
       color: var(--primary);
+      text-decoration: none;
     }
     body.admin-unlocked .sync-btn.builder-btn {
       display: inline-block;
+    }
+    .portal-notice-bar {
+      background: #fff8e7;
+      border-bottom: 1px solid #f3d28f;
+      color: #7a4c00;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.45;
     }
 
     .user-session-bar {
@@ -1050,6 +1060,7 @@
       <div class="sync-status">
         <span id="syncText">প্রস্তুত</span>
         <div class="sync-actions">
+          <a class="sync-btn builder-btn" href="admin.html" title="সম্পূর্ণ সুপার অ্যাডমিন প্যানেল খুলুন">👑 অ্যাডমিন</a>
           <button type="button" class="sync-btn builder-btn" onclick="openMenuBuilder()" title="পেইজ থেকেই মেনু ও সাব-মেনু সাজান">⚙️ মেনু সাজান</button>
           <button type="button" class="sync-btn" onclick="toggleAllMenus()" title="সব মেনু খুলুন বা বন্ধ করুন">↕</button>
           <button type="button" class="sync-btn" onclick="syncLessons(true)" title="রিফ্রেশ করুন">↻</button>
@@ -1074,6 +1085,7 @@
         <button type="button" class="nav-btn hide-mobile" onclick="logoutPortal()" title="লগআউট করুন">লগআউট</button>
       </div>
     </header>
+    <div class="portal-notice-bar" id="portalNoticeBar" role="status" hidden></div>
 
     <div class="viewer-wrapper">
       <div class="loader" id="loader">স্টাডি গাইড লোড হচ্ছে...</div>
@@ -1099,7 +1111,10 @@
         <div class="token-box">
           <div class="token-box-title">
             <span>🔐 অ্যাডমিন কন্ট্রোল ও GitHub টোকেন</span>
-            <a href="https://github.com/settings/tokens/new?description=StudyPortalMenu&scopes=public_repo" target="_blank">টোকেন তৈরি করুন ↗</a>
+            <span style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+              <a href="admin.html">👑 সম্পূর্ণ সুপার অ্যাডমিন প্যানেল ↗</a>
+              <a href="https://github.com/settings/tokens/new?description=StudyPortalMenu&scopes=public_repo" target="_blank">টোকেন তৈরি করুন ↗</a>
+            </span>
           </div>
           <div>এই বাটনটি সাধারণ ভিজিটরদের জন্য লুকানো থাকে। শুধু আপনার টোকেন সেভ থাকলেই <strong>“💾 সেভ ও পাবলিশ করুন”</strong> কাজ করবে।</div>
           <div class="token-input-row">
@@ -2049,6 +2064,27 @@
       setupSecretAdminTap();
 
       if (PORTAL_SESSION && window.AuthService) {
+        if (window.AuthService.verifySessionStatus) {
+          window.AuthService.verifySessionStatus(PORTAL_SESSION.username)
+            .then((check) => {
+              if (check && check.valid === false) {
+                alert(check.reason || "আপনার অ্যাকাউন্টটি আর সক্রিয় নেই।");
+                logoutPortal();
+              }
+            })
+            .catch(() => {});
+        }
+        if (window.AuthService.loadPublicSiteConfig) {
+          window.AuthService.loadPublicSiteConfig()
+            .then((cfg) => {
+              const bar = document.getElementById("portalNoticeBar");
+              if (bar && cfg && cfg.portalNotice && cfg.portalNotice.trim()) {
+                bar.textContent = "📢 " + cfg.portalNotice.trim();
+                bar.hidden = false;
+              }
+            })
+            .catch(() => {});
+        }
         LESSON_PROGRESS = window.AuthService.getLocalProgressMap(PORTAL_SESSION.username);
         progressSyncPromise = window.AuthService.loadAllLessonProgress(PORTAL_SESSION.username)
           .then((cloudMap) => {
