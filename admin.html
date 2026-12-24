@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet">
-  <script src="auth.js"></script>
-  <script src="admin-service.js"></script>
+  <script src="auth.js?v=20261224"></script>
+  <script src="admin-service.js?v=20261224"></script>
   <style>
     :root {
       --bg: #f9f3eb;
@@ -1845,10 +1845,31 @@
         const btn = document.getElementById("adminSetupSubmitBtn");
         btn.disabled = true;
         try {
-          const nextState = await window.AdminService.registerFirstTimeAdmin(email, pw);
-          renderAuthState(nextState);
+          if (window.AdminService && typeof window.AdminService.registerFirstTimeAdmin === "function") {
+            const nextState = await window.AdminService.registerFirstTimeAdmin(email, pw);
+            renderAuthState(nextState);
+          } else {
+            const [appMod, authMod] = await Promise.all([
+              import("https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js"),
+              import("https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js")
+            ]);
+            const cfg = (window.AuthService && window.AuthService.FIREBASE_CONFIG);
+            const app = appMod.getApps().length > 0 ? appMod.getApps()[0] : appMod.initializeApp(cfg);
+            const auth = authMod.getAuth(app);
+            const cred = await authMod.createUserWithEmailAndPassword(auth, email.toLowerCase(), pw);
+            try { await authMod.sendEmailVerification(cred.user); } catch (ve) {}
+            const nextState = await window.AdminService.reloadAuthUser();
+            renderAuthState(nextState);
+          }
         } catch (err) {
-          errBox.textContent = err.message || "পাসওয়ার্ড সেট করা যায়নি।";
+          const code = String((err && err.code) || "");
+          let msg = err.message || "পাসওয়ার্ড সেট করা যায়নি।";
+          if (code === "auth/email-already-in-use") {
+            msg = "এই ইমেইল দিয়ে আগেই পাসওয়ার্ড তৈরি করা আছে। 'প্রবেশ করুন (লগইন)' ট্যাবে গিয়ে লগইন করুন।";
+          } else if (code === "auth/weak-password") {
+            msg = "পাসওয়ার্ডটি কমপক্ষে ৬ অক্ষরের দিন।";
+          }
+          errBox.textContent = msg;
           errBox.hidden = false;
         } finally {
           btn.disabled = false;
