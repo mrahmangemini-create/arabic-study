@@ -316,6 +316,89 @@
       flex-direction: column;
       gap: 6px;
     }
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      padding: 4px;
+      background: var(--surface-low);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .auth-tab-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-muted);
+      border-radius: 9px;
+      padding: 9px 10px;
+      min-height: 40px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .auth-tab-btn.active {
+      background: var(--surface-white);
+      color: var(--primary-ink);
+      border-color: var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .pw-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .pw-wrap .input {
+      padding-right: 44px;
+    }
+    .pw-toggle-btn {
+      position: absolute;
+      right: 6px;
+      background: transparent;
+      border: none;
+      color: var(--ink-muted);
+      cursor: pointer;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+    }
+    .pw-toggle-btn:hover {
+      background: var(--surface-low);
+      color: var(--ink);
+    }
+    .file-drop-card {
+      border: 2px dashed var(--primary-border);
+      background: var(--primary-container);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .file-drop-card label {
+      font-weight: 700;
+      color: var(--primary-ink);
+      font-size: 14px;
+    }
+    .gh-ready-banner {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--tertiary-light);
+      border: 1px solid var(--tertiary-border);
+      color: var(--tertiary);
+      font-size: 13.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
     .code-block {
       margin-top: 8px;
       padding: 10px;
@@ -873,12 +956,21 @@
     </div>
   </main>
 
-  <!-- Gate: Email/Password Login -->
+  <!-- Gate: Email/Password Login & First-Time Setup -->
   <main class="gate-container" id="gateLogin" hidden>
     <div class="gate-card">
       <div>
-        <h1>সুপার অ্যাডমিন লগইন</h1>
-        <p class="gate-subtitle">যেকোনো ফোন বা কম্পিউটার থেকে আপনার ভেরিফায়েড অ্যাডমিন ইমেইল ও পাসওয়ার্ড দিয়ে নিরাপদে লগইন করুন।</p>
+        <h1>সহজ অ্যাডমিন প্রবেশ</h1>
+        <p class="gate-subtitle">কোনো কোড ছাড়াই আপনার অ্যাডমিন ইমেইল ও পাসওয়ার্ড দিয়ে প্রবেশ করুন।</p>
+      </div>
+
+      <div class="auth-tabs" role="tablist" aria-label="অ্যাডমিন লগইন বা প্রথমবার সেটআপ">
+        <button type="button" class="auth-tab-btn active" id="authTabLogin" role="tab" aria-selected="true" onclick="switchAdminGateTab('login')">প্রবেশ করুন (লগইন)</button>
+        <button type="button" class="auth-tab-btn" id="authTabSetup" role="tab" aria-selected="false" onclick="switchAdminGateTab('setup')">প্রথমবার পাসওয়ার্ড সেট</button>
+      </div>
+
+      <div class="notice-box" style="font-size:12.5px;">
+        <strong>মনে রাখবেন:</strong> এখানে শিক্ষার্থীর ইউজারনেম (যেমন <code>musfeq_ju</code>) নয়—আপনার অ্যাডমিন Gmail (যেমন <code>mrahman.gemini@gmail.com</code>) ব্যবহার করুন।
       </div>
 
       <div class="notice-box error" id="loginErrorBox" hidden role="alert"></div>
@@ -886,41 +978,51 @@
 
       <form id="adminLoginForm" style="display:flex; flex-direction:column; gap:13px;">
         <div class="field">
-          <label for="adminEmailInput">অ্যাডমিন ইমেইল</label>
-          <input class="input" type="email" id="adminEmailInput" required autocomplete="username" placeholder="you@example.com" />
+          <label for="adminEmailInput">অ্যাডমিন ইমেইল (Gmail)</label>
+          <input class="input" type="email" name="admin_email" id="adminEmailInput" required autocomplete="email" placeholder="mrahman.gemini@gmail.com" />
         </div>
         <div class="field">
           <label for="adminPasswordInput">পাসওয়ার্ড</label>
-          <input class="input" type="password" id="adminPasswordInput" required autocomplete="current-password" placeholder="••••••••" />
+          <div class="pw-wrap">
+            <input class="input" type="password" id="adminPasswordInput" required autocomplete="current-password" placeholder="আপনার পাসওয়ার্ড লিখুন" />
+            <button type="button" class="pw-toggle-btn" onclick="toggleAdminPw('adminPasswordInput', this)" aria-label="পাসওয়ার্ড দেখুন" title="দেখুন/লুকান">👁️</button>
+          </div>
         </div>
         <button type="submit" class="btn btn-primary" id="adminLoginSubmitBtn">🔐 অ্যাডমিন প্যানেলে প্রবেশ করুন</button>
         <button type="button" class="btn" onclick="handleAdminForgotPassword()">পাসওয়ার্ড ভুলে গেছেন? রিসেট লিংক পাঠান</button>
       </form>
 
+      <form id="adminSetupForm" hidden style="display:flex; flex-direction:column; gap:13px;">
+        <div class="notice-box success" style="font-size:12.5px;">
+          প্রথমবার হলে এখানে আপনার অনুমোদিত ইমেইল (যেমন <strong>mrahman.gemini@gmail.com</strong>) ও পছন্দের একটি পাসওয়ার্ড দিন। কোনো Firebase সেটআপ বা কোড লাগবে না!
+        </div>
+        <div class="field">
+          <label for="setupEmailInput">আপনার অ্যাডমিন ইমেইল (Gmail)</label>
+          <input class="input" type="email" name="setup_email" id="setupEmailInput" required autocomplete="email" placeholder="mrahman.gemini@gmail.com" />
+        </div>
+        <div class="field">
+          <label for="setupPasswordInput">নতুন পাসওয়ার্ড তৈরি করুন (কমপক্ষে ৬ অক্ষর)</label>
+          <div class="pw-wrap">
+            <input class="input" type="password" id="setupPasswordInput" minlength="6" required autocomplete="new-password" placeholder="কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড" />
+            <button type="button" class="pw-toggle-btn" onclick="toggleAdminPw('setupPasswordInput', this)" aria-label="পাসওয়ার্ড দেখুন" title="দেখুন/লুকান">👁️</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="setupPasswordConfirmInput">পুনরায় নতুন পাসওয়ার্ড লিখুন</label>
+          <div class="pw-wrap">
+            <input class="input" type="password" id="setupPasswordConfirmInput" minlength="6" required autocomplete="new-password" placeholder="পাসওয়ার্ডটি আবার লিখুন" />
+            <button type="button" class="pw-toggle-btn" onclick="toggleAdminPw('setupPasswordConfirmInput', this)" aria-label="পাসওয়ার্ড দেখুন" title="দেখুন/লুকান">👁️</button>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" id="adminSetupSubmitBtn">✨ পাসওয়ার্ড সেট ও অ্যাকাউন্ট চালু করুন</button>
+      </form>
+
       <details class="setup-details">
-        <summary>প্রথমবার সুপার অ্যাডমিন সেটআপ গাইড (একবার করলেই হবে)</summary>
+        <summary>সহজ ব্যবহারের ৩টি ধাপ</summary>
         <ol>
-          <li>Firebase Console-এ যান → প্রোজেক্ট <strong>arabic-study-auth</strong> খুলুন।</li>
-          <li><strong>Authentication → Sign-in method</strong> থেকে <strong>Email/Password</strong> চালু (Enable) করুন।</li>
-          <li><strong>Authentication → Users</strong> থেকে আপনার ইমেইল ও শক্তিশালী পাসওয়ার্ড দিয়ে একটি ইউজার তৈরি করুন।</li>
-          <li><strong>Firestore Database → arabic-study-db</strong> খুলে <code>adminRoles</code> কালেকশনে আপনার ছোট হাতের ইমেইলকে Document ID দিয়ে নিচের ফিল্ডগুলো যুক্ত করুন:
-            <div class="code-block">{
-  "email": "you@example.com",
-  "displayName": "Super Admin",
-  "role": "super_admin",
-  "active": true,
-  "permissions": {
-    "students": true,
-    "content": true,
-    "settings": true,
-    "roles": true
-  },
-  "addedBy": "console-bootstrap",
-  "createdAt": "2026-12-24T00:00:00.000Z",
-  "updatedAt": "2026-12-24T00:00:00.000Z"
-}</div>
-          </li>
-          <li>এরপর এখানে লগইন করে আপনার ইমেইল ভেরিফাই করলেই সব সুপার অ্যাডমিন সুবিধা চালু হয়ে যাবে।</li>
+          <li>প্রথমবার হলে উপরের <strong>“প্রথমবার পাসওয়ার্ড সেট”</strong> ট্যাবে ক্লিক করে আপনার ইমেইল ও নতুন পাসওয়ার্ড দিন।</li>
+          <li>আপনার Gmail ইনবক্সে একটি ভেরিফিকেশন লিংক যাবে—লিংকটিতে ১ বার ক্লিক করুন।</li>
+          <li>ব্যস! এরপর থেকে শুধু <strong>“প্রবেশ করুন (লগইন)”</strong> ট্যাব দিয়ে যেকোনো ফোন বা পিসি থেকে সরাসরি ঢুকতে পারবেন।</li>
         </ol>
       </details>
     </div>
@@ -932,17 +1034,10 @@
       <h1 id="gateStatusTitle">অ্যাক্সেস যাচাই প্রয়োজন</h1>
       <p class="gate-subtitle" id="gateStatusDesc"></p>
       <div class="notice-box warn" id="gateStatusInfo"></div>
-      <div id="gateBootstrapCodeWrap" hidden>
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-          <span class="field-label">Firestore Document (adminRoles কালেকশন)</span>
-          <button type="button" class="btn btn-sm" onclick="copyBootstrapEmail()">ইমেইল কপি করুন</button>
-        </div>
-        <div class="code-block" id="gateBootstrapJson"></div>
-      </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button type="button" class="btn btn-primary" id="btnSendVerify" hidden onclick="handleSendVerification()">📧 ভেরিফিকেশন ইমেইল পাঠান</button>
-        <button type="button" class="btn btn-tertiary" onclick="handleRefreshAuthState()">↻ পুনরায় যাচাই করুন</button>
-        <button type="button" class="btn btn-danger" onclick="handleAdminLogout()">অন্য অ্যাকাউন্ট দিয়ে লগইন</button>
+        <button type="button" class="btn btn-primary" id="btnSendVerify" hidden onclick="handleSendVerification()">📧 ভেরিফিকেশন ইমেইল আবার পাঠান</button>
+        <button type="button" class="btn btn-tertiary" onclick="handleRefreshAuthState()">↻ ভেরিফাই করেছি — প্রবেশ করুন</button>
+        <button type="button" class="btn btn-danger" onclick="handleAdminLogout()">অন্য ইমেইল দিয়ে লগইন</button>
       </div>
     </div>
   </main>
@@ -1071,48 +1166,61 @@
       <div class="panel-card">
         <div class="panel-head">
           <div>
-            <h2>ক্লাউড GitHub সংযোগ</h2>
-            <p class="panel-desc">একবার GitHub টোকেন ক্লাউডে সেভ করলে যেকোনো ফোন বা কম্পিউটার থেকে সরাসরি মেনু পাবলিশ ও নতুন পাঠ আপলোড করতে পারবেন।</p>
+            <h2>ক্লাউড প্রকাশনা সংযোগ</h2>
+            <p class="panel-desc">একবার সেভ করলে যেকোনো ফোন বা কম্পিউটার থেকেই সরাসরি নতুন পাঠ আপলোড ও মেনু সাজাতে পারবেন।</p>
           </div>
           <span class="status-chip inactive" id="ghStatusChip">যাচাই হচ্ছে...</span>
         </div>
 
-        <div id="ghConfigBox" class="form-grid">
-          <div class="field">
-            <label for="ghRepoOwner">Repository Owner</label>
-            <input class="input" id="ghRepoOwner" value="mrahmangemini-create" />
-          </div>
-          <div class="field">
-            <label for="ghRepoName">Repository Name</label>
-            <input class="input" id="ghRepoName" value="arabic-study" />
-          </div>
-          <div class="field">
-            <label for="ghBranch">Branch</label>
-            <input class="input" id="ghBranch" value="main" />
-          </div>
-          <div class="field">
-            <label for="ghCloudToken">GitHub Personal Access Token (<code>repo</code> স্কোপ)</label>
-            <input class="input" type="password" id="ghCloudToken" autocomplete="new-password" placeholder="ghp_xxxxxxxxxxxx..." />
-          </div>
+        <div class="gh-ready-banner" id="ghReadyBanner" hidden>
+          <span>✅ ক্লাউড প্রকাশনা চালু আছে — আপনি কোনো কোড ছাড়াই পাঠ আপলোড ও মেনু সাজাতে পারবেন।</span>
+          <button type="button" class="btn btn-sm" onclick="handleVerifyGithubSecret()">✓ সংযোগ পরীক্ষা</button>
         </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-          <button type="button" class="btn btn-primary btn-sm" id="btnSaveGhSecret" onclick="handleSaveGithubSecret()">☁ ক্লাউডে সেভ করুন</button>
-          <button type="button" class="btn btn-sm" onclick="handleVerifyGithubSecret()">✓ সংযোগ যাচাই করুন</button>
-          <button type="button" class="btn btn-danger btn-sm" id="btnDeleteGhSecret" onclick="confirmDeleteGithubSecret()">টোকেন মুছে ফেলুন</button>
-          <a class="btn btn-sm" href="https://github.com/settings/tokens/new?description=ArabicStudySuperAdmin&scopes=repo" target="_blank" rel="noopener">টোকেন তৈরি করুন ↗</a>
-        </div>
+
+        <details class="setup-details" id="ghConfigDetails" open style="margin-top:10px;">
+          <summary>ক্লাউড টোকেন সেভ বা পরিবর্তন করুন</summary>
+          <div style="margin-top:12px; display:flex; flex-direction:column; gap:12px;">
+            <div class="field">
+              <label for="ghCloudToken">গোপন প্রকাশনা টোকেন (GitHub Token)</label>
+              <input class="input" type="password" id="ghCloudToken" autocomplete="new-password" placeholder="ghp_xxxxxxxxxxxx... (এখানে পেস্ট করুন)" />
+            </div>
+            <details class="setup-details">
+              <summary>উন্নত রিপোজিটরি সেটিংস (আগে থেকেই সেট করা)</summary>
+              <div id="ghConfigBox" class="form-grid" style="margin-top:10px;">
+                <div class="field">
+                  <label for="ghRepoOwner">Repository Owner</label>
+                  <input class="input" id="ghRepoOwner" value="mrahmangemini-create" />
+                </div>
+                <div class="field">
+                  <label for="ghRepoName">Repository Name</label>
+                  <input class="input" id="ghRepoName" value="arabic-study" />
+                </div>
+                <div class="field">
+                  <label for="ghBranch">Branch</label>
+                  <input class="input" id="ghBranch" value="main" />
+                </div>
+              </div>
+            </details>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+              <button type="button" class="btn btn-primary btn-sm" id="btnSaveGhSecret" onclick="handleSaveGithubSecret()">☁ সেভ করুন</button>
+              <button type="button" class="btn btn-sm" onclick="handleVerifyGithubSecret()">✓ সংযোগ যাচাই করুন</button>
+              <button type="button" class="btn btn-danger btn-sm" id="btnDeleteGhSecret" onclick="confirmDeleteGithubSecret()">টোকেন মুছে ফেলুন</button>
+              <a class="btn btn-sm" href="https://github.com/settings/tokens/new?description=ArabicStudySuperAdmin&scopes=repo" target="_blank" rel="noopener">নতুন টোকেন তৈরি করুন ↗</a>
+            </div>
+          </div>
+        </details>
       </div>
 
       <div class="panel-card" style="margin-top:16px;">
         <div class="panel-head">
           <div class="sub-switcher" role="group" aria-label="কন্টেন্ট বিভাগ">
             <button type="button" class="sub-tab active" id="subtab-menus" onclick="switchContentSubtab('menus')">🗂️ মেনু ও অধ্যায় সাজান</button>
-            <button type="button" class="sub-tab" id="subtab-files" onclick="switchContentSubtab('files')">📄 পাঠ HTML ফাইল ম্যানেজার</button>
+            <button type="button" class="sub-tab" id="subtab-files" onclick="switchContentSubtab('files')">📄 পাঠের ফাইলসমূহ</button>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
             <select class="select" id="contentSubjectSelect" aria-label="বিষয় নির্বাচন করুন" onchange="handleSubjectChange()">
-              <option value="grammar">আরবি ব্যাকরণ (lessons / menus.json)</option>
-              <option value="tadabbur">তাদাব্বুরে কুরআন (tadabbur / tadabbur.json)</option>
+              <option value="grammar">বিষয় ১: আরবি ব্যাকরণ</option>
+              <option value="tadabbur">বিষয় ২: তাদাব্বুরে কুরআন</option>
             </select>
             <button type="button" class="btn btn-sm" onclick="refreshContentTab()">↻ রিফ্রেশ</button>
           </div>
@@ -1131,8 +1239,8 @@
         <!-- Subpanel: HTML File Manager -->
         <div id="contentSubFiles" hidden>
           <div class="toolbar" style="margin-bottom:14px; justify-content:space-between;">
-            <p class="panel-desc" id="filesFolderHint">ফোল্ডারে থাকা সব HTML পাঠ এখানে দেখা যাবে।</p>
-            <button type="button" class="btn btn-primary btn-sm" onclick="openLessonEditorModal(null)">+ নতুন পাঠ আপলোড/তৈরি করুন</button>
+            <p class="panel-desc" id="filesFolderHint">এই বিষয়ের সব পাঠের ফাইল এখানে দেখা যাবে।</p>
+            <button type="button" class="btn btn-primary btn-sm" onclick="openLessonEditorModal(null)">+ নতুন পাঠ আপলোড করুন</button>
           </div>
           <div id="adminFilesHost" class="muted-empty">ফাইল তালিকা লোড করতে “↻ রিফ্রেশ” চাপুন।</div>
         </div>
@@ -1231,7 +1339,7 @@
         </div>
 
         <div class="notice-box info">
-          নতুন কাউকে যুক্ত করলে তাঁকে Firebase Console → <strong>Authentication → Users</strong>-এ একই ইমেইল দিয়ে অ্যাকাউন্ট তৈরি করে দিতে হবে এবং লগইনের পর ইমেইল ভেরিফাই করতে হবে।
+          নতুন কাউকে এখানে রোল যুক্ত করে দিলে, তিনি কোনো সেটআপ ছাড়াই অ্যাডমিন প্যানেলের <strong>“প্রথমবার পাসওয়ার্ড সেট”</strong> ট্যাব থেকে নিজের পাসওয়ার্ড তৈরি করে ও ইমেইল ভেরিফাই করে প্রবেশ করতে পারবেন।
         </div>
 
         <div tabindex="0" role="region" aria-labelledby="rolesTableCaption" class="table-wrapper">
@@ -1398,44 +1506,47 @@
     </form>
   </dialog>
 
-  <!-- Dialog: Upload / Edit Lesson HTML -->
+  <!-- Dialog: Upload / Edit Lesson File (No-Code First) -->
   <dialog id="lessonEditorDialog" class="dialog-wide" closedby="closerequest" aria-labelledby="dlgLessonTitle">
     <div class="dialog-head">
-      <h2 id="dlgLessonTitle">নতুন পাঠ আপলোড / তৈরি করুন</h2>
+      <h2 id="dlgLessonTitle">নতুন পাঠ আপলোড করুন</h2>
       <button type="button" class="btn btn-sm" onclick="this.closest('dialog').close()">✕</button>
     </div>
     <form id="lessonEditorForm">
       <div class="dialog-body">
-        <div class="form-grid">
-          <div class="field">
-            <label for="lessonFileNameInput">ফাইলের নাম (<code>.html</code>)</label>
-            <input class="input" id="lessonFileNameInput" required placeholder="যেমন: 23-new-lesson.html" pattern="^[a-zA-Z0-9._\-]+\.html$" />
-          </div>
-          <div class="field">
-            <label for="lessonFilePicker">কম্পিউটার/ফোন থেকে HTML ফাইল বাছুন</label>
-            <input class="input" type="file" id="lessonFilePicker" accept=".html,text/html" onchange="handleLessonFilePick(event)" />
-          </div>
+        <div class="file-drop-card" id="lessonFileDropCard">
+          <label for="lessonFilePicker">১. আপনার কম্পিউটার বা ফোন থেকে পাঠের ফাইল (<code>.html</code>) বাছুন</label>
+          <input class="input" type="file" id="lessonFilePicker" accept=".html,text/html" onchange="handleLessonFilePick(event)" />
+          <div style="font-size:12px; color:var(--ink-muted);">ফাইল বাছলেই পাঠের নাম ও ফাইলের নাম স্বয়ংক্রিয়ভাবে বসে যাবে—কোনো কোড লিখতে হবে না।</div>
+          <div class="notice-box success" id="pickedFileSummary" hidden style="padding:8px 12px; font-size:12.5px;"></div>
         </div>
         <div class="form-grid" id="newLessonMenuAttachRow">
           <div class="field">
-            <label for="lessonTitleInput">পাঠের শিরোনাম (ঐচ্ছিক — মেনুতে যুক্ত করতে)</label>
-            <input class="input" id="lessonTitleInput" placeholder="যেমন: পাঠ ২৩: হরফে জার বিস্তারিত" />
+            <label for="lessonTitleInput">২. পাঠের শিরোনাম</label>
+            <input class="input" id="lessonTitleInput" placeholder="যেমন: পর্ব ৮ বা পাঠ ২৩: নতুন বিষয়" />
           </div>
           <div class="field">
-            <label for="lessonTargetMenuSelect">মেনুতে সরাসরি যুক্ত করুন (ঐচ্ছিক)</label>
+            <label for="lessonTargetMenuSelect">৩. কোন অধ্যায়ে যুক্ত করবেন?</label>
             <select class="select" id="lessonTargetMenuSelect">
               <option value="">এখনই মেনুতে যুক্ত করবেন না</option>
             </select>
           </div>
         </div>
         <div class="field">
-          <label for="lessonHtmlContent">HTML কন্টেন্ট</label>
-          <textarea class="textarea code" id="lessonHtmlContent" required placeholder="<!DOCTYPE html>..."></textarea>
+          <label for="lessonFileNameInput">ফাইলের সংরক্ষিত নাম (স্বয়ংক্রিয়, চাইলে বদলাতে পারেন)</label>
+          <input class="input" id="lessonFileNameInput" required placeholder="যেমন: 23-new-lesson.html" pattern="^[a-zA-Z0-9._\-]+\.html$" />
         </div>
+        <details class="setup-details" id="lessonCodeDetails">
+          <summary>উন্নত (ঐচ্ছিক): ফাইলের কোড দেখতে বা হাতে সম্পাদনা করতে চাইলে ক্লিক করুন</summary>
+          <div class="field" style="margin-top:10px;">
+            <label for="lessonHtmlContent">HTML কন্টেন্ট</label>
+            <textarea class="textarea code" id="lessonHtmlContent" placeholder="ফাইল নির্বাচন করলে এটি স্বয়ংক্রিয়ভাবে পূর্ণ হয়ে যাবে..."></textarea>
+          </div>
+        </details>
       </div>
       <div class="dialog-foot">
         <button type="button" class="btn" onclick="this.closest('dialog').close()">বাতিল</button>
-        <button type="submit" class="btn btn-primary" id="btnSaveLessonFile">☁ GitHub-এ সেভ ও পাবলিশ</button>
+        <button type="submit" class="btn btn-primary" id="btnSaveLessonFile">☁ পাবলিশ করুন</button>
       </div>
     </form>
   </dialog>
@@ -1600,40 +1711,23 @@
           setGate("status");
           const isInactive = authState.roleDoc && authState.roleDoc.active === false;
           document.getElementById("gateStatusTitle").textContent = isInactive
-            ? "আপনার অ্যাডমিন অ্যাক্সেস নিষ্ক্রিয় আছে"
-            : "অ্যাডমিন রোল কনফিগার করা হয়নি";
-          document.getElementById("gateStatusDesc").textContent = `আপনি ${authState.email} দিয়ে লগইন করেছেন।`;
+            ? "আপনার অ্যাডমিন অ্যাক্সেস সাময়িকভাবে বন্ধ আছে"
+            : "এই ইমেইলটি অ্যাডমিন তালিকায় নেই";
+          document.getElementById("gateStatusDesc").textContent = `আপনি ${authState.email} দিয়ে প্রবেশ করেছেন।`;
           document.getElementById("gateStatusInfo").textContent = isInactive
-            ? "সুপার অ্যাডমিন আপনার অ্যাকাউন্টটি সাময়িকভাবে নিষ্ক্রিয় করেছেন।"
-            : "নিরাপত্তার জন্য শুধুমাত্র Firestore-এর adminRoles কালেকশনে নিবন্ধিত ইমেইলই অ্যাডমিন প্যানেলে প্রবেশ করতে পারে।";
+            ? "প্রধান অ্যাডমিন আপনার অ্যাকাউন্টটি সাময়িকভাবে নিষ্ক্রিয় করেছেন।"
+            : "এই ইমেইলটি এখনো অ্যাডমিন হিসেবে অনুমোদিত নয়। প্রধান অ্যাডমিনের মাধ্যমে “রোল ও লগ” ট্যাব থেকে এই ইমেইলটি যুক্ত করে নিন।";
           document.getElementById("btnSendVerify").hidden = true;
-
-          const wrap = document.getElementById("gateBootstrapCodeWrap");
-          wrap.hidden = isInactive;
-          if (!isInactive) {
-            const nowIso = new Date().toISOString();
-            document.getElementById("gateBootstrapJson").textContent = JSON.stringify({
-              email: authState.email,
-              displayName: "Super Admin",
-              role: "super_admin",
-              active: true,
-              permissions: { students: true, content: true, settings: true, roles: true },
-              addedBy: "console-bootstrap",
-              createdAt: nowIso,
-              updatedAt: nowIso
-            }, null, 2);
-          }
           return;
         }
 
         if (!authState.emailVerified) {
           rolePill.hidden = true;
           setGate("status");
-          document.getElementById("gateStatusTitle").textContent = "ইমেইল ভেরিফাই করুন";
-          document.getElementById("gateStatusDesc").textContent = `${authState.email} অ্যাডমিন হিসেবে নিবন্ধিত আছে, তবে নিরাপত্তার জন্য ইমেইল ভেরিফিকেশন বাধ্যতামূলক।`;
-          document.getElementById("gateStatusInfo").textContent = "নিচের বাটনে ক্লিক করে ভেরিফিকেশন ইমেইল পাঠান, ইমেইলের লিংকে ক্লিক করুন এবং তারপর “পুনরায় যাচাই করুন” চাপুন।";
+          document.getElementById("gateStatusTitle").textContent = "১টি ধাপ বাকি: ইমেইল ভেরিফাই করুন";
+          document.getElementById("gateStatusDesc").textContent = `${authState.email} অ্যাডমিন হিসেবে অনুমোদিত! এখন শুধু ইমেইল নিশ্চিত করা প্রয়োজন।`;
+          document.getElementById("gateStatusInfo").textContent = "আপনার Gmail ইনবক্স (বা Spam ফোল্ডার) খুলে ভেরিফিকেশন লিংকে ১ বার ক্লিক করুন, তারপর নিচের “↻ ভেরিফাই করেছি — প্রবেশ করুন” বাটনে চাপুন।";
           document.getElementById("btnSendVerify").hidden = false;
-          document.getElementById("gateBootstrapCodeWrap").hidden = true;
           return;
         }
 
@@ -1692,7 +1786,27 @@
         window.switchTab(visibleTabs[nextIdx].id.replace("tab-", ""));
       });
 
-      /* ===== Login Actions ===== */
+      /* ===== Login & First-Time Setup Actions ===== */
+      window.switchAdminGateTab = function (mode) {
+        const isSetup = mode === "setup";
+        document.getElementById("authTabLogin").classList.toggle("active", !isSetup);
+        document.getElementById("authTabSetup").classList.toggle("active", isSetup);
+        document.getElementById("authTabLogin").setAttribute("aria-selected", String(!isSetup));
+        document.getElementById("authTabSetup").setAttribute("aria-selected", String(isSetup));
+        document.getElementById("adminLoginForm").hidden = isSetup;
+        document.getElementById("adminSetupForm").hidden = !isSetup;
+        document.getElementById("loginErrorBox").hidden = true;
+        document.getElementById("loginSuccessBox").hidden = true;
+      };
+
+      window.toggleAdminPw = function (inputId, btn) {
+        const input = document.getElementById(inputId);
+        if (!input) return;
+        const showing = input.type === "text";
+        input.type = showing ? "password" : "text";
+        if (btn) btn.textContent = showing ? "👁️" : "🙈";
+      };
+
       document.getElementById("adminLoginForm").addEventListener("submit", async (e) => {
         e.preventDefault();
         const errBox = document.getElementById("loginErrorBox");
@@ -1708,6 +1822,33 @@
           renderAuthState(nextState);
         } catch (err) {
           errBox.textContent = err.message || "লগইন করা যায়নি।";
+          errBox.hidden = false;
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      document.getElementById("adminSetupForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const errBox = document.getElementById("loginErrorBox");
+        const okBox = document.getElementById("loginSuccessBox");
+        errBox.hidden = true;
+        okBox.hidden = true;
+        const email = document.getElementById("setupEmailInput").value.trim();
+        const pw = document.getElementById("setupPasswordInput").value;
+        const pw2 = document.getElementById("setupPasswordConfirmInput").value;
+        if (pw !== pw2) {
+          errBox.textContent = "দুইটি পাসওয়ার্ড এক নয়। অনুগ্রহ করে একই পাসওয়ার্ড লিখুন।";
+          errBox.hidden = false;
+          return;
+        }
+        const btn = document.getElementById("adminSetupSubmitBtn");
+        btn.disabled = true;
+        try {
+          const nextState = await window.AdminService.registerFirstTimeAdmin(email, pw);
+          renderAuthState(nextState);
+        } catch (err) {
+          errBox.textContent = err.message || "পাসওয়ার্ড সেট করা যায়নি।";
           errBox.hidden = false;
         } finally {
           btn.disabled = false;
@@ -2058,6 +2199,8 @@
       /* ===== Cloud GitHub Secret & Content Management ===== */
       async function loadGithubSecretUI() {
         const chip = document.getElementById("ghStatusChip");
+        const banner = document.getElementById("ghReadyBanner");
+        const details = document.getElementById("ghConfigDetails");
         try {
           state.githubSecret = await window.AdminService.loadGithubSecret();
           if (state.githubSecret && state.githubSecret.token) {
@@ -2068,9 +2211,13 @@
             document.getElementById("ghCloudToken").placeholder = "ক্লাউডে সেভ করা আছে (পরিবর্তন করতে নতুন টোকেন লিখুন)";
             chip.className = "status-chip active";
             chip.textContent = "ক্লাউডে সংযুক্ত";
+            if (banner) banner.hidden = false;
+            if (details) details.open = false;
           } else {
             chip.className = "status-chip inactive";
             chip.textContent = "টোকেন সেভ করা নেই";
+            if (banner) banner.hidden = true;
+            if (details) details.open = true;
           }
         } catch (err) {
           chip.className = "status-chip blocked";
@@ -2096,6 +2243,10 @@
           const chip = document.getElementById("ghStatusChip");
           chip.className = "status-chip active";
           chip.textContent = "ক্লাউডে সংযুক্ত";
+          const banner = document.getElementById("ghReadyBanner");
+          const details = document.getElementById("ghConfigDetails");
+          if (banner) banner.hidden = false;
+          if (details) details.open = false;
           showToast("GitHub টোকেন নিরাপদে ক্লাউডে সেভ হয়েছে!");
         } catch (err) {
           showToast(err.message, "error");
@@ -2346,6 +2497,10 @@
         document.getElementById("lessonHtmlContent").value = "";
         document.getElementById("lessonTitleInput").value = "";
         document.getElementById("newLessonMenuAttachRow").hidden = isEdit;
+        const pickedSummary = document.getElementById("pickedFileSummary");
+        if (pickedSummary) pickedSummary.hidden = true;
+        const codeDetails = document.getElementById("lessonCodeDetails");
+        if (codeDetails) codeDetails.open = false;
 
         const targetSelect = document.getElementById("lessonTargetMenuSelect");
         targetSelect.innerHTML = `<option value="">এখনই মেনুতে যুক্ত করবেন না</option>` +
@@ -2359,6 +2514,10 @@
             const file = await window.AdminService.githubGetFile(state.githubSecret, path);
             state.editingLessonSha = file.sha;
             document.getElementById("lessonHtmlContent").value = file.content || "";
+            if (pickedSummary) {
+              pickedSummary.textContent = `✅ বর্তমান ফাইল লোড হয়েছে: ${path} (নতুন ফাইল বাছলে এটি বদলে যাবে)`;
+              pickedSummary.hidden = false;
+            }
           } catch (err) {
             showToast(err.message, "error");
             dlg.close();
@@ -2373,25 +2532,36 @@
         document.getElementById("lessonHtmlContent").value = text;
         const nameInput = document.getElementById("lessonFileNameInput");
         if (!nameInput.readOnly && !nameInput.value) {
-          const safeName = file.name.toLowerCase().replace(/[^a-z0-9._\-]/g, "-");
-          nameInput.value = safeName.endsWith(".html") ? safeName : safeName + ".html";
+          const baseOnly = file.name.replace(/\.html?$/i, "").toLowerCase().replace(/[^a-z0-9._\-]+/g, "-").replace(/^-+|-+$/g, "");
+          const safeName = (baseOnly && baseOnly.length >= 2) ? `${baseOnly}.html` : `lesson-${Date.now().toString(36)}.html`;
+          nameInput.value = safeName;
         }
         const titleInput = document.getElementById("lessonTitleInput");
         if (!titleInput.value) {
           const match = text.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || text.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i);
           if (match) titleInput.value = match[1].replace(/<[^>]+>/g, "").trim();
         }
+        const pickedSummary = document.getElementById("pickedFileSummary");
+        if (pickedSummary) {
+          const sizeKb = Math.max(1, Math.round((file.size || text.length) / 1024));
+          pickedSummary.textContent = `✅ ফাইল প্রস্তুত: ${file.name} (${bnDigits(sizeKb)} KB) — এখন “☁ পাবলিশ করুন” চাপলেই সাইটে যুক্ত হয়ে যাবে!`;
+          pickedSummary.hidden = false;
+        }
       };
 
       document.getElementById("lessonEditorForm").addEventListener("submit", async (e) => {
         e.preventDefault();
         const { folder, menusFile } = getContentTarget();
+        const html = document.getElementById("lessonHtmlContent").value;
+        if (!html || !html.trim()) {
+          showToast("আগে আপনার ডিভাইস থেকে একটি .html পাঠ ফাইল বাছুন।", "warn");
+          return;
+        }
         const btn = document.getElementById("btnSaveLessonFile");
         btn.disabled = true;
         try {
           const fileName = document.getElementById("lessonFileNameInput").value.trim();
           const targetPath = state.editingLessonPath || `${folder}/${fileName}`;
-          const html = document.getElementById("lessonHtmlContent").value;
           await window.AdminService.githubPutFile(
             state.githubSecret,
             targetPath,

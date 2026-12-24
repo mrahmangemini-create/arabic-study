@@ -191,6 +191,34 @@
     }
   }
 
+  async function registerFirstTimeAdmin(email, password) {
+    const cleanEmail = normalizeEmail(email);
+    const rawPassword = String(password || "");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+      throw new Error("অনুগ্রহ করে একটি সঠিক ইমেইল ঠিকানা (যেমন Gmail) লিখুন।");
+    }
+    if (rawPassword.length < 6) {
+      throw new Error("পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।");
+    }
+    try {
+      const { auth, authMod } = await getAdminClients();
+      const cred = await authMod.createUserWithEmailAndPassword(auth, cleanEmail, rawPassword);
+      try {
+        await authMod.sendEmailVerification(cred.user);
+      } catch (e) {}
+      return buildAuthState(cred.user);
+    } catch (err) {
+      const code = String((err && err.code) || "");
+      if (code === "auth/email-already-in-use") {
+        throw new Error("এই ইমেইল দিয়ে আগেই পাসওয়ার্ড তৈরি করা আছে। 'প্রবেশ করুন (লগইন)' ট্যাবে গিয়ে লগইন করুন (ভুলে গেলে 'রিসেট লিংক পাঠান' চাপুন)।");
+      }
+      if (code === "auth/weak-password") {
+        throw new Error("পাসওয়ার্ডটি আরও শক্তিশালী করুন (কমপক্ষে ৬ অক্ষর দিন)।");
+      }
+      throw new Error(mapAdminError(err, "প্রথমবার অ্যাকাউন্ট তৈরি করা যায়নি।"));
+    }
+  }
+
   async function signOutAdmin() {
     const { auth, authMod } = await getAdminClients();
     await authMod.signOut(auth);
@@ -747,6 +775,7 @@
     subscribeAuthState,
     getCurrentAuthState,
     signIn,
+    registerFirstTimeAdmin,
     signOutAdmin,
     sendVerificationEmail,
     sendAdminPasswordReset,
