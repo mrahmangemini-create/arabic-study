@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="interactive-lesson">
+  <meta name="design-style" content="terracotta">
+  <title>সূরা আল-কাহফ (পর্ব ৩): বৈশিষ্ট্য, ফজিলত, দাজ্জালের ফিতনা ও আখিরাতের প্রত্যাশা</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --background: #f9f3eb;
+      --surface-low: #f3e9dc;
+      --surface-mid: #ede0d0;
+      --surface-high: #e4d4c0;
+      --surface-card: #fcf8f3;
+      --surface-white: #ffffff;
+
+      --on-surface: #261b15;
+      --on-surface-muted: #57483f;
+
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+      --terracotta-border: #c98a6b;
+      --emerald-border: #b5d6c9;
+      --brass-border: #dfc99a;
+
+      --primary: #8b3a1e;
+      --primary-vivid: #b84a24;
+      --primary-hover: #722e16;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+      --secondary: #8f6524;
+      --secondary-container: #f7eedb;
+      --tertiary: #1d6356;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+      --danger: #b42318;
+      --danger-bg: #fef3f2;
+      --danger-border: #fecdca;
+
+      --font-headline: 'Noto Serif Bengali', 'Cormorant Garamond', serif;
+      --font-body: 'Noto Sans Bengali', system-ui, -apple-system, sans-serif;
+      --font-arabic: 'Amiri', serif;
+
+      --display-size: clamp(1.75rem, 1.25rem + 2vw, 2.75rem);
+      --h2-size: clamp(1.3rem, 1.08rem + 0.9vw, 1.78rem);
+      --h3-size: clamp(1.06rem, 0.98rem + 0.35vw, 1.25rem);
+      --body-size: clamp(0.98rem, 0.94rem + 0.16vw, 1.06rem);
+
+      --rounded: 10px;
+      --rounded-lg: 16px;
+      --rounded-full: 9999px;
+      --shadow-sm: 0 3px 14px rgb(38 27 21 / 0.05);
+      --shadow-md: 0 10px 28px rgb(38 27 21 / 0.08);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--background);
+    }
+
+    body {
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.72;
+      color: var(--on-surface);
+      background-color: var(--background);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    :where(a:any-link, button, input, select, summary):focus-visible {
+      outline: 3px solid var(--primary-vivid);
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: fixed;
+      left: 12px;
+      top: -100px;
+      z-index: 999;
+      background: var(--primary);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .skip-link:focus { top: 12px; }
+
+    .container {
+      width: 100%;
+      max-width: 1060px;
+      margin-inline: auto;
+      padding-inline: clamp(14px, 3vw, 28px);
+    }
+
+    /* Sticky Study Progress Bar */
+    .study-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(252, 248, 243, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-block: 10px;
+    }
+    .topbar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 18px;
+    }
+    .topbar-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .surah-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      border: 1px solid var(--terracotta-border);
+      color: var(--on-primary-container);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .topbar-progress-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .progress-bar-wrap {
+      flex: 1 1 220px;
+      max-width: 340px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .progress-track {
+      flex: 1;
+      height: 10px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-high);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary-vivid), var(--tertiary));
+      border-radius: var(--rounded-full);
+      transition: width 0.25s ease;
+    }
+    .progress-pct-text {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--tertiary);
+      min-width: 38px;
+      text-align: right;
+    }
+
+    /* Hero */
+    .hero-section {
+      padding-block: clamp(26px, 4vw, 48px) clamp(20px, 3vw, 32px);
+      border-bottom: 1px solid var(--outline-variant);
+      background: radial-gradient(circle at top right, #f3e4d3 0%, transparent 56%), var(--background);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: 22px;
+      align-items: center;
+    }
+    .hero-kicker {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--tertiary);
+      background: var(--tertiary-container);
+      border: 1px solid var(--emerald-border);
+      padding: 4px 12px;
+      border-radius: var(--rounded-full);
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      line-height: 1.24;
+      color: var(--on-surface);
+      margin-bottom: 12px;
+    }
+    h1 em {
+      font-style: normal;
+      color: var(--primary-vivid);
+    }
+    .hero-lead {
+      color: var(--on-surface-muted);
+      font-size: clamp(0.98rem, 0.94rem + 0.2vw, 1.08rem);
+      margin-bottom: 16px;
+    }
+    .section-jump-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .jump-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: 5px 12px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-card);
+      border: 1px solid var(--outline-variant);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .jump-pill:hover {
+      background: var(--primary-container);
+      border-color: var(--terracotta-border);
+      color: var(--on-primary-container);
+    }
+
+    .hero-summary-card {
+      background: var(--surface-card);
+      border: 1px solid var(--outline-variant);
+      border-top: 4px solid var(--primary-vivid);
+      border-radius: var(--rounded-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      gap: 10px;
+    }
+    .hero-stat-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .mini-stat {
+      background: var(--surface-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: 10px 12px;
+    }
+    .mini-stat strong {
+      display: block;
+      font-family: var(--font-headline);
+      font-size: 1.3rem;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+    .mini-stat span {
+      font-size: 0.78rem;
+      color: var(--on-surface-muted);
+      font-weight: 600;
+    }
+
+    /* Main Sections */
+    main {
+      padding-block: clamp(22px, 3vw, 38px) clamp(40px, 6vw, 72px);
+      display: flex;
+      flex-direction: column;
+      gap: clamp(24px, 3.5vw, 40px);
+    }
+
+    .module-card {
+      background: var(--surface-card);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: clamp(18px, 3vw, 28px);
+      box-shadow: var(--shadow-sm);
+    }
+    .module-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .module-badge {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--on-primary-container);
+      background: var(--primary-container);
+      border: 1px solid var(--terracotta-border);
+      padding: 2px 10px;
+      border-radius: var(--rounded-full);
+      margin-bottom: 6px;
+    }
+    .module-badge.emerald {
+      color: var(--on-tertiary-container);
+      background: var(--tertiary-container);
+      border-color: var(--emerald-border);
+    }
+    h2 {
+      font-family: var(--font-headline);
+      font-size: var(--h2-size);
+      line-height: 1.3;
+      color: var(--on-surface);
+    }
+    h3 {
+      font-family: var(--font-headline);
+      font-size: var(--h3-size);
+      line-height: 1.38;
+      color: var(--on-surface);
+    }
+    .module-lead {
+      color: var(--on-surface-muted);
+      margin-bottom: 16px;
+    }
+
+    /* Arabic Typography */
+    .ar-quote {
+      font-family: var(--font-arabic);
+      font-size: clamp(1.3rem, 1.15rem + 0.65vw, 1.68rem);
+      line-height: 2.05;
+      direction: rtl;
+      text-align: right;
+      color: var(--on-surface);
+      background: var(--surface-white);
+      border: 1px solid var(--outline-variant);
+      border-right: 4px solid var(--primary-vivid);
+      border-radius: var(--rounded);
+      padding: 14px 16px;
+      margin-block: 10px;
+    }
+    .ar-inline {
+      font-family: var(--font-arabic);
+      font-size: 1.25em;
+      font-weight: 700;
+      color: var(--primary);
+      padding-inline: 3px;
+    }
+    .ar-highlight {
+      color: var(--primary-vivid);
+      font-weight: 700;
+    }
+    .ref-meta {
+      font-size: 0.82rem;
+      color: var(--on-surface-muted);
+      margin-top: 6px;
+    }
+
+    /* Interactive Tabs (Modern Web Guidance: horizontal scroll, aria-selected underline border) */
+    .tabs-bar {
+      display: flex;
+      overflow-x: auto;
+      gap: 6px;
+      border-bottom: 1px solid var(--outline-variant);
+      margin-bottom: 16px;
+      scrollbar-width: thin;
+    }
+    .tab-btn {
+      position: relative;
+      flex: none;
+      min-height: 44px;
+      padding: 10px 14px;
+      border: none;
+      background: transparent;
+      color: var(--on-surface-muted);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      scroll-snap-align: start;
+    }
+    .tab-btn:hover {
+      color: var(--primary);
+    }
+    .tab-btn[aria-selected="true"] {
+      color: var(--primary);
+    }
+    .tab-btn[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      border-block-end: 3px solid var(--primary-vivid);
+    }
+    .tab-panel-inner {
+      background: var(--surface-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: 16px;
+    }
+
+    /* Grids & Interactive Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .choice-card {
+      text-align: left;
+      background: var(--surface-white);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: 14px;
+      min-height: 44px;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--on-surface);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+    }
+    .choice-card:hover {
+      border-color: var(--terracotta-border);
+      background: var(--primary-container);
+    }
+    .choice-card[aria-pressed="true"] {
+      border-color: var(--primary-vivid);
+      background: var(--primary-container);
+      box-shadow: inset 0 0 0 1px var(--primary-vivid);
+    }
+    .choice-card .num-tag {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-mid);
+      color: var(--on-surface);
+    }
+    .choice-card[aria-pressed="true"] .num-tag {
+      background: var(--primary-vivid);
+      color: #fff;
+    }
+
+    .detail-stage {
+      margin-top: 14px;
+      background: var(--surface-white);
+      border: 1px solid var(--terracotta-border);
+      border-radius: var(--rounded);
+      padding: 16px;
+      display: grid;
+      gap: 8px;
+    }
+
+    /* Callouts & Disclosures */
+    .callout {
+      padding: 14px 16px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--emerald-border);
+      background: var(--tertiary-container);
+      color: var(--on-surface);
+      margin-block: 12px;
+    }
+    .callout.warn {
+      border-color: var(--brass-border);
+      background: var(--secondary-container);
+    }
+    .callout.terracotta {
+      border-color: var(--terracotta-border);
+      background: var(--primary-container);
+    }
+
+    details.study-disclosure {
+      margin-top: 12px;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-white);
+      padding: 10px 14px;
+    }
+    details.study-disclosure summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--primary);
+      min-height: 28px;
+    }
+    details.study-disclosure .disclosure-body {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--outline-variant);
+      display: grid;
+      gap: 10px;
+    }
+
+    /* Dajjal Time Duration Stepper */
+    .time-pill-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .time-card-btn {
+      min-height: 44px;
+      padding: 11px 10px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-white);
+      font-family: inherit;
+      cursor: pointer;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      align-items: center;
+    }
+    .time-card-btn strong {
+      font-size: 0.94rem;
+      color: var(--primary);
+    }
+    .time-card-btn span {
+      font-size: 0.78rem;
+      color: var(--on-surface-muted);
+    }
+    .time-card-btn[aria-pressed="true"] {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary);
+      box-shadow: inset 0 0 0 1px var(--tertiary);
+    }
+    .time-card-btn[aria-pressed="true"] strong {
+      color: var(--on-tertiary-container);
+    }
+
+    /* Story Timeline Stepper */
+    .timeline-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .timeline-dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .step-dot-btn {
+      min-width: 36px;
+      min-height: 36px;
+      padding: 4px 10px;
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-white);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--on-surface-muted);
+      cursor: pointer;
+    }
+    .step-dot-btn[aria-pressed="true"] {
+      background: var(--primary-vivid);
+      border-color: var(--primary-vivid);
+      color: #fff;
+    }
+    .btn {
+      min-height: 40px;
+      padding: 8px 14px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--surface-white);
+      color: var(--on-surface);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary-vivid);
+      border-color: var(--primary-vivid);
+      color: #fff;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      color: #fff;
+    }
+
+    /* Paradox Contrast Table */
+    .contrast-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-white);
+    }
+    table.contrast-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    .contrast-table caption {
+      text-align: left;
+      padding: 10px 14px;
+      font-weight: 700;
+      color: var(--on-surface-muted);
+      background: var(--surface-low);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .contrast-table th, .contrast-table td {
+      padding: 11px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    .contrast-table th {
+      background: var(--surface-low);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .contrast-table tr:last-child td { border-bottom: none; }
+
+    /* Quiz Section */
+    .quiz-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding: 12px 14px;
+      border-radius: var(--rounded);
+      background: var(--surface-low);
+      border: 1px solid var(--outline-variant);
+    }
+    .quiz-progress-track {
+      height: 8px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-high);
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .quiz-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      transition: width 0.25s ease;
+    }
+    .quiz-grid {
+      display: grid;
+      gap: 14px;
+    }
+    .quiz-card {
+      background: var(--surface-white);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: 16px;
+      display: grid;
+      gap: 10px;
+    }
+    .quiz-q-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      font-weight: 700;
+    }
+    .quiz-num {
+      flex-shrink: 0;
+      font-size: 0.78rem;
+      padding: 2px 9px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-low);
+      color: var(--on-surface-muted);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .quiz-opt {
+      min-height: 44px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-card);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      text-align: left;
+      cursor: pointer;
+    }
+    .quiz-opt:hover {
+      border-color: var(--primary);
+      background: var(--primary-container);
+    }
+    .quiz-opt.is-right {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary);
+      color: var(--on-tertiary-container);
+    }
+    .quiz-opt.is-wrong-pick {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+    .quiz-feedback {
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+    }
+    .quiz-feedback.is-ok {
+      background: var(--tertiary-container);
+      border: 1px solid var(--emerald-border);
+      color: var(--on-tertiary-container);
+    }
+    .quiz-feedback.is-bad {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger);
+    }
+    .summary-card {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: var(--rounded);
+      background: var(--primary-container);
+      border: 1px solid var(--terracotta-border);
+      font-weight: 600;
+    }
+
+    @media (max-width: 820px) {
+      .hero-grid, .grid-2, .grid-4, .time-pill-row, .quiz-options {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .progress-bar-wrap {
+        max-width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">মূল পাঠে যান</a>
+
+  <header class="study-topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-meta">
+        <span class="surah-chip">সূরা ১৮: আল-কাহফ • পর্ব ৩</span>
+        <span class="topbar-progress-label" id="hdr-quiz-count">কুইজ সম্পন্ন: ০ / ১০</span>
+      </div>
+      <div class="progress-bar-wrap">
+        <div class="progress-track" role="progressbar" aria-label="পাঠের সামগ্রিক অগ্রগতি" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="lesson-progress-role">
+          <div class="progress-fill" id="progress-fill-el"></div>
+        </div>
+        <span class="progress-pct-text" id="hdr-pct-label">০%</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero-section" aria-labelledby="lesson-heading">
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-kicker">তাদাব্বুরে কুরআন • ইন্টারঅ্যাকটিভ স্টাডি গাইড</span>
+        <h1 id="lesson-heading">সূরা আল-কাহফ: <em>বৈশিষ্ট্য, ফজিলত, দাজ্জালের ফিতনা</em> ও আখিরাতের প্রত্যাশা</h1>
+        <p class="hero-lead">
+          নাজিলের পটভূমি থেকে শুরু করে প্রথম ১০ আয়াতের সুরক্ষা, জুমুআরের নূর, দাজ্জাল ও ইয়াজূজ-মাজূজের বিস্তারিত হাদীস এবং সূরার ৪টি কাহিনী জুড়ে প্রবাহিত “বস্তুবাদের বিরুদ্ধে আখিরাতের প্রত্যাশা”—সবকিছু ধাপে ধাপে অনুশীলনসহ বুঝে নিন।
+        </p>
+        <nav class="section-jump-pills" aria-label="পাঠের বিভাগসমূহ">
+          <a href="#sec-structure" class="jump-pill">১. ৪ কাহিনী ও ৩ প্রশ্ন</a>
+          <a href="#sec-hadith-virtues" class="jump-pill">২. ফজিলত ও তিলাওয়াত</a>
+          <a href="#sec-dajjal-timeline" class="jump-pill">৩. দাজ্জালের ফিতনা ও ঈসা (আঃ)</a>
+          <a href="#sec-paradox" class="jump-pill">৪. বস্তুবাদ বনাম আখিরাত</a>
+          <a href="#sec-quiz" class="jump-pill">৫. ১০ প্রশ্নের কুইজ</a>
+        </nav>
+      </div>
+
+      <aside class="hero-summary-card" aria-label="সূরার মূল পরিসংখ্যান">
+        <h2 style="font-size:1.1rem; color:var(--primary);">এই পর্বে যা যা শিখবেন</h2>
+        <div class="hero-stat-row">
+          <div class="mini-stat">
+            <strong>৩টি প্রশ্ন</strong>
+            <span>২টি কাহফে, ১টি বনি ইসরাঈলে (৮৫)</span>
+          </div>
+          <div class="mini-stat">
+            <strong>৪টি কাহিনী</strong>
+            <span>একই আখিরাতকেন্দ্রিক মূল সুর</span>
+          </div>
+          <div class="mini-stat">
+            <strong>৫টি হাদীস</strong>
+            <span>দাজ্জাল, জুমুআহ ও শেষ যুগের চিত্র</span>
+          </div>
+          <div class="mini-stat">
+            <strong>৪০ দিন</strong>
+            <span>ফিতনার সময়কাল ও সালাতের হিসাব</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <main id="main-content" class="container">
+
+    <!-- SECTION 1: Structure & 4 Stories -->
+    <section class="module-card" id="sec-structure" aria-labelledby="h-structure">
+      <div class="module-head">
+        <div>
+          <span class="module-badge">অংশ ১ • সূরার কাঠামো</span>
+          <h2 id="h-structure">৩টি প্রশ্নের জবাব ও সূরা আল-কাহফের ৪টি কাহিনী</h2>
+        </div>
+      </div>
+
+      <p class="module-lead">
+        তৎকালীন মদিনার ইহুদি পণ্ডিতদের বাতলে দেওয়া ৩টি প্রশ্নের জবাব স্বরূপ সূরা আল-কাহফ নাজিল হয়েছিল। উক্ত ৩টি প্রশ্নের মধ্যে <strong>২টির জবাব</strong> এই সূরায় রয়েছে এবং বাকি প্রশ্নটির জবাব রয়েছে <strong>সূরা বনি ইসরাঈলের ৮৫ নং আয়াতে</strong>। নিচের প্রতিটি কার্ডে ক্লিক করে সূরার ৪টি কাহিনী ও তাদের মূল শিক্ষা দেখুন:
+      </p>
+
+      <div class="grid-4" id="story-selector-grid" role="group" aria-label="সূরা কাহাফের ৪টি কাহিনী নির্বাচন"></div>
+      <div class="detail-stage" id="story-detail-stage" aria-live="polite"></div>
+    </section>
+
+    <!-- SECTION 2: Virtues, Hafiza Meaning & Understanding Quran -->
+    <section class="module-card" id="sec-hadith-virtues" aria-labelledby="h-hadith">
+      <div class="module-head">
+        <div>
+          <span class="module-badge emerald">অংশ ২ • হাদীস ১, ২ ও ৩</span>
+          <h2 id="h-hadith">দাজ্জাল থেকে সুরক্ষা, জুমুআর নূর এবং বুঝে কুরআন পাঠ</h2>
+        </div>
+      </div>
+
+      <div class="tabs-bar" id="virtue-tabs" role="tablist" aria-label="ফজিলত ও হাদীস বিশ্লেষণ ট্যাব">
+        <button type="button" class="tab-btn" role="tab" id="vtab-1" aria-selected="true" onclick="selectVirtueTab(0)">হাদীস ১: প্রথম ১০ আয়াত</button>
+        <button type="button" class="tab-btn" role="tab" id="vtab-2" aria-selected="false" onclick="selectVirtueTab(1)">হাদীস ২: শুরু বনাম শেষ অংশ</button>
+        <button type="button" class="tab-btn" role="tab" id="vtab-3" aria-selected="false" onclick="selectVirtueTab(2)">হাদীস ৩: জুমুআর নূর ও সতর্কতা</button>
+      </div>
+
+      <div role="tabpanel" id="vpanel-0" aria-labelledby="vtab-1">
+        <div class="tab-panel-inner">
+          <h3>হাদীস-১: প্রথম ১০ আয়াত মুখস্থ ও দাজ্জাল থেকে সুরক্ষা</h3>
+          <div class="ar-quote" lang="ar" dir="rtl">
+            «مَنْ <span class="ar-highlight">حَفِظَ</span> عَشْرَ آيَاتٍ مِنْ أَوَّلِ سُورَةِ الْكَهْفِ عُصِمَ مِنْ فِتْنَةِ الدَّجَّالِ»
+          </div>
+          <p>
+            আবু দারদা (রাঃ) হতে বর্ণিত: রাসূলুল্লাহ ﷺ বলেছেন, <strong>“যে ব্যক্তি সূরা আল-কাহাফ-এর প্রথম দশটি আয়াত মুখস্থ করবে, তাকে দাজ্জালের অনিষ্ট হতে নিরাপদ রাখা হবে।”</strong>
+          </p>
+          <p class="ref-meta">সূত্র: সহীহ মুসলিম ৮০৯, আবু দাউদ ৪৩২৩, তিরমিযী ২৮৮৬, আহমাদ ২১৭১২, মুসতাদরাক হাকিম ৩৩৯১, সুনানুল কুবরা বায়হাকী ৫৯৯৭, রিয়াদুস সলিহীন ১০২৮।</p>
+
+          <div class="callout terracotta">
+            <strong><span class="ar-inline" lang="ar" dir="rtl">حَفِظَ</span> শব্দের ৪টি গভীর দিক (ইন্টারঅ্যাকটিভ কার্ড):</strong>
+            <div class="grid-2" id="hafiza-grid" style="margin-top:10px;"></div>
+            <div id="hafiza-note" class="detail-stage" style="margin-top:10px;" aria-live="polite"></div>
+          </div>
+
+          <div class="callout warn">
+            <strong>মৌলিক প্রশ্ন:</strong> দাজ্জাল মুসলিমদের অতীতের কোনো ইস্যু নয়—এটি ভবিষ্যতের চ্যালেঞ্জ। <em>দাজ্জাল আমাদের কী ধরনের বিপদে ফেলবে তা বুঝলেই কেবল এই আয়াতগুলোর মাধ্যমে আমরা নিজেদের রক্ষা করতে পারব।</em>
+          </div>
+        </div>
+      </div>
+
+      <div role="tabpanel" id="vpanel-1" aria-labelledby="vtab-2" hidden>
+        <div class="tab-panel-inner">
+          <h3>হাদীস-২: শুরু বনাম শেষ অংশ বর্ণনার তুলনা</h3>
+          <div class="ar-quote" lang="ar" dir="rtl">
+            قَالَ شُعْبَةُ <span class="ar-highlight">مِنْ آخِرِ الْكَهْفِ</span> . وَقَالَ هَمَّامٌ <span class="ar-highlight">مِنْ أَوَّلِ الْكَهْفِ</span> كَمَا قَالَ هِشَامٌ
+          </div>
+          <p>
+            কাতাদা (রহঃ) উক্ত সনদে হাদীসটি বর্ণনা করেছেন। তবে রাবী <strong>শু‘বা (রহঃ)</strong> বলেছেন—<em>সূরা কাহাফের শেষ অংশ থেকে</em> (<span class="ar-inline" lang="ar" dir="rtl">مِنْ آخِرِ الْكَهْفِ</span>), আর রাবী <strong>হাম্মাম (রহঃ)</strong> ও <strong>হিশাম (রহঃ)</strong> বলেছেন—<em>সূরা কাহাফের শুরু হতে</em> (<span class="ar-inline" lang="ar" dir="rtl">مِنْ أَوَّلِ الْكَهْفِ</span>)।
+          </p>
+          <p class="ref-meta">গ্রন্থ: সহীহ মুসলিম (ইসলামিক ফাউন্ডেশন) | অধ্যায়: ফাযাইলুল কুরআন | হাদীস নাম্বার: ১৭৫৭</p>
+          <div class="grid-2" style="margin-top:12px;">
+            <div class="callout terracotta" style="margin:0;">
+              <strong>হিশাম ও হাম্মাম (রহঃ)-এর বর্ণনা</strong>
+              <p>সূরা আল-কাহাফের <strong>প্রথম দিকের ১০ আয়াত</strong> মুখস্থ ও বুঝে পাঠ করার কথা এসেছে।</p>
+            </div>
+            <div class="callout" style="margin:0;">
+              <strong>শু‘বা (রহঃ)-এর বর্ণনা</strong>
+              <p>সূরা আল-কাহাফের <strong>শেষ দিকের ১০ আয়াত</strong> পাঠ ও রক্ষার কথা উল্লিখিত হয়েছে—অতএব প্রথম ও শেষ উভয় অংশই গুরুত্বের দাবি রাখে।</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div role="tabpanel" id="vpanel-2" aria-labelledby="vtab-3" hidden>
+        <div class="tab-panel-inner">
+          <h3>হাদীস-৩: জুমুআরের দিন সূরা কাহাফ পাঠ ও বুঝে পড়ার তাগিদ</h3>
+          <div class="ar-quote" lang="ar" dir="rtl">
+            «مَنْ قَرَأَ سُورَةَ الْكَهْفِ فِي يَوْمِ الْجُمُعَةِ أَضَاءَ لَهُ النُّورُ مَا بَيْنَ الْجُمُعَتَيْنِ»
+          </div>
+          <p>
+            আবু সা‘ঈদ আল-খুদরী (রাঃ) হতে বর্ণিত: নবী ﷺ বলেছেন, <strong>“যে ব্যক্তি জুমুআর দিন সূরা আল-কাহাফ পড়বে, তার (ঈমানের) নূর এ জুমুআহ হতে আগামী জুমুআহ পর্যন্ত চমকাতে থাকবে।”</strong>
+          </p>
+          <p class="ref-meta">সূত্র: বায়হাকী (দা‘ওয়াতুল কাবীর), সুনানুল কুবরা ৫৯৯৬, ইরওয়া ৬২৬, সহীহ আত-তারগীব ৭৩৬, সহীহ আল-জামি‘ ৬৪৭০।</p>
+
+          <div class="callout warn">
+            <strong>না বুঝে কুরআন পাঠ একটি বড় বিভ্রান্তি:</strong> বিশেষ করে এই উপমহাদেশে না বুঝে কুরআন পড়াকেই যথেষ্ট মনে করা হয়—এই মনোভাবটি ইহুদিদের ঐতিহ্য। কুরআন নিজেই এ বিষয়ে ৩টি সতর্কবার্তা ও ১টি আলোর পথ দিয়েছে:
+          </div>
+
+          <div class="grid-2" style="margin-top:10px;">
+            <article class="choice-card" style="cursor:default;">
+              <span class="num-tag">সূরা জুমুআহ (৬২:৫)</span>
+              <div class="ar-quote" lang="ar" dir="rtl" style="font-size:1.25rem; margin:4px 0;">
+                مَثَلُ الَّذِينَ حُمِّلُوا التَّوْرَاةَ ثُمَّ لَمْ يَحْمِلُوهَا كَمَثَلِ الْحِمَارِ يَحْمِلُ أَسْفَارًا
+              </div>
+              <p style="font-size:0.9rem;">যাদের তাওরাতের ভার দেওয়া হয়েছিল, তারপর তারা তা অনুসরণ করেনি—তাদের দৃষ্টান্ত হলো গাধার মতো, যে গ্রন্থরাজির বোঝা বইছে।</p>
+            </article>
+            <article class="choice-card" style="cursor:default;">
+              <span class="num-tag">সূরা বাকারা (২:৭৮)</span>
+              <div class="ar-quote" lang="ar" dir="rtl" style="font-size:1.25rem; margin:4px 0;">
+                وَمِنْهُمْ أُمِّيُّونَ لَا يَعْلَمُونَ الْكِتَابَ إِلَّا أَمَانِيَّ وَإِنْ هُمْ إِلَّا يَظُنُّونَ
+              </div>
+              <p style="font-size:0.9rem;">তাদের মধ্যে নিরক্ষর যারা ধর্মগ্রন্থ সম্বন্ধে উপকথা ছাড়া বেশি জানে না, আর তারা শুধু আন্দাজের ওপর চলে।</p>
+            </article>
+            <article class="choice-card" style="cursor:default;">
+              <span class="num-tag">সূরা বাকারা (২:১২১)</span>
+              <div class="ar-quote" lang="ar" dir="rtl" style="font-size:1.25rem; margin:4px 0;">
+                الَّذِينَ آتَيْنَاهُمُ الْكِتَابَ يَتْلُونَهُ حَقَّ تِلَاوَتِهِ أُولَٰئِكَ يُؤْمِنُونَ بِهِ
+              </div>
+              <p style="font-size:0.9rem;">যাদের আমরা গ্রন্থ দিয়েছি তারা যথার্থভাবে (হক আদায় করে) তা অধ্যয়ন করে—তারাই এতে ঈমান আনে; আর যারা অবিশ্বাস করে তারাই ক্ষতিগ্রস্ত।</p>
+            </article>
+            <article class="choice-card" style="cursor:default; border-color:var(--emerald-border); background:var(--tertiary-container);">
+              <span class="num-tag" style="background:var(--tertiary); color:#fff;">সূরা নূর (২৪:৩৫) — আলোর পথ</span>
+              <div class="ar-quote" lang="ar" dir="rtl" style="font-size:1.25rem; margin:4px 0; border-right-color:var(--tertiary);">
+                نُورٌ عَلَىٰ نُورٍ ۗ يَهْدِي اللَّهُ لِنُورِهِ مَنْ يَشَاءُ
+              </div>
+              <p style="font-size:0.9rem;">আলোর ওপরে আলো! আল্লাহ তাঁর আলোর দিকে যাকে ইচ্ছা করেন পথ দেখিয়ে নেন—বুঝে কুরআন পড়লে অন্তরে ঈমানের সেই নূর জাগ্রত হয়।</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: Dajjal & End Times Interactive Explorer -->
+    <section class="module-card" id="sec-dajjal-timeline" aria-labelledby="h-dajjal">
+      <div class="module-head">
+        <div>
+          <span class="module-badge">অংশ ৩ • হাদীস ৪ ও ৫</span>
+          <h2 id="h-dajjal">দাজ্জালের ৪০ দিনের ফিতনা, ঈসা (আঃ) ও ইয়াজূজ-মাজূজের ঘটনাপ্রবাহ</h2>
+        </div>
+      </div>
+
+      <p class="module-lead">
+        নাওয়াস ইবনু সামআন (রাঃ) থেকে বর্ণিত (সুনান আবু দাউদ ৪২৭০ ও সহীহ মুসলিম ৭১০৬) দীর্ঘ হাদীসে রাসূলুল্লাহ ﷺ শেষ যুগের পূর্ণ চিত্র তুলে ধরেছেন। নিচে ৪০ দিনের সময়ের হিসাব ও ৭ ধাপের ঘটনাপ্রবাহ ঘুরে দেখুন:
+      </p>
+
+      <h3 style="margin-bottom:10px;">ক. দাজ্জালের ৪০ দিনের সময়কাল ও সালাতের হিসাব</h3>
+      <div class="time-pill-row" id="time-pill-row" role="group" aria-label="দাজ্জালের ৪০ দিনের সময়কাল"></div>
+      <div class="callout" id="time-detail-box" aria-live="polite" style="margin-top:0; margin-bottom:20px;"></div>
+
+      <h3 style="margin-bottom:10px;">খ. ৭ ধাপে পূর্ণ ঘটনাপ্রবাহ (স্টেপার)</h3>
+      <div class="timeline-nav">
+        <div class="timeline-dots" id="timeline-dots" role="group" aria-label="ঘটনাপ্রবাহের ধাপসমূহ"></div>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn" id="tl-prev-btn" onclick="stepTimeline(-1)">← আগের ধাপ</button>
+          <button type="button" class="btn btn-primary" id="tl-next-btn" onclick="stepTimeline(1)">পরবর্তী ধাপ →</button>
+        </div>
+      </div>
+      <div class="detail-stage" id="timeline-stage" aria-live="polite"></div>
+
+      <details class="study-disclosure">
+        <summary>মূল আরবি হাদীস-৪ (আবু দাউদ ৪২৭০) ও হাদীস-৫ (মুসলিম ৭১০৬)-এর মূল অংশ দেখুন</summary>
+        <div class="disclosure-body">
+          <div>
+            <strong>সুনান আবু দাউদ (৪২৭০) — প্রধান করণীয় অংশ:</strong>
+            <div class="ar-quote" lang="ar" dir="rtl">
+              «إِنْ يَخْرُجْ وَأَنَا فِيكُمْ فَأَنَا حَجِيجُهُ دُونَكُمْ، وَإِنْ يَخْرُجْ وَلَسْتُ فِيكُمْ فَامْرُؤٌ حَجِيجُ نَفْسِهِ، وَاللَّهُ خَلِيفَتِي عَلَى كُلِّ مُسْلِمٍ، فَمَنْ أَدْرَكَهُ مِنْكُمْ فَلْيَقْرَأْ عَلَيْهِ فَوَاتِحَ سُورَةِ الْكَهْفِ فَإِنَّهَا جِوَارُكُمْ مِنْ فِتْنَتِهِ»
+            </div>
+            <p style="font-size:0.9rem; color:var(--on-surface-muted);">“আমি যদি তোমাদের মাঝে থাকা অবস্থায় সে বের হয়, তবে আমিই তাকে প্রতিহত করব; আর যদি আমি না থাকি, তবে প্রত্যেক মুসলিম নিজের পক্ষ থেকে প্রতিহত করবে এবং আল্লাহ প্রত্যেক মুসলিমের অভিভাবক (খলীফা)। তোমাদের যে কেউ তাকে পাবে সে যেন তার সামনে সূরা কাহফের প্রথম দিকের আয়াতগুলো পাঠ করে—কেননা তা পাঠ করলে তোমরা তার ফিতনা থেকে নিরাপদ থাকবে।”</p>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- SECTION 4: Materialism vs Akhirah Contrast -->
+    <section class="module-card" id="sec-paradox" aria-labelledby="h-paradox">
+      <div class="module-head">
+        <div>
+          <span class="module-badge emerald">অংশ ৪ • সূরার মূল দর্শন (পৃষ্ঠা ৫–৭)</span>
+          <h2 id="h-paradox">বস্তুবাদের বিরুদ্ধে লড়াই ও আখিরাতের চিরন্তন প্রত্যাশা</h2>
+        </div>
+      </div>
+
+      <p class="module-lead">
+        কিয়ামতের আগে পৃথিবী যেমন একদিকে ভোগবিলাস ও বাহ্যিক সৌন্দর্যে ঝলমলে হবে, অন্যদিকে আধ্যাত্মিকভাবে হবে সবচেয়ে দূষিত ও রক্তক্ষয়ী। তাই সূরা আল-কাহফের শুরুতেই (১৮:২–৩) ও ৪টি কাহিনী জুড়ে আমাদের প্রত্যাশাকে দুনিয়া থেকে আখিরাতে স্থাপন করার আহ্বান জানানো হয়েছে:
+      </p>
+
+      <div class="tabs-bar" id="paradox-tabs" role="tablist" aria-label="আয়াত ও বৈপরীত্য বিশ্লেষণ">
+        <button type="button" class="tab-btn" role="tab" id="ptab-1" aria-selected="true" onclick="selectParadoxTab(0)">১. পৃথিবীর দুই বিপরীত চিত্র</button>
+        <button type="button" class="tab-btn" role="tab" id="ptab-2" aria-selected="false" onclick="selectParadoxTab(1)">২. ১৮:২–৩ (بَأْسًا ও مَاكِثِينَ)</button>
+        <button type="button" class="tab-btn" role="tab" id="ptab-3" aria-selected="false" onclick="selectParadoxTab(2)">৩. ৪ কাহিনীর প্রত্যাশা তুলনা</button>
+      </div>
+
+      <div role="tabpanel" id="ppanel-0" aria-labelledby="ptab-1">
+        <div class="tab-panel-inner">
+          <h3>দাজ্জালের সময়ে পৃথিবীর ৪টি বড় বৈপরীত্য</h3>
+          <div class="grid-2" style="margin-top:10px;">
+            <div class="callout terracotta" style="margin:0;">
+              <strong>১. মন্ত্রমুগ্ধকর দুনিয়া ও প্রাকৃতিক ভেলকি</strong>
+              <p style="font-size:0.92rem;">দাজ্জাল বৃষ্টি নামাবে, বন্ধ্যা জমিতে ফসল ফলাবে ও মৃতকে জীবিত দেখানোর ভেলকিতে দুনিয়াকে আগের চেয়ে অনেক বেশি লোভনীয় করে তুলবে।</p>
+            </div>
+            <div class="callout warn" style="margin:0;">
+              <strong>২. পৃথিবীকে জান্নাত মনে করার ধোঁকা</strong>
+              <p style="font-size:0.92rem;">মানুষ যদি পৃথিবীকেই জান্নাত ভেবে বসে, তবে মৃত্যুর পরের জান্নাতের জন্য অপেক্ষা করবে কেন? দাজ্জাল এমন বস্তুগত সৌন্দর্যেরই প্রলোভন আনবে।</p>
+            </div>
+            <div class="callout" style="margin:0;">
+              <strong>৩. জঘন্যতম যুদ্ধ ও আধ্যাত্মিক কলুষতা</strong>
+              <p style="font-size:0.92rem;">যখন পৃথিবী বৈষয়িক অর্থে সবচেয়ে সাজানো, ঠিক তখনই হবে সর্বকালের সবচেয়ে বড় রক্তপাত, বিপর্যয় ও আধ্যাত্মিক পতন।</p>
+            </div>
+            <div class="callout terracotta" style="margin:0;">
+              <strong>৪. চূড়ান্ত সংগ্রাম ও জয়ের একমাত্র শর্ত</strong>
+              <p style="font-size:0.92rem;">ইন্দ্রিয়গ্রাহ্য পার্থিব যুদ্ধে মুসলিমরা বাহ্যিকভাবে বারবার কোণঠাসা হলেও, আখিরাতের ওপর আশা স্থাপন করলেই কেবল ঈমানী বিজয় অর্জিত হবে।</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div role="tabpanel" id="ppanel-1" aria-labelledby="ptab-2" hidden>
+        <div class="tab-panel-inner">
+          <h3>সূরার শুরুতেই আসন্ন যুদ্ধের সতর্কতা ও অনন্য জান্নাত-আহ্বান</h3>
+          <div class="ar-quote" lang="ar" dir="rtl">
+            قَيِّمًا لِّيُنذِرَ <span class="ar-highlight">بَأْسًا شَدِيدًا</span> مِّن لَّدُنْهُ وَيُبَشِّرَ الْمُؤْمِنِينَ الَّذِينَ يَعْمَلُونَ الصَّالِحَاتِ أَنَّ لَهُمْ أَجْرًا حَسَنًا ﴿٢﴾ <span class="ar-highlight">مَّاكِثِينَ فِيهِ أَبَدًا</span> ﴿٣﴾
+          </div>
+          <p><strong>গুরুত্বপূর্ণ ভাষাগত দিকসমূহ:</strong></p>
+          <ul style="padding-inline-start:20px; display:grid; gap:6px; margin-top:6px;">
+            <li><strong><span class="ar-inline" lang="ar" dir="rtl">بَأْسًا</span> (বা’সান):</strong> কুরআনে এ শব্দটি সাধারণত দুনিয়ার তীব্র যুদ্ধের অর্থে ব্যবহৃত হয় (তাফসিরবিদদের মতে দুনিয়া ও আখিরাত উভয়ের জন্যও হতে পারে)। এখানে আসন্ন এক ভয়াবহ যুদ্ধ ও পরীক্ষার সতর্কতা দেওয়া হয়েছে।</li>
+            <li><strong>যুদ্ধ ও অভিনন্দনের সম্পর্ক:</strong> যখন আল্লাহ ভয়াবহ যুদ্ধের কথা বলেই পরক্ষণে মুমিনদের সুসংবাদ দেন, তখন এর অর্থ দাঁড়ায়—এই যুদ্ধে প্রাণ ও বস্তুগত সম্পদ হারালেও সৎকর্মশীল মুমিনের জন্য রয়েছে আখিরাতে সুনিশ্চিত জান্নাত!</li>
+            <li><strong><span class="ar-inline" lang="ar" dir="rtl">مَاكِثِينَ فِيهِ أَبَدًا</span> বনাম <span class="ar-inline" lang="ar" dir="rtl">خَالِدِينَ فِيهَا أَبَدًا</span>:</strong> কুরআনের সর্বত্র জান্নাতের বর্ণনায় <span class="ar-inline" lang="ar" dir="rtl">خَالِدِينَ فِيهَا أَبَدًا</span> একই আয়াতের ভেতরে থাকে; কিন্তু সূরা আল-কাহফে আল্লাহ স্বয়ং একটি <strong>স্বতন্ত্র আয়াত (আয়াত ৩)</strong> হিসেবে <span class="ar-inline" lang="ar" dir="rtl">مَاكِثِينَ فِيهِ أَبَدًا</span> ব্যবহার করেছেন—যেন বান্দা দুনিয়ার অস্থায়ী আশার বদলে আখিরাতে স্থায়ী অবস্থানের ওপর সকল প্রত্যাশা স্থাপন করে।</li>
+          </ul>
+        </div>
+      </div>
+
+      <div role="tabpanel" id="ppanel-2" aria-labelledby="ptab-3" hidden>
+        <div class="tab-panel-inner">
+          <div class="contrast-table-wrap">
+            <table class="contrast-table">
+              <caption>সূরা আল-কাহফের ৪টি কাহিনীতে মিথ্যা বনাম সঠিক প্রত্যাশার তুলনা</caption>
+              <thead>
+                <tr>
+                  <th scope="col">কাহিনী</th>
+                  <th scope="col">ভুল / দুনিয়াবী প্রত্যাশা</th>
+                  <th scope="col">সঠিক / আখিরাতমুখী শিক্ষা</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>১. গুহার যুবকগণ</strong></td>
+                  <td>দুনিয়ার ক্ষমতা ও ভোগবিলাসকে চিরস্থায়ী মনে করা।</td>
+                  <td>মৃত্যু ও পরীক্ষার মুখেও সকল আশা কেবল আল্লাহর কাছে স্থাপন।</td>
+                </tr>
+                <tr>
+                  <td><strong>২. দুই বাগানওয়ালা</strong></td>
+                  <td>বাগান, সম্পদ ও ফসলের সৌন্দর্য চিরকাল থাকবে বলে দম্ভ করা।</td>
+                  <td>অহংকারের ফলে বাগান মুহূর্তেই ধ্বংস—দুনিয়া অস্থায়ী।</td>
+                </tr>
+                <tr>
+                  <td><strong>৩. মূসা (আঃ) ও খিজির (আঃ)</strong></td>
+                  <td>বাহ্যিকভাবে যা দেখা যায় শুধু তার ভিত্তিতে তাৎক্ষণিক সিদ্ধান্ত ও প্রত্যাশা করা।</td>
+                  <td>বাহ্যিক ঘটনার আড়ালে আল্লাহর গভীর প্রজ্ঞা ও হিকমত রয়েছে।</td>
+                </tr>
+                <tr>
+                  <td><strong>৪. জুল কারনাইন</strong></td>
+                  <td>ধারাবাহিক বিজয় পেলে ক্ষমতা ও প্রশংসার অহংকার আসা।</td>
+                  <td><span class="ar-inline" lang="ar" dir="rtl">هَٰذَا رَحْمَةٌ مِّن رَّبِّي</span> — বিজয় কেবল আল্লাহর রহমত, এবং <span class="ar-inline" lang="ar" dir="rtl">فَإِذَا جَاءَ وَعْدُ رَبِّي جَعَلَهُ دَكَّاءَ</span> (১৮:৯৮) — কিয়ামতে সব চূর্ণ হবে।</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: Interactive 10-Question Quiz -->
+    <section class="module-card" id="sec-quiz" aria-labelledby="h-quiz">
+      <div class="module-head">
+        <div>
+          <span class="module-badge">অংশ ৫ • নিজেকে যাচাই করুন</span>
+          <h2 id="h-quiz">পাঠ ৩ মূল্যায়ন কুইজ (১০টি প্রশ্ন)</h2>
+        </div>
+        <button type="button" class="btn" id="quiz-reset-btn" onclick="handleResetQuiz(this)">রিসেট করুন</button>
+      </div>
+
+      <div class="quiz-meta-bar">
+        <span id="quiz-progress-text" style="font-weight:700;">উত্তর দেওয়া হয়েছে: ০ / ১০টি</span>
+        <span id="quiz-score-badge" style="font-weight:700; color:var(--tertiary);">সঠিক উত্তর: ০ / ১০টি</span>
+      </div>
+
+      <div class="quiz-progress-track" aria-hidden="true">
+        <div class="quiz-progress-fill" id="quiz-progress-bar"></div>
+      </div>
+
+      <div class="quiz-grid" id="quiz-container"></div>
+
+      <div class="summary-card" id="quiz-summary" aria-live="polite">
+        <p id="quiz-summary-text">এখনো কোনো প্রশ্নের উত্তর দেওয়া হয়নি। সবগুলো প্রশ্নের উত্তর দিলে আপনার সম্পূর্ণ ফলাফল দেখানো হবে এবং পাঠটি সম্পন্ন হবে।</p>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    "use strict";
+
+    function toBanglaDigits(n) {
+      const d = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
+      return String(n).replace(/\d/g, ch => d[Number(ch)]);
+    }
+
+    const STORIES = [
+      {
+        num: "কাহিনী ১",
+        title: "গুহার অধিবাসী (আসহাবে কাহফ)",
+        focus: "ঈমান রক্ষায় ত্যাগ ও আল্লাহর প্রতি আশা",
+        desc: "তৎকালীন মদিনার ইহুদি পণ্ডিতদের দেওয়া ৩ প্রশ্নের একটি ছিল আসহাবে কাহফ সম্পর্কে। কাহিনীটি খ্রিস্টান ঐতিহ্যেও পরিচিত ছিল, তবে কুরআনের বর্ণনা শিরক ও অতিরঞ্জনমুক্ত। তাঁদের সঠিক প্রত্যাশা ছিল কেবল আল্লাহর কাছে।"
+      },
+      {
+        num: "কাহিনী ২",
+        title: "দুই বাগানওয়ালা ব্যক্তি",
+        focus: "সম্পদের দম্ভ ও মিথ্যা প্রত্যাশা",
+        desc: "যে ব্যক্তির দুটি সুসজ্জিত বাগান ছিল, তার মিথ্যা প্রত্যাশা ঘুরপাক খেত কেবল এই দুনিয়াকে কেন্দ্র করেই। ফলে তার অহংকারের প্রাসাদ ও বাগান হঠাৎ ধ্বংস হয়ে গেল।"
+      },
+      {
+        num: "কাহিনী ৩",
+        title: "মূসা (আঃ) ও খিজির (আঃ)",
+        focus: "বাহ্যিক দৃষ্টির সীমাবদ্ধতা",
+        desc: "মূসা (আঃ)-কে শেখানো হলো যে মানুষ কেবল চোখে যা দেখে তার ওপর ভিত্তি করে ভুয়া প্রত্যাশা রাখবে না; বরং এর আড়ালেও আল্লাহর গভীর বাস্তবতা ও প্রজ্ঞা নিহিত থাকে।"
+      },
+      {
+        num: "কাহিনী ৪",
+        title: "জুল কারনাইন",
+        focus: "বিজয়ের পরও অহংকারহীন বিনয়",
+        desc: "ইহুদি পণ্ডিতদের আরেকটি প্রশ্ন ছিল তাঁর সম্পর্কে। জুল কারনাইন ধারাবাহিক বিজয় পেলেও অহংকার করেননি; বরং বলেছিলেন—‘এটি আমার রবের রহমত, আর কিয়ামতের ওয়াদা এলে আল্লাহ সব চূর্ণ-বিচূর্ণ করে দেবেন’ (১৮:৯৮)।"
+      }
+    ];
+
+    const HAFIZA_POINTS = [
+      { title: "১. মুখস্থ করা", body: "সূরা আল-কাহফের প্রথম ১০টি আয়াত হিফজ বা অন্তরে ধারণ করা।" },
+      { title: "২. রক্ষা ও তদারকি করা", body: "حَفِظَ (হাফিযা) অর্থ শুধু মুখস্থ নয়—বরং এর আরেকটি মূল অর্থ হলো রক্ষা করা, সংরক্ষণ করা ও তদারকি করা।" },
+      { title: "৩. আয়াত দিয়ে ঈমানের সুরক্ষা", body: "যে ব্যক্তি প্রথম ১০টি আয়াতের শিক্ষাকে ঢাল হিসেবে ব্যবহার করে নিজের ঈমানকে সুরক্ষা করে।" },
+      { title: "৪. দাজ্জালের সামনে বুঝে পাঠ", body: "দাজ্জালের আবির্ভাব বা প্রভাব দেখলে সূরা কাহফের আয়াতসমূহ বুঝে পাঠ করা—যাতে ঈমান জাগ্রত থাকে ও সুরক্ষার পথ বের হয়।" }
+    ];
+
+    const DAJJAL_DAYS = [
+      { label: "১ম দিন", eq: "১ বছরের সমান", detail: "প্রথম দিনটি হবে পূর্ণ এক বছরের মতো দীর্ঘ। সাহাবীরা জিজ্ঞেস করলে নবী ﷺ জানান, এ দিনে ১ দিনের সালাত যথেষ্ট নয়—বরং সাধারণ সময়ের হিসাব করে নিয়মিত ৫ ওয়াক্ত সালাত আদায় করতে হবে।" },
+      { label: "২য় দিন", eq: "১ মাসের সমান", detail: "দ্বিতীয় দিনটি হবে এক মাসের মতো দীর্ঘ। এখানেও ঘড়ির/সময়ের অনুপাতে প্রতিদিনের ওয়াক্ত হিসাব করে সালাত আদায় করতে হবে।" },
+      { label: "৩য় দিন", eq: "১ সপ্তাহের সমান", detail: "তৃতীয় দিনটি হবে এক সপ্তাহের মতো দীর্ঘ। সময় পরিমাপ করে সালাত আদায়ের নির্দেশনা এখানেও প্রযোজ্য।" },
+      { label: "বাকি ৩৭ দিন", eq: "সাধারণ দিনের সমান", detail: "৪০ দিনের মধ্যে প্রথম ৩ দিনের পর অবশিষ্ট দিনগুলো মানুষের স্বাভাবিক দিন-রাতের মতোই অতিবাহিত হবে।" }
+    ];
+
+    const TIMELINE_STEPS = [
+      {
+        title: "১. আবির্ভাব ও চেহারার বিবরণ",
+        body: "দাজ্জাল ইরাক ও সিরিয়ার মধ্যবর্তী পথ দিয়ে বের হয়ে ডানে-বামে বিপর্যয় সৃষ্টি করবে। সে হবে কোঁকড়া চুলবিশিষ্ট যুবক এবং তার এক চোখ হবে স্ফীত আঙ্গুরের মতো (কাফির আবদুল উযযা ইবনু কুতনের সঙ্গে সাদৃশ্যপূর্ণ)।"
+      },
+      {
+        title: "২. বিশ্বাসীদের প্রতি নবী ﷺ-এর জরুরি নির্দেশ",
+        body: "নবী ﷺ সতর্ক করে বলেন: যদি আমি তোমাদের মাঝে থাকা অবস্থায় সে বের হয় তবে আমিই তাকে প্রতিহত করব; আর আমি না থাকলে প্রত্যেক মুসলিম নিজের পক্ষ থেকে সূরা কাহফের প্রথম দিকের আয়াতসমূহ পাঠ করে নিজেকে রক্ষা করবে।"
+      },
+      {
+        title: "৩. মেঘের মতো গতি ও বস্তুগত প্রলোভন",
+        body: "বাতাসে চালিত মেঘের ন্যায় দ্রুত গতিতে সে এক সম্প্রদায়ের কাছে গিয়ে কুফরির দিকে ডাকবে। যারা মেনে নেবে তাদের জন্য আকাশ থেকে বৃষ্টি ও জমিনে ফসল-পশুর প্রাচুর্য দেখিয়ে দেবে; আর যারা অস্বীকার করবে তাদের দুর্ভিক্ষ ও অনটন দেখা দেবে। এক পরিত্যক্ত ভূমি থেকে ধন-ভাণ্ডার বের হয়ে মৌমাছির মতো তার পেছনে চলবে।"
+      },
+      {
+        title: "৪. যুবককে হত্যা ও পুনরুজ্জীবনের ফিতনা",
+        body: "সে এক পূর্ণ যুবককে তলোয়ার দিয়ে কেটে দুই টুকরো করে নিক্ষেপ করবে, তারপর পুনরায় ডাকলে সেই যুবক হাস্যোজ্জ্বল চেহারায় জীবিত হয়ে আসবে—যাতে মানুষ বড় ধোঁকায় পড়ে।"
+      },
+      {
+        title: "৫. ঈসা (আঃ)-এর অবতরণ ও দাজ্জালের বিনাশ",
+        body: "দামেস্ক শহরের পূর্ব দিকের সাদা মিনারের ওপর দুই ফিরিশতার ডানায় হাত রেখে লাল-গোলাপী (জাফরানী) দুই জোড়া কাপড়ে হযরত ঈসা ইবনু মারইয়াম (আঃ) অবতরণ করবেন। তাঁর শ্বাসের বাতাসে কাফিররা ধ্বংস হবে এবং অবশেষে ‘লুদ্দ’ নামক ফটকের কাছে দাজ্জালকে পেয়ে তিনি তাকে হত্যা করবেন।"
+      },
+      {
+        title: "৬. ইয়াজূজ-মাজূজের আক্রমণ ও ধ্বংস",
+        body: "আল্লাহর নির্দেশে ঈসা (আঃ) মুমিনদের নিয়ে তূর পর্বতে আশ্রয় নেবেন। এরপর ইয়াজূজ-মাজূজ উঁচু ভূমি থেকে ছুটে এসে তবরিস্তান উপসাগরের সব পানি পান করে নিঃশেষ করবে ও অবরোধ করবে। ঈসা (আঃ) ও সঙ্গীদের দোআয় তাদের ঘাড়ে এক প্রকার পোকা হয়ে এক মুহূর্তে সবাই মারা যাবে; অতঃপর উটের ঘাড়ের মতো বিশাল পাখি এসে তাদের মৃতদেহ দূরে সরিয়ে ফেলবে এবং মুষলধারে বৃষ্টিতে জমিন ধৌত হবে।"
+      },
+      {
+        title: "৭. পৃথিবীতে বরকত, অতঃপর আরামদায়ক বাতাস ও কিয়ামত",
+        body: "পৃথিবীতে অভাবনীয় বরকত ফিরে আসবে—একটি ডালিমে এক দল মানুষ তৃপ্ত হবে, এক উট/গাভীর দুধ পুরো গোত্রের জন্য যথেষ্ট হবে। এরপর আল্লাহ অত্যন্ত আরামদায়ক একটি বাতাস প্রেরণ করবেন যা সব মুমিনের রূহ বগলের নিচ দিয়ে কবজ করে নেবে; কেবল মন্দ লোকেরাই পৃথিবীতে বাকি থাকবে এবং তাদের ওপরই কিয়ামত সংঘটিত হবে।"
+      }
+    ];
+
+    const QUIZ_DATA = [
+      {
+        q: "১. মদিনার ইহুদি পণ্ডিতদের বাতলে দেওয়া ৩টি প্রশ্নের মধ্যে কয়টির জবাব সূরা আল-কাহফে রয়েছে এবং বাকিটি কোথায়?",
+        opts: [
+          "১টি কাহফে, ২টি সূরা ইয়াসিনে",
+          "২টি সূরা কাহফে, বাকি ১টি সূরা বনি ইসরাঈলের ৮৫ নং আয়াতে",
+          "৩টিই সূরা বনি ইসরাঈলে",
+          "কোনোটিই সূরা কাহফে নেই"
+        ],
+        ans: 1,
+        explain: "উক্ত ৩টি প্রশ্নের ২টির জবাব সূরা আল-কাহফে (আসহাবে কাহফ ও জুল কারনাইন) এবং বাকি ১টির জবাব সূরা বনি ইসরাঈলের ৮৫ নং আয়াতে রয়েছে।"
+      },
+      {
+        q: "২. সূরা আল-কাহফে মোট কয়টি প্রধান কাহিনী বর্ণিত হয়েছে?",
+        opts: ["২টি", "৩টি", "৪টি", "৫টি"],
+        ans: 2,
+        explain: "সূরা আল-কাহফে মোট ৪টি কাহিনী রয়েছে: গুহার অধিবাসী, দুই বাগানওয়ালা, মূসা (আঃ) ও খিজির (আঃ), এবং জুল কারনাইন।"
+      },
+      {
+        q: "৩. হাদীস-১ অনুযায়ী ‘حَفِظَ’ (হাফিযা) শব্দের মধ্যে মুখস্থ করার পাশাপাশি আর কোন গুরুত্বপূর্ণ অর্থ নিহিত?",
+        opts: [
+          "দ্রুত পড়া",
+          "রক্ষা করা, সংরক্ষণ ও তদারকি করা",
+          "শুধু লিখে রাখা",
+          "জোরে তিলাওয়াত করা"
+        ],
+        ans: 1,
+        explain: "‘হাফিযা’ অর্থ মুখস্থ করার পাশাপাশি রক্ষা করা ও তদারকি করা—অর্থাৎ আয়াতগুলো বুঝে ধারণ করে দাজ্জালের ফিতনা থেকে ঈমান রক্ষা করা।"
+      },
+      {
+        q: "৪. হাদীস-২ (সহীহ মুসলিম ১৭৫৭) অনুযায়ী সূরা কাহফের শেষ অংশ নাকি শুরু থেকে পড়ার কথা কোন কোন রাবী বলেছেন?",
+        opts: [
+          "শু‘বা (রহঃ) শেষ অংশ, আর হিশাম ও হাম্মাম (রহঃ) শুরু হতে",
+          "সকল রাবীই শুধু শেষ অংশ বলেছেন",
+          "হিশাম (রহঃ) মধ্য অংশ বলেছেন",
+          "কেবল আবু দারদা (রাঃ) বলেছেন"
+        ],
+        ans: 0,
+        explain: "সহীহ মুসলিমের ১৭৫৭ নং বর্ণনায় শু‘বা (রহঃ) ‘সূরা কাহফের শেষ অংশ থেকে’ এবং হিশাম ও হাম্মাম (রহঃ) ‘সূরা কাহফের শুরু হতে’ পড়ার কথা উল্লেখ করেছেন।"
+      },
+      {
+        q: "৫. জুমুআর দিন সূরা আল-কাহফ পড়ার ফজিলত ও শর্ত কী?",
+        opts: [
+          "না বুঝে শুধু মুখ দিয়ে পড়াই যথেষ্ট",
+          "বুঝে পাঠ করলে এক জুমুআহ হতে আগামী জুমুআহ পর্যন্ত ঈমানের নূর চমকাতে থাকবে",
+          "মাসে একবার পড়া সুন্নাহ",
+          "এতে দুনিয়ার ধন-সম্পদ বাড়ে"
+        ],
+        ans: 1,
+        explain: "হাদীস-৩ অনুযায়ী জুমুআর দিন পড়লে দুই জুমুআহর মাঝে ঈমানের নূর চমকাতে থাকে; আর তা অবশ্যই বুঝে ও অনুসরণের মানসিকতা নিয়ে পড়তে হবে।"
+      },
+      {
+        q: "৬. কুরআন না বুঝে কেবল বোঝার মতো বহন করাকে সূরা জুমুআহ (৬২:৫)-এ কিসের সাথে তুলনা করা হয়েছে?",
+        opts: [
+          "মেঘের সাথে",
+          "পুস্তক বহনকারী গাধার সাথে",
+          "মৌমাছির সাথে",
+          "খালি পাত্রের সাথে"
+        ],
+        ans: 1,
+        explain: "সূরা জুমুআহ ৬২:৫ আয়াতে গ্রন্থ পেয়েও অনুসরণ না করাকে পুস্তক/গ্রন্থরাজি বহনকারী গাধার দৃষ্টান্তের সাথে তুলনা করা হয়েছে।"
+      },
+      {
+        q: "৭. দাজ্জালের প্রথম ৩ দিনের সময়কাল যথাক্রমে কত দীর্ঘ হবে এবং তখন সালাত কীভাবে আদায় করতে হবে?",
+        opts: [
+          "১ বছর, ১ মাস ও ১ সপ্তাহের সমান; সময়ের অনুমান/পরিমাণ হিসাব করে সালাত পড়তে হবে",
+          "প্রতিদিন ১২ ঘণ্টা করে; কেবল ১ বার সালাত পড়তে হবে",
+          "সকল ৪০ দিনই ১ বছরের সমান",
+          "সালাত মাফ থাকবে"
+        ],
+        ans: 0,
+        explain: "১ম দিন ১ বছরের, ২য় দিন ১ মাসের ও ৩য় দিন ১ সপ্তাহের সমান হবে; আর রাসূল ﷺ নির্দেশ দিয়েছেন সময়ের পরিমাণ নির্ধারণ করে সালাত আদায় করতে।"
+      },
+      {
+        q: "৮. হযরত ঈসা (আঃ) অবতরণ করে দাজ্জালকে কোন স্থানে হত্যা করবেন?",
+        opts: [
+          "মদিনার বাইরে",
+          "দামেস্কের পূর্বের সাদা মিনার হতে নেমে ‘লুদ্দ’ নামক স্থানে",
+          "তূর পর্বতের চূড়ায়",
+          "তবরিস্তান উপসাগরে"
+        ],
+        ans: 1,
+        explain: "হযরত ঈসা (আঃ) দামেস্কের পূর্ব দিকের সাদা মিনারে অবতরণ করবেন এবং ‘লুদ্দ’ নামক ফটকের কাছে দাজ্জালকে ধরে হত্যা করবেন।"
+      },
+      {
+        q: "৯. সূরা আল-কাহফের ৩ নং আয়াতে অন্যান্য সূরার মতো ‘خَالِدِينَ فِيهَا أَبَدًا’ না বলে স্বতন্ত্রভাবে ‘مَاكِثِينَ فِيهِ أَبَدًا’ কেন আনা হয়েছে?",
+        opts: [
+          "বান্দার সকল আশা-আকাঙ্ক্ষা দুনিয়ার বদলে পরকালে স্থাপনের অনন্য আহ্বান জানাতে",
+          "শুধু ছন্দ মেলানোর জন্য",
+          "দুনিয়ার স্থায়িত্ব বোঝাতে",
+          "শব্দসংখ্যা কমানোর জন্য"
+        ],
+        ans: 0,
+        explain: "পৃষ্ঠা ৬ অনুযায়ী, কুরআনে অন্য কোথাও আল্লাহ স্বয়ং এভাবে ‘مَاكِثِينَ فِيهِ أَبَدًا’ কে আলাদা আয়াত করেননি; এর উদ্দেশ্য মুমিনের প্রত্যাশাকে আখিরাতে স্থির করা।"
+      },
+      {
+        q: "১০. ধারাবাহিক বিজয় লাভ করেও জুল কারনাইন (১৮:৯৮)-এ কোন মানসিকতা প্রকাশ করেছিলেন?",
+        opts: [
+          "নিজের বীরত্বের কৃতিত্ব দাবি করেছিলেন",
+          "বলেছিলেন: ‘এটি আমার রবের রহমত, আর প্রভুর ওয়াদা এলে তিনি একে চূর্ণ করে দেবেন’—দুনিয়ার বিনিময়ে কোনো প্রত্যাশা ছিল না",
+          "স্থায়ী সাম্রাজ্য অমর থাকবে ভেবেছিলেন",
+          "অন্যদের ওপর অহংকার করেছিলেন"
+        ],
+        ans: 1,
+        explain: "জুল কারনাইন বিজয়কে নিজের কৃতিত্ব না বলে ‘হাজা রহমাতুম মির রাব্বী’ বলেছিলেন এবং জয়ের বিনিময়ে দুনিয়াবী কোনো প্রত্যাশা রাখেননি।"
+      }
+    ];
+
+    let appState = {
+      selectedStoryIdx: 0,
+      selectedHafizaIdx: 0,
+      selectedDayIdx: 0,
+      timelineIdx: 0,
+      virtueTabIdx: 0,
+      paradoxTabIdx: 0,
+      quizAnswers: {}
+    };
+
+    async function saveState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === "function") {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {}
+      }
+    }
+
+    function renderStories() {
+      const grid = document.getElementById("story-selector-grid");
+      const stage = document.getElementById("story-detail-stage");
+      if (!grid || !stage) return;
+
+      grid.innerHTML = STORIES.map((st, idx) => `
+        <button type="button" class="choice-card" aria-pressed="${idx === appState.selectedStoryIdx}" onclick="selectStory(${idx})">
+          <span class="num-tag">${st.num}</span>
+          <strong>${st.title}</strong>
+          <span style="font-size:0.8rem; color:var(--on-surface-muted);">${st.focus}</span>
+        </button>
+      `).join("");
+
+      const cur = STORIES[appState.selectedStoryIdx] || STORIES[0];
+      stage.innerHTML = `
+        <div><span class="surah-chip">${cur.num} • মূল শিক্ষা</span></div>
+        <h3>${cur.title}</h3>
+        <p>${cur.desc}</p>
+      `;
+    }
+
+    window.selectStory = function (idx) {
+      appState.selectedStoryIdx = idx;
+      renderStories();
+      saveState();
+    };
+
+    function renderHafiza() {
+      const grid = document.getElementById("hafiza-grid");
+      const note = document.getElementById("hafiza-note");
+      if (!grid || !note) return;
+
+      grid.innerHTML = HAFIZA_POINTS.map((item, idx) => `
+        <button type="button" class="choice-card" aria-pressed="${idx === appState.selectedHafizaIdx}" onclick="selectHafiza(${idx})">
+          <strong>${item.title}</strong>
+        </button>
+      `).join("");
+
+      const cur = HAFIZA_POINTS[appState.selectedHafizaIdx] || HAFIZA_POINTS[0];
+      note.innerHTML = `<strong>${cur.title}</strong><p style="margin:0;">${cur.body}</p>`;
+    }
+
+    window.selectHafiza = function (idx) {
+      appState.selectedHafizaIdx = idx;
+      renderHafiza();
+      saveState();
+    };
+
+    function setupTabs(tablistId, panelPrefix, tabPrefix, stateKey, idx, shouldSave) {
+      appState[stateKey] = idx;
+      const list = document.getElementById(tablistId);
+      if (!list) return;
+      const tabs = Array.from(list.querySelectorAll('[role="tab"]'));
+      tabs.forEach((btn, i) => {
+        const selected = i === idx;
+        btn.setAttribute("aria-selected", String(selected));
+        const panel = document.getElementById(`${panelPrefix}${i}`);
+        if (panel) panel.hidden = !selected;
+      });
+      if (shouldSave) saveState();
+    }
+
+    window.selectVirtueTab = function (idx) {
+      setupTabs("virtue-tabs", "vpanel-", "vtab-", "virtueTabIdx", idx, true);
+    };
+
+    window.selectParadoxTab = function (idx) {
+      setupTabs("paradox-tabs", "ppanel-", "ptab-", "paradoxTabIdx", idx, true);
+    };
+
+    function attachTabKeyboardNav(tablistId, handler) {
+      const list = document.getElementById(tablistId);
+      if (!list) return;
+      list.addEventListener("keydown", (e) => {
+        if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+        const tabs = Array.from(list.querySelectorAll('[role="tab"]'));
+        const cur = tabs.indexOf(document.activeElement);
+        if (cur === -1) return;
+        e.preventDefault();
+        const next = e.key === "ArrowRight" ? (cur + 1) % tabs.length : (cur - 1 + tabs.length) % tabs.length;
+        tabs[next].focus();
+        handler(next);
+      });
+    }
+
+    function renderDajjalDays() {
+      const row = document.getElementById("time-pill-row");
+      const box = document.getElementById("time-detail-box");
+      if (!row || !box) return;
+
+      row.innerHTML = DAJJAL_DAYS.map((d, idx) => `
+        <button type="button" class="time-card-btn" aria-pressed="${idx === appState.selectedDayIdx}" onclick="selectDajjalDay(${idx})">
+          <strong>${d.label}</strong>
+          <span>${d.eq}</span>
+        </button>
+      `).join("");
+
+      const cur = DAJJAL_DAYS[appState.selectedDayIdx] || DAJJAL_DAYS[0];
+      box.innerHTML = `<strong>${cur.label} (${cur.eq}):</strong> ${cur.detail}`;
+    }
+
+    window.selectDajjalDay = function (idx) {
+      appState.selectedDayIdx = idx;
+      renderDajjalDays();
+      saveState();
+    };
+
+    function renderTimeline() {
+      const dots = document.getElementById("timeline-dots");
+      const stage = document.getElementById("timeline-stage");
+      const prevBtn = document.getElementById("tl-prev-btn");
+      const nextBtn = document.getElementById("tl-next-btn");
+      if (!dots || !stage) return;
+
+      dots.innerHTML = TIMELINE_STEPS.map((_, idx) => `
+        <button type="button" class="step-dot-btn" aria-pressed="${idx === appState.timelineIdx}" onclick="selectTimeline(${idx})">ধাপ ${toBanglaDigits(idx + 1)}</button>
+      `).join("");
+
+      const cur = TIMELINE_STEPS[appState.timelineIdx] || TIMELINE_STEPS[0];
+      stage.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span class="surah-chip">ধাপ ${toBanglaDigits(appState.timelineIdx + 1)} / ${toBanglaDigits(TIMELINE_STEPS.length)}</span>
+        </div>
+        <h3>${cur.title}</h3>
+        <p>${cur.body}</p>
+      `;
+
+      if (prevBtn) prevBtn.disabled = appState.timelineIdx <= 0;
+      if (nextBtn) nextBtn.disabled = appState.timelineIdx >= TIMELINE_STEPS.length - 1;
+    }
+
+    window.selectTimeline = function (idx) {
+      appState.timelineIdx = Math.max(0, Math.min(TIMELINE_STEPS.length - 1, idx));
+      renderTimeline();
+      saveState();
+    };
+
+    window.stepTimeline = function (delta) {
+      window.selectTimeline(appState.timelineIdx + delta);
+    };
+
+    function updateProgressBarUI() {
+      const total = QUIZ_DATA.length;
+      const answered = Object.keys(appState.quizAnswers).length;
+      const pct = Math.round((answered / total) * 100);
+
+      const roleEl = document.getElementById("lesson-progress-role");
+      const fillEl = document.getElementById("progress-fill-el");
+      const pctText = document.getElementById("hdr-pct-label");
+      const countText = document.getElementById("hdr-quiz-count");
+      const qBar = document.getElementById("quiz-progress-bar");
+      const qProgText = document.getElementById("quiz-progress-text");
+      const qScoreBadge = document.getElementById("quiz-score-badge");
+      const summaryText = document.getElementById("quiz-summary-text");
+
+      let correct = 0;
+      Object.keys(appState.quizAnswers).forEach((k) => {
+        if (appState.quizAnswers[k] === QUIZ_DATA[Number(k)]?.ans) correct += 1;
+      });
+
+      if (roleEl) roleEl.setAttribute("aria-valuenow", String(pct));
+      if (fillEl) fillEl.style.width = `${pct}%`;
+      if (pctText) pctText.textContent = `${toBanglaDigits(pct)}%`;
+      if (countText) countText.textContent = `কুইজ সম্পন্ন: ${toBanglaDigits(answered)} / ${toBanglaDigits(total)}`;
+      if (qBar) qBar.style.width = `${pct}%`;
+      if (qProgText) qProgText.textContent = `উত্তর দেওয়া হয়েছে: ${toBanglaDigits(answered)} / ${toBanglaDigits(total)}টি`;
+      if (qScoreBadge) qScoreBadge.textContent = `সঠিক উত্তর: ${toBanglaDigits(correct)} / ${toBanglaDigits(total)}টি`;
+
+      if (summaryText) {
+        if (answered === 0) {
+          summaryText.textContent = "এখনো কোনো প্রশ্নের উত্তর দেওয়া হয়নি। সবগুলো প্রশ্নের উত্তর দিলে আপনার সম্পূর্ণ ফলাফল দেখানো হবে এবং পাঠটি সম্পন্ন হবে।";
+        } else if (answered < total) {
+          summaryText.textContent = `আপনি ${toBanglaDigits(answered)}টি প্রশ্নের উত্তর দিয়েছেন (${toBanglaDigits(correct)}টি সঠিক)। বাকি ${toBanglaDigits(total - answered)}টি প্রশ্ন সম্পন্ন করুন।`;
+        } else {
+          const gradeMsg = correct >= 8
+            ? "মাশাআল্লাহ! সূরা আল-কাহফের বৈশিষ্ট্য, ফজিলত ও দাজ্জালের ফিতনা থেকে সুরক্ষার মূল শিক্ষাগুলো চমৎকারভাবে আয়ত্ত করেছেন।"
+            : "ভালো চেষ্টা! ভুল হওয়া প্রশ্নের ব্যাখ্যাগুলো আরেকবার পড়ে ঝালিয়ে নিন।";
+          summaryText.textContent = `সম্পূর্ণ ফলাফল: ${toBanglaDigits(total)}টি প্রশ্নের মধ্যে ${toBanglaDigits(correct)}টি সঠিক হয়েছে। ${gradeMsg}`;
+        }
+      }
+    }
+
+    function renderQuiz() {
+      const host = document.getElementById("quiz-container");
+      if (!host) return;
+
+      host.innerHTML = QUIZ_DATA.map((item, qIdx) => {
+        const picked = appState.quizAnswers[String(qIdx)];
+        const hasPicked = typeof picked === "number";
+        const isRight = hasPicked && picked === item.ans;
+
+        const optsHtml = item.opts.map((opt, oIdx) => {
+          let cls = "quiz-opt";
+          if (hasPicked) {
+            if (oIdx === item.ans) cls += " is-right";
+            else if (oIdx === picked) cls += " is-wrong-pick";
+          }
+          return `<button type="button" class="${cls}" onclick="answerQuiz(${qIdx}, ${oIdx})">${opt}</button>`;
+        }).join("");
+
+        const fbHtml = hasPicked
+          ? `<div class="quiz-feedback ${isRight ? "is-ok" : "is-bad"}"><strong>${isRight ? "সঠিক উত্তর!" : "সঠিক নয়।"}</strong> ${item.explain}</div>`
+          : "";
+
+        return `
+          <article class="quiz-card">
+            <div class="quiz-q-head">
+              <span>${item.q}</span>
+              <span class="quiz-num">${toBanglaDigits(qIdx + 1)} / ${toBanglaDigits(QUIZ_DATA.length)}</span>
+            </div>
+            <div class="quiz-options">${optsHtml}</div>
+            ${fbHtml}
+          </article>
+        `;
+      }).join("");
+
+      updateProgressBarUI();
+    }
+
+    window.answerQuiz = function (qIdx, optIdx) {
+      appState.quizAnswers[String(qIdx)] = optIdx;
+      renderQuiz();
+      saveState();
+    };
+
+    window.handleResetQuiz = function (btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== "true") {
+        btn.dataset.armed = "true";
+        btn.textContent = "নিশ্চিত করতে আবার চাপুন";
+        setTimeout(() => {
+          if (btn.dataset.armed === "true") {
+            btn.dataset.armed = "false";
+            btn.textContent = "রিসেট করুন";
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = "false";
+      btn.textContent = "রিসেট করুন";
+      appState.quizAnswers = {};
+      renderQuiz();
+      saveState();
+    };
+
+    async function init() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === "function") {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === "object") {
+            if (typeof saved.selectedStoryIdx === "number") appState.selectedStoryIdx = saved.selectedStoryIdx;
+            if (typeof saved.selectedHafizaIdx === "number") appState.selectedHafizaIdx = saved.selectedHafizaIdx;
+            if (typeof saved.selectedDayIdx === "number") appState.selectedDayIdx = saved.selectedDayIdx;
+            if (typeof saved.timelineIdx === "number") appState.timelineIdx = saved.timelineIdx;
+            if (typeof saved.virtueTabIdx === "number") appState.virtueTabIdx = saved.virtueTabIdx;
+            if (typeof saved.paradoxTabIdx === "number") appState.paradoxTabIdx = saved.paradoxTabIdx;
+            if (saved.quizAnswers && typeof saved.quizAnswers === "object") appState.quizAnswers = saved.quizAnswers;
+          }
+        } catch (e) {}
+      }
+
+      renderStories();
+      renderHafiza();
+      setupTabs("virtue-tabs", "vpanel-", "vtab-", "virtueTabIdx", appState.virtueTabIdx, false);
+      setupTabs("paradox-tabs", "ppanel-", "ptab-", "paradoxTabIdx", appState.paradoxTabIdx, false);
+      attachTabKeyboardNav("virtue-tabs", window.selectVirtueTab);
+      attachTabKeyboardNav("paradox-tabs", window.selectParadoxTab);
+      renderDajjalDays();
+      renderTimeline();
+      renderQuiz();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === "function") {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", init);
+  </script>
+</body>
+</html>
