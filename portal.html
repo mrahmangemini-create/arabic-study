@@ -3,10 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <script>try{var t=localStorage.getItem("bdb-theme");if(t==="dark"||t==="light"){document.documentElement.dataset.theme=t;document.querySelector('meta[name="color-scheme"]').content=t;}}catch(_){}</script>
+  <link rel="stylesheet" href="tokens.css" />
+  <script src="theme.js" defer></script>
   <title>বাইয়্যানা ড্রিম বাঙলা — ইন্টারঅ্যাকটিভ স্টাডি পোর্টাল</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet">
   <script src="auth.js"></script>
   <script src="lesson-nav.js?v=20261225-3"></script>
   <script>
@@ -14,20 +18,6 @@
   </script>
   <style>
     :root {
-      --bg: #f9f3eb;
-      --surface-low: #f3e9dc;
-      --surface-mid: #ede0d0;
-      --surface-card: #fcf8f3;
-      --ink: #261b15;
-      --ink-muted: #57483f;
-      --border: #dfd0be;
-      --primary: #b84a24;
-      --primary-ink: #963716;
-      --primary-container: #f7ebe0;
-      --primary-border: #c98a6b;
-      --secondary: #8f6524;
-      --tertiary: #1d6356;
-      --tertiary-light: #e6f2ef;
       --sidebar-width: 320px;
     }
 
@@ -41,7 +31,7 @@
       left: -9999px;
       top: 8px;
       background: var(--primary);
-      color: #fff;
+      color: var(--on-solid);
       padding: 8px 14px;
       border-radius: 8px;
       font-size: 13px;
@@ -136,7 +126,7 @@
     .subject-tab.active {
       background: var(--primary);
       border-color: var(--primary);
-      color: #fff;
+      color: var(--on-solid);
       box-shadow: 0 2px 6px rgba(139, 58, 30, 0.22);
     }
     .subject-tab:focus-visible {
@@ -163,7 +153,8 @@
     }
     .search-box:focus {
       border-color: var(--primary);
-      background: #fff;
+      background: var(--surface-white);
+      box-shadow: var(--focus-ring);
     }
 
     .sync-status {
@@ -207,9 +198,9 @@
       display: inline-block;
     }
     .portal-notice-bar {
-      background: #fff8e7;
-      border-bottom: 1px solid #f3d28f;
-      color: #7a4c00;
+      background: var(--warn-bg);
+      border-bottom: 1px solid var(--warn-border);
+      color: var(--warn-ink);
       padding: 8px 16px;
       font-size: 13px;
       font-weight: 600;
@@ -264,8 +255,8 @@
       color: var(--primary);
     }
     .session-link-btn.logout-btn:hover {
-      border-color: #c92a2a;
-      color: #c92a2a;
+      border-color: var(--danger-alt);
+      color: var(--danger-alt);
     }
 
     /* Course & Lesson Progress UI */
@@ -292,7 +283,7 @@
       font-weight: 700;
       color: var(--tertiary);
       background: var(--tertiary-light);
-      border: 1px solid #b5d6ce;
+      border: 1px solid var(--tertiary-border);
       padding: 1px 8px;
       border-radius: 999px;
       font-size: 11.5px;
@@ -323,7 +314,7 @@
     .menu-badge.all-done {
       background: var(--tertiary-light);
       color: var(--tertiary);
-      border-color: #b5d6ce;
+      border-color: var(--tertiary-border);
     }
     .lesson-info-row {
       display: flex;
@@ -350,7 +341,7 @@
     }
     .lesson-prog-badge.is-done {
       background: var(--tertiary-light);
-      border-color: #b5d6ce;
+      border-color: var(--tertiary-border);
       color: var(--tertiary);
     }
     .lesson-pct-pill {
@@ -370,11 +361,11 @@
     }
     .lesson-pct-pill.is-done {
       background: var(--tertiary-light);
-      border-color: #b5d6ce;
+      border-color: var(--tertiary-border);
       color: var(--tertiary);
     }
     .nav-btn.complete-toggle-btn {
-      border-color: #b5d6ce;
+      border-color: var(--tertiary-border);
       background: var(--surface-card);
       color: var(--tertiary);
     }
@@ -386,12 +377,12 @@
     .nav-btn.complete-toggle-btn.is-done {
       background: var(--tertiary);
       border-color: var(--tertiary);
-      color: #fff;
+      color: var(--on-solid);
     }
     .nav-btn.complete-toggle-btn.is-done:hover {
-      background: #154d43;
-      border-color: #154d43;
-      color: #fff;
+      background: var(--tertiary-hover);
+      border-color: var(--tertiary-hover);
+      color: var(--on-solid);
     }
 
     .lesson-list {
@@ -428,11 +419,11 @@
       transition: background 0.15s ease;
     }
     .menu-header:hover {
-      background: #e4d3be;
+      background: var(--surface-high);
     }
     .menu-group.has-active .menu-header {
       background: var(--primary-container);
-      color: #7d2e12;
+      color: var(--primary-ink-strong);
     }
 
     .menu-title-wrap {
@@ -463,7 +454,8 @@
       font-weight: 600;
       padding: 1px 7px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.75);
+      background: var(--surface-white);
+      background: color-mix(in srgb, var(--surface-white) 75%, transparent);
       color: var(--ink-muted);
       border: 1px solid var(--border);
     }
@@ -531,11 +523,11 @@
     .lesson-item.active .lesson-num {
       background: var(--primary);
       border-color: var(--primary);
-      color: #fff;
+      color: var(--on-solid);
     }
     .lesson-item.is-completed:not(.active) .lesson-num {
       background: var(--tertiary-light);
-      border-color: #b5d6ce;
+      border-color: var(--tertiary-border);
       color: var(--tertiary);
     }
 
@@ -547,7 +539,7 @@
       color: var(--ink);
     }
     .lesson-item.active .lesson-title {
-      color: #7d2e12;
+      color: var(--primary-ink-strong);
     }
 
     /* Main Content Area */
@@ -585,9 +577,9 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      background: linear-gradient(135deg, #fbf0e4 0%, #f7f1e7 55%, #e5f3ee 100%);
+      background: var(--tabs-gradient);
       backdrop-filter: blur(8px);
-      border-bottom: 2px solid #d5bfa8;
+      border-bottom: 2px solid var(--border-soft);
       padding: 6px 12px;
       flex-shrink: 0;
       z-index: 15;
@@ -639,9 +631,9 @@
       min-height: 36px;
       padding: 6px 13px;
       border-radius: 999px;
-      border: 1.5px solid #d5bfa8;
-      background: #ffffff;
-      color: #46372e;
+      border: 1.5px solid var(--border-soft);
+      background: var(--surface-white);
+      color: var(--ink-body);
       font-family: inherit;
       font-size: 12.5px;
       font-weight: 700;
@@ -651,28 +643,28 @@
       transition: transform 0.14s ease, color 0.15s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
     }
     .lesson-sec-tab:nth-child(3n+1):not(.is-active) {
-      border-color: #d9a087;
-      background: #fff7f2;
-      color: #7d2e12;
+      border-color: var(--primary-border-soft);
+      background: var(--primary-container-soft);
+      color: var(--primary-ink-strong);
     }
     .lesson-sec-tab:nth-child(3n+2):not(.is-active) {
-      border-color: #9ec9bc;
-      background: #f0f9f5;
-      color: #13473d;
+      border-color: var(--tertiary-border-soft);
+      background: var(--tertiary-light-alt);
+      color: var(--tertiary-ink-soft);
     }
     .lesson-sec-tab:nth-child(3n+3):not(.is-active) {
-      border-color: #dfc18a;
-      background: #fdf8ec;
-      color: #704b0e;
+      border-color: var(--secondary-border);
+      background: var(--secondary-bg-soft);
+      color: var(--secondary-ink);
     }
     .lesson-sec-tab:hover:not(.is-active) {
       transform: translateY(-1px);
       box-shadow: 0 4px 10px rgba(38, 27, 21, 0.12);
     }
     .lesson-sec-tab.is-active {
-      color: #ffffff;
-      border-color: #9c3818;
-      background: linear-gradient(135deg, #c75127 0%, #8f3214 100%);
+      color: var(--surface-white);
+      border-color: var(--primary-tab-border);
+      background: var(--tab-active-gradient);
       box-shadow: 0 4px 12px rgba(184, 74, 36, 0.34);
       font-weight: 700;
     }
@@ -680,14 +672,14 @@
       content: "";
       position: absolute;
       inset: auto 12px -4px;
-      border-block-end: 3px solid #f0b24a;
+      border-block-end: 3px solid var(--gold-accent);
       border-radius: 99px;
     }
     .lesson-mode-btn {
       flex-shrink: 0;
-      border: 1.5px solid #7ab5a4;
-      background: linear-gradient(135deg, #e5f3ee, #d5ebe3);
-      color: #11473c;
+      border: 1.5px solid var(--tertiary-border-strong);
+      background: var(--mode-btn-gradient);
+      color: var(--tertiary-ink);
       border-radius: 999px;
       padding: 6px 12px;
       min-height: 34px;
@@ -699,9 +691,9 @@
       box-shadow: 0 2px 6px rgba(29, 99, 86, 0.12);
     }
     .lesson-mode-btn:hover {
-      background: #1d6356;
-      border-color: #1d6356;
-      color: #ffffff;
+      background: var(--tertiary);
+      border-color: var(--tertiary);
+      color: var(--surface-white);
     }
     @media (max-width: 768px) {
       .lesson-tabs-bar { padding: 5px 8px; gap: 6px; }
@@ -728,6 +720,7 @@
     .icon-btn:hover { background: var(--surface-mid); }
 
     .current-title {
+      margin: 0;
       font-family: 'Noto Serif Bengali', serif;
       font-size: 15px;
       font-weight: 700;
@@ -746,7 +739,7 @@
 
     .nav-btn {
       padding: 6px 14px;
-      border: 1px solid #c4b29e;
+      border: 1px solid var(--border-input);
       background: var(--surface-low);
       border-radius: 999px;
       font-family: inherit;
@@ -784,7 +777,8 @@
     .loader {
       position: absolute;
       inset: 0;
-      background: rgba(249, 243, 235, 0.95);
+      background: var(--bg);
+      background: color-mix(in srgb, var(--bg) 95%, transparent);
       display: none;
       flex-direction: column;
       align-items: center;
@@ -859,7 +853,7 @@
     }
     .token-box {
       background: var(--tertiary-light);
-      border: 1px solid #b5d6ce;
+      border: 1px solid var(--tertiary-border);
       border-radius: 10px;
       padding: 12px 14px;
       margin-bottom: 16px;
@@ -889,10 +883,10 @@
     .token-input-row input {
       flex: 1;
       padding: 7px 10px;
-      border: 1px solid #a3c9c0;
+      border: 1px solid var(--tertiary-border-mid);
       border-radius: 7px;
       font-size: 13px;
-      background: #fff;
+      background: var(--surface-white);
     }
     .add-menu-bar {
       display: flex;
@@ -906,11 +900,11 @@
       border-radius: 8px;
       font-family: inherit;
       font-size: 14px;
-      background: #fff;
+      background: var(--surface-white);
     }
     .btn-primary {
       background: var(--primary);
-      color: #fff;
+      color: var(--on-solid);
       border: none;
       border-radius: 8px;
       padding: 9px 14px;
@@ -921,7 +915,7 @@
       white-space: nowrap;
     }
     .btn-primary:hover:not(:disabled) {
-      background: #9c3b19;
+      background: var(--primary-hover);
     }
     .btn-primary:disabled {
       opacity: 0.6;
@@ -963,7 +957,7 @@
       font-family: inherit;
       font-size: 13.5px;
       font-weight: 700;
-      background: #fff;
+      background: var(--surface-white);
       color: var(--ink);
     }
     .mini-btn {
@@ -980,8 +974,8 @@
       color: var(--primary);
     }
     .mini-btn.danger:hover {
-      border-color: #c92a2a;
-      color: #c92a2a;
+      border-color: var(--danger-alt);
+      color: var(--danger-alt);
     }
     .builder-lesson-list {
       padding: 8px;
@@ -1033,7 +1027,7 @@
       color: var(--tertiary);
     }
     .save-feedback.error {
-      color: #c92a2a;
+      color: var(--danger-alt);
     }
 
     .mobile-close-btn {
@@ -1077,146 +1071,7 @@
         padding: 6px 10px;
         gap: 6px;
       }
-      /* Sticky Section Tabs Bar above Lesson Viewer */
-    @property --fade-start {
-      syntax: "<length>";
-      inherits: false;
-      initial-value: 0px;
-    }
-    @property --fade-end {
-      syntax: "<length>";
-      inherits: false;
-      initial-value: 0px;
-    }
-    .lesson-tabs-bar {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: linear-gradient(135deg, #fbf0e4 0%, #f7f1e7 55%, #e5f3ee 100%);
-      backdrop-filter: blur(8px);
-      border-bottom: 2px solid #d5bfa8;
-      padding: 6px 12px;
-      flex-shrink: 0;
-      z-index: 15;
-      box-shadow: 0 4px 14px rgba(38, 27, 21, 0.08);
-    }
-    .lesson-tabs-bar[hidden] {
-      display: none !important;
-    }
-    .lesson-tabs-scroller {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      padding-block: 2px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      scroll-padding-inline: 2.5rem;
-      --fade-size: 2.5rem;
-      --fade-start: 0px;
-      --fade-end: 0px;
-      mask:
-        linear-gradient(black, black) no-clip subtract,
-        linear-gradient(to right, black, transparent) 0 0 / var(--fade-start) 100% no-repeat no-clip,
-        linear-gradient(to right, transparent, black) 100% 0 / var(--fade-end) 100% no-repeat no-clip;
-      animation: portal-fade-start linear both, portal-fade-end linear both;
-      animation-timeline: scroll(self inline);
-      animation-range: 0 var(--fade-size), calc(100% - var(--fade-size)) 100%;
-    }
-    .lesson-tabs-scroller::-webkit-scrollbar {
-      display: none;
-    }
-    @keyframes portal-fade-start {
-      to { --fade-start: var(--fade-size); }
-    }
-    @keyframes portal-fade-end {
-      from { --fade-end: var(--fade-size); }
-    }
-    @supports not (animation-timeline: scroll()) {
-      .lesson-tabs-scroller {
-        transition: --fade-start 0.2s, --fade-end 0.2s;
-      }
-      .lesson-tabs-scroller.more-start { --fade-start: var(--fade-size); }
-      .lesson-tabs-scroller.more-end { --fade-end: var(--fade-size); }
-    }
-    .lesson-sec-tab {
-      position: relative;
-      flex: none;
-      min-height: 36px;
-      padding: 6px 13px;
-      border-radius: 999px;
-      border: 1.5px solid #d5bfa8;
-      background: #ffffff;
-      color: #46372e;
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-      box-shadow: 0 1px 3px rgba(38, 27, 21, 0.06);
-      transition: transform 0.14s ease, color 0.15s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-    .lesson-sec-tab:nth-child(3n+1):not(.is-active) {
-      border-color: #d9a087;
-      background: #fff7f2;
-      color: #7d2e12;
-    }
-    .lesson-sec-tab:nth-child(3n+2):not(.is-active) {
-      border-color: #9ec9bc;
-      background: #f0f9f5;
-      color: #13473d;
-    }
-    .lesson-sec-tab:nth-child(3n+3):not(.is-active) {
-      border-color: #dfc18a;
-      background: #fdf8ec;
-      color: #704b0e;
-    }
-    .lesson-sec-tab:hover:not(.is-active) {
-      transform: translateY(-1px);
-      box-shadow: 0 4px 10px rgba(38, 27, 21, 0.12);
-    }
-    .lesson-sec-tab.is-active {
-      color: #ffffff;
-      border-color: #9c3818;
-      background: linear-gradient(135deg, #c75127 0%, #8f3214 100%);
-      box-shadow: 0 4px 12px rgba(184, 74, 36, 0.34);
-      font-weight: 700;
-    }
-    .lesson-sec-tab.is-active::after {
-      content: "";
-      position: absolute;
-      inset: auto 12px -4px;
-      border-block-end: 3px solid #f0b24a;
-      border-radius: 99px;
-    }
-    .lesson-mode-btn {
-      flex-shrink: 0;
-      border: 1.5px solid #7ab5a4;
-      background: linear-gradient(135deg, #e5f3ee, #d5ebe3);
-      color: #11473c;
-      border-radius: 999px;
-      padding: 6px 12px;
-      min-height: 34px;
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-      box-shadow: 0 2px 6px rgba(29, 99, 86, 0.12);
-    }
-    .lesson-mode-btn:hover {
-      background: #1d6356;
-      border-color: #1d6356;
-      color: #ffffff;
-    }
-    @media (max-width: 768px) {
-      .lesson-tabs-bar { padding: 5px 8px; gap: 6px; }
-      .lesson-sec-tab { min-height: 34px; padding: 5px 11px; font-size: 12px; }
-      .lesson-mode-btn { padding: 5px 9px; font-size: 11px; min-height: 32px; }
-    }
-
-    .topbar-left {
+      .topbar-left {
         gap: 8px;
       }
       .icon-btn {
@@ -1246,7 +1101,7 @@
       .mobile-bar-btn {
         flex: 1;
         min-height: 40px;
-        border: 1px solid #c4b29e;
+        border: 1px solid var(--border-input);
         background: var(--surface-low);
         border-radius: 10px;
         font-family: inherit;
@@ -1280,7 +1135,17 @@
       .builder-lesson-row { flex-wrap: wrap; }
       .builder-move-select { max-width: 100%; width: 100%; }
     }
-  </style>
+  
+    .nav-btn .ui-icon, .sync-btn .ui-icon, .mobile-bar-btn .ui-icon,
+    .btn-primary .ui-icon, .btn-secondary .ui-icon { margin-right: 4px; }
+    .icon-btn { display: inline-flex; align-items: center; justify-content: center; }
+    .modal-close { display: inline-flex; align-items: center; justify-content: center; }
+    .mini-btn { display: inline-flex; align-items: center; justify-content: center; }
+    .portal-notice-bar .ui-icon { margin-right: 6px; vertical-align: -0.18em; }
+    .builder-menu-top .ui-icon { color: var(--secondary-ink); }
+    .menu-folder-icon .ui-icon { color: var(--secondary-ink); }
+    .theme-toggle-btn { width: 32px; height: 32px; }
+</style>
 </head>
 <body>
 
@@ -1291,13 +1156,13 @@
     <div class="sidebar-header">
       <div class="user-session-bar">
         <div class="user-session-info">
-          <span aria-hidden="true">👤</span>
+          <span aria-hidden="true"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span>
           <span class="user-session-name" id="sessionUserName">শিক্ষার্থী</span>
         </div>
         <div class="user-session-actions">
           <a class="session-link-btn" href="index.html" title="হোম পেইজে যান">হোম</a>
           <button type="button" class="session-link-btn logout-btn" onclick="logoutPortal()" title="লগআউট করুন">লগআউট</button>
-          <button type="button" class="session-link-btn mobile-close-btn" onclick="toggleSidebar(false)" aria-label="মেনু বন্ধ করুন">✕</button>
+          <button type="button" class="session-link-btn mobile-close-btn" onclick="toggleSidebar(false)" aria-label="মেনু বন্ধ করুন"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
         </div>
       </div>
       <span class="portal-kicker" id="portalKicker">স্ব-শিক্ষণ সহায়িকা</span>
@@ -1339,8 +1204,8 @@
       <div class="sync-status">
         <span id="syncText">প্রস্তুত</span>
         <div class="sync-actions">
-          <a class="sync-btn builder-btn" href="admin.html" title="সম্পূর্ণ সুপার অ্যাডমিন প্যানেল খুলুন">👑 অ্যাডমিন</a>
-          <button type="button" class="sync-btn builder-btn" onclick="openMenuBuilder()" title="পেইজ থেকেই মেনু ও সাব-মেনু সাজান">⚙️ মেনু সাজান</button>
+          <a class="sync-btn builder-btn" href="admin.html" title="সম্পূর্ণ সুপার অ্যাডমিন প্যানেল খুলুন"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 18 2-10 5 4 3-6 3 6 5-4 2 10Z"/><path d="M4 21h16"/></svg> অ্যাডমিন</a>
+          <button type="button" class="sync-btn builder-btn" onclick="openMenuBuilder()" title="পেইজ থেকেই মেনু ও সাব-মেনু সাজান"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg> মেনু সাজান</button>
           <button type="button" class="sync-btn" onclick="toggleAllMenus()" title="সব মেনু খুলুন বা বন্ধ করুন">↕</button>
           <button type="button" class="sync-btn" onclick="syncLessons(true)" title="রিফ্রেশ করুন">↻</button>
         </div>
@@ -1352,16 +1217,20 @@
   <main class="main">
     <header class="topbar">
       <div class="topbar-left">
-        <button type="button" class="icon-btn" onclick="toggleSidebar()" title="মেনু চালু/বন্ধ করুন" aria-label="পাঠের মেনু চালু বা বন্ধ করুন">☰</button>
-        <div class="current-title" id="currentTitle">লোড হচ্ছে...</div>
+        <button type="button" class="icon-btn" onclick="toggleSidebar()" title="মেনু চালু/বন্ধ করুন" aria-label="পাঠের মেনু চালু বা বন্ধ করুন"><svg class="ui-icon ui-icon-md" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        <h1 class="current-title" id="currentTitle">লোড হচ্ছে...</h1>
       </div>
       <div class="nav-controls">
         <span class="lesson-pct-pill" id="currentLessonPctPill" title="এই পাঠের অগ্রগতি">০%</span>
-        <button type="button" class="nav-btn complete-toggle-btn" id="completeLessonBtn" onclick="toggleCurrentLessonCompleted()" title="পাঠটি সম্পন্ন হিসেবে চিহ্নিত করুন">✓ সম্পন্ন</button>
+        <button type="button" class="nav-btn complete-toggle-btn" id="completeLessonBtn" onclick="toggleCurrentLessonCompleted()" title="পাঠটি সম্পন্ন হিসেবে চিহ্নিত করুন"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> সম্পন্ন</button>
         <button type="button" class="nav-btn hide-mobile" id="prevBtn" onclick="navigateLesson(-1)" disabled>← আগেরটি</button>
         <button type="button" class="nav-btn hide-mobile" id="nextBtn" onclick="navigateLesson(1)" disabled>পরবর্তী →</button>
         <a class="nav-btn hide-mobile" id="newTabBtn" href="#" target="_blank" title="নতুন ট্যাবে খুলুন">↗</a>
         <button type="button" class="nav-btn hide-mobile" onclick="logoutPortal()" title="লগআউট করুন">লগআউট</button>
+        <button type="button" class="theme-toggle-btn" data-theme-toggle aria-pressed="false" aria-label="রাতের থিম চালু করুন" title="রাতের থিম চালু করুন">
+          <svg class="ui-icon ui-icon-sm icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="ui-icon ui-icon-sm icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+        </button>
       </div>
     </header>
     <div class="portal-notice-bar" id="portalNoticeBar" role="status" hidden></div>
@@ -1376,7 +1245,7 @@
     </div>
 
     <nav class="mobile-bottom-bar" aria-label="মোবাইল পাঠ নেভিগেশন">
-      <button type="button" class="mobile-bar-btn" onclick="toggleSidebar(true)">☰ পাঠসমূহ</button>
+      <button type="button" class="mobile-bar-btn" onclick="toggleSidebar(true)"><svg class="ui-icon ui-icon-md" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg> পাঠসমূহ</button>
       <button type="button" class="mobile-bar-btn" id="prevBtnMobile" onclick="navigateLesson(-1)" disabled>← আগের</button>
       <button type="button" class="mobile-bar-btn" id="nextBtnMobile" onclick="navigateLesson(1)" disabled>পরবর্তী →</button>
       <a class="mobile-bar-btn compact" id="newTabBtnMobile" href="#" target="_blank" title="নতুন ট্যাবে খুলুন" aria-label="নতুন ট্যাবে খুলুন">↗</a>
@@ -1387,23 +1256,23 @@
   <div class="modal-backdrop" id="menuManagerModal">
     <div class="modal-box">
       <div class="modal-header">
-        <h2 id="menuBuilderModalTitle">⚙️ মেনু ও সাব-মেনু সাজান (অ্যাডমিন প্যানেল)</h2>
-        <button type="button" class="modal-close" onclick="closeMenuBuilder()">✕</button>
+        <h2 id="menuBuilderModalTitle"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg> মেনু ও সাব-মেনু সাজান (অ্যাডমিন প্যানেল)</h2>
+        <button type="button" class="modal-close" onclick="closeMenuBuilder()" aria-label="মডাল বন্ধ করুন"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
       </div>
       <div class="modal-body">
         <div class="token-box">
           <div class="token-box-title">
-            <span>🔐 অ্যাডমিন কন্ট্রোল ও GitHub টোকেন</span>
+            <span><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> অ্যাডমিন কন্ট্রোল ও GitHub টোকেন</span>
             <span style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
-              <a href="admin.html">👑 সম্পূর্ণ সুপার অ্যাডমিন প্যানেল ↗</a>
+              <a href="admin.html"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 18 2-10 5 4 3-6 3 6 5-4 2 10Z"/><path d="M4 21h16"/></svg> সম্পূর্ণ সুপার অ্যাডমিন প্যানেল ↗</a>
               <a href="https://github.com/settings/tokens/new?description=StudyPortalMenu&scopes=public_repo" target="_blank">টোকেন তৈরি করুন ↗</a>
             </span>
           </div>
-          <div>এই বাটনটি সাধারণ ভিজিটরদের জন্য লুকানো থাকে। শুধু আপনার টোকেন সেভ থাকলেই <strong>“💾 সেভ ও পাবলিশ করুন”</strong> কাজ করবে।</div>
+          <div>এই বাটনটি সাধারণ ভিজিটরদের জন্য লুকানো থাকে। শুধু আপনার টোকেন সেভ থাকলেই <strong>“সেভ ও পাবলিশ করুন”</strong> কাজ করবে।</div>
           <div class="token-input-row">
             <input type="password" id="ghTokenInput" autocomplete="new-password" data-lpignore="true" data-1p-ignore="true" placeholder="ghp_xxxxxxxxxxxx... (GitHub টোকেন এখানে পেস্ট করুন)" />
             <button type="button" class="btn-secondary" onclick="saveGitHubToken()">টোকেন সেভ</button>
-            <button type="button" class="btn-secondary" onclick="lockAdminMode()" title="এই ব্রাউজার থেকে অ্যাডমিন বাটন লুকান">🔒 লক করুন</button>
+            <button type="button" class="btn-secondary" onclick="lockAdminMode()" title="এই ব্রাউজার থেকে অ্যাডমিন বাটন লুকান"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> লক করুন</button>
           </div>
         </div>
 
@@ -1418,7 +1287,7 @@
         <span class="save-feedback" id="saveFeedback"></span>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button type="button" class="btn-secondary" onclick="closeMenuBuilder()">বন্ধ করুন</button>
-          <button type="button" class="btn-primary" id="publishBtn" onclick="saveAndPublishMenus()">💾 সেভ ও পাবলিশ করুন</button>
+          <button type="button" class="btn-primary" id="publishBtn" onclick="saveAndPublishMenus()"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg> সেভ ও পাবলিশ করুন</button>
         </div>
       </div>
     </div>
@@ -1681,9 +1550,9 @@
       const btnEl = document.getElementById("completeLessonBtn");
       if (currentLesson && pillEl && btnEl) {
         const curRec = getLessonRecord(currentLesson.id);
-        pillEl.textContent = curRec.completed ? `✓ ১০০%` : `${toBanglaDigits(curRec.percent)}%`;
+        pillEl.textContent = curRec.completed ? `১০০%` : `${toBanglaDigits(curRec.percent)}%`;
         pillEl.className = `lesson-pct-pill ${curRec.completed ? "is-done" : curRec.percent > 0 ? "is-partial" : ""}`;
-        btnEl.textContent = curRec.completed ? "✓ সম্পন্ন হয়েছে" : "✓ সম্পন্ন করুন";
+        btnEl.innerHTML = '<svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> ' + (curRec.completed ? "সম্পন্ন হয়েছে" : "সম্পন্ন করুন");
         btnEl.classList.toggle("is-done", curRec.completed);
         btnEl.setAttribute("aria-pressed", String(curRec.completed));
       }
@@ -1706,7 +1575,7 @@
       if (saved) {
         LESSON_PROGRESS[lessonId] = { ...saved, appState: rec.appState };
       }
-      setSyncHint("অটো-সেভড ✓");
+      setSyncHint("অটো-সেভড");
     }
 
     function queueLessonProgressSave(lessonId, delayMs = 700) {
@@ -2388,7 +2257,8 @@
             .then((cfg) => {
               const bar = document.getElementById("portalNoticeBar");
               if (bar && cfg && cfg.portalNotice && cfg.portalNotice.trim()) {
-                bar.textContent = "📢 " + cfg.portalNotice.trim();
+                bar.innerHTML = '<svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 18-5v12L3 13v-2Z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg><span></span>';
+                bar.querySelector("span").textContent = cfg.portalNotice.trim();
                 bar.hidden = false;
               }
             })
@@ -2525,11 +2395,11 @@
         const subItemsHtml = visibleItems.map(item => {
           const rec = getLessonRecord(item.id);
           const badgeClass = rec.completed ? "is-done" : (rec.percent > 0 ? "is-partial" : "");
-          const badgeLabel = rec.completed ? "✓ ১০০%" : `${toBanglaDigits(rec.percent)}%`;
+          const badgeLabel = rec.completed ? '<svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> ১০০%' : `${toBanglaDigits(rec.percent)}%`;
           const isActive = item.originalIndex === currentIndex;
           return `
           <button type="button" class="lesson-item ${isActive ? 'active' : ''} ${rec.completed ? 'is-completed' : ''}" onclick="loadLesson(${item.originalIndex})" aria-current="${isActive ? 'page' : 'false'}">
-            <span class="lesson-num" aria-hidden="true">${rec.completed ? '✓' : toBanglaDigits(item.originalIndex + 1)}</span>
+            <span class="lesson-num" aria-hidden="true">${rec.completed ? '<svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>' : toBanglaDigits(item.originalIndex + 1)}</span>
             <span class="lesson-info">
               <span class="lesson-info-row">
                 <span class="lesson-title">${escapeHTML(item.title)}</span>
@@ -2544,7 +2414,7 @@
           <div class="menu-group ${isOpen ? 'open' : ''} ${hasActiveLesson ? 'has-active' : ''}">
             <button type="button" class="menu-header" onclick="toggleMenu('${escapeHTML(menu.menuId)}')" aria-expanded="${isOpen}">
               <div class="menu-title-wrap">
-                <span class="menu-folder-icon">${isOpen ? '📂' : '📁'}</span>
+                <span class="menu-folder-icon" aria-hidden="true">${isOpen ? '<svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V6a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v2"/><path d="M3 19h15.5l2.5-8H6l-3 8Z"/></svg>' : '<svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>'}</span>
                 <span class="menu-title">${escapeHTML(menu.menuTitle)}</span>
               </div>
               <div class="menu-meta">
@@ -2653,7 +2523,8 @@
       const cfg = SUBJECT_CONFIG[activeSubject] || SUBJECT_CONFIG.grammar;
       const modalTitleEl = document.getElementById("menuBuilderModalTitle");
       if (modalTitleEl) {
-        modalTitleEl.textContent = `⚙️ মেনু ও সাব-মেনু সাজান — ${cfg.title} (${cfg.menusFile})`;
+        modalTitleEl.innerHTML = '<svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg> <span></span>';
+        modalTitleEl.querySelector("span").textContent = `মেনু ও সাব-মেনু সাজান — ${cfg.title} (${cfg.menusFile})`;
       }
       draftMenus = JSON.parse(JSON.stringify(MENUS));
       const savedToken = localStorage.getItem(TOKEN_KEY) || "";
@@ -2676,7 +2547,7 @@
       }
       localStorage.setItem(TOKEN_KEY, val);
       document.body.classList.add("admin-unlocked");
-      setFeedback("✅ টোকেন ব্রাউজারে সেভ হয়েছে! এখন মেনু সাজিয়ে 'সেভ ও পাবলিশ করুন' চাপুন।");
+      setFeedback("টোকেন ব্রাউজারে সেভ হয়েছে! এখন মেনু সাজিয়ে 'সেভ ও পাবলিশ করুন' চাপুন।");
     }
 
     function addNewMenu() {
@@ -2763,11 +2634,11 @@
         return `
           <div class="builder-menu-card">
             <div class="builder-menu-top">
-              <span>📁</span>
+              <span aria-hidden="true"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg></span>
               <input type="text" value="${escapeHTML(menu.menuTitle)}" onchange="renameDraftMenu(${mIdx}, this.value)" placeholder="মেনুর নাম লিখুন..." />
               <button type="button" class="mini-btn" onclick="moveDraftMenu(${mIdx}, -1)" title="মেনু উপরে নিন">↑</button>
               <button type="button" class="mini-btn" onclick="moveDraftMenu(${mIdx}, 1)" title="মেনু নিচে নিন">↓</button>
-              <button type="button" class="mini-btn danger" onclick="deleteDraftMenu(${mIdx})" title="মেনু মুছুন">🗑️</button>
+              <button type="button" class="mini-btn danger" onclick="deleteDraftMenu(${mIdx})" title="মেনু মুছুন" aria-label="মেনু মুছুন"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg></button>
             </div>
             <div class="builder-lesson-list">
               ${lessonsHtml}
@@ -2794,7 +2665,7 @@
 
       const token = (document.getElementById("ghTokenInput").value.trim()) || localStorage.getItem(TOKEN_KEY);
       if (!token) {
-        setFeedback("⚠️ আপনার ব্রাউজারে সেভ হয়েছে, তবে সবার জন্য লাইভ করতে উপরে GitHub টোকেন দিন।", true);
+        setFeedback("আপনার ব্রাউজারে সেভ হয়েছে, তবে সবার জন্য লাইভ করতে উপরে GitHub টোকেন দিন।", true);
         return;
       }
       localStorage.setItem(TOKEN_KEY, token);
@@ -2802,7 +2673,7 @@
 
       const publishBtn = document.getElementById("publishBtn");
       publishBtn.disabled = true;
-      setFeedback(`⏳ GitHub-এ (${targetFile}) অটোমেটিক সেভ ও পাবলিশ হচ্ছে...`);
+      setFeedback(`GitHub-এ (${targetFile}) অটোমেটিক সেভ ও পাবলিশ হচ্ছে...`);
 
       const apiUrl = `https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/${targetFile}`;
 
@@ -2843,9 +2714,9 @@
           throw new Error(errData.message || `Error ${putRes.status}`);
         }
 
-        setFeedback("✅ সফলভাবে পাবলিশ হয়েছে! ১-২ মিনিটের মধ্যে সবার পেইজে আপডেট হয়ে যাবে।");
+        setFeedback("সফলভাবে পাবলিশ হয়েছে! ১-২ মিনিটের মধ্যে সবার পেইজে আপডেট হয়ে যাবে।");
       } catch (err) {
-        setFeedback(`❌ পাবলিশ ব্যর্থ হয়েছে: ${err.message} (টোকেনটি সঠিক কিনা দেখুন)`, true);
+        setFeedback(`পাবলিশ ব্যর্থ হয়েছে: ${err.message} (টোকেনটি সঠিক কিনা দেখুন)`, true);
       } finally {
         publishBtn.disabled = false;
       }

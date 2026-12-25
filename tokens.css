@@ -1,0 +1,339 @@
+/* ==========================================================================
+   বাইয়্যানা ড্রিম বাঙলা — Shared Design Tokens & Theme Layer
+   Supports Light (editorial parchment default) and Warm Dark Mode.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Surfaces */
+  --bg: #f9f3eb;
+  --bg-top: #faf4ec;
+  --surface-low: #f3e9dc;
+  --surface-mid: #ede0d0;
+  --surface-high: #e4d3be;
+  --surface-card: #fcf8f3;
+  --surface-soft: #fbf5ee;
+  --surface-white: #ffffff;
+  --surface-autofill: #fffdf9;
+
+  /* Ink */
+  --ink: #261b15;
+  --ink-body: #46372e;
+  --ink-muted: #57483f;
+  --on-solid: #ffffff;
+
+  /* Borders */
+  --border: #dfd0be;
+  --border-subtle: #f0e6d9;
+  --border-soft: #d5bfa8;
+  --border-strong: #cbb69e;
+  --border-input: #c4b29e;
+
+  /* Brand — Terracotta Primary */
+  --primary: #b84a24;
+  --primary-hover: #9c3b19;
+  --primary-deep: #862f11;
+  --primary-ink: #963716;
+  --primary-ink-strong: #7d2e12;
+  --primary-container: #f7ebe0;
+  --primary-container-soft: #fff7f2;
+  --primary-border: #c98a6b;
+  --primary-border-soft: #d9a087;
+  --primary-grad-start: #c75127;
+  --primary-grad-end: #8f3214;
+  --primary-tab-border: #9c3818;
+
+  /* Brand — Antique Gold Secondary */
+  --secondary: #8f6524;
+  --secondary-ink: #704b0e; /* 6.57:1 on --secondary-bg (WCAG AA fixed) */
+  --secondary-bg: #f6ebd5;
+  --secondary-bg-soft: #fdf8ec;
+  --secondary-border: #dec89c;
+  --secondary-border-strong: #d9be83;
+  --gold-accent: #f0b24a;
+
+  /* Brand — Emerald Tertiary */
+  --tertiary: #1d6356;
+  --tertiary-hover: #154d43;
+  --tertiary-hover-alt: #164f45;
+  --tertiary-ink: #11473c;
+  --tertiary-ink-soft: #13473d;
+  --tertiary-light: #e6f2ef;
+  --tertiary-light-alt: #f0f9f5;
+  --tertiary-grad-start: #e5f3ee;
+  --tertiary-grad-end: #d5ebe3;
+  --tertiary-border: #b5d6ce;
+  --tertiary-border-mid: #a3c9c0;
+  --tertiary-border-soft: #9ec9bc;
+  --tertiary-border-strong: #7ab5a4;
+
+  /* Semantic — Danger & Warning */
+  --danger: #b42318;
+  --danger-alt: #c92a2a;
+  --danger-hover: #912018;
+  --danger-bg: #fef3f2;
+  --danger-bg-hover: #fee4e2;
+  --danger-border: #fecdca;
+  --danger-border-strong: #fda29b;
+  --danger-toast-bg: #7a271a;
+
+  --warn: #8f5600;
+  --warn-ink: #7a4c00;
+  --warn-bg: #fff8e7;
+  --warn-border: #f3d28f;
+
+  /* Special surfaces */
+  --code-bg: #231a15;
+  --code-ink: #f9efe5;
+  --toast-bg: #261b15;
+  --toast-ink: #ffffff;
+  --tabs-gradient: linear-gradient(135deg, #fbf0e4 0%, #f7f1e7 55%, #e5f3ee 100%);
+  --tab-active-gradient: linear-gradient(135deg, var(--primary-grad-start) 0%, var(--primary-grad-end) 100%);
+  --mode-btn-gradient: linear-gradient(135deg, var(--tertiary-grad-start), var(--tertiary-grad-end));
+
+  /* Focus, Shadows & Radii */
+  --focus-ring: 0 0 0 3px rgba(184, 74, 36, 0.2);
+  --shadow-sm: 0 2px 10px rgba(38, 27, 21, 0.04);
+  --shadow-md: 0 10px 30px rgba(38, 27, 21, 0.07);
+  --shadow-lg: 0 24px 56px rgba(38, 27, 21, 0.11);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+
+  /* Native control theming */
+  --scrollbar-thumb: #b9a48d;
+  --scrollbar-track: #efe5d8;
+  accent-color: var(--primary);
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+:root[data-theme="dark"],
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+
+  /* Surfaces — Warm Espresso Night Mode */
+  --bg: #171310;
+  --bg-top: #1c1713;
+  --surface-low: #201a16;
+  --surface-mid: #2a221d;
+  --surface-high: #352b24;
+  --surface-card: #221c17;
+  --surface-soft: #261f1a;
+  --surface-white: #2c241e;
+  --surface-autofill: #2a221d;
+
+  /* Ink */
+  --ink: #f4ebe1;
+  --ink-body: #e2d5c7;
+  --ink-muted: #c2b2a3;
+  --on-solid: #ffffff;
+
+  /* Borders */
+  --border: #3d3129;
+  --border-subtle: #312720;
+  --border-soft: #4a3c32;
+  --border-strong: #534338;
+  --border-input: #5e4c3f;
+
+  /* Brand — Terracotta Primary (AA+ on dark surfaces) */
+  --primary: #c95c34;
+  --primary-hover: #b44c26;
+  --primary-deep: #8d3719;
+  --primary-ink: #f3a688;
+  --primary-ink-strong: #f6b89e;
+  --primary-container: #38231a;
+  --primary-container-soft: #311f18;
+  --primary-border: #8a5139;
+  --primary-border-soft: #754430;
+  --primary-grad-start: #c95c34;
+  --primary-grad-end: #9d3f1d;
+  --primary-tab-border: #e07a52;
+
+  /* Brand — Antique Gold Secondary */
+  --secondary: #d7ae60;
+  --secondary-ink: #edd095;
+  --secondary-bg: #332714;
+  --secondary-bg-soft: #2c2112;
+  --secondary-border: #6e5428;
+  --secondary-border-strong: #876832;
+  --gold-accent: #f0b24a;
+
+  /* Brand — Emerald Tertiary */
+  --tertiary: #2c8070;
+  --tertiary-hover: #226659;
+  --tertiary-hover-alt: #256e60;
+  --tertiary-ink: #8dd6c6;
+  --tertiary-ink-soft: #7ecbb9;
+  --tertiary-light: #18302b;
+  --tertiary-light-alt: #1b3630;
+  --tertiary-grad-start: #1c3832;
+  --tertiary-grad-end: #162c27;
+  --tertiary-border: #2a4f47;
+  --tertiary-border-mid: #356358;
+  --tertiary-border-soft: #3e7064;
+  --tertiary-border-strong: #4e8779;
+
+  /* Semantic — Danger & Warning */
+  --danger: #e56a5f;
+  --danger-alt: #ee7c72;
+  --danger-hover: #a5281c;
+  --danger-bg: #3b1c19;
+  --danger-bg-hover: #49231f;
+  --danger-border: #7a352e;
+  --danger-border-strong: #9c443b;
+  --danger-toast-bg: #7a271a;
+
+  --warn: #e5ad4d;
+  --warn-ink: #f3c879;
+  --warn-bg: #332611;
+  --warn-border: #6e5220;
+
+  /* Special surfaces */
+  --code-bg: #110d0b;
+  --code-ink: #f4ebe1;
+  --toast-bg: #2e251e;
+  --toast-ink: #f4ebe1;
+  --tabs-gradient: linear-gradient(135deg, #271f1a 0%, #221c17 55%, #182b27 100%);
+  --tab-active-gradient: linear-gradient(135deg, var(--primary-grad-start) 0%, var(--primary-grad-end) 100%);
+  --mode-btn-gradient: linear-gradient(135deg, var(--tertiary-grad-start), var(--tertiary-grad-end));
+
+  /* Focus & Shadows */
+  --focus-ring: 0 0 0 3px rgba(224, 122, 82, 0.34);
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.36);
+  --shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.48);
+
+  --scrollbar-thumb: #635143;
+  --scrollbar-track: #201a16;
+}
+
+/* Shared icon helper (replaces OS-dependent emojis) */
+.ui-icon {
+  width: 1em;
+  height: 1em;
+  display: inline-block;
+  vertical-align: -0.15em;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ui-icon-sm {
+  width: 15px;
+  height: 15px;
+}
+
+.ui-icon-md {
+  width: 18px;
+  height: 18px;
+}
+
+/* Shared Warm Dark Mode Toggle Button */
+.theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-white);
+  color: var(--ink);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.theme-toggle-btn:hover {
+  background: var(--surface-low);
+  border-color: var(--primary-border);
+  color: var(--primary-ink);
+}
+
+.theme-toggle-btn .icon-sun {
+  display: none;
+}
+
+.theme-toggle-btn .icon-moon {
+  display: block;
+}
+
+:root[data-theme="dark"] .theme-toggle-btn .icon-sun,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle-btn .icon-sun {
+  display: block;
+}
+
+:root[data-theme="dark"] .theme-toggle-btn .icon-moon,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle-btn .icon-moon {
+  display: none;
+}
+
+/* Shared Skip Link */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  background: var(--primary);
+  color: var(--on-solid);
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  z-index: 200;
+}
+
+.skip-link:focus {
+  left: 10px;
+}
+
+/* Shared Utility Classes (reduces repeated inline style="") */
+.u-center { text-align: center; }
+.u-muted { color: var(--ink-muted); }
+.u-bold { font-weight: 700; }
+.u-semibold { font-weight: 600; }
+.u-fs-12 { font-size: 12px; }
+.u-fs-125 { font-size: 12.5px; }
+.u-fs-13 { font-size: 13px; }
+.u-mt-4 { margin-top: 4px; }
+.u-mt-6 { margin-top: 6px; }
+.u-mt-10 { margin-top: 10px; }
+.u-mt-12 { margin-top: 12px; }
+.u-mt-16 { margin-top: 16px; }
+.u-mb-10 { margin-bottom: 10px; }
+.u-mb-12 { margin-bottom: 12px; }
+.u-flex-wrap { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.u-flex-col { display: flex; flex-direction: column; gap: 10px; }
+.u-cell-empty { text-align: center; padding: 24px; color: var(--ink-muted); }
+.u-cell-empty-sm { text-align: center; padding: 20px; color: var(--ink-muted); }
+.u-cell-error { text-align: center; padding: 20px; color: var(--danger); }
+
+/* Legacy scrollbar fallback for browsers without scrollbar-color */
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+}
+
+/* Respect user motion preferences across all pages */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
