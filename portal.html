@@ -1231,7 +1231,7 @@
         <button type="button" class="nav-btn complete-toggle-btn" id="completeLessonBtn" onclick="toggleCurrentLessonCompleted()" title="পাঠটি সম্পন্ন হিসেবে চিহ্নিত করুন"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> সম্পন্ন</button>
         <button type="button" class="nav-btn hide-mobile" id="prevBtn" onclick="navigateLesson(-1)" disabled>← আগেরটি</button>
         <button type="button" class="nav-btn hide-mobile" id="nextBtn" onclick="navigateLesson(1)" disabled>পরবর্তী →</button>
-        <a class="nav-btn hide-mobile" id="newTabBtn" href="#" target="_blank" title="নতুন ট্যাবে খুলুন">↗</a>
+        <a class="nav-btn hide-mobile" id="newTabBtn" href="#" target="_blank" rel="noopener noreferrer" title="নতুন ট্যাবে খুলুন">↗</a>
         <button type="button" class="nav-btn hide-mobile" onclick="logoutPortal()" title="লগআউট করুন">লগআউট</button>
         <button type="button" class="theme-toggle-btn" data-theme-toggle aria-pressed="false" aria-label="রাতের থিম চালু করুন" title="রাতের থিম চালু করুন">
           <svg class="ui-icon ui-icon-sm icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -1254,7 +1254,7 @@
       <button type="button" class="mobile-bar-btn" onclick="toggleSidebar(true)"><svg class="ui-icon ui-icon-md" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg> পাঠসমূহ</button>
       <button type="button" class="mobile-bar-btn" id="prevBtnMobile" onclick="navigateLesson(-1)" disabled>← আগের</button>
       <button type="button" class="mobile-bar-btn" id="nextBtnMobile" onclick="navigateLesson(1)" disabled>পরবর্তী →</button>
-      <a class="mobile-bar-btn compact" id="newTabBtnMobile" href="#" target="_blank" title="নতুন ট্যাবে খুলুন" aria-label="নতুন ট্যাবে খুলুন">↗</a>
+      <a class="mobile-bar-btn compact" id="newTabBtnMobile" href="#" target="_blank" rel="noopener noreferrer" title="নতুন ট্যাবে খুলুন" aria-label="নতুন ট্যাবে খুলুন">↗</a>
     </nav>
   </main>
 
@@ -1271,7 +1271,7 @@
             <span><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> অ্যাডমিন কন্ট্রোল ও GitHub টোকেন</span>
             <span style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
               <a href="admin.html"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 18 2-10 5 4 3-6 3 6 5-4 2 10Z"/><path d="M4 21h16"/></svg> সম্পূর্ণ সুপার অ্যাডমিন প্যানেল ↗</a>
-              <a href="https://github.com/settings/tokens/new?description=StudyPortalMenu&scopes=public_repo" target="_blank">টোকেন তৈরি করুন ↗</a>
+              <a href="https://github.com/settings/tokens/new?description=StudyPortalMenu&scopes=public_repo" target="_blank" rel="noopener noreferrer">টোকেন তৈরি করুন ↗</a>
             </span>
           </div>
           <div>এই বাটনটি সাধারণ ভিজিটরদের জন্য লুকানো থাকে। শুধু আপনার টোকেন সেভ থাকলেই <strong>“সেভ ও পাবলিশ করুন”</strong> কাজ করবে।</div>
