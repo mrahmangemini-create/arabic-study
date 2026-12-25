@@ -1948,16 +1948,41 @@
 
       async function loadLessonCatalog() {
         try {
-          const [menusRes, tadRes] = await Promise.all([
+          const [lessonsRes, menusRes, tadLessonsRes, tadRes] = await Promise.all([
+            fetch(`lessons.json?t=${Date.now()}`, { cache: "no-store" }),
             fetch(`menus.json?t=${Date.now()}`, { cache: "no-store" }),
+            fetch(`tadabbur-lessons.json?t=${Date.now()}`, { cache: "no-store" }),
             fetch(`tadabbur.json?t=${Date.now()}`, { cache: "no-store" })
           ]);
+          const grammarRaw = lessonsRes.ok ? await lessonsRes.json() : [];
           const menus = menusRes.ok ? await menusRes.json() : [];
+          const tadRaw = tadLessonsRes.ok ? await tadLessonsRes.json() : [];
           const tad = tadRes.ok ? await tadRes.json() : [];
-          const gLessons = [];
-          (menus || []).forEach((m) => (m.lessons || []).forEach((l) => gLessons.push({ ...l, subject: "আরবি ব্যাকরণ" })));
-          const tLessons = [];
-          (tad || []).forEach((m) => (m.lessons || []).forEach((l) => tLessons.push({ ...l, subject: "তাদাব্বুরে কুরআন" })));
+
+          const mergeCatalog = (liveArr, menuArr, subj) => {
+            const byFile = new Map((Array.isArray(liveArr) ? liveArr : []).map((l) => [decodeURIComponent(l.file || ""), l]));
+            const used = new Set();
+            const out = [];
+            (Array.isArray(menuArr) ? menuArr : []).forEach((m) => (m.lessons || []).forEach((l) => {
+              const k = decodeURIComponent(l.file || "");
+              const live = byFile.get(k) || l;
+              if (live && live.file && !used.has(k)) {
+                used.add(k);
+                out.push({ ...live, title: l.title || live.title, subject: subj });
+              }
+            }));
+            (Array.isArray(liveArr) ? liveArr : []).forEach((l) => {
+              const k = decodeURIComponent(l.file || "");
+              if (l && l.file && !used.has(k)) {
+                used.add(k);
+                out.push({ ...l, subject: subj });
+              }
+            });
+            return out;
+          };
+
+          const gLessons = mergeCatalog(grammarRaw, menus, "আরবি ব্যাকরণ");
+          const tLessons = mergeCatalog(tadRaw, tad, "তাদাব্বুরে কুরআন");
           state.allLessonCatalog = [...gLessons, ...tLessons];
           document.getElementById("kpiTotalLessons").textContent = bnDigits(state.allLessonCatalog.length);
           document.getElementById("kpiLessonsBreakdown").textContent =
@@ -2338,19 +2363,41 @@
 
       async function loadAdminMenus() {
         const host = document.getElementById("adminMenuBuilderHost");
-        const { menusFile } = getContentTarget();
+        const { menusFile, folder } = getContentTarget();
+        const manifestFile = folder === "tadabbur" ? "tadabbur-lessons.json" : "lessons.json";
         host.className = "muted-empty";
         host.textContent = `${menusFile} লোড হচ্ছে...`;
         try {
+          let rawMenus = [];
           if (state.githubSecret && state.githubSecret.token) {
             const file = await window.AdminService.githubGetFile(state.githubSecret, menusFile);
-            state.draftMenus = JSON.parse(file.content || "[]");
+            rawMenus = JSON.parse(file.content || "[]");
             state.menuFileSha = file.sha;
           } else {
             const res = await fetch(`${menusFile}?t=${Date.now()}`, { cache: "no-store" });
-            state.draftMenus = res.ok ? await res.json() : [];
+            rawMenus = res.ok ? await res.json() : [];
             state.menuFileSha = null;
           }
+
+          const manRes = await fetch(`${manifestFile}?t=${Date.now()}`, { cache: "no-store" });
+          const liveLessons = manRes.ok ? await manRes.json() : [];
+          const used = new Set();
+          (Array.isArray(rawMenus) ? rawMenus : []).forEach((m) => {
+            (m.lessons || []).forEach((l) => used.add(decodeURIComponent(l.file || "")));
+          });
+          const unassigned = (Array.isArray(liveLessons) ? liveLessons : [])
+            .filter((l) => l && l.file && !used.has(decodeURIComponent(l.file)));
+          if (unassigned.length > 0) {
+            let unMenu = rawMenus.find((m) => m.menuId === "menu-unassigned");
+            if (!unMenu) {
+              unMenu = { menuId: "menu-unassigned", menuTitle: "নতুন যুক্ত পাঠসমূহ", lessons: [] };
+              if (state.subject === "tadabbur") unMenu.subject = "tadabbur";
+              rawMenus.push(unMenu);
+            }
+            unMenu.lessons.push(...unassigned);
+          }
+
+          state.draftMenus = rawMenus;
           renderAdminMenuBuilder();
         } catch (err) {
           host.textContent = `মেনু লোড করা যায়নি: ${err.message}`;

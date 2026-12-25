@@ -1210,8 +1210,8 @@
       },
       tadabbur: {
         key: "tadabbur",
-        title: "তাদাব্বুরে কুরআন — সূরা আন-নাস",
-        cacheKey: "auto_lessons_cache_tadabbur_v1",
+        title: "তাদাব্বুরে কুরআন",
+        cacheKey: "auto_lessons_cache_tadabbur_v2",
         menusFile: "tadabbur.json"
       }
     };
@@ -1819,9 +1819,9 @@
       renderList();
     }
 
-    async function fetchAutoLessons() {
+    async function fetchLessonManifest(jsonFile) {
       try {
-        const res = await fetch(`lessons.json?t=${Date.now()}`, { cache: "no-store" });
+        const res = await fetch(`${jsonFile}?t=${Date.now()}`, { cache: "no-store" });
         if (!res.ok) return null;
         const data = await res.json();
         if (!Array.isArray(data) || data.length === 0) return null;
@@ -1829,6 +1829,14 @@
       } catch (e) {
         return null;
       }
+    }
+
+    function fetchAutoLessons() {
+      return fetchLessonManifest("lessons.json");
+    }
+
+    function fetchTadabburLessons() {
+      return fetchLessonManifest("tadabbur-lessons.json");
     }
 
     async function fetchCustomMenus() {
@@ -1842,9 +1850,9 @@
       }
     }
 
-    function mergeMenusWithLessons(allLessons, customMenus) {
+    function mergeMenusWithLessons(allLessons, customMenus, fallbackLessons = DEFAULT_LESSONS) {
       const hasLiveLessons = Array.isArray(allLessons) && allLessons.length > 0;
-      const lessonsList = hasLiveLessons ? allLessons : [...DEFAULT_LESSONS];
+      const lessonsList = hasLiveLessons ? allLessons : [...fallbackLessons];
       const lessonByFile = new Map();
       lessonsList.forEach(l => lessonByFile.set(decodeURIComponent(l.file), l));
 
@@ -1866,7 +1874,7 @@
           const liveLesson = hasLiveLessons ? lessonByFile.get(key) : (lessonByFile.get(key) || savedL);
           if (liveLesson && liveLesson.file && !usedFiles.has(key)) {
             usedFiles.add(key);
-            matched.push(liveLesson);
+            matched.push({ ...liveLesson, title: savedL.title || liveLesson.title });
           }
         });
         if (matched.length > 0) {
@@ -1908,7 +1916,7 @@
 
     function detectSubjectFromHash(hashId) {
       if (!hashId) return "";
-      if (hashId.startsWith("surah-nas-")) return "tadabbur";
+      if (hashId.startsWith("surah-") || hashId.startsWith("tadabbur-")) return "tadabbur";
       return "grammar";
     }
 
@@ -1992,9 +2000,16 @@
 
       let nextMenus = null;
       if (requestedSubject === "tadabbur") {
-        const tadabburMenus = await fetchTadabburMenus();
-        if (tadabburMenus) {
-          nextMenus = tadabburMenus;
+        const [tadLessons, tadMenus] = await Promise.all([
+          fetchTadabburLessons(),
+          fetchTadabburMenus()
+        ]);
+        if (tadLessons || tadMenus) {
+          nextMenus = mergeMenusWithLessons(
+            tadLessons,
+            tadMenus || DEFAULT_TADABBUR_MENUS,
+            DEFAULT_TADABBUR_MENUS[0].lessons
+          );
         }
       } else {
         const [autoLessons, customMenus] = await Promise.all([
@@ -2002,7 +2017,7 @@
           fetchCustomMenus()
         ]);
         if (autoLessons || customMenus) {
-          nextMenus = mergeMenusWithLessons(autoLessons, customMenus);
+          nextMenus = mergeMenusWithLessons(autoLessons, customMenus, DEFAULT_LESSONS);
         }
       }
 
@@ -2018,6 +2033,13 @@
 
         const hashId = preferredLessonId || getCleanHashId();
         let targetIdx = FLAT_LESSONS.findIndex(l => l.id === hashId);
+        if (targetIdx < 0 && hashId && !preferredLessonId && requestedSubject === "grammar") {
+          const tadLessonsCheck = await fetchTadabburLessons();
+          if (Array.isArray(tadLessonsCheck) && tadLessonsCheck.some(l => l && l.id === hashId)) {
+            switchSubject("tadabbur", hashId);
+            return;
+          }
+        }
         if (targetIdx < 0 && activeFile) {
           targetIdx = FLAT_LESSONS.findIndex(l => l.file === activeFile);
         }

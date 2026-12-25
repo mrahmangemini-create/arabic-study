@@ -1926,7 +1926,7 @@
           const live = hasLiveLessons ? lessonByFile.get(key) : (lessonByFile.get(key) || saved);
           if (live && live.file && !used.has(key)) {
             used.add(key);
-            matched.push(live);
+            matched.push({ ...live, title: saved.title || live.title });
           }
         });
         return {
@@ -2046,13 +2046,15 @@
       const lessonsEl = document.getElementById("statLessons");
       const menusEl = document.getElementById("statMenus");
       try {
-        const [lessonsRes, menusRes, tadabburRes] = await Promise.all([
+        const [lessonsRes, menusRes, tadLessonsRes, tadabburRes] = await Promise.all([
           fetch(`lessons.json?t=${Date.now()}`, { cache: "no-store" }),
           fetch(`menus.json?t=${Date.now()}`, { cache: "no-store" }),
+          fetch(`tadabbur-lessons.json?t=${Date.now()}`, { cache: "no-store" }),
           fetch(`tadabbur.json?t=${Date.now()}`, { cache: "no-store" })
         ]);
         const lessons = lessonsRes.ok ? await lessonsRes.json() : [];
         const customMenus = menusRes.ok ? await menusRes.json() : [];
+        const tadLessons = tadLessonsRes.ok ? await tadLessonsRes.json() : [];
         const tadabburMenusRaw = tadabburRes.ok ? await tadabburRes.json() : [];
 
         const grammarMenus = mergeMenusForPreview(lessons, customMenus).map((m, idx) => ({
@@ -2061,11 +2063,10 @@
           subjectBadge: idx === 0 ? "বিষয় ১ • আরবি ব্যাকরণ (শুরু)" : "বিষয় ১ • আরবি ব্যাকরণ"
         }));
 
-        const tadabburMenus = (Array.isArray(tadabburMenusRaw) ? tadabburMenusRaw : []).map((m) => ({
+        const tadabburMenus = mergeMenusForPreview(tadLessons, tadabburMenusRaw).map((m) => ({
           ...m,
           subjectKey: "tadabbur",
-          subjectBadge: "বিষয় ২ • তাদাব্বুরে কুরআন",
-          footerHint: "৭ পর্বে সম্পূর্ণ সূরা আন-নাস সিরিজ"
+          subjectBadge: "বিষয় ২ • তাদাব্বুরে কুরআন"
         }));
 
         const combinedMenus = [...grammarMenus, ...tadabburMenus];

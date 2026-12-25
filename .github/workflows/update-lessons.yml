@@ -4,6 +4,7 @@ on:
     branches: [ main ]
     paths:
       - 'lessons/**'
+      - 'tadabbur/**'
       - '.github/workflows/update-lessons.yml'
   workflow_dispatch:
 
@@ -17,37 +18,47 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Generate lessons.json
+      - name: Generate lessons.json and tadabbur-lessons.json
         run: |
           node -e '
           const fs = require("fs");
           const path = require("path");
-          const dir = "lessons";
-          const files = fs.readdirSync(dir)
-            .filter(f => f.toLowerCase().endsWith(".html"))
-            .sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" }));
+          const crypto = require("crypto");
 
-          const lessons = files.map(file => {
-            const content = fs.readFileSync(path.join(dir, file), "utf8");
-            const titleMatch = content.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || content.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i);
-            const cleanSlug = file.replace(/\.html$/i, "");
-            let title = titleMatch ? titleMatch[1].replace(/<[^>]+>/g, "").trim() : cleanSlug;
-            title = title.replace(/\s*[—|-]\s*স্ব-শিক্ষণ সহায়িকা.*$/i, "").trim();
-            const id = cleanSlug.toLowerCase().replace(/[^\p{L}\p{N}_-]+/gu, "-").replace(/^-+|-+$/g, "");
-            return {
-              id: id || cleanSlug,
-              title: title || cleanSlug,
-              file: `lessons/${encodeURIComponent(file)}`
-            };
-          });
+          function scanFolder(dir, defaultPrefix) {
+            if (!fs.existsSync(dir)) return [];
+            const files = fs.readdirSync(dir)
+              .filter(f => f.toLowerCase().endsWith(".html"))
+              .sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" }));
 
-          fs.writeFileSync("lessons.json", JSON.stringify(lessons, null, 2));
+            return files.map(file => {
+              const content = fs.readFileSync(path.join(dir, file), "utf8");
+              const titleMatch = content.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || content.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i);
+              const cleanSlug = file.replace(/\.html$/i, "");
+              let title = titleMatch ? titleMatch[1].replace(/<[^>]+>/g, "").trim() : cleanSlug;
+              title = title.replace(/\s*[—|-]\s*স্ব-শিক্ষণ সহায়িকা.*$/i, "").trim();
+
+              let id = cleanSlug.toLowerCase().replace(/[^a-z0-9._-]+/g, "-").replace(/^-+|-+$/g, "");
+              if (!id || id.length < 2) {
+                const shortHash = crypto.createHash("sha1").update(file).digest("hex").slice(0, 10);
+                id = `${defaultPrefix}-${shortHash}`;
+              }
+              return {
+                id: id.slice(0, 80),
+                title: title || cleanSlug,
+                file: `${dir}/${encodeURIComponent(file)}`
+              };
+            });
+          }
+
+          fs.writeFileSync("lessons.json", JSON.stringify(scanFolder("lessons", "lesson"), null, 2));
+          fs.writeFileSync("tadabbur-lessons.json", JSON.stringify(scanFolder("tadabbur", "tadabbur"), null, 2));
           '
 
-      - name: Commit lessons.json
+      - name: Commit manifests
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add lessons.json
-          git diff --staged --quiet || git commit -m "Auto-update lessons list"
+          git add lessons.json tadabbur-lessons.json
+          git diff --staged --quiet || git commit -m "Auto-update lessons and tadabbur lists"
           git push
