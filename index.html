@@ -3,6 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <script>try{var t=localStorage.getItem("bdb-theme");if(t==="dark"||t==="light"){document.documentElement.dataset.theme=t;document.querySelector('meta[name="color-scheme"]').content=t;}}catch(_){}</script>
+  <link rel="stylesheet" href="tokens.css" />
+  <script src="theme.js" defer></script>
   <title>বাইয়্যানা ড্রিম বাঙলা — হোম ও স্টুডেন্ট লগইন</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -10,33 +14,8 @@
   <script src="auth.js"></script>
   <style>
     :root {
-      --bg: #f9f3eb;
-      --surface-low: #f3e9dc;
-      --surface-mid: #ede0d0;
-      --surface-card: #fcf8f3;
-      --surface-white: #ffffff;
-      --ink: #261b15;
-      --ink-muted: #57483f;
-      --border: #dfd0be;
-      --border-strong: #cbb69e;
-      --primary: #b84a24;
-      --primary-hover: #9c3b19;
-      --primary-ink: #963716;
-      --primary-container: #f7ebe0;
-      --primary-border: #c98a6b;
-      --secondary: #8f6524;
-      --secondary-bg: #f6ebd5;
-      --tertiary: #1d6356;
-      --tertiary-light: #e6f2ef;
-      --tertiary-border: #b5d6ce;
-      --danger: #b42318;
-      --danger-bg: #fef3f2;
-      --danger-border: #fecdca;
       --container-max: 1440px;
       --gutter: clamp(20px, 4vw, 56px);
-      --shadow-sm: 0 2px 10px rgba(38, 27, 21, 0.04);
-      --shadow-md: 0 10px 30px rgba(38, 27, 21, 0.07);
-      --shadow-lg: 0 24px 56px rgba(38, 27, 21, 0.11);
     }
 
     *, *::before, *::after {
@@ -75,7 +54,7 @@
       left: -9999px;
       top: 10px;
       background: var(--primary);
-      color: #fff;
+      color: var(--on-solid);
       padding: 9px 14px;
       border-radius: 8px;
       font-size: 13.5px;
@@ -97,7 +76,8 @@
 
     /* ================= HEADER ================= */
     .site-header {
-      background: rgba(252, 248, 243, 0.92);
+      background: var(--surface-card);
+      background: color-mix(in srgb, var(--surface-card) 92%, transparent);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
       position: sticky;
@@ -125,8 +105,8 @@
       width: 44px;
       height: 44px;
       border-radius: 12px;
-      background: linear-gradient(140deg, var(--primary) 0%, #862f11 100%);
-      color: #fff;
+      background: linear-gradient(140deg, var(--primary) 0%, var(--primary-deep) 100%);
+      color: var(--on-solid);
       display: grid;
       place-items: center;
       font-family: 'Amiri', serif;
@@ -204,14 +184,14 @@
     .header-pill.primary {
       background: var(--primary);
       border-color: var(--primary);
-      color: #fff;
+      color: var(--on-solid);
       box-shadow: 0 3px 10px rgba(184, 74, 36, 0.2);
     }
 
     .header-pill.primary:hover {
       background: var(--primary-hover);
       border-color: var(--primary-hover);
-      color: #fff;
+      color: var(--on-solid);
     }
 
     /* ================= HERO BAND ================= */
@@ -221,7 +201,7 @@
       background:
         radial-gradient(circle at 8% 18%, rgba(184, 74, 36, 0.10), transparent 44%),
         radial-gradient(circle at 92% 78%, rgba(29, 99, 86, 0.10), transparent 45%),
-        linear-gradient(180deg, #faf4ec 0%, var(--bg) 100%);
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg) 100%);
       padding-block: clamp(36px, 5vw, 68px);
     }
 
@@ -311,7 +291,7 @@
       border-radius: 12px;
       background: var(--primary);
       border: 1px solid var(--primary);
-      color: #fff;
+      color: var(--on-solid);
       font-family: inherit;
       font-size: 15px;
       font-weight: 700;
@@ -525,14 +505,14 @@
     .text-input:focus {
       outline: none;
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(184, 74, 36, 0.14);
+      box-shadow: var(--focus-ring);
     }
 
     /* Keep Edge/Chrome autofill warm and harmonious */
     .text-input:-webkit-autofill,
     .text-input:-webkit-autofill:hover,
     .text-input:-webkit-autofill:focus {
-      -webkit-box-shadow: 0 0 0 1000px #fffdf9 inset;
+      -webkit-box-shadow: 0 0 0 1000px var(--surface-autofill) inset;
       -webkit-text-fill-color: var(--ink);
       transition: background-color 5000s ease-in-out 0s;
     }
@@ -598,7 +578,7 @@
       border-radius: 10px;
       padding: 13px 18px;
       background: var(--primary);
-      color: #fff;
+      color: var(--on-solid);
       font-family: inherit;
       font-size: 15px;
       font-weight: 700;
@@ -830,8 +810,8 @@
 
     .feature-icon-box.brass {
       background: var(--secondary-bg);
-      border-color: #dec89c;
-      color: var(--secondary);
+      border-color: var(--secondary-border);
+      color: var(--secondary-ink);
     }
 
     .feature-icon-box svg {
@@ -958,7 +938,7 @@
 
     .lesson-sample-pill:hover {
       background: var(--tertiary);
-      color: #fff;
+      color: var(--on-solid);
     }
 
     .chapter-expand-btn {
@@ -1185,9 +1165,9 @@
       color: var(--ink);
     }
     .site-notice-bar.warning {
-      background: #fff8e7;
-      border-color: #f3d28f;
-      color: #7a4c00;
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: var(--warn-ink);
     }
     .site-notice-inner {
       max-width: var(--container-max);
@@ -1238,6 +1218,10 @@
           <a href="#features" class="nav-text-link">সুবিধাসমূহ</a>
         </nav>
         <div class="header-actions">
+          <button type="button" class="theme-toggle-btn" data-theme-toggle aria-pressed="false" aria-label="রাতের থিম চালু করুন" title="রাতের থিম চালু করুন">
+            <svg class="ui-icon ui-icon-md icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="ui-icon ui-icon-md icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          </button>
           <button type="button" class="header-pill primary" id="navAuthBtn" onclick="focusAuthForm('login')">প্রবেশ করুন</button>
           <a href="portal.html" class="header-pill primary" id="navPortalBtn" hidden>পোর্টালে যান →</a>
           <button type="button" class="header-pill hide-sm" id="navLogoutBtn" onclick="handleLogout()" hidden>লগআউট</button>
@@ -2220,7 +2204,7 @@
         const maintEl = document.getElementById("siteMaintenanceBanner");
         if (maintEl && cfg.maintenanceMode) {
           const msg = cfg.maintenanceMessage || "ওয়েবসাইটে রক্ষণাবেক্ষণ কাজ চলছে। কিছুক্ষণ পর আবার চেষ্টা করুন।";
-          maintEl.innerHTML = `<div class="site-notice-inner"><span><strong>🛠️ রক্ষণাবেক্ষণ চলছে:</strong> ${escapeHTML(msg)}</span></div>`;
+          maintEl.innerHTML = `<div class="site-notice-inner"><span><strong><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg> রক্ষণাবেক্ষণ চলছে:</strong> ${escapeHTML(msg)}</span></div>`;
           maintEl.hidden = false;
         }
 
