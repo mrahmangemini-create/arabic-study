@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="বাইয়্যানা ড্রিম বাঙলা">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c75127" />
+      <stop offset="100%" stop-color="#862f11" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#bg)" />
+  <rect x="3" y="3" width="58" height="58" rx="13" fill="none" stroke="#f3d28f" stroke-opacity="0.35" stroke-width="1.5" />
+  <text x="32" y="26" text-anchor="middle" dominant-baseline="central" fill="#ffffff" font-family="Amiri, 'Noto Naskh Arabic', Georgia, serif" font-size="38" font-weight="700">ع</text>
+</svg>
