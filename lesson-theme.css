@@ -1,0 +1,217 @@
+/* ==========================================================================
+   বাইয়্যানা ড্রিম বাঙলা — Shared Lesson & Tadabbur Warm Dark Mode Layer
+   Loaded by all 33 lesson HTML files (lessons/* and tadabbur/*).
+   Overrides Material/Terracotta custom properties when data-theme="dark".
+   ========================================================================== */
+
+:root[data-theme="dark"],
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+
+  /* Surfaces — Warm Espresso Night Mode */
+  --background: #171310;
+  --surface-low: #201a16;
+  --surface-mid: #2a221d;
+  --surface-high: #352b24;
+  --surface-container-low: #201a16;
+  --surface-container: #28201b;
+  --surface-container-high: #332922;
+  --surface-card: #221c17;
+  --surface-card-elevated: #2a221c;
+  --surface-elevated: #2a221c;
+  --surface-card-pure: #2c241e;
+  --surface-card-white: #2c241e;
+  --surface-white: #2c241e;
+  --surface-paper: #221c17;
+  --button-ground: #2c241e;
+  --button-ground-secondary: #261f1a;
+
+  /* Ink */
+  --on-surface: #f4ebe1;
+  --on-surface-variant: #c7b8a8;
+  --on-surface-muted: #c2b2a3;
+
+  /* Borders & Hairlines */
+  --outline: #7a6858;
+  --outline-variant: #3d3129;
+  --outline-soft: #352a23;
+  --warm-hairline: #3d3129;
+  --taupe-border: #4d3f34;
+  --sand-border: #4a3c32;
+  --top-index-rule: #534338;
+  --inset-rule: rgba(244, 235, 225, 0.08);
+  --inset-rule-navy: rgba(244, 235, 225, 0.1);
+  --inset-rule-positive: rgba(73, 184, 152, 0.25);
+  --inset-rule-warning: rgba(229, 173, 77, 0.25);
+  --inset-rule-error: rgba(229, 106, 95, 0.25);
+  --secondary-btn-border: #534338;
+  --secondary-button-border: #534338;
+  --border-btn-secondary: #534338;
+  --border-secondary-btn: #534338;
+  --outline-btn-secondary: #534338;
+  --outline-secondary-btn: #534338;
+  --button-outline: #534338;
+  --button-secondary-border: #534338;
+
+  /* Brand — Terracotta Primary */
+  --primary: #c95c34;
+  --primary-vivid: #e07a52;
+  --primary-hover: #b44c26;
+  --on-primary: #ffffff;
+  --primary-container: #38231a;
+  --on-primary-container: #f5b99f;
+  --primary-border: #8a5139;
+  --primary-border-soft: #754430;
+  --primary-border-warm: #8a5139;
+  --terracotta-border: #8a5139;
+  --arch-featured-border: #8a5139;
+  --border-featured: #8a5139;
+  --outline-featured: #8a5139;
+  --featured-border: #8a5139;
+
+  /* Brand — Antique Gold / Brass Secondary */
+  --secondary: #d7ae60;
+  --on-secondary: #171310;
+  --secondary-ink: #edd095;
+  --secondary-container: #332714;
+  --on-secondary-container: #f3d79e;
+  --secondary-wash: #2e2313;
+  --secondary-border: #6e5428;
+  --brass-border: #6e5428;
+  --outline-brass: #6e5428;
+  --brass-container: #332714;
+  --on-brass-container: #f3d79e;
+  --brass-light: #332714;
+  --brass-mid: #47361b;
+  --brass-edge: #6e5428;
+  --brass-rule-edge: #6e5428;
+  --brass-rule-mid: #876832;
+  --brass-gradient: linear-gradient(135deg, #332714 0%, #2a2010 100%);
+
+  /* Brand — Emerald Tertiary */
+  --tertiary: #2c8070;
+  --on-tertiary: #ffffff;
+  --tertiary-container: #18302b;
+  --on-tertiary-container: #8dd6c6;
+  --tertiary-border: #2a4f47;
+  --tertiary-border-mint: #356358;
+  --tertiary-border-soft: #3e7064;
+  --emerald-border: #2a4f47;
+  --border-emerald: #2a4f47;
+  --outline-emerald: #2a4f47;
+
+  /* Semantic — Error, Positive, Warning */
+  --error: #e56a5f;
+  --danger: #e56a5f;
+  --on-error: #ffffff;
+  --error-container: #3b1c19;
+  --danger-bg: #3b1c19;
+  --error-wash: #3b1c19;
+  --on-error-container: #fecac5;
+  --error-ink: #fecac5;
+  --error-border: #7a352e;
+  --border-error: #7a352e;
+  --danger-border: #7a352e;
+
+  --positive: #49b898;
+  --on-positive: #0d211b;
+  --positive-container: #16332b;
+  --on-positive-container: #9fe6cf;
+
+  --warning: #e5ad4d;
+  --warning-container: #332611;
+  --on-warning-container: #f5d28e;
+  --warning-border: #6e5220;
+  --border-warning: #6e5220;
+
+  /* Focus & Data Accents */
+  --focus: #e07a52;
+  --focus-bar: #e07a52;
+  --focus-ring: rgba(224, 122, 82, 0.34);
+  --focus-underline: #e07a52;
+  --focus-yellow: #f0b24a;
+  --border-active-node: #e07a52;
+
+  --data-1: #e07a52;
+  --data-2: #6fc2b1;
+  --data-3: #e5c17d;
+  --data-4: #a79af5;
+  --data-context: #c2b2a3;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.38);
+  --shadow-tint: 0 4px 14px rgba(0, 0, 0, 0.32);
+  --shadow-tint-raised: 0 10px 24px rgba(0, 0, 0, 0.42);
+  --soft-shadow: 0 4px 14px rgba(0, 0, 0, 0.32);
+  --soft-shadow-raised: 0 10px 24px rgba(0, 0, 0, 0.42);
+
+  /* Native controls */
+  accent-color: var(--primary);
+  scrollbar-color: #635143 #201a16;
+}
+
+/* Soften SVG diagrams / bright fills if any inside dark lessons */
+:root[data-theme="dark"] .hero {
+  background: linear-gradient(145deg, #221b16 0%, #1a1511 100%) !important;
+  border-color: var(--outline-variant) !important;
+}
+
+:root[data-theme="dark"] .arabic,
+:root[data-theme="dark"] [lang="ar"] {
+  color: inherit;
+}
+
+/* Standalone floating toggle button (shown only when lesson is opened directly outside portal/sample iframe) */
+.lesson-theme-fab {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 999;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid var(--outline-variant, #dfd0be);
+  background: var(--surface-card, #fcf8f3);
+  color: var(--on-surface, #261b15);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.lesson-theme-fab:hover {
+  border-color: var(--primary, #b84a24);
+  transform: translateY(-1px);
+}
+
+.lesson-theme-fab svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.lesson-theme-fab .icon-sun { display: none; }
+.lesson-theme-fab .icon-moon { display: block; }
+
+:root[data-theme="dark"] .lesson-theme-fab .icon-sun { display: block; }
+:root[data-theme="dark"] .lesson-theme-fab .icon-moon { display: none; }
+
+@media print {
+  .lesson-theme-fab { display: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
