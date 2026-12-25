@@ -1,0 +1,1818 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="terracotta">
+  <title>সূরা আল-কাহাফ: খ্রিস্টীয় প্রেক্ষাপট, ঐতিহাসিক সাক্ষ্য ও ফজিলত</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Terracotta palette) */
+      --background: #f9f3eb;
+      --surface-container-low: #f3e9dc;
+      --surface-container: #ede0d0;
+      --surface-container-high: #e4d4c0;
+      --surface-card: #fcf8f3;
+
+      /* Ink */
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+
+      /* Borders */
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+      --terracotta-border: #c98a6b;
+      --emerald-border: #b5d6c9;
+      --sand-border: #c4b29e;
+      --brass-light: #d8c3b0;
+
+      /* Accents */
+      --primary: #b84a24;
+      --primary-hover: #9c3c1b;
+      --on-primary: #ffffff;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+      --secondary: #8f6524;
+      --tertiary: #1d6356;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+      --error: #b82929;
+      --error-container: #fbe8e8;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #1d6356;
+      --warning: #8f6524;
+      --focus: #b84a24;
+
+      /* Data series */
+      --data-1: #b84a24;
+      --data-2: #1d6356;
+      --data-3: #b5893e;
+      --data-4: #8c3838;
+      --data-context: #a39384;
+
+      /* Fonts */
+      --font-headline: 'Noto Serif Bengali', 'Cormorant Garamond', serif;
+      --font-body: 'Noto Sans Bengali', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Noto Sans Bengali', 'Plus Jakarta Sans', sans-serif;
+      --font-arabic: 'Amiri', serif;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.125rem, 1.35rem + 2.6vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.15rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.4rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.85rem);
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-arch: 28px 28px 6px 6px;
+      --rounded-full: 9999px;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+
+      /* Effects */
+      --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.04);
+      --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.08);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-gradient: linear-gradient(90deg, var(--brass-light), var(--data-3), var(--brass-light));
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Layout Container */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Top Course Bar */
+    .course-header {
+      border-bottom: var(--warm-hairline);
+      padding-bottom: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .course-brand {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .course-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--sand-border);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: var(--label-size);
+      font-weight: 600;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .nav-pill:hover {
+      background-color: var(--primary-container);
+      border-color: var(--terracotta-border);
+      color: var(--on-primary-container);
+    }
+
+    /* Progress Strip */
+    .progress-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      background-color: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+    }
+    .progress-meta {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .progress-title {
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+    .progress-sub {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .progress-track-wrap {
+      flex: 1 1 240px;
+      max-width: 360px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .progress-bar-bg {
+      height: 10px;
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container-high);
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Hero */
+    .hero-block {
+      padding-block: var(--space-lg) var(--space-md);
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.24;
+      letter-spacing: 0;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md);
+      max-width: 24ch;
+    }
+    .title em {
+      font-style: normal;
+      color: var(--primary);
+      text-decoration: underline;
+      text-decoration-color: var(--terracotta-border);
+      text-decoration-thickness: 3px;
+      text-underline-offset: 6px;
+    }
+    .hero-lede {
+      font-size: var(--subhead-size);
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+      max-width: 64ch;
+      margin: 0 0 var(--space-xl);
+    }
+
+    /* Terracotta Defining Treatment #1: Arch Cards */
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-bottom: var(--space-md);
+    }
+    .arch-card {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-lg) var(--space-md);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .arch-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .arch-card.is-featured {
+      background-color: var(--primary-container);
+      border-color: var(--terracotta-border);
+    }
+    .arch-num {
+      font-family: var(--font-headline);
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+    .arch-card-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0;
+      line-height: 1.35;
+    }
+    .arch-card-desc {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.55;
+    }
+    .arch-jump {
+      margin-top: auto;
+      padding-top: var(--space-sm);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      color: var(--tertiary);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-decoration: none;
+      min-height: 44px;
+    }
+    .arch-jump:hover {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+
+    /* Terracotta Defining Treatment #3: Brass Diamond Divider */
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      margin-block: var(--space-xl) var(--space-md);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    /* Terracotta Defining Treatment #4: Emerald Counterpoint Badge */
+    .badge-emerald {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--emerald-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    /* Section Structure */
+    .part-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding: var(--space-xl);
+      background-color: var(--surface-card);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--soft-shadow);
+    }
+    .part-section.is-tinted {
+      background-color: var(--surface-container-low);
+    }
+    .section-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border-bottom: var(--warm-hairline);
+      padding-bottom: var(--space-md);
+    }
+    .section-heading {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0 0;
+    }
+    .prose-col {
+      max-width: 65ch;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .prose-col p {
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+    .btn-secondary {
+      background-color: transparent;
+      border-color: var(--sand-border);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover {
+      background-color: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .btn-complete {
+      background-color: var(--surface-container-low);
+      border-color: var(--emerald-border);
+      color: var(--on-tertiary-container);
+    }
+    .btn-complete.is-done {
+      background-color: var(--tertiary);
+      border-color: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    /* Part 1: Interactive Timeline + Visual Cave Schematic */
+    .timeline-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .timeline-steps {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .step-btn {
+      width: 100%;
+      min-height: 52px;
+      text-align: left;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .step-btn:hover {
+      background-color: var(--surface-container);
+    }
+    .step-btn.is-active {
+      background-color: var(--primary-container);
+      border-color: var(--terracotta-border);
+      box-shadow: var(--soft-shadow);
+    }
+    .step-era {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      display: block;
+    }
+    .step-name {
+      font-weight: 600;
+      color: var(--on-surface);
+      display: block;
+    }
+    .timeline-stage-panel {
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .svg-stage-box {
+      background-color: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 210px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .stage-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .stage-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Part 2: Illuminated Verses + Comparative Explorer + Solar/Lunar Simulator */
+    .verse-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .verse-card {
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .verse-card.is-secondary-accent {
+      border-left-color: var(--tertiary);
+    }
+    .arabic-verse {
+      font-family: var(--font-arabic);
+      font-size: clamp(1.5rem, 1.25rem + 1vw, 1.9rem);
+      line-height: 1.9;
+      color: var(--on-surface);
+      text-align: right;
+      display: block;
+      padding-block: var(--space-xs);
+    }
+    .verse-translation {
+      margin: 0;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .verse-note {
+      margin: 0;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .filter-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--sand-border);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .filter-btn:hover {
+      background-color: var(--surface-container-high);
+    }
+    .filter-btn.is-active {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .compare-table-wrap {
+      overflow-x: auto;
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      background-color: var(--background);
+    }
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+    .compare-table th {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .compare-table td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+    .compare-table tr:last-child td {
+      border-bottom: none;
+    }
+    .compare-row.is-hidden {
+      display: none;
+    }
+
+    /* Solar vs Lunar Interactive Box */
+    .calendar-calc-box {
+      background-color: var(--background);
+      border: 1px solid var(--terracotta-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .input-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .slider-row {
+      display: flex;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+    .range-input {
+      flex: 1;
+      accent-color: var(--primary);
+      min-height: 44px;
+      cursor: pointer;
+    }
+    .number-input {
+      width: 96px;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    .calc-readout {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .readout-tile {
+      background-color: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .readout-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .readout-val {
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* Part 3: 4 Parables & Virtues Checklist */
+    .parable-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .parable-tab {
+      text-align: left;
+      padding: var(--space-md);
+      min-height: 88px;
+      border-radius: var(--rounded-lg);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--background);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .parable-tab:hover {
+      background-color: var(--surface-container);
+    }
+    .parable-tab.is-active {
+      background-color: var(--primary-container);
+      border-color: var(--terracotta-border);
+    }
+    .parable-tab-title {
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .parable-tab-trial {
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+    .parable-detail {
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    /* Virtues Checklist */
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .virtue-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded-lg);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--background);
+      cursor: pointer;
+      min-height: 44px;
+    }
+    .virtue-item.is-checked {
+      background-color: var(--tertiary-container);
+      border-color: var(--emerald-border);
+    }
+    .virtue-checkbox {
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      accent-color: var(--tertiary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Quiz Section */
+    .quiz-container {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .quiz-card {
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .quiz-opt {
+      min-height: 44px;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--sand-border);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+    .quiz-opt.is-correct {
+      background-color: var(--tertiary-container);
+      border-color: var(--tertiary);
+      color: var(--on-tertiary-container);
+      font-weight: 700;
+    }
+    .quiz-opt.is-wrong {
+      background-color: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .quiz-feedback {
+      font-size: var(--label-size);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      display: none;
+    }
+    .quiz-feedback.is-visible {
+      display: block;
+    }
+    .quiz-summary-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      background-color: var(--primary-container);
+      border: 1px solid var(--terracotta-border);
+      border-radius: var(--rounded-lg);
+    }
+
+    /* Footer Sources Note */
+    .sources-footer {
+      border-top: var(--warm-hairline);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 780px) {
+      .timeline-layout,
+      .calendar-calc-box {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .part-section {
+        padding: var(--space-lg) var(--space-md);
+      }
+      .calc-readout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- Top Course Header -->
+    <header class="course-header">
+      <div class="course-brand">
+        <span class="kicker">তুলনামূলক ধর্মতত্ত্ব ও ইতিহাস • ৩ পর্বের ইন্টারেকটিভ পাঠশালা</span>
+        <strong>সূরা আল-কাহাফ ও এফেসাসের সাত পবিত্র ঘুমন্ত যুবক</strong>
+      </div>
+      <nav class="course-nav" aria-label="পর্ব নেভিগেশন">
+        <a class="nav-pill" href="#part-1">পর্ব ০১: এফেসাস ও ইতিহাস</a>
+        <a class="nav-pill" href="#part-2">পর্ব ০২: তুলনামূলক পাঠ</a>
+        <a class="nav-pill" href="#part-3">পর্ব ০৩: ফজিলত ও কুইজ</a>
+      </nav>
+    </header>
+
+    <!-- Study Progress Banner -->
+    <section class="progress-banner" aria-label="পাঠ অগ্রগতি">
+      <div class="progress-meta">
+        <span class="progress-title" id="progress-status-text">আপনার পাঠ অগ্রগতি: ০ / ৩ পর্ব সম্পন্ন</span>
+        <span class="progress-sub" id="progress-detail-text">প্রতিটি পর্বের শেষে "পর্বটি সম্পন্ন হিসেবে চিহ্নিত করুন" বোতামে চাপ দিলে আপনার অগ্রগতি সংরক্ষিত থাকবে।</span>
+      </div>
+      <div class="progress-track-wrap">
+        <div class="progress-bar-bg" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-role">
+          <div class="progress-bar-fill" id="progress-bar-fill"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hero Opening -->
+    <section class="hero-block">
+      <h1 class="title">সূরা আল-কাহাফ: <em>খ্রিস্টীয় প্রেক্ষাপট</em>, ঐতিহাসিক সাক্ষ্য ও ফজিলত</h1>
+      <p class="hero-lede">
+        প্রাচীন রোমান সাম্রাজ্যের এফেসাস নগরীতে সাতজন খ্রিস্টান যুবকের গুহায় আশ্রয় নেওয়ার প্রারম্ভিক আখ্যান (The Seven Holy Sleepers of Ephesus), পবিত্র কুরআনের সূরা আল-কাহাফ (১৮:১৩) ও সূরা ইউসুফের (১২:৩) সত্যনিষ্ঠ বর্ণনাশৈলী এবং জুমার দিনের আমল ও ফজিলত নিয়ে তিন পর্বের একটি সুবিন্যস্ত ইন্টারেকটিভ পাঠ।
+      </p>
+
+      <div class="arch-grid">
+        <article class="arch-card">
+          <span class="badge-emerald">প্রথম পর্ব</span>
+          <div class="arch-num">০১</div>
+          <h2 class="arch-card-title">এফেসাস ও সম্রাট ডেসিয়াস</h2>
+          <p class="arch-card-desc">খ্রিস্টীয় ৩য় শতাব্দীর ধর্মীয় নিপীড়ন, মাউন্ট পাইওনের গুহায় আশ্রয় এবং ৫ম শতাব্দীতে দ্বিতীয় থিওডোসিয়াসের যুগে জাগরণ।</p>
+          <a class="arch-jump" href="#part-1">পর্ব ০১ পড়ুন <i data-lucide="arrow-down" width="16" height="16"></i></a>
+        </article>
+
+        <article class="arch-card is-featured">
+          <span class="badge-emerald">দ্বিতীয় পর্ব</span>
+          <div class="arch-num">০২</div>
+          <h2 class="arch-card-title">কুরআন ও খ্রিস্টীয় ঐতিহ্যের তুলনা</h2>
+          <p class="arch-card-desc">সূরা আল-কাহাফ (১৮:১৩) ও সূরা ইউসুফের (১২:৩) বর্ণনাভঙ্গি, সৌর বনাম চান্দ্র ৩০৯ বছরের হিসাব এবং সিরিয়াক বিবরণের মিল-অমিল।</p>
+          <a class="arch-jump" href="#part-2">পর্ব ০২ পড়ুন <i data-lucide="arrow-down" width="16" height="16"></i></a>
+        </article>
+
+        <article class="arch-card">
+          <span class="badge-emerald">তৃতীয় পর্ব</span>
+          <div class="arch-num">০৩</div>
+          <h2 class="arch-card-title">ফজিলত, ৪ উপমা ও কুইজ</h2>
+          <p class="arch-card-desc">সূরাটির চারটি প্রধান কাহিনী থেকে চার ধরনের ফিতনা মোকাবিলার শিক্ষা, জুমার নূর এবং ৬ প্রশ্নের স্ব-মূল্যায়ন কুইজ।</p>
+          <a class="arch-jump" href="#part-3">পর্ব ০৩ পড়ুন <i data-lucide="arrow-down" width="16" height="16"></i></a>
+        </article>
+      </div>
+    </section>
+
+    <!-- PART 1 -->
+    <section id="part-1" class="part-section reveal">
+      <div class="section-header-row">
+        <div>
+          <span class="badge-emerald">প্রথম পর্ব • ঐতিহাসিক পটভূমি</span>
+          <h2 class="section-heading">এফেসাসের সাত পবিত্র ঘুমন্ত যুবক ও পুনরুত্থানের সাক্ষ্য</h2>
+        </div>
+        <button type="button" class="btn btn-complete" id="complete-btn-1" onclick="togglePartComplete(1)">
+          <i data-lucide="check-circle" width="18" height="18"></i>
+          <span>পর্ব ০১ সম্পন্ন চিহ্নিত করুন</span>
+        </button>
+      </div>
+
+      <div class="prose-col">
+        <p>
+          প্রাচীন এফেসাস (বর্তমান পশ্চিম তুরস্কের ইজমির প্রদেশের নিকটবর্তী) ছিল রোমান সাম্রাজ্যের অন্যতম সমৃদ্ধ বন্দরনগরী। খ্রিস্টীয় তৃতীয় শতাব্দীর মাঝামাঝি (আনুমানিক ২৪৯–২৫১ খ্রিস্টাব্দে) রোমান সম্রাট <strong>ডেসিয়াস (Decius)</strong> সাম্রাজ্যব্যাপী এক ফরমান জারি করেন—প্রত্যেক নাগরিককে রোমান দেব-দেবী ও সম্রাটের প্রতিমূর্তির সামনে উৎসর্গ করতে হবে। একত্ববাদী খ্রিস্টানদের জন্য এটি ছিল চরম ঈমানি পরীক্ষা।
+        </p>
+        <p>
+          প্রাচীন খ্রিস্টীয় ঐতিহাসিক দলিল (বিশেষত সিরিয়াক ধর্মতাত্ত্বিক সারুগের জ্যাকব ও ল্যাটিন ঐতিহাসিক তুরের গ্রেগরির বিবরণ) অনুযায়ী, এফেসাসের সাতজন সম্ভ্রান্ত খ্রিস্টান যুবক—যাদের নাম ঐতিহ্যে ম্যাক্সিমিয়ান, মালখাস, মার্টিনিয়ান, ডায়োনিসিয়াস, জন, সেরাপিয়ন ও কনস্টানটাইন হিসেবে সংরক্ষিত—মূর্তিপূজা অস্বীকার করে শহরের পূর্বদিকে পাহাড়ের এক গুহায় আশ্রয় নেন। নিচের সময়রেখার প্রতিটি ধাপে চাপ দিয়ে দেখুন কীভাবে নিপীড়ন থেকে জাগরণ পর্যন্ত ঘটনাগুলো ঘটেছিল।
+        </p>
+      </div>
+
+      <!-- Interactive Timeline Stepper + SVG Diagram -->
+      <div class="timeline-layout" aria-label="এফেসাসের ঐতিহাসিক সময়রেখা">
+        <div class="timeline-steps" id="timeline-steps">
+          <button type="button" class="step-btn is-active" onclick="selectTimelineStep(0)" data-step="0">
+            <div>
+              <span class="step-era">ধাপ ১ • ২৪৯–২৫১ খ্রিস্টাব্দ</span>
+              <span class="step-name">সম্রাট ডেসিয়াসের ফরমান ও নিপীড়ন</span>
+            </div>
+            <i data-lucide="chevron-right" width="18" height="18"></i>
+          </button>
+          <button type="button" class="step-btn" onclick="selectTimelineStep(1)" data-step="1">
+            <div>
+              <span class="step-era">ধাপ ২ • গুহায় আত্মগোপন</span>
+              <span class="step-name">গুহামুখ সিলগালা ও দীর্ঘ ঘুমের সূচনা</span>
+            </div>
+            <i data-lucide="chevron-right" width="18" height="18"></i>
+          </button>
+          <button type="button" class="step-btn" onclick="selectTimelineStep(2)" data-step="2">
+            <div>
+              <span class="step-era">ধাপ ৩ • মধ্যবর্তী শতাব্দী</span>
+              <span class="step-name">রোমান সাম্রাজ্যের ধর্মীয় রূপান্তর</span>
+            </div>
+            <i data-lucide="chevron-right" width="18" height="18"></i>
+          </button>
+          <button type="button" class="step-btn" onclick="selectTimelineStep(3)" data-step="3">
+            <div>
+              <span class="step-era">ধাপ ৪ • ৫ম শতাব্দী (দ্বিতীয় থিওডোসিয়াস)</span>
+              <span class="step-name">প্রাচীন রৌপ্যমুদ্রা ও অলৌকিক জাগরণ</span>
+            </div>
+            <i data-lucide="chevron-right" width="18" height="18"></i>
+          </button>
+          <button type="button" class="step-btn" onclick="selectTimelineStep(4)" data-step="4">
+            <div>
+              <span class="step-era">ধাপ ৫ • খ্রিস্টীয় ঐতিহ্যে স্বীকৃতি</span>
+              <span class="step-name">পুনরুত্থানের (Resurrection) সাক্ষ্য হিসেবে মর্যাদা</span>
+            </div>
+            <i data-lucide="chevron-right" width="18" height="18"></i>
+          </button>
+        </div>
+
+        <div class="timeline-stage-panel" id="timeline-stage-panel">
+          <div class="svg-stage-box">
+            <svg id="timeline-svg" viewBox="0 0 420 180" width="100%" height="180" role="img" aria-label="ঐতিহাসিক ধাপের দৃশ্যমান চিত্র">
+              <!-- Populated dynamically by JS using CSS variable tokens -->
+            </svg>
+          </div>
+          <div class="stage-meta-row" id="stage-badges"></div>
+          <h3 class="stage-title" id="stage-title">সম্রাট ডেসিয়াসের ফরমান ও নিপীড়ন</h3>
+          <p id="stage-body" style="margin: 0;"></p>
+          <p id="stage-significance" class="verse-note"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Brass Diamond Divider before Part 2 -->
+    <div class="ornament-rule" aria-hidden="true">◆ দ্বিতীয় পর্ব • কুরআন ও খ্রিস্টীয় ঐতিহ্যের তুলনা ◆</div>
+
+    <!-- PART 2 -->
+    <section id="part-2" class="part-section is-tinted reveal">
+      <div class="section-header-row">
+        <div>
+          <span class="badge-emerald">দ্বিতীয় পর্ব • তুলনামূলক বিশ্লেষণ</span>
+          <h2 class="section-heading">সূরা আল-কাহাফ (১৮:১৩), সূরা ইউসুফ (১২:৩) ও খ্রিস্টীয় ঐতিহ্য</h2>
+        </div>
+        <button type="button" class="btn btn-complete" id="complete-btn-2" onclick="togglePartComplete(2)">
+          <i data-lucide="check-circle" width="18" height="18"></i>
+          <span>পর্ব ০২ সম্পন্ন চিহ্নিত করুন</span>
+        </button>
+      </div>
+
+      <div class="prose-col">
+        <p>
+          খ্রিস্টীয় বিশ্বকোষ ও প্রারম্ভিক মণ্ডলীতে যে ঘটনা <em>"The Seven Holy Sleepers of Ephesus"</em> নামে পরিচিত, পবিত্র কুরআনে তা <strong>আসহাবে কাহাফ (গুহার অধিবাসী)</strong> হিসেবে বর্ণিত হয়েছে। উৎস নথিতে বিশেষভাবে সূরা আল-কাহাফের ১৮:১৩ এবং সূরা ইউসুফের ১২:৩ আয়াত দুটিকে পাশাপাশি উপস্থাপন করে দেখানো হয়েছে—কুরআন কীভাবে প্রচলিত কিংবদন্তি বা অনুমাননির্ভর বিবরণের ঊর্ধ্বে উঠে সত্যনিষ্ঠ ইতিহাস ও নৈতিক দিকনির্দেশনা প্রদান করে।
+        </p>
+      </div>
+
+      <!-- Two Core Verses from Source -->
+      <div class="verse-grid">
+        <article class="verse-card">
+          <span class="kicker">সূরা আল-কাহাফ • আয়াত ১৮:১৩</span>
+          <span class="arabic-verse" lang="ar" dir="rtl"><bdi dir="rtl">نَحْنُ نَقُصُّ عَلَيْكَ نَبَأَهُمْ بِالْحَقِّ</bdi></span>
+          <p class="verse-translation">“আমি তোমার কাছে তাদের বৃত্তান্ত সঠিকভাবে (সত্যসহ) বর্ণনা করছি।”</p>
+          <p class="verse-note">তাৎপর্য: এই কাহিনী নিছক রূপকথা নয়; বরং ‘বিল-হক্ক’ বা সত্যের মানদণ্ডে উত্তীর্ণ যুবকদের ঈমানি দৃঢ়তার বাস্তব বৃত্তান্ত।</p>
+        </article>
+
+        <article class="verse-card is-secondary-accent">
+          <span class="kicker">সূরা ইউসুফ • আয়াত ১২:৩</span>
+          <span class="arabic-verse" lang="ar" dir="rtl"><bdi dir="rtl">نَحْنُ نَقُصُّ عَلَيْكَ أَحْسَنَ الْقَصَصِ</bdi></span>
+          <p class="verse-translation">“আমি তোমার কাছে সর্বোত্তম কাহিনী বর্ণনা করছি।”</p>
+          <p class="verse-note">তাৎপর্য: উভয় সূরাতেই <strong>‘নাহনু নাকুস্‌সু আলাইকা’</strong> (আমি তোমার কাছে বর্ণনা করছি) বাক্যবন্ধটি প্রমাণ করে—কুরআনের ইতিহাস বর্ণনার লক্ষ্য হলো মানুষের আত্মিক ও নৈতিক সংশোধন।</p>
+        </article>
+      </div>
+
+      <!-- Comparative Filter & Table -->
+      <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-md);">
+          <h3 class="stage-title">খ্রিস্টীয় আখ্যান বনাম সূরা আল-কাহাফের তুলনামূলক পাঠ</h3>
+          <div class="filter-bar" role="group" aria-label="তুলনার বিষয় ফিল্টার">
+            <button type="button" class="filter-btn is-active" onclick="filterComparison('all')" data-cat="all">সকল দিক</button>
+            <button type="button" class="filter-btn" onclick="filterComparison('identity')" data-cat="identity">সংখ্যা ও পরিচয়</button>
+            <button type="button" class="filter-btn" onclick="filterComparison('time')" data-cat="time">সময় ও জৈবিক সুরক্ষা</button>
+            <button type="button" class="filter-btn" onclick="filterComparison('purpose')" data-cat="purpose">ধর্মতাত্ত্বিক শিক্ষা</button>
+          </div>
+        </div>
+
+        <div class="compare-table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>তুলনার ক্ষেত্র</th>
+                <th>খ্রিস্টীয় (সিরিয়াক/ল্যাটিন) ঐতিহ্য</th>
+                <th>সূরা আল-কাহাফের বর্ণনা</th>
+              </tr>
+            </thead>
+            <tbody id="compare-tbody">
+              <tr class="compare-row" data-cat="identity">
+                <td><strong>যুবকদের সংখ্যা ও নাম</strong></td>
+                <td>সুনির্দিষ্টভাবে সাতজন যুবকের নাম উল্লেখ করা হয় (ম্যাক্সিমিয়ান, মালখাস, মার্টিনিয়ান, ডায়োনিসিয়াস, জন, সেরাপিয়ন ও কনস্টানটাইন)।</td>
+                <td>তিন, পাঁচ নাকি সাতজন—এমন অনুমাননির্ভর বিতর্ক নিরসন করে বলা হয়েছে: <em>“আমার প্রতিপালকই তাদের সংখ্যা ভালো জানেন”</em> (১৮:২২)।</td>
+              </tr>
+              <tr class="compare-row" data-cat="identity">
+                <td><strong>প্রহরার সঙ্গী (কুকুর)</strong></td>
+                <td>অধিকাংশ খ্রিস্টীয় বিবরণে কোনো কুকুরের উল্লেখ নেই; তবে মেষপালকের কাহিনী যুক্ত আছে।</td>
+                <td>একটি অনুগত কুকুর গুহার প্রবেশমুখে সামনের দুই পা ছড়িয়ে পাহারা দিচ্ছিল (১৮:১৮)—যা বিশ্বস্ত সাহচর্যের প্রতীক।</td>
+              </tr>
+              <tr class="compare-row" data-cat="time">
+                <td><strong>গুহায় অবস্থানের সময়কাল</strong></td>
+                <td>বিভিন্ন খ্রিস্টীয় উৎসে ১৮৭, ১৯৬, ৩০৭ বা ৩৭২ বছর—এমন ভিন্ন ভিন্ন হিসাব পাওয়া যায়।</td>
+                <td>সুস্পষ্টভাবে বলা হয়েছে <em>“তারা গুহায় ছিল তিনশত বছর এবং আরও নয় বছর”</em> (১৮:২৫)—অর্থাৎ ৩০০ সৌর বছর = ৩০৯ চান্দ্র বছর।</td>
+              </tr>
+              <tr class="compare-row" data-cat="time">
+                <td><strong>সূর্য ও দেহের সুরক্ষা</strong></td>
+                <td>দীর্ঘ ঘুমকে অলৌকিক অনুগ্রহ হিসেবে উল্লেখ করা হয়েছে, কিন্তু প্রাকৃতিক নিয়মের বিবরণ সংক্ষিপ্ত।</td>
+                <td>উদয়ের সময় সূর্য গুহার ডান দিকে এবং অস্তের সময় বাম দিকে হেলে যেত; আর ঘুমের মধ্যে তাদের ডানে-বামে পাশ ফেরানো হতো (১৮:১৭–১৮)।</td>
+              </tr>
+              <tr class="compare-row" data-cat="purpose">
+                <td><strong>জাগরণের মূল উদ্দেশ্য</strong></td>
+                <td>সম্রাট থিওডোসিয়াসের যুগে দেহের পুনরুত্থান (Bodily Resurrection) অস্বীকারকারী গোষ্ঠীর সামনে জীবন্ত প্রমাণ হিসেবে জাগরণ।</td>
+                <td>প্রাচীন মুদ্রা (১৮:১৯) ও জাগরণের মাধ্যমে প্রমাণ করা যে আল্লাহর ওয়াদা সত্য এবং কিয়ামত সম্পর্কে কোনো সন্দেহ নেই (১৮:২১)।</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Interactive Solar vs Lunar Calculator (Surah 18:25) -->
+      <div class="calendar-calc-box" aria-label="সৌর বনাম চান্দ্র বছর ক্যালকুলেটর">
+        <div>
+          <span class="kicker">আয়াত ১৮:২৫-এর গাণিতিক বিশ্লেষণ</span>
+          <h3 class="stage-title" style="margin-top: var(--space-xs); margin-bottom: var(--space-sm);">৩০০ সৌর বছর = ৩০৯ চান্দ্র বছর কেন?</h3>
+          <p class="verse-note" style="margin-bottom: var(--space-md);">
+            একটি সৌর বছরে ৩৬৫.২৪২২ দিন এবং একটি চান্দ্র (হিজরি) বছরে ৩৫৪.৩৬৭ দিন থাকে। প্রতি শতাব্দীতে প্রায় ৩ বছরের ব্যবধান তৈরি হয়। নিচের স্লাইডারটি সরিয়ে দেখুন কীভাবে ৩০০ সৌর বছর ঠিক ৩০৯ চান্দ্র বছরে রূপান্তরিত হয়।
+          </p>
+          <div class="input-group">
+            <label class="input-label" for="solar-slider">সৌর বছর নির্বাচন করুন (১ থেকে ৪০০ বছর)</label>
+            <div class="slider-row">
+              <input type="range" id="solar-slider" class="range-input" min="1" max="400" value="300" oninput="syncSolarFromSlider(this.value)">
+              <input type="number" id="solar-number" class="number-input" min="1" max="400" value="300" oninput="syncSolarFromNumber(this.value)" aria-label="সৌর বছরের সংখ্যা">
+            </div>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+            <button type="button" class="btn btn-secondary" onclick="setSolarPreset(100)">১০০ বছর</button>
+            <button type="button" class="btn btn-primary" onclick="setSolarPreset(300)">আয়াতের মান: ৩০০ বছর</button>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <div class="calc-readout">
+            <div class="readout-tile">
+              <span class="readout-label">সৌর হিসাব (Solar)</span>
+              <span class="readout-val" id="out-solar">৩০০ বছর</span>
+            </div>
+            <div class="readout-tile">
+              <span class="readout-label">চান্দ্র হিসাব (Lunar)</span>
+              <span class="readout-val" id="out-lunar" style="color: var(--tertiary);">৩০৯.২ বছর</span>
+            </div>
+          </div>
+          <div class="readout-tile">
+            <span class="readout-label">অতিরিক্ত চান্দ্র বছর (পার্থক্য)</span>
+            <strong id="out-diff" style="color: var(--on-surface);">+৯.২ বছর (প্রায় ৯ বছর অতিরিক্ত)</strong>
+            <div class="progress-bar-bg" style="margin-top: var(--space-sm);">
+              <div id="lunar-drift-bar" class="progress-bar-fill" style="width: 75%; background-color: var(--primary);"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Brass Diamond Divider before Part 3 -->
+    <div class="ornament-rule" aria-hidden="true">◆ তৃতীয় পর্ব • সূরাটির ফজিলত, ৪ উপমা ও স্ব-মূল্যায়ন ◆</div>
+
+    <!-- PART 3 -->
+    <section id="part-3" class="part-section reveal">
+      <div class="section-header-row">
+        <div>
+          <span class="badge-emerald">তৃতীয় পর্ব • জীবনদর্শন ও আমল</span>
+          <h2 class="section-heading">সূরা আল-কাহাফের ফজিলত, ৪টি ফিতনা ও অনুশীলন কুইজ</h2>
+        </div>
+        <button type="button" class="btn btn-complete" id="complete-btn-3" onclick="togglePartComplete(3)">
+          <i data-lucide="check-circle" width="18" height="18"></i>
+          <span>পর্ব ০৩ সম্পন্ন চিহ্নিত করুন</span>
+        </button>
+      </div>
+
+      <div class="prose-col">
+        <p>
+          সূরা আল-কাহাফে শুধু আসহাবে কাহাফের ঘটনাই নয়, বরং মানুষের জীবনের চারটি সবচেয়ে বড় পরীক্ষা বা <strong>ফিতনা</strong> মোকাবিলার দিকনির্দেশনা চারটি প্রধান কাহিনীর মাধ্যমে তুলে ধরা হয়েছে। প্রতিটি কাহিনী বেছে নিয়ে তার মূল শিক্ষা দেখুন।
+        </p>
+      </div>
+
+      <!-- Interactive 4 Parables Explorer -->
+      <div class="parable-grid" role="tablist" aria-label="সূরা আল-কাহাফের চারটি কাহিনী">
+        <button type="button" class="parable-tab is-active" onclick="selectParable(0)" data-parable="0">
+          <span class="parable-tab-title">১. আসহাবে কাহাফ</span>
+          <span class="parable-tab-trial">ঈমান ও আদর্শের ফিতনা</span>
+        </button>
+        <button type="button" class="parable-tab" onclick="selectParable(1)" data-parable="1">
+          <span class="parable-tab-title">২. দুই বাগানের মালিক</span>
+          <span class="parable-tab-trial">সম্পদ ও অহংকারের ফিতনা</span>
+        </button>
+        <button type="button" class="parable-tab" onclick="selectParable(2)" data-parable="2">
+          <span class="parable-tab-title">৩. মূসা (আ.) ও খিজির (আ.)</span>
+          <span class="parable-tab-trial">জ্ঞানের অহংকারের ফিতনা</span>
+        </button>
+        <button type="button" class="parable-tab" onclick="selectParable(3)" data-parable="3">
+          <span class="parable-tab-title">৪. জুলকারনাইন (আ.)</span>
+          <span class="parable-tab-trial">ক্ষমতা ও নেতৃত্বের ফিতনা</span>
+        </button>
+      </div>
+
+      <div class="parable-detail" id="parable-detail-panel">
+        <span class="kicker" id="parable-verses">আয়াত ৯–২৬ • প্রথম উপমা</span>
+        <h3 class="stage-title" id="parable-title">আসহাবে কাহাফ: প্রতিকূল পরিবেশে বিশ্বাস রক্ষা</h3>
+        <p id="parable-summary" style="margin: 0;"></p>
+        <p id="parable-antidote" class="badge-emerald" style="align-self: flex-start;"></p>
+      </div>
+
+      <!-- Virtues Checklist -->
+      <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+        <h3 class="stage-title">সূরা আল-কাহাফের হাদিসসম্মত ফজিলত ও আমল তালিকা</h3>
+        <p class="verse-note" style="margin: 0;">উৎস নথির <em>"Virtues of the Surah"</em> অংশের আলোকে সহিহ হাদিসে বর্ণিত প্রধান ফজিলতসমূহ। যেগুলো আপনি অনুশীলন করতে চান তা চিহ্নিত করুন:</p>
+
+        <div class="checklist-grid">
+          <label class="virtue-item" id="virtue-card-0">
+            <input type="checkbox" class="virtue-checkbox" id="virtue-0" onchange="toggleVirtue(0)">
+            <div>
+              <strong>জুমার দিনের নূর (আলো)</strong>
+              <p class="verse-note" style="margin: var(--space-xs) 0 0;">জুমার দিন সূরা আল-কাহাফ পাঠ করলে এক জুমা থেকে পরবর্তী জুমা পর্যন্ত পাঠকারীর জন্য বিশেষ নূর আলোকিত হয় (বায়হাকি/হাকিম)।</p>
+            </div>
+          </label>
+          <label class="virtue-item" id="virtue-card-1">
+            <input type="checkbox" class="virtue-checkbox" id="virtue-1" onchange="toggleVirtue(1)">
+            <div>
+              <strong>প্রথম বা শেষ ১০ আয়াত মুখস্থ রাখা</strong>
+              <p class="verse-note" style="margin: var(--space-xs) 0 0;">সহিহ মুসলিমের বর্ণনা অনুযায়ী, সূরা আল-কাহাফের প্রথম দশ আয়াত (অথবা শেষ দশ আয়াত) মুখস্থ করলে দাজ্জালের ফিতনা থেকে সুরক্ষা লাভ হয়।</p>
+            </div>
+          </label>
+          <label class="virtue-item" id="virtue-card-2">
+            <input type="checkbox" class="virtue-checkbox" id="virtue-2" onchange="toggleVirtue(2)">
+            <div>
+              <strong>প্রশান্তি ও সাকিনাহ অবতরণ</strong>
+              <p class="verse-note" style="margin: var(--space-xs) 0 0;">সহিহ বুখারি ও মুসলিমে বর্ণিত, এক সাহাবি সূরা আল-কাহাফ তিলাওয়াত করার সময় মেঘের মতো সাকিনাহ (প্রশান্তি) অবতীর্ণ হয়েছিল।</p>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <!-- Interactive 6-Question Assessment Quiz -->
+      <div id="quiz" class="quiz-container" aria-label="স্ব-মূল্যায়ন কুইজ">
+        <div class="quiz-summary-bar">
+          <div>
+            <strong id="quiz-score-label">সমাপনী অনুশীলন কুইজ: ০ / ৬ সঠিক উত্তর</strong>
+            <div class="progress-sub" id="quiz-status-sub">তিন পর্বের মূল বিষয়গুলো যাচাই করতে প্রতিটি প্রশ্নের একটি উত্তর নির্বাচন করুন।</div>
+          </div>
+          <button type="button" class="btn btn-secondary" id="quiz-reset-btn" onclick="resetQuiz(this)">কুইজ পুনরায় শুরু করুন</button>
+        </div>
+
+        <div id="quiz-questions-root" class="quiz-container"></div>
+      </div>
+    </section>
+
+    <!-- Sources Footer -->
+    <footer class="sources-footer">
+      <strong>তথ্যসূত্র ও শিক্ষামূলক ভিত্তি:</strong>
+      <span>১. মূল উৎস: “Surah Al Kahf: A Christian Perspective and Virtues of the Surah” (এবং সংযুক্ত বিষয়: “The Seven Holy Sleepers of Ephesus”, সূরা আল-কাহাফ ১৮:১৩ ও সূরা ইউসুফ ১২:৩)।</span>
+      <span>২. ঐতিহাসিক ও শাস্ত্রীয় প্রসঙ্গ: এফেসাসের প্রারম্ভিক খ্রিস্টীয় দলিল (সারুগের জ্যাকব ও তুরের গ্রেগরি), এবং ইসলামিক তাফসির ও সহিহ হাদিস গ্রন্থসমূহ (সহিহ বুখারি, সহিহ মুসলিম)।</span>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const timelineData = [
+      {
+        era: `২৪৯–২৫১ খ্রিস্টাব্দ • সম্রাট ডেসিয়াসের যুগ`,
+        title: `সম্রাট ডেসিয়াসের ফরমান ও এফেসাসে নিপীড়ন`,
+        badges: [`স্থান: এফেসাস (আনাতোলিয়া)`, `রোমান সম্রাট: ডেসিয়াস`],
+        body: `রোমান সম্রাট ডেসিয়াস সাম্রাজ্যব্যাপী আদেশ দেন যে প্রত্যেক নাগরিককে রোমান দেব-দেবীর উদ্দেশ্যে উৎসর্গ করে রাষ্ট্রীয় আনুগত্যের সনদ নিতে হবে। এফেসাস নগরীর সাতজন তরুণ খ্রিস্টান রাজকীয় সম্মান ও পদমর্যাদা ত্যাগ করে একত্ববাদে অটল থাকেন।`,
+        significance: `তাত্ত্বিক প্রেক্ষাপট: নিজের ঈমান বাঁচাতে অন্যায় রাষ্ট্রীয় চাপের সামনে আপস না করার ঐতিহাসিক দৃষ্টান্ত।`,
+        svgMode: `persecution`
+      },
+      {
+        era: `গুহায় প্রবেশ • মাউন্ট পাইওন`,
+        title: `গুহামুখ পাথর দিয়ে বন্ধ করা ও দীর্ঘ ঘুমের সূচনা`,
+        badges: [`আশ্রয়স্থল: পর্বতগুহা`, `ঘটনা: অলৌকিক নিদ্রা`],
+        body: `শহর ছেড়ে যুবকেরা পূর্বদিকে পাহাড়ের একটি গভীর গুহায় আশ্রয় নেন। রোমান সৈন্যরা তাদের সন্ধান পেয়ে গুহার মুখে বড় বড় পাথর তুলে দেয় যাতে তারা ভেতরেই মৃত্যুবরণ করেন। কিন্তু স্রষ্টার অনুগ্রহে তারা মৃত্যু নয়, বরং এক গভীর ও সুরক্ষিত ঘুমে আচ্ছন্ন হয়ে পড়েন।`,
+        significance: `তাত্ত্বিক প্রেক্ষাপট: বাহ্যিকভাবে অবরুদ্ধ ও বিপন্ন মনে হলেও স্রষ্টার সুরক্ষায় বিশ্বাসীরা নিরাপদ থাকেন।`,
+        svgMode: `sealed`
+      },
+      {
+        era: `মধ্যবর্তী সময় • ৩য় থেকে ৫ম শতাব্দী`,
+        title: `রোমান সাম্রাজ্যের রূপান্তর ও খ্রিস্টধর্মের প্রসার`,
+        badges: [`সময়কাল: প্রায় দুই শতাব্দী`, `পরিবর্তন: পৌত্তলিকতা থেকে খ্রিস্টধর্ম`],
+        body: `যুবকদের ঘুমন্ত অবস্থায় শতাব্দীর পর শতাব্দী পেরিয়ে যায়। সম্রাট কনস্টানটাইনের পর সাম্রাজ্যে খ্রিস্টান নিপীড়ন বন্ধ হয় এবং খ্রিস্টধর্ম রাষ্ট্রধর্মের মর্যাদা পায়। এফেসাসের সেই পুরনো ফরমান ও ডেসিয়াস যুগের মুদ্রা ইতিহাসের পাতায় হারিয়ে যায়।`,
+        significance: `তাত্ত্বিক প্রেক্ষাপট: সময়ের সাথে সাথে অত্যাচারী শাসনব্যবস্থা বিলুপ্ত হয়, কিন্তু সত্য টিকে থাকে।`,
+        svgMode: `centuries`
+      },
+      {
+        era: `৫ম শতাব্দী • সম্রাট দ্বিতীয় থিওডোসিয়াস`,
+        title: `প্রাচীন রৌপ্যমুদ্রা ও জাগরণের বিস্ময়`,
+        badges: [`সম্রাট: দ্বিতীয় থিওডোসিয়াস (৪০৮–৪৫০ খ্রি.)`, `প্রমাণ: ডেসিয়াসের মুদ্রা`],
+        body: `মেষপালকের খোঁড়াখুঁড়িতে গুহামুখের পাথর সরে গেলে সূর্যের আলো প্রবেশ করে এবং যুবকেরা জেগে ওঠেন। তারা ভেবেছিলেন মাত্র একদিন বা একদিনের কিছু অংশ ঘুমিয়েছেন। একজন বাজারে রুটি কিনতে গিয়ে সম্রাট ডেসিয়াসের আমলের প্রাচীন রৌপ্যমুদ্রা দিলে শহরে চাঞ্চল্য সৃষ্টি হয়।`,
+        significance: `ঐতিহাসিক সাক্ষ্য: মুদ্রাটি প্রমাণ করে যে তারা প্রায় দুই শতাব্দী পূর্বের মানুষ ছিলেন।`,
+        svgMode: `awakening`
+      },
+      {
+        era: `খ্রিস্টীয় ঐতিহ্যে স্বীকৃতি • ৫ম–৬ষ্ঠ শতাব্দী`,
+        title: `পুনরুত্থানের (Resurrection) সাক্ষ্য হিসেবে মর্যাদা`,
+        badges: [`সিরিয়াক উৎস: সারুগের জ্যাকব`, `ল্যাটিন উৎস: তুরের গ্রেগরি`],
+        body: `সম্রাট দ্বিতীয় থিওডোসিয়াসের সময় মণ্ডলীতে মৃত্যুর পর দেহের পুনরুত্থান নিয়ে বিতর্ক চলছিল। যুবকদের এই জাগরণকে খ্রিস্টীয় সমাজে পুনরুত্থানের সত্যতার জীবন্ত নিদর্শন হিসেবে গ্রহণ করা হয়। পূর্ব অর্থোডক্স ও ক্যাথলিক ঐতিহ্যে তারা "Seven Holy Sleepers of Ephesus" হিসেবে সম্মানিত।`,
+        significance: `তুলনামূলক সংযোগ: এই ঘটনাই পরবর্তীতে মক্কায় সূরা আল-কাহাফে সত্যনিষ্ঠ সংশোধনসহ অবতীর্ণ হয়।`,
+        svgMode: `legacy`
+      }
+    ];
+
+    const parableData = [
+      {
+        verses: `আয়াত ৯–২৬ • প্রথম উপমা`,
+        title: `আসহাবে কাহাফ: ঈমান ও আদর্শের ফিতনা`,
+        summary: `অল্পসংখ্যক তরুণ যখন শক্তিশালী ও প্রতিকূল সমাজব্যবস্থার বিরুদ্ধে এক আল্লাহর ওপর ঈমান আঁকড়ে ধরেন, তখন আল্লাহ তাদের জন্য গুহার মতো সীমিত স্থানেও প্রশস্ত আশ্রয় ও রহমত দান করেন।`,
+        antidote: `সুরক্ষার উপায়: সৎসঙ্গ বেছে নেওয়া ও প্রতিকূলতায় তাওয়াক্কুল রাখা`
+      },
+      {
+        verses: `আয়াত ৩২–৪৪ • দ্বিতীয় উপমা`,
+        title: `দুই বাগানের মালিক: সম্পদ ও অহংকারের ফিতনা`,
+        summary: `সমৃদ্ধ দুই আঙুর বাগানের মালিক তার সম্পদ দেখে অহংকারী হয়ে ওঠে এবং পরকালকে অস্বীকার করে। মুহূর্তেই প্রাকৃতিক দুর্যোগে তার বাগান ধ্বংস হয়ে যায়—যা শেখায় যে সম্পদ স্থায়ী নয়।`,
+        antidote: `সুরক্ষার উপায়: নিয়ামত দেখে ‘মাশাআল্লাহ, লা কুওয়াতা ইল্লা বিল্লাহ’ বলা ও কৃতজ্ঞ থাকা`
+      },
+      {
+        verses: `আয়াত ৬০–৮২ • তৃতীয় উপমা`,
+        title: `মূসা (আ.) ও খিজির (আ.): জ্ঞানের ফিতনা`,
+        summary: `হযরত মূসা (আ.) যখন নিজেকে সর্বাধিক জ্ঞানী মনে করেছিলেন, তখন আল্লাহ তাঁকে খিজির (আ.)-এর সাথে সফরে পাঠান। নৌকা ছিদ্র করা, দেয়াল মেরামত ইত্যাদি ঘটনা প্রমাণ করে যে মানুষের জ্ঞান সীমিত এবং আল্লাহর হিকমাহ গভীর।`,
+        antidote: `সুরক্ষার উপায়: জ্ঞানের অহংকার বর্জন করা ও বিনয়-ধৈর্য ধারণ করা`
+      },
+      {
+        verses: `আয়াত ৮৩–৯৮ • চতুর্থ উপমা`,
+        title: `জুলকারনাইন (আ.): ক্ষমতা ও নেতৃত্বের ফিতনা`,
+        summary: `পৃথিবীর পূর্ব-পশ্চিম জুড়ে বিশাল সাম্রাজ্য ও ক্ষমতা লাভ করেও জুলকারনাইন (আ.) অহংকার করেননি; বরং ইয়াজুজ-মাজুজের অত্যাচার থেকে জনগণকে বাঁচাতে প্রাচীর নির্মাণ করেন এবং সব সাফল্যকে আল্লাহর রহমত বলে স্বীকার করেন।`,
+        antidote: `সুরক্ষার উপায়: ক্ষমতাকে জনকল্যাণ ও ন্যায়বিচারে ব্যয় করা`
+      }
+    ];
+
+    const quizQuestions = [
+      {
+        q: `১. খ্রিস্টীয় ঐতিহ্য অনুযায়ী, কোন রোমান সম্রাটের ধর্মীয় নিপীড়ন থেকে বাঁচতে এফেসাসের সাত যুবক গুহায় আশ্রয় নিয়েছিলেন?`,
+        options: [`সম্রাট অগাস্টাস`, `সম্রাট ডেসিয়াস`, `সম্রাট জুলিয়াস সিজার`, `সম্রাট নিরো`],
+        correct: 1,
+        explanation: `সঠিক উত্তর: সম্রাট ডেসিয়াস (২৪৯–২৫১ খ্রিস্টাব্দ)। তাঁর বাধ্যতামূলক মূর্তিপূজার ফরমান প্রত্যাখ্যান করে যুবকেরা গুহায় আশ্রয় নেন।`
+      },
+      {
+        q: `২. খ্রিস্টীয় ঐতিহাসিক বিবরণ অনুসারে, কোন সম্রাটের শাসনামলে গুহাবাসী যুবকদের জাগরণ ঘটে?`,
+        options: [`সম্রাট দ্বিতীয় থিওডোসিয়াস`, `সম্রাট ট্রাজান`, `সম্রাট টাইবেরিয়াস`, `সম্রাট হাদ্রিয়ান`],
+        correct: 0,
+        explanation: `সঠিক উত্তর: সম্রাট দ্বিতীয় থিওডোসিয়াস (৫ম শতাব্দী)। তাঁর সময়েই পুনরুত্থান নিয়ে বিতর্কের মাঝে যুবকেরা জাগ্রত হন।`
+      },
+      {
+        q: `৩. উৎস নথিতে উদ্ধৃত সূরা আল-কাহাফের ১৮:১৩ আয়াত "نَحْنُ نَقُصُّ عَلَيْكَ نَبَأَهُمْ بِالْحَقِّ"-এর অর্থ কী?`,
+        options: [`তারা সংখ্যায় ঠিক সাতজনই ছিল`, `আমি তোমার কাছে তাদের বৃত্তান্ত সঠিকভাবে বর্ণনা করছি`, `এটি কেবল প্রাচীন কালের একটি রূপকথা`, `গুহাটি রোম নগরীর কেন্দ্রে অবস্থিত ছিল`],
+        correct: 1,
+        explanation: `সঠিক উত্তর: "আমি তোমার কাছে তাদের বৃত্তান্ত সঠিকভাবে বর্ণনা করছি।" কুরআন অনুমাননির্ভর বিতর্ক বাদ দিয়ে সত্যনিষ্ঠ ঘটনা তুলে ধরে।`
+      },
+      {
+        q: `৪. সূরা আল-কাহাফ (১৮:২৫) অনুযায়ী "তিনশত বছর এবং আরও নয় বছর" বর্ণনাটি কীভাবে সৌর ও চান্দ্র বছরের সাথে সামঞ্জস্যপূর্ণ?`,
+        options: [`৩০০ চান্দ্র বছর সমান ৩০৯ সৌর বছর`, `৩০০ সৌর বছর প্রায় ৩০৯ চান্দ্র বছরের সমান`, `তারা প্রতি বছর ৯ দিন জেগে থাকতেন`, `গুহাটি ৩০৯ মিটার গভীর ছিল`],
+        correct: 1,
+        explanation: `সঠিক উত্তর: ৩০০ সৌর বছর প্রায় ৩০৯ চান্দ্র বছরের সমান (প্রতি শতাব্দীতে প্রায় ৩ বছরের পার্থক্য হওয়ায় মোট ৯.২ বছরের ব্যবধান হয়)।`
+      },
+      {
+        q: `৫. সূরা আল-কাহাফের "দুই বাগানের মালিক"-এর উপমাটি কোন ধরনের ফিতনা বা পরীক্ষা থেকে সতর্ক করে?`,
+        options: [`জ্ঞানের অহংকার`, `সম্পদ ও অহংকারের ফিতনা`, `যুদ্ধের ভীতি`, `ভাষার বিভ্রান্তি`],
+        correct: 1,
+        explanation: `সঠিক উত্তর: সম্পদ ও অহংকারের ফিতনা। প্রাচুর্য মানুষকে যেন স্রষ্টাকে ভুলিয়ে না দেয়, সেটিই এই কাহিনীর মূল শিক্ষা।`
+      },
+      {
+        q: `৬. সহিহ মুসলিমের বর্ণনা অনুযায়ী দাজ্জালের ফিতনা থেকে সুরক্ষার জন্য সূরা আল-কাহাফের কতটি আয়াত মুখস্থ করার ফজিলত বর্ণিত হয়েছে?`,
+        options: [`শুধুমাত্র শেষ ১টি আয়াত`, `প্রথম ১০ আয়াত (অথবা শেষ ১০ আয়াত)`, `মধ্যবর্তী ৫০টি আয়াত`, `একসাথে পুরো ১১০ আয়াত`],
+        correct: 1,
+        explanation: `সঠিক উত্তর: প্রথম ১০ আয়াত (অথবা শেষ ১০ আয়াত)। পাশাপাশি জুমার দিনে পুরো সূরাটি তিলাওয়াত করার বিশেষ নূরের ফজিলতও হাদিসে বর্ণিত আছে।`
+      }
+    ];
+
+    let appState = {
+      completedParts: [],
+      checkedVirtues: [],
+      quizAnswers: {},
+      activeTimelineStep: 0,
+      activeParable: 0,
+      solarYears: 300
+    };
+
+    async function saveAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Ignore persistence errors silently in non-hosted preview
+      }
+    }
+
+    function renderTimelineSVG(mode) {
+      const svg = document.getElementById('timeline-svg');
+      if (!svg) return;
+
+      let scene = '';
+      if (mode === 'persecution') {
+        scene = `
+          <rect x="14" y="14" width="392" height="152" rx="10" fill="var(--background)" stroke="var(--outline-variant)" />
+          <path d="M55 135 L55 75 L95 55 L135 75 L135 135 Z" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5" />
+          <text x="95" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">এফেসাস নগরী</text>
+          <text x="95" y="120" text-anchor="middle" font-size="10" fill="var(--on-surface-variant)">২৪৯–২৫১ খ্রি.</text>
+          <line x1="155" y1="95" x2="245" y2="95" stroke="var(--primary)" stroke-width="2" stroke-dasharray="5 4" />
+          <polygon points="245,90 256,95 245,100" fill="var(--primary)" />
+          <path d="M275 135 C275 68, 375 68, 375 135 Z" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2" />
+          <text x="325" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">পর্বতগুহায় যাত্রা</text>
+          <text x="210" y="36" text-anchor="middle" font-size="11" font-weight="700" fill="var(--secondary)">ধাপ ১: ঈমান রক্ষায় শহর ত্যাগ</text>
+        `;
+      } else if (mode === 'sealed') {
+        scene = `
+          <rect x="14" y="14" width="392" height="152" rx="10" fill="var(--background)" stroke="var(--outline-variant)" />
+          <path d="M120 142 C120 55, 300 55, 300 142 Z" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2" />
+          <rect x="175" y="92" width="70" height="50" rx="6" fill="var(--primary)" opacity="0.88" />
+          <text x="210" y="122" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-primary)">সিলগালা পাথর</text>
+          <circle cx="335" cy="52" r="16" fill="var(--secondary)" opacity="0.25" />
+          <circle cx="335" cy="52" r="9" fill="var(--secondary)" />
+          <text x="210" y="36" text-anchor="middle" font-size="11" font-weight="700" fill="var(--secondary)">ধাপ ২: গুহামুখ বন্ধ ও সুরক্ষিত নিদ্রা</text>
+        `;
+      } else if (mode === 'centuries') {
+        scene = `
+          <rect x="14" y="14" width="392" height="152" rx="10" fill="var(--background)" stroke="var(--outline-variant)" />
+          <line x1="48" y1="98" x2="372" y2="98" stroke="var(--outline)" stroke-width="2" />
+          <circle cx="70" cy="98" r="8" fill="var(--primary)" />
+          <text x="70" y="122" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-surface)">২৫০ খ্রি.</text>
+          <circle cx="210" cy="98" r="8" fill="var(--secondary)" />
+          <text x="210" y="122" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-surface)">৩২৫–৩৯৫ খ্রি.</text>
+          <circle cx="350" cy="98" r="8" fill="var(--tertiary)" />
+          <text x="350" y="122" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-surface)">৫ম শতাব্দী</text>
+          <text x="210" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="var(--tertiary)">রোমান সাম্রাজ্যে খ্রিস্টধর্মের স্বীকৃতি</text>
+          <text x="210" y="36" text-anchor="middle" font-size="11" font-weight="700" fill="var(--secondary)">ধাপ ৩: নীরবে পেরিয়ে যাওয়া শতাব্দীসমূহ</text>
+        `;
+      } else if (mode === 'awakening') {
+        scene = `
+          <rect x="14" y="14" width="392" height="152" rx="10" fill="var(--background)" stroke="var(--outline-variant)" />
+          <circle cx="115" cy="96" r="38" fill="var(--primary-container)" stroke="var(--secondary)" stroke-width="2.5" />
+          <text x="115" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="var(--primary)">ডেসিয়াস মুদ্রা</text>
+          <text x="115" y="110" text-anchor="middle" font-size="10" fill="var(--on-surface-variant)">(প্রাচীন রৌপ্য)</text>
+          <line x1="168" y1="96" x2="232" y2="96" stroke="var(--tertiary)" stroke-width="2" />
+          <polygon points="232,91 243,96 232,101" fill="var(--tertiary)" />
+          <rect x="255" y="62" width="128" height="68" rx="8" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="1.5" />
+          <text x="319" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-tertiary-container)">থিওডোসিয়াস ২-এর যুগ</text>
+          <text x="319" y="110" text-anchor="middle" font-size="10" fill="var(--on-tertiary-container)">সত্য উদ্ঘাটিত</text>
+          <text x="210" y="36" text-anchor="middle" font-size="11" font-weight="700" fill="var(--secondary)">ধাপ ৪: প্রাচীন মুদ্রায় জাগরণের প্রমাণ</text>
+        `;
+      } else {
+        scene = `
+          <rect x="14" y="14" width="392" height="152" rx="10" fill="var(--background)" stroke="var(--outline-variant)" />
+          <rect x="38" y="62" width="150" height="74" rx="8" fill="var(--surface-container-low)" stroke="var(--outline)" />
+          <text x="113" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface)">খ্রিস্টীয় ঐতিহ্য</text>
+          <text x="113" y="112" text-anchor="middle" font-size="10" fill="var(--on-surface-variant)">পুনরুত্থানের সাক্ষ্য</text>
+          <text x="210" y="104" text-anchor="middle" font-size="18" font-weight="700" fill="var(--secondary)">◆</text>
+          <rect x="232" y="62" width="150" height="74" rx="8" fill="var(--primary-container)" stroke="var(--primary)" />
+          <text x="307" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="var(--primary)">সূরা আল-কাহাফ</text>
+          <text x="307" y="112" text-anchor="middle" font-size="10" fill="var(--on-primary-container)">১৮:১৩ সত্যনিষ্ঠ বৃত্তান্ত</text>
+          <text x="210" y="36" text-anchor="middle" font-size="11" font-weight="700" fill="var(--secondary)">ধাপ ৫: খ্রিস্টীয় ও কুরআনিক সংযোগ</text>
+        `;
+      }
+      svg.innerHTML = scene;
+    }
+
+    function selectTimelineStep(index) {
+      const idx = Math.max(0, Math.min(timelineData.length - 1, index));
+      appState.activeTimelineStep = idx;
+      const item = timelineData[idx];
+
+      const buttons = document.querySelectorAll('#timeline-steps .step-btn');
+      buttons.forEach(function (btn, i) {
+        if (i === idx) {
+          btn.classList.add('is-active');
+        } else {
+          btn.classList.remove('is-active');
+        }
+      });
+
+      const titleEl = document.getElementById('stage-title');
+      const bodyEl = document.getElementById('stage-body');
+      const sigEl = document.getElementById('stage-significance');
+      const badgesEl = document.getElementById('stage-badges');
+
+      if (titleEl) titleEl.textContent = item.title;
+      if (bodyEl) bodyEl.textContent = item.body;
+      if (sigEl) sigEl.textContent = item.significance;
+      if (badgesEl) {
+        badgesEl.innerHTML = item.badges.map(function (b) {
+          return `<span class="badge-emerald">${b}</span>`;
+        }).join('');
+      }
+
+      renderTimelineSVG(item.svgMode);
+      saveAppState();
+    }
+
+    function filterComparison(category) {
+      const btns = document.querySelectorAll('.filter-btn');
+      btns.forEach(function (btn) {
+        if (btn.dataset.cat === category) {
+          btn.classList.add('is-active');
+        } else {
+          btn.classList.remove('is-active');
+        }
+      });
+
+      const rows = document.querySelectorAll('#compare-tbody .compare-row');
+      rows.forEach(function (row) {
+        if (category === 'all' || row.dataset.cat === category) {
+          row.classList.remove('is-hidden');
+        } else {
+          row.classList.add('is-hidden');
+        }
+      });
+    }
+
+    function toBanglaDigits(numStr) {
+      const bn = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+      return String(numStr).replace(/[0-9]/g, function (d) {
+        return bn[Number(d)];
+      });
+    }
+
+    function updateSolarLunarDisplay(years) {
+      const clamped = Math.max(1, Math.min(400, Number(years) || 300));
+      appState.solarYears = clamped;
+
+      const lunar = (clamped * 365.2422) / 354.367;
+      const diff = lunar - clamped;
+
+      const outSolar = document.getElementById('out-solar');
+      const outLunar = document.getElementById('out-lunar');
+      const outDiff = document.getElementById('out-diff');
+      const driftBar = document.getElementById('lunar-drift-bar');
+
+      if (outSolar) outSolar.textContent = `${toBanglaDigits(clamped)} বছর`;
+      if (outLunar) outLunar.textContent = `${toBanglaDigits(lunar.toFixed(1))} বছর`;
+      if (outDiff) {
+        outDiff.textContent = `+${toBanglaDigits(diff.toFixed(1))} বছর (প্রায় ${toBanglaDigits(Math.round(diff))} বছর অতিরিক্ত)`;
+      }
+      if (driftBar) {
+        const pct = Math.min(100, Math.round((clamped / 400) * 100));
+        driftBar.style.width = `${pct}%`;
+      }
+    }
+
+    function syncSolarFromSlider(val) {
+      const numEl = document.getElementById('solar-number');
+      if (numEl) numEl.value = val;
+      updateSolarLunarDisplay(val);
+      saveAppState();
+    }
+
+    function syncSolarFromNumber(val) {
+      const clamped = Math.max(1, Math.min(400, Number(val) || 1));
+      const sliderEl = document.getElementById('solar-slider');
+      if (sliderEl) sliderEl.value = clamped;
+      updateSolarLunarDisplay(clamped);
+      saveAppState();
+    }
+
+    function setSolarPreset(val) {
+      const sliderEl = document.getElementById('solar-slider');
+      const numEl = document.getElementById('solar-number');
+      if (sliderEl) sliderEl.value = val;
+      if (numEl) numEl.value = val;
+      updateSolarLunarDisplay(val);
+      saveAppState();
+    }
+
+    function selectParable(index) {
+      const idx = Math.max(0, Math.min(parableData.length - 1, index));
+      appState.activeParable = idx;
+      const item = parableData[idx];
+
+      const tabs = document.querySelectorAll('.parable-tab');
+      tabs.forEach(function (t, i) {
+        if (i === idx) {
+          t.classList.add('is-active');
+        } else {
+          t.classList.remove('is-active');
+        }
+      });
+
+      const vEl = document.getElementById('parable-verses');
+      const tEl = document.getElementById('parable-title');
+      const sEl = document.getElementById('parable-summary');
+      const aEl = document.getElementById('parable-antidote');
+
+      if (vEl) vEl.textContent = item.verses;
+      if (tEl) tEl.textContent = item.title;
+      if (sEl) sEl.textContent = item.summary;
+      if (aEl) aEl.textContent = item.antidote;
+
+      saveAppState();
+    }
+
+    function toggleVirtue(index) {
+      const cb = document.getElementById(`virtue-${index}`);
+      const card = document.getElementById(`virtue-card-${index}`);
+      if (!cb) return;
+
+      const exists = appState.checkedVirtues.indexOf(index);
+      if (cb.checked && exists === -1) {
+        appState.checkedVirtues.push(index);
+      } else if (!cb.checked && exists !== -1) {
+        appState.checkedVirtues.splice(exists, 1);
+      }
+
+      if (card) {
+        if (cb.checked) {
+          card.classList.add('is-checked');
+        } else {
+          card.classList.remove('is-checked');
+        }
+      }
+      saveAppState();
+    }
+
+    function updateProgressUI() {
+      const count = appState.completedParts.length;
+      const pct = Math.round((count / 3) * 100);
+      const statusText = document.getElementById('progress-status-text');
+      const barFill = document.getElementById('progress-bar-fill');
+      const barRole = document.getElementById('progress-bar-role');
+
+      if (statusText) {
+        statusText.textContent = `আপনার পাঠ অগ্রগতি: ${toBanglaDigits(count)} / ৩ পর্ব সম্পন্ন (${toBanglaDigits(pct)}%)`;
+      }
+      if (barFill) {
+        barFill.style.width = `${pct}%`;
+      }
+      if (barRole) {
+        barRole.setAttribute('aria-valuenow', String(pct));
+      }
+
+      [1, 2, 3].forEach(function (partNum) {
+        const btn = document.getElementById(`complete-btn-${partNum}`);
+        if (!btn) return;
+        const isDone = appState.completedParts.indexOf(partNum) !== -1;
+        const span = btn.querySelector('span');
+        if (isDone) {
+          btn.classList.add('is-done');
+          if (span) span.textContent = `পর্ব ০${toBanglaDigits(partNum)} সম্পন্ন হয়েছে`;
+        } else {
+          btn.classList.remove('is-done');
+          if (span) span.textContent = `পর্ব ০${toBanglaDigits(partNum)} সম্পন্ন চিহ্নিত করুন`;
+        }
+      });
+    }
+
+    function togglePartComplete(partNum) {
+      const idx = appState.completedParts.indexOf(partNum);
+      if (idx === -1) {
+        appState.completedParts.push(partNum);
+      } else {
+        appState.completedParts.splice(idx, 1);
+      }
+      updateProgressUI();
+      saveAppState();
+    }
+
+    function renderQuiz() {
+      const root = document.getElementById('quiz-questions-root');
+      if (!root) return;
+
+      let html = '';
+      quizQuestions.forEach(function (item, qIdx) {
+        const chosen = appState.quizAnswers[qIdx];
+        const hasAnswered = chosen !== undefined && chosen !== null;
+
+        let optionsHtml = '';
+        item.options.forEach(function (optText, oIdx) {
+          let cls = 'quiz-opt';
+          if (hasAnswered) {
+            if (oIdx === item.correct) {
+              cls += ' is-correct';
+            } else if (oIdx === chosen) {
+              cls += ' is-wrong';
+            }
+          }
+          optionsHtml += `
+            <button type="button" class="${cls}" onclick="answerQuiz(${qIdx}, ${oIdx})" ${hasAnswered ? 'disabled' : ''}>
+              ${optText}
+            </button>
+          `;
+        });
+
+        html += `
+          <article class="quiz-card">
+            <strong style="color: var(--on-surface);">${item.q}</strong>
+            <div class="quiz-options">${optionsHtml}</div>
+            <div class="quiz-feedback ${hasAnswered ? 'is-visible' : ''}">
+              ${hasAnswered ? item.explanation : ''}
+            </div>
+          </article>
+        `;
+      });
+
+      root.innerHTML = html;
+      updateQuizScore();
+    }
+
+    function updateQuizScore() {
+      let correctCount = 0;
+      let answeredCount = 0;
+      quizQuestions.forEach(function (q, idx) {
+        const ans = appState.quizAnswers[idx];
+        if (ans !== undefined && ans !== null) {
+          answeredCount++;
+          if (ans === q.correct) correctCount++;
+        }
+      });
+
+      const scoreLabel = document.getElementById('quiz-score-label');
+      const subLabel = document.getElementById('quiz-status-sub');
+      if (scoreLabel) {
+        scoreLabel.textContent = `সমাপনী অনুশীলন কুইজ: ${toBanglaDigits(correctCount)} / ${toBanglaDigits(quizQuestions.length)} সঠিক উত্তর`;
+      }
+      if (subLabel) {
+        if (answeredCount === 0) {
+          subLabel.textContent = `তিন পর্বের মূল বিষয়গুলো যাচাই করতে প্রতিটি প্রশ্নের একটি উত্তর নির্বাচন করুন।`;
+        } else if (answeredCount < quizQuestions.length) {
+          subLabel.textContent = `এখন পর্যন্ত ${toBanglaDigits(answeredCount)}টি প্রশ্নের উত্তর দেওয়া হয়েছে।`;
+        } else {
+          subLabel.textContent = `অভিনন্দন! সবগুলো প্রশ্নের উত্তর সম্পন্ন হয়েছে।`;
+        }
+      }
+    }
+
+    function answerQuiz(qIdx, optIdx) {
+      appState.quizAnswers[qIdx] = optIdx;
+      renderQuiz();
+      saveAppState();
+    }
+
+    function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `নিশ্চিত করতে আবার চাপুন`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = `কুইজ পুনরায় শুরু করুন`;
+      }
+      appState.quizAnswers = {};
+      renderQuiz();
+      saveAppState();
+    }
+
+    function setupScrollReveal() {
+      const items = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        items.forEach(function (el) { el.classList.add('is-revealed'); });
+        return;
+      }
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-revealed');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      items.forEach(function (el) { observer.observe(el); });
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (Array.isArray(saved.completedParts)) appState.completedParts = saved.completedParts;
+            if (Array.isArray(saved.checkedVirtues)) appState.checkedVirtues = saved.checkedVirtues;
+            if (saved.quizAnswers && typeof saved.quizAnswers === 'object') appState.quizAnswers = saved.quizAnswers;
+            if (typeof saved.activeTimelineStep === 'number') appState.activeTimelineStep = saved.activeTimelineStep;
+            if (typeof saved.activeParable === 'number') appState.activeParable = saved.activeParable;
+            if (typeof saved.solarYears === 'number') appState.solarYears = saved.solarYears;
+          }
+        }
+      } catch (err) {
+        // Fallback to default state
+      }
+
+      selectTimelineStep(appState.activeTimelineStep);
+      selectParable(appState.activeParable);
+      setSolarPreset(appState.solarYears);
+      updateProgressUI();
+
+      [0, 1, 2].forEach(function (idx) {
+        const cb = document.getElementById(`virtue-${idx}`);
+        const card = document.getElementById(`virtue-card-${idx}`);
+        const isChecked = appState.checkedVirtues.indexOf(idx) !== -1;
+        if (cb) cb.checked = isChecked;
+        if (card && isChecked) card.classList.add('is-checked');
+      });
+
+      renderQuiz();
+      setupScrollReveal();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

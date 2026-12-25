@@ -1,0 +1,1958 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="terracotta">
+  <title>সূরা আল-কাহফ: অবতীর্ণের ঐতিহাসিক প্রেক্ষাপট ও শিক্ষা (৩ পর্বের পাঠশালা)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Terracotta) */
+      --background: #f9f3eb;
+      --surface-container-low: #f3e9dc;
+      --surface-container: #ede0d0;
+      --surface-container-high: #e4d4c0;
+      --surface-paper: #fcf8f2;
+
+      /* Ink */
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+
+      /* Borders */
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+      --border-featured: #c98a6b;
+      --border-emerald: #b5d6c9;
+      --border-btn-secondary: #c4b29e;
+      --border-error: #e2b4b4;
+      --border-warning: #dfc99a;
+
+      /* Accents */
+      --primary: #b84a24;
+      --primary-hover: #9c3d1c;
+      --on-primary: #ffffff;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+      --secondary: #8f6524;
+      --secondary-container: #f7eedb;
+      --tertiary: #1d6356;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+      --error: #b82929;
+      --error-container: #faeaea;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #1d6356;
+      --warning: #8f6524;
+      --focus: #b84a24;
+
+      /* Data series */
+      --data-1: #b84a24;
+      --data-2: #1d6356;
+      --data-3: #b5893e;
+      --data-4: #8c3838;
+      --data-context: #a39384;
+
+      /* Fonts (Bangla + Cormorant + Amiri for Quranic Arabic) */
+      --font-headline: 'Noto Serif Bengali', 'Cormorant Garamond', serif;
+      --font-body: 'Noto Sans Bengali', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Noto Sans Bengali', 'Plus Jakarta Sans', sans-serif;
+      --font-arabic: 'Amiri', serif;
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-arch: 28px 28px 6px 6px;
+      --rounded-full: 9999px;
+
+      /* Effects */
+      --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.04);
+      --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.07);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-gradient: linear-gradient(90deg, #d8c3b0, #b5893e, #d8c3b0);
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2rem, 1.35rem + 2.8vw, 3.35rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.2rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.84rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; scroll-behavior: smooth; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography helpers */
+    .hero-kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .badge-emerald {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--border-emerald);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .badge-terracotta {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--border-featured);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .badge-brass {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--secondary-container);
+      color: var(--secondary);
+      border: 1px solid var(--border-warning);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .hero-header {
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-md);
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.2;
+      letter-spacing: 0;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+    }
+
+    .title em {
+      font-style: italic;
+      color: var(--primary);
+    }
+
+    .hero-lede {
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: 0 0 var(--space-lg) 0;
+      line-height: 1.6;
+    }
+
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      margin-block: var(--space-lg);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    /* Riad Arch Cards */
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+
+    .arch-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .arch-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--soft-shadow-raised);
+    }
+
+    .arch-card.is-featured {
+      background: var(--primary-container);
+      border-color: var(--border-featured);
+    }
+
+    .arch-card.is-active {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      box-shadow: var(--soft-shadow-raised);
+    }
+
+    .arch-numeral {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.75rem;
+      line-height: 1.15;
+      color: var(--primary);
+    }
+
+    .arch-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .arch-desc {
+      font-size: 0.95rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    /* Progress Bar Strip */
+    .progress-strip {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .progress-track {
+      flex: 1 1 220px;
+      height: 10px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-in-out), color var(--dur-micro) var(--ease-in-out), box-shadow var(--dur-micro) var(--ease-in-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--on-surface);
+      border-color: var(--border-btn-secondary);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+    }
+
+    .btn-secondary.is-selected {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn-emerald {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Part Sections */
+    .part-section {
+      padding: var(--space-xl);
+      background: var(--surface-paper);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--soft-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .part-section.is-tinted {
+      background: var(--surface-container-low);
+    }
+
+    .part-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      border-bottom: var(--warm-hairline);
+      padding-bottom: var(--space-md);
+    }
+
+    .part-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.3;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .section-subhead {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.35;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .prose-col {
+      max-width: 68ch;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .prose-muted {
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+      margin: 0;
+    }
+
+    /* Arabic Quote Box */
+    .arabic-quote {
+      background: var(--surface-container-low);
+      border-right: 4px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .part-section.is-tinted .arabic-quote {
+      background: var(--surface-paper);
+    }
+
+    .arabic-text {
+      font-family: var(--font-arabic);
+      font-size: clamp(1.3rem, 1.15rem + 0.5vw, 1.6rem);
+      line-height: 1.95;
+      color: var(--on-surface);
+      direction: rtl;
+      text-align: right;
+    }
+
+    .arabic-trans {
+      font-size: 0.96rem;
+      color: var(--on-surface-variant);
+      line-height: 1.65;
+    }
+
+    .verse-ref {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+    }
+
+    /* Interactive Workspace Panels */
+    .interactive-panel {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .part-section.is-tinted .interactive-panel {
+      background: var(--surface-paper);
+    }
+
+    .panel-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Container query wrapper for split views */
+    .card-wrapper {
+      container-type: inline-size;
+    }
+
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    @container (min-width: 680px) {
+      .split-layout {
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.25fr);
+      }
+    }
+
+    /* Step Buttons Row */
+    .step-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .step-pill {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--border-btn-secondary);
+      background: var(--surface-paper);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-in-out), color var(--dur-micro) var(--ease-in-out);
+    }
+
+    .step-pill:hover {
+      background: var(--surface-container);
+    }
+
+    .step-pill.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* SVG Route & Timeline Containers */
+    .visual-box {
+      background: var(--surface-paper);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .detail-card {
+      background: var(--surface-paper);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    /* Slider Styling */
+    .slider-control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .slider-label-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .range-input {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* 3-Column Evidence / Meaning Grid */
+    .card-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .select-card {
+      background: var(--surface-paper);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      text-align: right;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-in-out), box-shadow var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+
+    .select-card-ltr {
+      text-align: left;
+    }
+
+    .select-card:hover {
+      background: var(--primary-container);
+      transform: translateY(-1px);
+    }
+
+    .select-card.is-selected {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      box-shadow: var(--soft-shadow);
+    }
+
+    /* Lesson list */
+    .lesson-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .lesson-item {
+      background: var(--surface-paper);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      gap: var(--space-md);
+      align-items: flex-start;
+    }
+
+    .lesson-num {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: var(--rounded-full);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--border-emerald);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    /* Quiz Module */
+    .quiz-box {
+      background: var(--surface-container);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .quiz-question-card {
+      background: var(--surface-paper);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+
+    .quiz-opt-btn {
+      width: 100%;
+      min-height: 44px;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.98rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-in-out);
+    }
+
+    .quiz-opt-btn:hover:not(:disabled) {
+      background: var(--primary-container);
+    }
+
+    .quiz-opt-btn.is-correct {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary);
+      color: var(--on-tertiary-container);
+      font-weight: 700;
+    }
+
+    .quiz-opt-btn.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+      font-weight: 600;
+    }
+
+    .quiz-feedback {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.95rem;
+      line-height: 1.55;
+      display: none;
+    }
+
+    .quiz-feedback.is-visible {
+      display: block;
+    }
+
+    .quiz-feedback.is-correct {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--border-emerald);
+    }
+
+    .quiz-feedback.is-wrong {
+      background: var(--error-container);
+      color: var(--error);
+      border: 1px solid var(--border-error);
+    }
+
+    /* Final Mastery Dashboard */
+    .summary-panel {
+      background: var(--primary-container);
+      border: 1px solid var(--border-featured);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .summary-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--warm-hairline);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: 0.92rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .part-section, .interactive-panel, .quiz-box, .summary-panel {
+        padding: var(--space-md);
+      }
+      .arch-card {
+        border-radius: var(--rounded-lg);
+      }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- HERO & 3-PART NAVIGATION OVERVIEW -->
+    <header class="hero-header">
+      <div class="hero-kicker-row">
+        <span class="badge-emerald">কুরআন ও সীরাত পাঠশালা · সূরা আল-কাহফ</span>
+        <span class="badge-brass">সূত্র: ইবনে আব্বাস (রা.)-এর বর্ণনা</span>
+      </div>
+
+      <h1 class="title">সূরা আল-কাহফ: <em>অবতীর্ণের</em> ঐতিহাসিক প্রেক্ষাপট ও শিক্ষা</h1>
+      <p class="hero-lede">
+        মক্কার কুরাইশদের সন্দেহ থেকে মদীনার তাওরাত-পণ্ডিতদের দেওয়া তিনটি কঠিন প্রশ্ন, অতঃপর পনেরো রাতের নীরব অপেক্ষা ও ওহীর আগমন—এই পুরো ইতিহাস ও তাফসীরকে তিনটি সুবিন্যস্ত পর্বে অনুধাবন করুন।
+      </p>
+
+      <div class="ornament-rule">
+        <span>◆ তিনটি পর্বে সম্পূর্ণ পাঠক্রম ◆</span>
+      </div>
+
+      <!-- 3 Arch Cards Overview -->
+      <nav aria-label="পাঠক্রমের তিন পর্ব" class="arch-grid">
+        <div class="arch-card is-featured" id="nav-card-1">
+          <div>
+            <div class="arch-numeral">পর্ব ০১</div>
+            <h2 class="arch-title">মক্কা থেকে মদীনা ও ৩ প্রশ্ন</h2>
+            <p class="arch-desc">কুরাইশদের দূত প্রেরণ এবং ইহুদী পণ্ডিতদের শেখানো নবুয়ত পরীক্ষার তিনটি মানদণ্ড।</p>
+          </div>
+          <div style="display:flex; flex-direction:column; gap: var(--space-sm); margin-top: var(--space-sm);">
+            <span class="badge-brass" id="status-badge-1" style="align-self:center;">পাঠ বাকি (০/২)</span>
+            <a href="#part-1" class="btn btn-primary">পর্ব ১ শুরু করুন</a>
+          </div>
+        </div>
+
+        <div class="arch-card" id="nav-card-2">
+          <div>
+            <div class="arch-numeral">পর্ব ০২</div>
+            <h2 class="arch-title">১৫ রাতের বিরতি ও ওহী</h2>
+            <p class="arch-desc">‘ইনশাআল্লাহ’ না বলায় ওহীর বিলম্ব, মক্কাবাসীদের কটূক্তি এবং সূরা কাহফের আগমন।</p>
+          </div>
+          <div style="display:flex; flex-direction:column; gap: var(--space-sm); margin-top: var(--space-sm);">
+            <span class="badge-brass" id="status-badge-2" style="align-self:center;">পাঠ বাকি (০/২)</span>
+            <a href="#part-2" class="btn btn-secondary">পর্ব ২ দেখুন</a>
+          </div>
+        </div>
+
+        <div class="arch-card" id="nav-card-3">
+          <div>
+            <div class="arch-numeral">পর্ব ০৩</div>
+            <h2 class="arch-title">সত্য গোপন ও ‘রূহ’ বিশ্লেষণ</h2>
+            <p class="arch-desc">কিতাবীরা চিনেও কেন মানেনি এবং ‘রূহ’ শব্দের ত্রিমাত্রিক কুরআনিক ব্যাখ্যা।</p>
+          </div>
+          <div style="display:flex; flex-direction:column; gap: var(--space-sm); margin-top: var(--space-sm);">
+            <span class="badge-brass" id="status-badge-3" style="align-self:center;">পাঠ বাকি (০/২)</span>
+            <a href="#part-3" class="btn btn-secondary">পর্ব ৩ দেখুন</a>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Live Progress Tracker -->
+      <div class="progress-strip" style="margin-top: var(--space-lg);" aria-live="polite">
+        <div>
+          <strong id="progress-label">সামগ্রিক পাঠ অগ্রগতি: ০ / ৬টি যাচাই প্রশ্ন সম্পন্ন</strong>
+          <div style="font-size: 0.9rem; color: var(--on-surface-variant);" id="progress-sub">
+            প্রতিটি পর্ব পড়ে নিচের যাচাই প্রশ্নের উত্তর দিন।
+          </div>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" id="progress-bar-role">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- =========================================================
+         PART 1: MAKKAH TO MADINAH & THE 3 QUESTIONS
+    ========================================================== -->
+    <section id="part-1" class="part-section" aria-labelledby="part1-heading">
+      <div class="part-header">
+        <div class="part-meta-row">
+          <span class="badge-terracotta">পর্ব ০১ · ঐতিহাসিক সূচনা</span>
+          <span class="badge-emerald" id="part1-mastery-pill">যাচাই: ০/২ সম্পন্ন</span>
+        </div>
+        <h2 class="section-heading" id="part1-heading">
+          কুরাইশরা নিজেরা উত্তর না পেয়ে মদীনার তাওরাত-জ্ঞানী পণ্ডিতদের শরণাপন্ন হয়েছিল
+        </h2>
+        <p class="prose-col">
+          ইবনে আব্বাস (রা.) থেকে বর্ণিত—মক্কার কুরাইশরা নবী মুহাম্মদ (সা.)-এর দাওয়াতকে প্রতিহত করার উপায় খুঁজছিল। তারা বুঝতে পারল যে পূর্ববর্তী নবীদের ইতিহাস ও আসমানি কিতাবের জ্ঞান তাদের কাছে নেই। তাই তারা দুইজন প্রতিনিধি—<strong>আন-নাদর ইবনুল হারিস</strong> ও <strong>উকবা ইবনু আবি মু'আইত</strong>-কে মদীনার ইহুদী পণ্ডিতদের (আহবার-ই-ইয়াহুদ) কাছে পাঠাল।
+        </p>
+      </div>
+
+      <!-- Interactive 1A: Makkah to Madinah Stepper + SVG Route -->
+      <div class="interactive-panel card-wrapper">
+        <div class="panel-header-row">
+          <h3 class="section-subhead">ইন্টারেকটিভ পাঠ ১.১: মক্কা–মদীনা দূতাবাসের ৪টি ধাপ</h3>
+          <span class="badge-brass" id="journey-step-counter">ধাপ ১ / ৪</span>
+        </div>
+
+        <div class="step-btn-row" role="group" aria-label="যাত্রার ধাপসমূহ">
+          <button type="button" class="step-pill is-active" id="jbtn-1" onclick="setJourneyStep(1)">১. মক্কায় পরামর্শ</button>
+          <button type="button" class="step-pill" id="jbtn-2" onclick="setJourneyStep(2)">২. মদীনায় যাত্রা</button>
+          <button type="button" class="step-pill" id="jbtn-3" onclick="setJourneyStep(3)">৩. পণ্ডিতদের মানদণ্ড</button>
+          <button type="button" class="step-pill" id="jbtn-4" onclick="setJourneyStep(4)">৪. মক্কায় প্রত্যাবর্তন</button>
+        </div>
+
+        <div class="split-layout">
+          <!-- Custom SVG Route Diagram -->
+          <div class="visual-box">
+            <svg viewBox="0 0 420 210" width="100%" height="auto" role="img" aria-label="মক্কা থেকে মদীনা যাত্রার চিত্র">
+              <!-- Background arch motif -->
+              <rect x="10" y="10" width="400" height="190" rx="12" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1"/>
+              <!-- Route path -->
+              <path id="route-base" d="M 80 140 Q 210 55 340 75" fill="none" stroke="var(--outline-variant)" stroke-width="3" stroke-dasharray="6 6"/>
+              <path id="route-active" d="M 80 140 Q 210 55 340 75" fill="none" stroke="var(--primary)" stroke-width="3.5" stroke-linecap="round"/>
+
+              <!-- Makkah Node -->
+              <circle id="node-makkah" cx="80" cy="140" r="18" fill="var(--primary)" stroke="var(--surface-paper)" stroke-width="3"/>
+              <text x="80" y="176" text-anchor="middle" fill="var(--on-surface)" font-size="14" font-weight="700" font-family="Noto Sans Bengali, sans-serif">মক্কা (কুরাইশ)</text>
+
+              <!-- Midpoint Traveller Marker -->
+              <circle id="node-travel" cx="210" cy="83" r="11" fill="var(--secondary)" stroke="var(--surface-paper)" stroke-width="2.5"/>
+              <text id="label-travel" x="210" y="110" text-anchor="middle" fill="var(--secondary)" font-size="12" font-weight="600" font-family="Noto Sans Bengali, sans-serif">নাদর ও উকবা</text>
+
+              <!-- Madinah Node -->
+              <circle id="node-madinah" cx="340" cy="75" r="18" fill="var(--tertiary)" stroke="var(--surface-paper)" stroke-width="3"/>
+              <text x="340" y="112" text-anchor="middle" fill="var(--on-surface)" font-size="14" font-weight="700" font-family="Noto Sans Bengali, sans-serif">মদীনা (আহবার)</text>
+
+              <!-- Dynamic status caption inside SVG -->
+              <text id="svg-route-caption" x="210" y="36" text-anchor="middle" fill="var(--primary)" font-size="13" font-weight="700" font-family="Noto Sans Bengali, sans-serif">ধাপ ১: কুরাইশদের সিদ্ধান্ত ও দূত প্রেরণ</text>
+            </svg>
+          </div>
+
+          <!-- Narrative detail panel -->
+          <div class="detail-card" id="journey-detail-card">
+            <h4 class="section-subhead" id="journey-title">১. মক্কায় কুরাইশদের পরামর্শ</h4>
+            <p class="prose-col" id="journey-body">
+              কুরাইশরা আন-নাদর ইবনুল হারিস ও উকবা ইবনু আবি মু'আইতকে বলল: তোমরা মদীনার ইহুদী পণ্ডিতদের কাছে গিয়ে মুহাম্মদের গুণাবলি ও বক্তব্য তুলে ধরো। কারণ তারা প্রথম কিতাব (তাওরাত)-এর অধিকারী এবং তাদের কাছে নবীদের বিষয়ে এমন জ্ঞান রয়েছে যা আমাদের কাছে নেই।
+            </p>
+            <div class="arabic-quote">
+              <div class="arabic-text" lang="ar" dir="rtl" id="journey-arabic">
+                فَإِنَّهُمْ أَهْلُ الْكِتَابِ الْأَوَّلِ وَعِنْدَهُمْ عِلْمُ مَا لَيْسَ عِنْدَنَا مِنْ عِلْمِ الْأَنْبِيَاءِ
+              </div>
+              <div class="arabic-trans" id="journey-trans">
+                অর্থ: “কারণ তারা প্রথম কিতাবের অনুসারী এবং নবীদের বিষয়ে তাদের কাছে এমন জ্ঞান রয়েছে যা আমাদের কাছে নেই।”
+              </div>
+            </div>
+            <div style="display:flex; justify-content:space-between; gap: var(--space-sm);">
+              <button type="button" class="btn btn-secondary" id="journey-prev" onclick="moveJourney(-1)" disabled>পূর্ববর্তী ধাপ</button>
+              <button type="button" class="btn btn-primary" id="journey-next" onclick="moveJourney(1)">পরবর্তী ধাপ</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive 1B: The 3 Questions Explorer -->
+      <div class="interactive-panel">
+        <div class="panel-header-row">
+          <h3 class="section-subhead">ইন্টারেকটিভ পাঠ ১.২: পণ্ডিতদের শেখানো ৩টি পরীক্ষার প্রশ্ন</h3>
+          <span class="badge-emerald">যেকোনো একটি প্রশ্ন নির্বাচন করে বিশ্লেষণ দেখুন</span>
+        </div>
+        <p class="prose-muted">
+          মদীনার পণ্ডিতরা বলেছিল: “তোমরা তাঁকে তিনটি বিষয়ে জিজ্ঞাসা করো। যদি তিনি উত্তর দিতে পারেন, তবে তিনি সত্য নবী—তোমরা তাঁকে অনুসরণ করো। আর না পারলে তিনি মনগড়া কথা বলেন।”
+        </p>
+
+        <div class="card-grid-3" role="group" aria-label="পণ্ডিতদের তিনটি প্রশ্ন">
+          <button type="button" class="select-card select-card-ltr is-selected" id="qcard-1" onclick="selectThreeQ(1)">
+            <span class="badge-terracotta">প্রশ্ন ১</span>
+            <strong style="font-size:1.1rem; color:var(--on-surface);">প্রাচীন যুগের যুবকেরা (আসহাবে কাহফ)</strong>
+            <span style="font-size:0.9rem; color:var(--on-surface-variant);">যাদের ঘটনা ছিল অত্যন্ত বিস্ময়কর</span>
+          </button>
+
+          <button type="button" class="select-card select-card-ltr" id="qcard-2" onclick="selectThreeQ(2)">
+            <span class="badge-terracotta">প্রশ্ন ২</span>
+            <strong style="font-size:1.1rem; color:var(--on-surface);">বিশ্বভ্রমণকারী (যুল-কারনাইন)</strong>
+            <span style="font-size:0.9rem; color:var(--on-surface-variant);">যিনি পৃথিবীর পূর্ব-পশ্চিম প্রান্তে পৌঁছেছিলেন</span>
+          </button>
+
+          <button type="button" class="select-card select-card-ltr" id="qcard-3" onclick="selectThreeQ(3)">
+            <span class="badge-terracotta">প্রশ্ন ৩</span>
+            <strong style="font-size:1.1rem; color:var(--on-surface);">‘রূহ’ (الروح) কী?</strong>
+            <span style="font-size:0.9rem; color:var(--on-surface-variant);">অদৃশ্য জগতের এক সূক্ষ্ম ও গূঢ় প্রশ্ন</span>
+          </button>
+        </div>
+
+        <div class="detail-card" id="threeq-detail">
+          <div class="panel-header-row">
+            <h4 class="section-subhead" id="threeq-title">প্রশ্ন ১: প্রাচীন যুগের গুহাবাসী যুবকদের (আসহাবে কাহফ) বৃত্তান্ত</h4>
+            <span class="badge-brass" id="threeq-ref">সূরা আল-কাহফ: আয়াত ৯</span>
+          </div>
+          <div class="arabic-quote">
+            <div class="arabic-text" lang="ar" dir="rtl" id="threeq-arabic">
+              سَلُوهُ عَنْ فِتْيَةٍ ذَهَبُوا فِي الدَّهْرِ الْأَوَّلِ مَا كَانَ مِنْ أَمْرِهِمْ، فَإِنَّهُمْ قَدْ كَانَ لَهُمْ شَأْنٌ عَجِيبٌ
+            </div>
+            <div class="arabic-trans" id="threeq-trans">
+              অর্থ: “তাঁকে জিজ্ঞাসা করো সেই যুবকদের সম্পর্কে যারা প্রাচীন যুগে চলে গিয়েছিল—তাদের কী হয়েছিল? কারণ তাদের ঘটনাটি ছিল অত্যন্ত বিস্ময়কর।”
+            </div>
+          </div>
+          <p class="prose-col" id="threeq-explain">
+            <strong>কেন এই প্রশ্নটি কঠিন মানদণ্ড ছিল?</strong> মক্কার আরবদের কাছে খ্রিষ্টপূর্ব বা প্রাচীন যুগের এই ঈমানদার যুবকদের গুহায় দীর্ঘ নিদ্রার বিস্তারিত ইতিহাস অজানা ছিল। ওহী ব্যতীত কোনো নিরক্ষর নবীর পক্ষে তা নির্ভুলভাবে বলা অসম্ভব ছিল। কুরআনে পরবর্তীতে বলা হয়: <em>“আপনি কি মনে করেন যে গুহা ও রাকীম-এর অধিবাসীরা ছিল আমার নিদর্শনাবলির মধ্যে এক বিস্ময়?”</em>
+          </p>
+        </div>
+      </div>
+
+      <!-- Part 1 Quiz -->
+      <div class="quiz-box">
+        <h3 class="section-subhead">পর্ব ১ যাচাই কুইজ</h3>
+        <div class="quiz-question-card">
+          <strong id="q1-prompt">১. কুরাইশরা কেন নাদর ইবনুল হারিস ও উকবাকে মদীনার ইহুদী পণ্ডিতদের কাছে পাঠিয়েছিল?</strong>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt-btn" id="q1-opt-0" onclick="answerQuiz(1, 0)">
+              <span>ক) তারা প্রথম কিতাব (তাওরাত)-এর অধিকারী ছিলেন এবং নবীদের বিষয়ে তাঁদের জ্ঞান ছিল</span>
+            </button>
+            <button type="button" class="quiz-opt-btn" id="q1-opt-1" onclick="answerQuiz(1, 1)">
+              <span>খ) মদীনার সাথে বাণিজ্যিক চুক্তি নবায়ন করার জন্য</span>
+            </button>
+            <button type="button" class="quiz-opt-btn" id="q1-opt-2" onclick="answerQuiz(1, 2)">
+              <span>গ) নবী (সা.)-কে মদীনায় নির্বাসিত করার অনুমতি নিতে</span>
+            </button>
+          </div>
+          <div class="quiz-feedback" id="q1-feedback"></div>
+        </div>
+
+        <div class="quiz-question-card">
+          <strong id="q2-prompt">২. ইহুদী পণ্ডিতরা নবুয়ত যাচাইয়ের জন্য কোন তিনটি বিষয়ে প্রশ্ন করতে বলেছিলেন?</strong>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt-btn" id="q2-opt-0" onclick="answerQuiz(2, 0)">
+              <span>ক) মক্কার ইতিহাস, যমযম কূপ ও কা'বা নির্মাণের তারিখ</span>
+            </button>
+            <button type="button" class="quiz-opt-btn" id="q2-opt-1" onclick="answerQuiz(2, 1)">
+              <span>খ) প্রাচীন যুবকদের ঘটনা (আসহাবে কাহফ), বিশ্বভ্রমণকারী (যুল-কারনাইন) ও ‘রূহ’</span>
+            </button>
+            <button type="button" class="quiz-opt-btn" id="q2-opt-2" onclick="answerQuiz(2, 2)">
+              <span>গ) চন্দ্রগ্রহণ, কিবলার দিক ও রোযার বিধান</span>
+            </button>
+          </div>
+          <div class="quiz-feedback" id="q2-feedback"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PART 2: THE 15-NIGHT PAUSE & REVELATION OF SURAH AL-KAHF
+    ========================================================== -->
+    <section id="part-2" class="part-section is-tinted" aria-labelledby="part2-heading">
+      <div class="part-header">
+        <div class="part-meta-row">
+          <span class="badge-terracotta">পর্ব ০২ · ওহীর বিরতি ও আদব শিক্ষা</span>
+          <span class="badge-emerald" id="part2-mastery-pill">যাচাই: ০/২ সম্পন্ন</span>
+        </div>
+        <h2 class="section-heading" id="part2-heading">
+          “আগামীকাল বলব”—‘ইনশাআল্লাহ’ না বলায় পনেরো রাত ওহী বন্ধ ছিল
+        </h2>
+        <p class="prose-col">
+          দূতরা ফিরে এসে কুরাইশদের জানাল যে তারা মীমাংসার সূত্র নিয়ে এসেছে। এরপর তারা রাসূলুল্লাহ (সা.)-কে তিনটি প্রশ্ন করলে তিনি বললেন: <strong>“আগামীকাল আমি তোমাদের উত্তর দেব।”</strong> কিন্তু তিনি <em>‘ইনশাআল্লাহ’</em> (আল্লাহ চাইলে) বলতে ভুলে গিয়েছিলেন (<em>লাম ইয়াসতাসনি</em>)। এর ফলে এক মহা-পরীক্ষার সূচনা হয়।
+        </p>
+      </div>
+
+      <!-- Interactive 2A: 15-Night Timeline Simulator -->
+      <div class="interactive-panel">
+        <div class="panel-header-row">
+          <h3 class="section-subhead">ইন্টারেকটিভ পাঠ ২.১: পনেরো রাতের ওহী-বিরতি টাইমলাইন</h3>
+          <span class="badge-terracotta" id="timeline-day-badge">দিন ০ · প্রশ্নের মুহূর্ত</span>
+        </div>
+
+        <div class="slider-control-group">
+          <div class="slider-label-row">
+            <label for="night-slider" style="font-weight:700;">সময়রেখা টেনে দিন পরিবর্তন করুন (দিন ০ থেকে রাত ১৫):</label>
+            <span class="badge-brass" id="night-phase-label">ধাপ: ওয়াদা প্রদান</span>
+          </div>
+          <input type="range" id="night-slider" class="range-input" min="0" max="15" value="0" oninput="onNightSliderInput(this.value)">
+          <div class="step-btn-row" role="group" aria-label="গুরুত্বপূর্ণ দিন নির্বাচন">
+            <button type="button" class="step-pill is-active" id="nb-0" onclick="jumpToNight(0)">দিন ০ (আগামীকাল বলব)</button>
+            <button type="button" class="step-pill" id="nb-5" onclick="jumpToNight(5)">রাত ১–৭ (ওহীর অপেক্ষা)</button>
+            <button type="button" class="step-pill" id="nb-12" onclick="jumpToNight(12)">রাত ৮–১৪ (মক্কায় গুজব)</button>
+            <button type="button" class="step-pill" id="nb-15" onclick="jumpToNight(15)">রাত ১৫ (সূরা কাহফ অবতরণ)</button>
+          </div>
+        </div>
+
+        <!-- Custom SVG Timeline Chart -->
+        <div class="visual-box" style="min-height: 170px;">
+          <svg viewBox="0 0 600 130" width="100%" height="auto" role="img" aria-label="পনেরো রাতের ওহী বিরতির কালরেখা">
+            <line x1="40" y1="70" x2="560" y2="70" stroke="var(--outline-variant)" stroke-width="4" stroke-linecap="round"/>
+            <line id="tl-progress-line" x1="40" y1="70" x2="40" y2="70" stroke="var(--primary)" stroke-width="5" stroke-linecap="round"/>
+
+            <!-- Milestone Dots -->
+            <circle cx="40" cy="70" r="9" fill="var(--primary)"/>
+            <text x="40" y="102" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="700" font-family="Noto Sans Bengali, sans-serif">দিন ০</text>
+
+            <circle cx="213" cy="70" r="7" fill="var(--secondary)"/>
+            <text x="213" y="102" text-anchor="middle" fill="var(--on-surface-variant)" font-size="12" font-family="Noto Sans Bengali, sans-serif">রাত ৫</text>
+
+            <circle cx="456" cy="70" r="7" fill="var(--data-4)"/>
+            <text x="456" y="102" text-anchor="middle" fill="var(--on-surface-variant)" font-size="12" font-family="Noto Sans Bengali, sans-serif">রাত ১২</text>
+
+            <circle cx="560" cy="70" r="10" fill="var(--tertiary)"/>
+            <text x="560" y="102" text-anchor="middle" fill="var(--tertiary)" font-size="12" font-weight="700" font-family="Noto Sans Bengali, sans-serif">রাত ১৫</text>
+
+            <!-- Active Marker -->
+            <circle id="tl-cursor" cx="40" cy="70" r="13" fill="none" stroke="var(--primary)" stroke-width="3"/>
+            <text id="tl-svg-status" x="300" y="34" text-anchor="middle" fill="var(--primary)" font-size="14" font-weight="700" font-family="Noto Sans Bengali, sans-serif">দিন ০: ‘ইনশাআল্লাহ’ ছাড়া আগামীকালের ওয়াদা</text>
+          </svg>
+        </div>
+
+        <div class="detail-card" id="night-detail-card">
+          <h4 class="section-subhead" id="night-detail-title">দিন ০: আগামীকাল উত্তর দেওয়ার ওয়াদা</h4>
+          <p class="prose-col" id="night-detail-body">
+            কুরাইশরা এসে বলল: “হে মুহাম্মদ, আমাদের বলো।” রাসূলুল্লাহ (সা.) বললেন: “আগামীকাল আমি তোমাদের জিজ্ঞাসিত বিষয়গুলোর উত্তর দেব।” কিন্তু তিনি ‘ইনশাআল্লাহ’ বলেননি। অতঃপর তারা চলে গেল।
+          </p>
+          <div class="arabic-quote">
+            <div class="arabic-text" lang="ar" dir="rtl" id="night-detail-arabic">
+              فَقَالَ لَهُمْ رَسُولُ اللَّهِ ﷺ: أُخْبِرُكُمْ غَدًا عَمَّا سَأَلْتُمْ عَنْهُ، وَلَمْ يَسْتَثْنِ
+            </div>
+            <div class="arabic-trans" id="night-detail-trans">
+              অর্থ: “রাসূলুল্লাহ (সা.) তাদের বললেন: আগামীকাল আমি তোমাদের প্রশ্নগুলোর উত্তর দেব—কিন্তু তিনি (ইনশাআল্লাহ বলে) শর্তযুক্ত করেননি।”
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive 2B: What Revelation Brought on Night 15 -->
+      <div class="interactive-panel">
+        <h3 class="section-subhead">রাত ১৫-তে সূরা আল-কাহফ কী কী বার্তা নিয়ে এল?</h3>
+        <div class="card-grid-3">
+          <div class="detail-card">
+            <span class="badge-terracotta">১. ওয়াদার আদব শিক্ষা</span>
+            <strong style="font-size:1.05rem;">‘ইনশাআল্লাহ’ বলার নির্দেশ</strong>
+            <div class="arabic-quote">
+              <div class="arabic-text" lang="ar" dir="rtl" style="font-size:1.2rem;">
+                لَا تَقُولَنَّ لِشَيْءٍ إِنِّي فَاعِلٌ ذَٰلِكَ غَدًا ﴿٢٣﴾ إِلَّا أَن يَشَاءَ اللَّهُ
+              </div>
+              <div class="verse-ref">সূরা আল-কাহফ ১৮:২৩–২৪</div>
+            </div>
+            <p style="margin:0; font-size:0.95rem; color:var(--on-surface-variant);">
+              কোনো বিষয়ে কখনো বলো না যে আমি তা আগামীকাল করব—‘আল্লাহ চাইলে’ (ইনশাআল্লাহ) বলা ব্যতীত।
+            </p>
+          </div>
+
+          <div class="detail-card">
+            <span class="badge-emerald">২. স্নেহময় সান্ত্বনা</span>
+            <strong style="font-size:1.05rem;">নবী (সা.)-এর দুঃখ লাঘব</strong>
+            <div class="arabic-quote">
+              <div class="arabic-text" lang="ar" dir="rtl" style="font-size:1.2rem;">
+                فَلَعَلَّكَ بَاخِعٌ نَّفْسَكَ عَلَىٰ آثَارِهِمْ إِن لَّمْ يُؤْمِنُوا بِهَٰذَا الْحَدِيثِ أَسَفًا
+              </div>
+              <div class="verse-ref">সূরা আল-কাহফ ১৮:৬</div>
+            </div>
+            <p style="margin:0; font-size:0.95rem; color:var(--on-surface-variant);">
+              মক্কাবাসীরা বিশ্বাস না করলে আপনি হয়তো তাদের পেছনে দুঃখ ও অনুতাপে নিজেকে নিঃশেষ করে দেবেন!
+            </p>
+          </div>
+
+          <div class="detail-card">
+            <span class="badge-brass">৩. ৩ প্রশ্নের প্রত্যাদেশ</span>
+            <strong style="font-size:1.05rem;">সত্যের পূর্ণাঙ্গ উন্মোচন</strong>
+            <p style="margin:0; font-size:0.95rem; color:var(--on-surface);">
+              জিবরীল (আ.) সূরা আল-কাহফে <strong>আসহাবে কাহফ</strong> (যুবকদের ঘটনা) ও <strong>যুল-কারনাইনের</strong> (বিশ্বভ্রমণকারী) বিস্তারিত বিবরণ নিয়ে এলেন এবং <strong>রূহ</strong> সম্পর্কে ওহী নাযিল হলো (সূরা আল-ইসরা ১৭:৮৫)।
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Part 2 Quiz -->
+      <div class="quiz-box">
+        <h3 class="section-subhead">পর্ব ২ যাচাই কুইজ</h3>
+        <div class="quiz-question-card">
+          <strong>৩. রাসূলুল্লাহ (সা.)-এর কাছে ১৫ রাত ওহী আসা বন্ধ থাকার প্রত্যক্ষ কারণ কী ছিল?</strong>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt-btn" id="q3-opt-0" onclick="answerQuiz(3, 0)">
+              <span>ক) তিনি “আগামীকাল উত্তর দেব” বলার সময় ‘ইনশাআল্লাহ’ বলতে ভুলে গিয়েছিলেন</span>
+            </button>
+            <button type="button" class="quiz-opt-btn" id="q3-opt-1" onclick="answerQuiz(3, 1)">
+              <span>খ) মদীনার পণ্ডিতরা প্রশ্নগুলো প্রত্যাহার করে নিয়েছিলেন</span>
+            </button>
+            <button type="button" class="quiz-opt-btn" id="q3-opt-2" onclick="answerQuiz(3, 2)">
+              <span>গ) কুরাইশরা ১৫ দিন পর উত্তর শুনতে চেয়েছিল</span>
+            </button>
+          </div>
+          <div class="quiz-feedback" id="q3-feedback"></div>
+        </div>
+
+        <div class="quiz-question-card">
+          <strong>৪. ১৫তম রাতে ওহী আসার পর সূরা আল-কাহফ (আয়াত ৬)-এ নবী (সা.)-কে কোন বিষয়ে সান্ত্বনা দেওয়া হয়েছিল?</strong>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt-btn" id="q4-opt-0" onclick="answerQuiz(4, 0)">
+              <span>ক) মক্কা ছেড়ে মদীনায় যুদ্ধাভিযান শুরু করার জন্য</span>
+            </button>
+            <button type="button" class="quiz-opt-btn" id="q4-opt-1" onclick="answerQuiz(4, 1)">
+              <span>খ) অবিশ্বাসীদের ঈমান না আনার কারণে অতিরিক্ত দুঃখে নিজেকে কষ্ট না দেওয়ার জন্য</span>
+            </button>
+            <button type="button" class="quiz-opt-btn" id="q4-opt-2" onclick="answerQuiz(4, 2)">
+              <span>গ) কুরাইশদের সাথে আর কোনো কথা না বলার জন্য</span>
+            </button>
+          </div>
+          <div class="quiz-feedback" id="q4-feedback"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PART 3: DENIAL OF THE TRUTH & TAFSIR OF AL-RUH
+    ========================================================== -->
+    <section id="part-3" class="part-section" aria-labelledby="part3-heading">
+      <div class="part-header">
+        <div class="part-meta-row">
+          <span class="badge-terracotta">পর্ব ০৩ · তাফসীর ও মনস্তাত্ত্বিক বিশ্লেষণ</span>
+          <span class="badge-emerald" id="part3-mastery-pill">যাচাই: ০/২ সম্পন্ন</span>
+        </div>
+        <h2 class="section-heading" id="part3-heading">
+          সত্য চেনার পরও আহলে কিতাবদের অস্বীকার এবং ‘রূহ’ শব্দের ত্রিমাত্রিক অর্থ
+        </h2>
+        <p class="prose-col">
+          একটি গুরুত্বপূর্ণ প্রশ্ন জাগে: মদীনার পণ্ডিতরা যখন দেখলেন যে রাসূল (সা.) তিনটি প্রশ্নেরই নির্ভুল জবাব দিয়েছেন, তখনও কেন তাঁদের অনেকেই ঈমান আনেনি? মূল উৎসে সূরা আল-বাকারার তিনটি আয়াত এবং ‘রূহ’ সম্পর্কিত তাফসীরের আলোকে এর গভীর উত্তর তুলে ধরা হয়েছে।
+        </p>
+      </div>
+
+      <!-- Interactive 3A: Why People of the Book Concealed Truth -->
+      <div class="interactive-panel">
+        <div class="panel-header-row">
+          <h3 class="section-subhead">ইন্টারেকটিভ পাঠ ৩.১: সত্য জেনেও গোপন করার ৩টি কুরআনিক দলিল</h3>
+          <span class="badge-brass">যেকোনো দলিলে ক্লিক করে ব্যাখ্যা দেখুন</span>
+        </div>
+
+        <div class="card-grid-3" role="group" aria-label="সূরা বাকারার তিনটি দলিল">
+          <button type="button" class="select-card select-card-ltr is-selected" id="denial-btn-1" onclick="selectDenial(1)">
+            <span class="badge-terracotta">সূরা আল-বাকারা ২:১৪৬</span>
+            <strong>সন্তানের মতোই চেনা, তবু গোপন</strong>
+            <span style="font-size:0.88rem; color:var(--on-surface-variant);">জ্ঞান থাকা সত্ত্বেও সত্য লুকানো</span>
+          </button>
+
+          <button type="button" class="select-card select-card-ltr" id="denial-btn-2" onclick="selectDenial(2)">
+            <span class="badge-terracotta">সূরা আল-বাকারা ২:৮৯</span>
+            <strong>আগে বিজয় প্রার্থনা, পরে অস্বীকার</strong>
+            <span style="font-size:0.88rem; color:var(--on-surface-variant);">চেনা সত্য সামনে আসার পর প্রত্যাখ্যান</span>
+          </button>
+
+          <button type="button" class="select-card select-card-ltr" id="denial-btn-3" onclick="selectDenial(3)">
+            <span class="badge-terracotta">সূরা আল-বাকারা ২:৮৭</span>
+            <strong>প্রবৃত্তির বিপরীত হলেই অহংকার</strong>
+            <span style="font-size:0.88rem; color:var(--on-surface-variant);">নবীদের প্রতি ঐতিহাসিক বিদ্বেষ</span>
+          </button>
+        </div>
+
+        <div class="detail-card" id="denial-detail">
+          <div class="panel-header-row">
+            <h4 class="section-subhead" id="denial-title">১. সন্তানদের মতোই সুস্পষ্ট পরিচয়, তবুও সত্য গোপন (২:১৪৬)</h4>
+            <span class="badge-emerald" id="denial-tag">জ্ঞান বনাম সদিচ্ছা</span>
+          </div>
+          <div class="arabic-quote">
+            <div class="arabic-text" lang="ar" dir="rtl" id="denial-arabic">
+              الَّذِينَ آتَيْنَاهُمُ الْكِتَابَ يَعْرِفُونَهُ كَمَا يَعْرِفُونَ أَبْنَاءَهُمْ ۖ وَإِنَّ فَرِيقًا مِّنْهُمْ لَيَكْتُمُونَ الْحَقَّ وَهُمْ يَعْلَمُونَ
+            </div>
+            <div class="arabic-trans" id="denial-trans">
+              অর্থ: “আমি যাদের কিতাব দিয়েছি, তারা তাঁকে (নবীকে) এমনভাবে চেনে যেমন তারা নিজেদের সন্তানদের চেনে। আর তাদের একটি দল জেনেবুঝেই সত্য গোপন করে।”
+            </div>
+          </div>
+          <p class="prose-col" id="denial-explain">
+            সমস্যা ছিল না প্রমাণের অভাবে; বরং সমস্যা ছিল অন্তরের গোঁড়ামি ও স্বার্থের। তারা তাওরাতের ভবিষ্যদ্বাণী ও নবুয়তের নিদর্শন থেকে নবী (সা.)-কে স্পষ্ট চিনতে পারলেও একটি গোষ্ঠী ইচ্ছাকৃতভাবে সত্য আড়াল করে রেখেছিল।
+          </p>
+        </div>
+      </div>
+
+      <!-- Interactive 3B: 3 Meanings of Al-Ruh -->
+      <div class="interactive-panel">
+        <div class="panel-header-row">
+          <h3 class="section-subhead">ইন্টারেকটিভ পাঠ ৩.২: ‘রূহ’ (الروح) শব্দের ত্রিমাত্রিক অর্থ ও জ্ঞানের সীমারেখা</h3>
+          <span class="badge-emerald">সূরা আল-ইসরা ১৭:৮৫</span>
+        </div>
+
+        <div class="arabic-quote">
+          <div class="arabic-text" lang="ar" dir="rtl">
+            وَيَسْأَلُونَكَ عَنِ الرُّوحِ ۖ قُلِ الرُّوحُ مِنْ أَمْرِ رَبِّي وَمَا أُوتِيتُم مِّنَ الْعِلْمِ إِلَّا قَلِيلًا
+          </div>
+          <div class="arabic-trans">
+            অর্থ: “তারা আপনাকে রূহ সম্পর্কে জিজ্ঞাসা করে। বলুন: রূহ আমার প্রতিপালকের আদেশ-বিশেষ; আর তোমাদেরকে জ্ঞান দেওয়া হয়েছে অতি সামান্যই।” (সূরা আল-ইসরা ১৭:৮৫)
+          </div>
+        </div>
+
+        <div class="step-btn-row" role="group" aria-label="রূহ শব্দের তিনটি অর্থ">
+          <button type="button" class="step-pill is-active" id="ruh-btn-1" onclick="selectRuh(1)">অর্থ ১: জিবরীল (আ.) / রূহুল কুদুস</button>
+          <button type="button" class="step-pill" id="ruh-btn-2" onclick="selectRuh(2)">অর্থ ২: কুরআন ও ঐশী ওহী</button>
+          <button type="button" class="step-pill" id="ruh-btn-3" onclick="selectRuh(3)">অর্থ ৩: মানবদেহের প্রাণ বা আত্মা</button>
+        </div>
+
+        <div class="detail-card" id="ruh-detail">
+          <h4 class="section-subhead" id="ruh-title">১. ফেরেশতা জিবরীল (আ.) বা রূহুল কুদুস</h4>
+          <p class="prose-col" id="ruh-body">
+            কুরআনের বহু স্থানে ওহী বহনকারী ফেরেশতা জিবরীল (আ.)-কে ‘রূহুল কুদুস’ (পবিত্র রূহ) বা ‘রূহুল আমীন’ বলা হয়েছে। যেমন সূরা বাকারা ২:৮৭-তে ঈসা (আ.)-কে রূহুল কুদুস দিয়ে সাহায্য করার কথা উল্লেখ আছে।
+          </p>
+          <div class="arabic-quote" id="ruh-quote-box">
+            <div class="arabic-text" lang="ar" dir="rtl" id="ruh-arabic">
+              وَأَيَّدْنَاهُ بِرُوحِ الْقُدُسِ
+            </div>
+            <div class="arabic-trans" id="ruh-trans">
+              অর্থ: “এবং আমি তাঁকে (ঈসা আ.-কে) রূহুল কুদুস (পবিত্র রূহ) দ্বারা শক্তিশালী করেছি।” (সূরা আল-বাকারা ২:৮৭)
+            </div>
+          </div>
+        </div>
+
+        <h4 class="section-subhead" style="margin-top: var(--space-sm);">রূহ সম্পর্কিত ৪টি মূল শিক্ষা (উৎসের বিশ্লেষণ থেকে):</h4>
+        <ul class="lesson-list">
+          <li class="lesson-item">
+            <span class="lesson-num">১</span>
+            <div>
+              <strong>আল্লাহর বিশেষ আদেশ (অমর-এ রব্বি):</strong> রূহের প্রকৃত স্বরূপ মানুষের সীমিত ইন্দ্রিয়ের আওতাভুক্ত নয়; এটি সরাসরি আল্লাহর বিশেষ নির্দেশের অধীন।
+            </div>
+          </li>
+          <li class="lesson-item">
+            <span class="lesson-num">২</span>
+            <div>
+              <strong>মানবজ্ঞানের সীমাবদ্ধতা:</strong> “তোমাদের সামান্য জ্ঞানই দেওয়া হয়েছে”—এ কথা মানুষকে অহংকার ত্যাগ করে বিনয়ী হতে শেখায়।
+            </div>
+          </li>
+          <li class="lesson-item">
+            <span class="lesson-num">৩</span>
+            <div>
+              <strong>প্রশ্নের উদ্দেশ্য যাচাই:</strong> প্রশ্নকারীরা সত্য জানার চেয়ে নবী (সা.)-কে বিব্রত করতে চেয়েছিল; তাই ওহী অপ্রয়োজনীয় তর্কে না গিয়ে মৌলিক সীমারেখা স্পষ্ট করেছে।
+            </div>
+          </li>
+          <li class="lesson-item">
+            <span class="lesson-num">৪</span>
+            <div>
+              <strong>সত্য নবুয়তের প্রমাণ:</strong> কোনো মনগড়া বক্তা এমন প্রশ্নে কিছু না কিছু কল্পকাহিনি বানিয়ে বলত; কিন্তু ওহীর নির্ধারিত সীমায় থেমে যাওয়াই প্রমাণ করে যে উত্তরটি আল্লাহর পক্ষ থেকে এসেছে।
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Part 3 Quiz -->
+      <div class="quiz-box">
+        <h3 class="section-subhead">পর্ব ৩ যাচাই কুইজ</h3>
+        <div class="quiz-question-card">
+          <strong>৫. সূরা বাকারার (২:১৪৬) বর্ণনা অনুযায়ী আহলে কিতাবের পণ্ডিতরা নবী (সা.)-কে কেমনভাবে চিনত?</strong>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt-btn" id="q5-opt-0" onclick="answerQuiz(5, 0)">
+              <span>ক) তারা তাঁকে নিজেদের সন্তানদের মতোই স্পষ্টভাবে চিনত, তবু একটি দল জেনেবুঝে সত্য গোপন করত</span>
+            </button>
+            <button type="button" class="quiz-opt-btn" id="q5-opt-1" onclick="answerQuiz(5, 1)">
+              <span>খ) তারা তাঁর সম্পর্কে তাওরাতে কোনো কথাই খুঁজে পায়নি</span>
+            </button>
+            <button type="button" class="quiz-opt-btn" id="q5-opt-2" onclick="answerQuiz(5, 2)">
+              <span>গ) তারা কেবল ১৫তম রাতের পর তাঁর নাম শুনেছিল</span>
+            </button>
+          </div>
+          <div class="quiz-feedback" id="q5-feedback"></div>
+        </div>
+
+        <div class="quiz-question-card">
+          <strong>৬. সূরা আশ-শূরা (৪২:৫২) অনুযায়ী ‘রূহ’ শব্দটি আর কোন অর্থে ব্যবহৃত হয়েছে?</strong>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt-btn" id="q6-opt-0" onclick="answerQuiz(6, 0)">
+              <span>ক) কেবল প্রাচীন মূর্তি বা উপাস্য অর্থে</span>
+            </button>
+            <button type="button" class="quiz-opt-btn" id="q6-opt-1" onclick="answerQuiz(6, 1)">
+              <span>খ) কুরআন ও ঐশী ওহী অর্থে—যা অন্তরকে জীবন্ত করে</span>
+            </button>
+            <button type="button" class="quiz-opt-btn" id="q6-opt-2" onclick="answerQuiz(6, 2)">
+              <span>গ) মরুভূমির ঝড় ও বাতাস অর্থে</span>
+            </button>
+          </div>
+          <div class="quiz-feedback" id="q6-feedback"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL 3-PART MASTERY SUMMARY -->
+    <section class="summary-panel" aria-labelledby="summary-heading">
+      <div class="part-meta-row">
+        <span class="badge-terracotta">পাঠ মূল্যায়ন সারসংক্ষেপ</span>
+        <span class="badge-emerald" id="final-score-badge">মোট স্কোর: ০ / ৬</span>
+      </div>
+      <h2 class="section-subhead" id="summary-heading">আপনার ৩ পর্বের শিক্ষণ ফলাফল</h2>
+      <p class="prose-col" id="final-summary-text">
+        আপনি এখনো কোনো যাচাই প্রশ্নের উত্তর দেননি। ওপরের ৩টি পর্বের প্রতিটি প্রশ্ন সমাধান করলে এখানে আপনার সম্পূর্ণ অগ্রগতি দেখতে পাবেন।
+      </p>
+      <div class="summary-actions">
+        <div style="display:flex; flex-wrap:wrap; gap: var(--space-sm);">
+          <span class="badge-brass" id="sum-p1">পর্ব ১: ০/২</span>
+          <span class="badge-brass" id="sum-p2">পর্ব ২: ০/২</span>
+          <span class="badge-brass" id="sum-p3">পর্ব ৩: ০/২</span>
+        </div>
+        <button type="button" class="btn btn-secondary" id="reset-btn" onclick="handleReset(this)">
+          সব উত্তর রিসেট করুন
+        </button>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <strong>তথ্যসূত্র ও কৃতজ্ঞতা</strong>
+      <span>
+        প্রদত্ত মূল পাঠ “Surah Al Kahf Context of Revelation” (ইবনে আব্বাস রা.-এর বর্ণিত শানে নুযূল, তাফসীর ও সূরা আল-কাহফ ১৮:৬, ৯, ২৩–২৪; সূরা আল-বাকারা ২:৮৭, ৮৯, ১৪৬; সূরা আল-ইসরা ১৭:৮৫ এবং সূরা আশ-শূরা ৪২:৫২)-এর আলোকে বাংলায় শিক্ষামূলক উপস্থাপনা।
+      </span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // --- DATA STORE (template literals for safety) ---
+    const JOURNEY_STEPS = {
+      1: {
+        title: `১. মক্কায় কুরাইশদের পরামর্শ ও দূত নির্বাচন`,
+        body: `কুরাইশরা আন-নাদর ইবনুল হারিস ও উকবা ইবনু আবি মু'আইতকে বলল: তোমরা মদীনার ইহুদী পণ্ডিতদের কাছে গিয়ে মুহাম্মদের গুণাবলি ও বক্তব্য তুলে ধরো। কারণ তারা প্রথম কিতাব (তাওরাত)-এর অধিকারী এবং তাদের কাছে নবীদের বিষয়ে এমন জ্ঞান রয়েছে যা আমাদের কাছে নেই।`,
+        arabic: `فَإِنَّهُمْ أَهْلُ الْكِتَابِ الْأَوَّلِ وَعِنْدَهُمْ عِلْمُ مَا لَيْسَ عِنْدَنَا مِنْ عِلْمِ الْأَنْبِيَاءِ`,
+        trans: `অর্থ: “কারণ তারা প্রথম কিতাবের অনুসারী এবং নবীদের বিষয়ে তাদের কাছে এমন জ্ঞান রয়েছে যা আমাদের কাছে নেই।”`,
+        caption: `ধাপ ১: মক্কায় কুরাইশদের সিদ্ধান্ত ও দূত প্রেরণ`,
+        tx: 95,
+        ty: 125
+      },
+      2: {
+        title: `২. মদীনায় পৌঁছে ইহুদী পণ্ডিতদের জিজ্ঞাসা`,
+        body: `উভয়ে মদীনায় পৌঁছে ইহুদী পণ্ডিতদের (আহবার-ই-ইয়াহুদ) কাছে নবী (সা.)-এর অবস্থা ও বক্তব্যের কিছু অংশ বর্ণনা করল এবং বলল: “আপনারা তাওরাতের অনুসারী; আমরা আমাদের এই সাথী সম্পর্কে আপনাদের কাছ থেকে জানতে এসেছি।”`,
+        arabic: `إِنَّكُمْ أَهْلُ التَّوْرَاةِ وَقَدْ جِئْنَاكُمْ لِتُخْبِرُونَا عَنْ صَاحِبِنَا هَٰذَا`,
+        trans: `অর্থ: “নিশ্চয় আপনারা তাওরাতের অনুসারী; আমরা আপনাদের কাছে এসেছি আমাদের এই সাথী সম্পর্কে জানতে।”`,
+        caption: `ধাপ ২: মদীনার পণ্ডিতদের দরবারে কুরাইশ দূত`,
+        tx: 325,
+        ty: 78
+      },
+      3: {
+        title: `৩. পণ্ডিতদের দেওয়া ৩টি পরীক্ষার মানদণ্ড`,
+        body: `পণ্ডিতরা বললেন: “তাঁকে তিনটি বিষয়ে জিজ্ঞাসা করো—প্রাচীন যুগের যুবকদের ঘটনা, বিশ্বভ্রমণকারীর সংবাদ এবং রূহ কী? যদি তিনি জানিয়ে দেন তবে তিনি প্রেরিত নবী; আর না পারলে তিনি মনগড়া কথা বলেন।”`,
+        arabic: `سَلُوهُ عَنْ ثَلَاثٍ نَأْمُرُكُمْ بِهِنَّ فَإِنْ أَخْبَرَكُمْ بِهِنَّ فَهُوَ نَبِيٌّ مُرْسَلٌ`,
+        trans: `অর্থ: “তাঁকে তিনটি বিষয়ে জিজ্ঞাসা করো যা আমরা বলছি; তিনি উত্তর দিলে তিনি প্রেরিত নবী।”`,
+        caption: `ধাপ ৩: মদীনায় নবুয়ত যাচাইয়ের ৩ শর্ত নির্ধারণ`,
+        tx: 340,
+        ty: 75
+      },
+      4: {
+        title: `৪. মক্কায় প্রত্যাবর্তন ও চ্যালেঞ্জ ঘোষণা`,
+        body: `নাদর ও উকবা মক্কায় ফিরে এসে ঘোষণা করল: “হে কুরাইশ সম্প্রদায়! আমরা তোমাদের ও মুহাম্মদের মাঝে চূড়ান্ত মীমাংসার উপায় নিয়ে এসেছি।” এরপর তারা কুরাইশদেরকে সেই তিনটি প্রশ্ন জানিয়ে দিল।`,
+        arabic: `يَا مَعْشَرَ قُرَيْشٍ قَدْ جِئْنَاكُمْ بِفَصْلِ مَا بَيْنَكُمْ وَبَيْنَ مُحَمَّدٍ`,
+        trans: `অর্থ: “হে কুরাইশ সম্প্রদায়! আমরা তোমাদের ও মুহাম্মদের মাঝে চূড়ান্ত মীমাংসার উপায় নিয়ে এসেছি।”`,
+        caption: `ধাপ ৪: মক্কায় ফিরে চ্যালেঞ্জ উপস্থাপন`,
+        tx: 95,
+        ty: 132
+      }
+    };
+
+    const THREE_Q_DATA = {
+      1: {
+        title: `প্রশ্ন ১: প্রাচীন যুগের গুহাবাসী যুবকদের (আসহাবে কাহফ) বৃত্তান্ত`,
+        ref: `সূরা আল-কাহফ: আয়াত ৯`,
+        arabic: `سَلُوهُ عَنْ فِتْيَةٍ ذَهَبُوا فِي الدَّهْرِ الْأَوَّلِ مَا كَانَ مِنْ أَمْرِهِمْ، فَإِنَّهُمْ قَدْ كَانَ لَهُمْ شَأْنٌ عَجِيبٌ`,
+        trans: `অর্থ: “তাঁকে জিজ্ঞাসা করো সেই যুবকদের সম্পর্কে যারা প্রাচীন যুগে চলে গিয়েছিল—তাদের কী হয়েছিল? কারণ তাদের ঘটনাটি ছিল অত্যন্ত বিস্ময়কর।”`,
+        explain: `কেন এই প্রশ্নটি কঠিন মানদণ্ড ছিল? মক্কার আরবদের কাছে প্রাচীন যুগের এই ঈমানদার যুবকদের গুহায় দীর্ঘ নিদ্রার বিস্তারিত ইতিহাস অজানা ছিল। ওহী ব্যতীত তা নির্ভুলভাবে বলা অসম্ভব ছিল। কুরআনে পরবর্তীতে বলা হয়: “আপনি কি মনে করেন যে গুহা ও রাকীম-এর অধিবাসীরা ছিল আমার নিদর্শনাবলির মধ্যে এক বিস্ময়?”`
+      },
+      2: {
+        title: `প্রশ্ন ২: বিশ্বভ্রমণকারী ব্যক্তি (যুল-কারনাইন)-এর সংবাদ`,
+        ref: `সূরা আল-কাহফ: আয়াত ৮৩–৯৮`,
+        arabic: `سَلُوهُ عَنْ رَجُلٍ طَوَّافٍ بَلَغَ مَشَارِقَ الْأَرْضِ وَمَغَارِبَهَا، مَا كَانَ نَبَؤُهُ؟`,
+        trans: `অর্থ: “তাঁকে জিজ্ঞাসা করো সেই মহাভ্রমণকারী ব্যক্তি সম্পর্কে যিনি পৃথিবীর পূর্ব ও পশ্চিম প্রান্ত পর্যন্ত পৌঁছেছিলেন—তাঁর বৃত্তান্ত কী ছিল?”`,
+        explain: `ন্যায়পরায়ণ সম্রাট যুল-কারনাইনের পূর্ব-পশ্চিম অভিযান এবং ইয়াজুজ-মাজুজের বিরুদ্ধে প্রাচীর নির্মাণের ইতিহাস ছিল পূর্ববর্তী কিতাবসমূহের এক বিরল ঐতিহাসিক অধ্যায়, যা আরব সমাজের সাধারণ মানুষের জানা ছিল না।`
+      },
+      3: {
+        title: `প্রশ্ন ৩: ‘রূহ’ (আত্মা) কী?`,
+        ref: `সূরা আল-ইসরা: আয়াত ৮৫`,
+        arabic: `وَيَسْأَلُونَكَ عَنِ الرُّوحِ ۖ قُلِ الرُّوحُ مِنْ أَمْرِ رَبِّي وَمَا أُوتِيتُم مِّنَ الْعِلْمِ إِلَّا قَلِيلًا`,
+        trans: `অর্থ: “তারা আপনাকে রূহ সম্পর্কে জিজ্ঞাসা করে। বলুন: রূহ আমার প্রতিপালকের আদেশ-বিশেষ; আর তোমাদেরকে জ্ঞান দেওয়া হয়েছে সামান্যই।”`,
+        explain: `এটি ছিল অদৃশ্য জগতের (গায়ব) এমন এক সূক্ষ্ম প্রশ্ন, যার প্রকৃত স্বরূপ মানুষের বোধগম্যতার বাইরে। কুরআন জানিয়ে দিল যে রূহ আল্লাহর বিশেষ নির্দেশের অধীন এবং মানবজাতিকে অতি সামান্য জ্ঞানই দেওয়া হয়েছে।`
+      }
+    };
+
+    const DENIAL_DATA = {
+      1: {
+        title: `১. সন্তানদের মতোই সুস্পষ্ট পরিচয়, তবুও সত্য গোপন (২:১৪৬)`,
+        tag: `জ্ঞান বনাম সদিচ্ছা`,
+        arabic: `الَّذِينَ آتَيْنَاهُمُ الْكِتَابَ يَعْرِفُونَهُ كَمَا يَعْرِفُونَ أَبْنَاءَهُمْ ۖ وَإِنَّ فَرِيقًا مِّنْهُمْ لَيَكْتُمُونَ الْحَقَّ وَهُمْ يَعْلَمُونَ`,
+        trans: `অর্থ: “আমি যাদের কিতাব দিয়েছি, তারা তাঁকে (নবীকে) এমনভাবে চেনে যেমন তারা নিজেদের সন্তানদের চেনে। আর তাদের একটি দল জেনেবুঝেই সত্য গোপন করে।”`,
+        explain: `সমস্যা ছিল না প্রমাণের অভাবে; বরং সমস্যা ছিল অন্তরের গোঁড়ামি ও স্বার্থের। তারা তাওরাতের ভবিষ্যদ্বাণী ও নবুয়তের নিদর্শন থেকে নবী (সা.)-কে স্পষ্ট চিনতে পারলেও একটি গোষ্ঠী ইচ্ছাকৃতভাবে সত্য আড়াল করে রেখেছিল।`
+      },
+      2: {
+        title: `২. আগে বিজয়ের দোয়া, পরে পরিচিত সত্য অস্বীকার (২:৮৯)`,
+        tag: `বৈপরীত্য ও হিংসা`,
+        arabic: `وَلَمَّا جَاءَهُمْ كِتَابٌ مِّنْ عِندِ اللَّهِ مُصَدِّقٌ لِّمَا مَعَهُمْ وَكَانُوا مِن قَبْلُ يَسْتَفْتِحُونَ عَلَى الَّذِينَ كَفَرُوا فَلَمَّا جَاءَهُم مَّا عَرَفُوا كَفَرُوا بِهِ`,
+        trans: `অর্থ: “আর যখন তাদের কাছে আল্লাহর পক্ষ থেকে এমন কিতাব এল যা তাদের সাথে থাকা কিতাবের সত্যায়নকারী—যদিও তারা আগে কাফেরদের বিরুদ্ধে বিজয় প্রার্থনা করত—তবু যখন তাদের পরিচিত সত্য এসে পৌঁছাল, তখন তারা তা অস্বীকার করল।”`,
+        explain: `শেষ নবীর আগমনের আগে তারা মদীনার মুশরিকদের বলত যে শেষ নবী এলে তাঁর অনুসরণে তারা বিজয়ী হবে। কিন্তু সেই নবী বনী ইসরাঈলের বদলে বনী ইসমাঈলের মধ্যে আসায় হিংসাবশত তারা চেনা সত্যকেই প্রত্যাখ্যান করল।`
+      },
+      3: {
+        title: `৩. প্রবৃত্তির বিপরীত হলেই নবীদের প্রতি অহংকার (২:৮৭)`,
+        tag: `ঐতিহাসিক অবাধ্যতা`,
+        arabic: `أَفَكُلَّمَا جَاءَكُمْ رَسُولٌ بِمَا لَا تَهْوَىٰ أَنفُسُكُمُ اسْتَكْبَرْتُمْ فَفَرِيقًا كَذَّبْتُمْ وَفَرِيقًا تَقْتُلُونَ`,
+        trans: `অর্থ: “তবে কি যখনই কোনো রাসূল তোমাদের কাছে এমন কিছু নিয়ে এসেছেন যা তোমাদের প্রবৃত্তির পছন্দ নয়, তখনই তোমরা অহংকার করেছ? অতঃপর একদলকে মিথ্যাবাদী বলেছ এবং আরেকদলকে হত্যা করেছ।”`,
+        explain: `মূসা (আ.)-কে কিতাব এবং ঈসা (আ.)-কে ‘রূহুল কুদুস’ দিয়ে সাহায্য করার পরও পূর্ববর্তী অবাধ্যরা কেবল নিজ প্রবৃত্তির বিরুদ্ধে যাওয়ায় সত্য প্রত্যাখ্যান করেছিল—তাই কুরাইশদের চ্যালেঞ্জ জয় করেও পণ্ডিতদের একদল সত্য মেনে নেয়নি।`
+      }
+    };
+
+    const RUH_DATA = {
+      1: {
+        title: `১. ফেরেশতা জিবরীল (আ.) বা রূহুল কুদুস`,
+        body: `কুরআনের বহু স্থানে ওহী বহনকারী ফেরেশতা জিবরীল (আ.)-কে ‘রূহুল কুদুস’ (পবিত্র রূহ) বা ‘রূহুল আমীন’ বলা হয়েছে। যেমন সূরা বাকারা ২:৮৭-তে ঈসা (আ.)-কে রূহুল কুদুস দিয়ে শক্তিশালী করার কথা উল্লেখ রয়েছে।`,
+        arabic: `وَأَيَّدْنَاهُ بِرُوحِ الْقُدُسِ`,
+        trans: `অর্থ: “এবং আমি তাঁকে (ঈসা আ.-কে) রূহুল কুদুস (পবিত্র রূহ) দ্বারা শক্তিশালী করেছি।” (সূরা আল-বাকারা ২:৮৭)`
+      },
+      2: {
+        title: `২. কুরআন ও ঐশী ওহী`,
+        body: `যেমন শরীর প্রাণের মাধ্যমে জীবিত থাকে, তেমনি মানুষের অন্তর ওহী ও কুরআনের মাধ্যমে আধ্যাত্মিক জীবন লাভ করে। তাই সূরা আশ-শূরায় কুরআন ও ওহীকে ‘রূহ’ বলা হয়েছে।`,
+        arabic: `وَكَذَٰلِكَ أَوْحَيْنَا إِلَيْكَ رُوحًا مِّنْ أَمْرِنَا`,
+        trans: `অর্থ: “আর এভাবেই আমি আপনার প্রতি আমার নির্দেশ থেকে ‘রূহ’ (ওহী) প্রেরণ করেছি।” (সূরা আশ-শূরা ৪২:৫২)`
+      },
+      3: {
+        title: `৩. মানবদেহের প্রাণ বা আত্মা`,
+        body: `মানবদেহকে সজীব রাখে যে অদৃশ্য সত্তা, তাও রূহ। মানুষ দেহের জৈবিক দিক নিয়ে গবেষণা করতে পারে, কিন্তু প্রাণের মূল সত্তা আল্লাহর নির্দেশাধীন এক সূক্ষ্ম রহস্য, যার জ্ঞান মানুষের কাছে অতি সামান্যই দেওয়া হয়েছে।`,
+        arabic: `قُلِ الرُّوحُ مِنْ أَمْرِ رَبِّي وَمَا أُوتِيتُم مِّنَ الْعِلْمِ إِلَّا قَلِيلًا`,
+        trans: `অর্থ: “বলুন: রূহ আমার প্রতিপালকের আদেশ-বিশেষ; আর তোমাদেরকে জ্ঞান দেওয়া হয়েছে অতি সামান্যই।” (সূরা আল-ইসরা ১৭:৮৫)`
+      }
+    };
+
+    const QUIZ_BANK = {
+      1: {
+        correct: 0,
+        okMsg: `সঠিক উত্তর! কুরাইশরা জানত যে মদীনার ইহুদী পণ্ডিতরা প্রথম কিতাব (তাওরাত)-এর অনুসারী এবং নবীদের বিষয়ে তাঁদের জ্ঞান রয়েছে।`,
+        errMsg: `সঠিক নয়। সঠিক উত্তর হলো (ক): কুরাইশরা মনে করত তাওরাতের পণ্ডিতদের কাছে পূর্ববর্তী নবীদের এমন জ্ঞান আছে যা মক্কাবাসীদের কাছে নেই।`
+      },
+      2: {
+        correct: 1,
+        okMsg: `চমৎকার! পণ্ডিতরা এই ৩টি প্রশ্নই (আসহাবে কাহফ, যুল-কারনাইন ও রূহ) নবুয়তের মানদণ্ড হিসেবে দিয়েছিলেন।`,
+        errMsg: `সঠিক নয়। সঠিক উত্তর হলো (খ): প্রাচীন যুগের যুবকেরা (আসহাবে কাহফ), বিশ্বভ্রমণকারী (যুল-কারনাইন) এবং ‘রূহ’।`
+      },
+      3: {
+        correct: 0,
+        okMsg: `একদম ঠিক! ‘ইনশাআল্লাহ’ না বলায় আদব শিক্ষার জন্য টানা ১৫ রাত ওহী স্থগিত ছিল।`,
+        errMsg: `সঠিক নয়। সঠিক উত্তর হলো (ক): রাসূল (সা.) “আগামীকাল বলব” বলেছিলেন, কিন্তু ‘ইনশাআল্লাহ’ বলতে ভুলে গিয়েছিলেন।`
+      },
+      4: {
+        correct: 1,
+        okMsg: `সঠিক উত্তর! সূরা আল-কাহফের ৬ নম্বর আয়াতে অবিশ্বাসীদের পেছনে দুঃখ করে নিজেকে কষ্ট না দেওয়ার স্নেহময় নির্দেশ দেওয়া হয়।`,
+        errMsg: `সঠিক নয়। সঠিক উত্তর হলো (খ): অবিশ্বাসীরা ঈমান না আনলে অনুতাপ ও দুঃখে নিজেকে ধ্বংস না করার সান্ত্বনা দেওয়া হয়েছিল।`
+      },
+      5: {
+        correct: 0,
+        okMsg: `সঠিক উত্তর! সূরা বাকারার ২:১৪৬ আয়াতে বলা হয়েছে তারা নিজেদের সন্তানদের মতোই নবী (সা.)-কে চিনত, কিন্তু একটি দল জেনেবুঝেই সত্য গোপন করত।`,
+        errMsg: `সঠিক নয়। সঠিক উত্তর হলো (ক): তারা সন্তানদের মতোই স্পষ্টভাবে চিনত, তবু জেনেবুঝে সত্য গোপন করত।`
+      },
+      6: {
+        correct: 1,
+        okMsg: `দারুণ! সূরা আশ-শূরা (৪২:৫২)-তে ঐশী ওহী ও কুরআনকেও ‘রূহ’ হিসেবে অভিহিত করা হয়েছে।`,
+        errMsg: `সঠিক নয়। সঠিক উত্তর হলো (খ): সূরা আশ-শূরা ৪২:৫২ অনুযায়ী কুরআন ও ওহী অর্থেও ‘রূহ’ শব্দটি ব্যবহৃত হয়েছে।`
+      }
+    };
+
+    // --- APP STATE ---
+    let appState = {
+      journeyStep: 1,
+      threeQ: 1,
+      nightDay: 0,
+      denialIndex: 1,
+      ruhIndex: 1,
+      quizAnswers: {} // { "1": 0, ... }
+    };
+
+    // --- STATE PERSISTENCE HELPERS ---
+    async function saveAppState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          // Ignore non-fatal save errors in preview
+        }
+      }
+    }
+
+    // --- PART 1: JOURNEY STEPPER ---
+    function setJourneyStep(step) {
+      const s = Number(step);
+      if (!JOURNEY_STEPS[s]) return;
+      appState.journeyStep = s;
+      const d = JOURNEY_STEPS[s];
+
+      for (let i = 1; i <= 4; i++) {
+        const btn = document.getElementById('jbtn-' + i);
+        if (btn) btn.classList.toggle('is-active', i === s);
+      }
+
+      const counter = document.getElementById('journey-step-counter');
+      if (counter) counter.textContent = `ধাপ ${toBnDigits(s)} / ৪`;
+
+      const title = document.getElementById('journey-title');
+      if (title) title.textContent = d.title;
+
+      const body = document.getElementById('journey-body');
+      if (body) body.textContent = d.body;
+
+      const ar = document.getElementById('journey-arabic');
+      if (ar) ar.textContent = d.arabic;
+
+      const tr = document.getElementById('journey-trans');
+      if (tr) tr.textContent = d.trans;
+
+      const cap = document.getElementById('svg-route-caption');
+      if (cap) cap.textContent = d.caption;
+
+      const travel = document.getElementById('node-travel');
+      if (travel) {
+        travel.setAttribute('cx', String(d.tx));
+        travel.setAttribute('cy', String(d.ty));
+      }
+      const tLabel = document.getElementById('label-travel');
+      if (tLabel) {
+        tLabel.setAttribute('x', String(d.tx));
+        tLabel.setAttribute('y', String(d.ty + 26));
+      }
+
+      const prevBtn = document.getElementById('journey-prev');
+      const nextBtn = document.getElementById('journey-next');
+      if (prevBtn) prevBtn.disabled = (s <= 1);
+      if (nextBtn) nextBtn.disabled = (s >= 4);
+
+      saveAppState();
+    }
+
+    function moveJourney(delta) {
+      const next = Math.min(4, Math.max(1, appState.journeyStep + delta));
+      setJourneyStep(next);
+    }
+
+    // --- PART 1: 3 QUESTIONS EXPLORER ---
+    function selectThreeQ(idx) {
+      const n = Number(idx);
+      if (!THREE_Q_DATA[n]) return;
+      appState.threeQ = n;
+      const d = THREE_Q_DATA[n];
+
+      for (let i = 1; i <= 3; i++) {
+        const card = document.getElementById('qcard-' + i);
+        if (card) card.classList.toggle('is-selected', i === n);
+      }
+
+      const t = document.getElementById('threeq-title');
+      if (t) t.textContent = d.title;
+      const r = document.getElementById('threeq-ref');
+      if (r) r.textContent = d.ref;
+      const a = document.getElementById('threeq-arabic');
+      if (a) a.textContent = d.arabic;
+      const tr = document.getElementById('threeq-trans');
+      if (tr) tr.textContent = d.trans;
+      const ex = document.getElementById('threeq-explain');
+      if (ex) ex.textContent = d.explain;
+
+      saveAppState();
+    }
+
+    // --- PART 2: 15-NIGHT TIMELINE ---
+    function onNightSliderInput(val) {
+      updateNightView(Number(val));
+      saveAppState();
+    }
+
+    function jumpToNight(day) {
+      const slider = document.getElementById('night-slider');
+      if (slider) slider.value = String(day);
+      updateNightView(Number(day));
+      saveAppState();
+    }
+
+    function updateNightView(day) {
+      const d = Math.min(15, Math.max(0, day));
+      appState.nightDay = d;
+
+      const badge = document.getElementById('timeline-day-badge');
+      const phaseLbl = document.getElementById('night-phase-label');
+      const titleEl = document.getElementById('night-detail-title');
+      const bodyEl = document.getElementById('night-detail-body');
+      const arEl = document.getElementById('night-detail-arabic');
+      const trEl = document.getElementById('night-detail-trans');
+      const svgStatus = document.getElementById('tl-svg-status');
+
+      // Update SVG progress line & cursor (x from 40 to 560)
+      const xPos = 40 + (d / 15) * 520;
+      const line = document.getElementById('tl-progress-line');
+      if (line) line.setAttribute('x2', String(xPos));
+      const cursor = document.getElementById('tl-cursor');
+      if (cursor) cursor.setAttribute('cx', String(xPos));
+
+      // Highlight quick buttons
+      const milestones = [0, 5, 12, 15];
+      let activeBtn = 0;
+      if (d === 0) activeBtn = 0;
+      else if (d <= 7) activeBtn = 5;
+      else if (d <= 14) activeBtn = 12;
+      else activeBtn = 15;
+
+      milestones.forEach(function(m) {
+        const b = document.getElementById('nb-' + m);
+        if (b) b.classList.toggle('is-active', m === activeBtn);
+      });
+
+      if (d === 0) {
+        if (badge) badge.textContent = `দিন ০ · প্রশ্নের মুহূর্ত`;
+        if (phaseLbl) phaseLbl.textContent = `ধাপ: ওয়াদা প্রদান`;
+        if (svgStatus) svgStatus.textContent = `দিন ০: ‘ইনশাআল্লাহ’ ছাড়া আগামীকালের ওয়াদা`;
+        if (titleEl) titleEl.textContent = `দিন ০: আগামীকাল উত্তর দেওয়ার ওয়াদা`;
+        if (bodyEl) bodyEl.textContent = `কুরাইশরা এসে বলল: “হে মুহাম্মদ, আমাদের বলো।” রাসূলুল্লাহ (সা.) বললেন: “আগামীকাল আমি তোমাদের জিজ্ঞাসিত বিষয়গুলোর উত্তর দেব।” কিন্তু তিনি ‘ইনশাআল্লাহ’ বলেননি। অতঃপর তারা চলে গেল।`;
+        if (arEl) arEl.textContent = `فَقَالَ لَهُمْ رَسُولُ اللَّهِ ﷺ: أُخْبِرُكُمْ غَدًا عَمَّا سَأَلْتُمْ عَنْهُ، وَلَمْ يَسْتَثْنِ`;
+        if (trEl) trEl.textContent = `অর্থ: “রাসূলুল্লাহ (সা.) তাদের বললেন: আগামীকাল আমি তোমাদের প্রশ্নগুলোর উত্তর দেব—কিন্তু তিনি শর্তযুক্ত করেননি।”`;
+      } else if (d >= 1 && d <= 7) {
+        if (badge) badge.textContent = `রাত ${toBnDigits(d)} · নীরব অপেক্ষা`;
+        if (phaseLbl) phaseLbl.textContent = `ধাপ: ওহীর বিরতি (প্রথম সপ্তাহ)`;
+        if (svgStatus) svgStatus.textContent = `রাত ${toBnDigits(d)}: জিবরীল (আ.)-এর আগমন ও ওহী বন্ধ`;
+        if (titleEl) titleEl.textContent = `রাত ১–${toBnDigits(d)}: ওহীর নীরব বিরতি শুরু`;
+        if (bodyEl) bodyEl.textContent = `নির্ধারিত আগামীকাল পেরিয়ে গেল, তবুও আল্লাহ তাআলা কোনো ওহী নাযিল করলেন না এবং জিবরীল (আ.)-ও আগমন করলেন না। রাসূলুল্লাহ (সা.) গভীর প্রতীক্ষায় রইলেন।`;
+        if (arEl) arEl.textContent = `فَمَكَثَ رَسُولُ اللَّهِ ﷺ خَمْسَ عَشْرَةَ لَيْلَةً لَا يُحْدِثُ اللَّهُ لَهُ فِي ذَٰلِكَ وَحْيًا وَلَا يَأْتِيهِ جِبْرِيلُ`;
+        if (trEl) trEl.textContent = `অর্থ: “রাসূলুল্লাহ (সা.) পনেরো রাত অবস্থান করলেন; আল্লাহ এ বিষয়ে কোনো ওহী নাযিল করলেন না এবং জিবরীল (আ.)-ও এলেন না।”`;
+      } else if (d >= 8 && d <= 14) {
+        if (badge) badge.textContent = `রাত ${toBnDigits(d)} · গুজব ও ব্যথা`;
+        if (phaseLbl) phaseLbl.textContent = `ধাপ: মক্কায় কটূক্তি ও দুঃখ`;
+        if (svgStatus) svgStatus.textContent = `রাত ${toBnDigits(d)}: মক্কাবাসীদের গুজব ও নবী (সা.)-এর বেদনা`;
+        if (titleEl) titleEl.textContent = `রাত ${toBnDigits(d)}: মক্কাবাসীদের কটূক্তি ও মানসিক পীড়ন`;
+        if (bodyEl) bodyEl.textContent = `মক্কাবাসীরা গুজব রটাতে শুরু করল: “মুহাম্মদ আমাদের আগামীকালের ওয়াদা দিয়েছিল, অথচ পনেরোতম রাত ঘনিয়ে এল, এখনো কোনো উত্তর নেই!” ওহীর বিলম্ব ও মানুষের কথায় নবী (সা.) গভীরভাবে ব্যথিত হলেন।`;
+        if (arEl) arEl.textContent = `حَتَّى أَرْجَفَ أَهْلُ مَكَّةَ وَقَالُوا: وَعَدَنَا مُحَمَّدٌ غَدًا... حَتَّى أَحْزَنَ رَسُولَ اللَّهِ ﷺ مُكْثُ الْوَحْيِ عَنْهُ`;
+        if (trEl) trEl.textContent = `অর্থ: “এমনকি মক্কাবাসীরা গুজব ছড়াতে লাগল... এবং ওহী আগমনের বিলম্ব রাসূলুল্লাহ (সা.)-কে ব্যথিত করল।”`;
+      } else {
+        if (badge) badge.textContent = `রাত ১৫ · সূরা কাহফ অবতরণ`;
+        if (phaseLbl) phaseLbl.textContent = `ধাপ: জিবরীল (আ.)-এর আগমন`;
+        if (svgStatus) svgStatus.textContent = `রাত ১৫: জিবরীল (আ.) সূরা আল-কাহফ নিয়ে এলেন`;
+        if (titleEl) titleEl.textContent = `১৫তম রাত: জিবরীল (আ.)-এর মাধ্যমে সূরা আল-কাহফ অবতরণ`;
+        if (bodyEl) bodyEl.textContent = `অবশেষে পনেরো রাত পর মহান আল্লাহর পক্ষ থেকে জিবরীল (আ.) সূরা আল-কাহফ নিয়ে এলেন—যাতে ছিল নবী (সা.)-এর দুঃখ লাঘবের সান্ত্বনা, ‘ইনশাআল্লাহ’ বলার শিক্ষা এবং তিনটি প্রশ্নের অকাট্য জবাব।`;
+        if (arEl) arEl.textContent = `ثُمَّ جَاءَهُ جِبْرِيلُ عَلَيْهِ الصَّلَاةُ وَالسَّلَامُ مِنَ اللَّهِ عَزَّ وَجَلَّ بِسُورَةِ أَصْحَابِ الْكَهْفِ`;
+        if (trEl) trEl.textContent = `অর্থ: “অতঃপর মহান আল্লাহর পক্ষ থেকে জিবরীল (আ.) তাঁর কাছে সূরা আসহাবে কাহফ নিয়ে আগমন করলেন।”`;
+      }
+    }
+
+    // --- PART 3: DENIAL & RUH EXPLORERS ---
+    function selectDenial(idx) {
+      const n = Number(idx);
+      if (!DENIAL_DATA[n]) return;
+      appState.denialIndex = n;
+      const d = DENIAL_DATA[n];
+
+      for (let i = 1; i <= 3; i++) {
+        const b = document.getElementById('denial-btn-' + i);
+        if (b) b.classList.toggle('is-selected', i === n);
+      }
+
+      const t = document.getElementById('denial-title');
+      if (t) t.textContent = d.title;
+      const tag = document.getElementById('denial-tag');
+      if (tag) tag.textContent = d.tag;
+      const a = document.getElementById('denial-arabic');
+      if (a) a.textContent = d.arabic;
+      const tr = document.getElementById('denial-trans');
+      if (tr) tr.textContent = d.trans;
+      const ex = document.getElementById('denial-explain');
+      if (ex) ex.textContent = d.explain;
+
+      saveAppState();
+    }
+
+    function selectRuh(idx) {
+      const n = Number(idx);
+      if (!RUH_DATA[n]) return;
+      appState.ruhIndex = n;
+      const d = RUH_DATA[n];
+
+      for (let i = 1; i <= 3; i++) {
+        const b = document.getElementById('ruh-btn-' + i);
+        if (b) b.classList.toggle('is-active', i === n);
+      }
+
+      const t = document.getElementById('ruh-title');
+      if (t) t.textContent = d.title;
+      const body = document.getElementById('ruh-body');
+      if (body) body.textContent = d.body;
+      const ar = document.getElementById('ruh-arabic');
+      if (ar) ar.textContent = d.arabic;
+      const tr = document.getElementById('ruh-trans');
+      if (tr) tr.textContent = d.trans;
+
+      saveAppState();
+    }
+
+    // --- QUIZ & MASTERY SYSTEM ---
+    function answerQuiz(qId, optIdx) {
+      const qKey = String(qId);
+      if (!QUIZ_BANK[qId]) return;
+      appState.quizAnswers[qKey] = Number(optIdx);
+      renderQuizState(qId);
+      updateOverallMastery();
+      saveAppState();
+    }
+
+    function renderQuizState(qId) {
+      const bank = QUIZ_BANK[qId];
+      if (!bank) return;
+      const chosen = appState.quizAnswers[String(qId)];
+      const fb = document.getElementById('q' + qId + '-feedback');
+
+      for (let i = 0; i < 3; i++) {
+        const btn = document.getElementById('q' + qId + '-opt-' + i);
+        if (!btn) continue;
+        btn.classList.remove('is-correct', 'is-wrong');
+        if (chosen !== undefined) {
+          if (i === bank.correct) {
+            btn.classList.add('is-correct');
+          } else if (i === chosen) {
+            btn.classList.add('is-wrong');
+          }
+        }
+      }
+
+      if (fb) {
+        fb.classList.remove('is-visible', 'is-correct', 'is-wrong');
+        if (chosen !== undefined) {
+          const isOk = (chosen === bank.correct);
+          fb.classList.add('is-visible', isOk ? 'is-correct' : 'is-wrong');
+          fb.textContent = isOk ? bank.okMsg : bank.errMsg;
+        } else {
+          fb.textContent = '';
+        }
+      }
+    }
+
+    function updateOverallMastery() {
+      let totalAnswered = 0;
+      let totalCorrect = 0;
+      let p1Correct = 0, p2Correct = 0, p3Correct = 0;
+      let p1Ans = 0, p2Ans = 0, p3Ans = 0;
+
+      for (let q = 1; q <= 6; q++) {
+        const ans = appState.quizAnswers[String(q)];
+        if (ans !== undefined) {
+          totalAnswered++;
+          const ok = (ans === QUIZ_BANK[q].correct);
+          if (ok) totalCorrect++;
+          if (q <= 2) { p1Ans++; if (ok) p1Correct++; }
+          else if (q <= 4) { p2Ans++; if (ok) p2Correct++; }
+          else { p3Ans++; if (ok) p3Correct++; }
+        }
+      }
+
+      // Top progress bar
+      const pLabel = document.getElementById('progress-label');
+      if (pLabel) pLabel.textContent = `সামগ্রিক পাঠ অগ্রগতি: ${toBnDigits(totalAnswered)} / ৬টি যাচাই প্রশ্ন সম্পন্ন`;
+
+      const pSub = document.getElementById('progress-sub');
+      if (pSub) {
+        if (totalAnswered === 0) {
+          pSub.textContent = `প্রতিটি পর্ব পড়ে নিচের যাচাই প্রশ্নের উত্তর দিন।`;
+        } else if (totalAnswered < 6) {
+          pSub.textContent = `এখন পর্যন্ত সঠিক উত্তর: ${toBnDigits(totalCorrect)} / ${toBnDigits(totalAnswered)}টি। বাকি পর্বগুলো সম্পন্ন করুন।`;
+        } else {
+          pSub.textContent = `অভিনন্দন! ৩ পর্বের সবগুলো প্রশ্ন সম্পন্ন হয়েছে (সঠিক স্কোর: ${toBnDigits(totalCorrect)} / ৬)।`;
+        }
+      }
+
+      const pBarRole = document.getElementById('progress-bar-role');
+      if (pBarRole) pBarRole.setAttribute('aria-valuenow', String(totalAnswered));
+      const pFill = document.getElementById('progress-fill');
+      if (pFill) pFill.style.width = `${Math.round((totalAnswered / 6) * 100)}%`;
+
+      // Per-part pills & nav cards
+      updatePartBadge(1, p1Ans, p1Correct);
+      updatePartBadge(2, p2Ans, p2Correct);
+      updatePartBadge(3, p3Ans, p3Correct);
+
+      // Final summary box
+      const fScore = document.getElementById('final-score-badge');
+      if (fScore) fScore.textContent = `মোট স্কোর: ${toBnDigits(totalCorrect)} / ৬`;
+
+      const sum1 = document.getElementById('sum-p1');
+      if (sum1) sum1.textContent = `পর্ব ১: ${toBnDigits(p1Correct)}/২`;
+      const sum2 = document.getElementById('sum-p2');
+      if (sum2) sum2.textContent = `পর্ব ২: ${toBnDigits(p2Correct)}/২`;
+      const sum3 = document.getElementById('sum-p3');
+      if (sum3) sum3.textContent = `পর্ব ৩: ${toBnDigits(p3Correct)}/২`;
+
+      const fText = document.getElementById('final-summary-text');
+      if (fText) {
+        if (totalAnswered === 0) {
+          fText.textContent = `আপনি এখনো কোনো যাচাই প্রশ্নের উত্তর দেননি। ওপরের ৩টি পর্বের প্রতিটি প্রশ্ন সমাধান করলে এখানে আপনার সম্পূর্ণ অগ্রগতি দেখতে পাবেন।`;
+        } else if (totalAnswered < 6) {
+          fText.textContent = `আপনি ${toBnDigits(totalAnswered)}টি প্রশ্নের উত্তর দিয়েছেন এবং ${toBnDigits(totalCorrect)}টি সঠিক হয়েছে। পূর্ণাঙ্গ মূল্যায়নের জন্য বাকি প্রশ্নগুলোও সমাধান করুন।`;
+        } else if (totalCorrect >= 5) {
+          fText.textContent = `অসাধারণ দক্ষতা! আপনি সূরা আল-কাহফের শানে নুযূল, ১৫ রাতের ওহী বিরতির শিক্ষা এবং রূহ সম্পর্কিত তাফসীরের মূল বিষয়গুলো চমৎকারভাবে আয়ত্ত করেছেন।`;
+        } else {
+          fText.textContent = `আপনি ৩টি পর্বই সম্পন্ন করেছেন (${toBnDigits(totalCorrect)}/৬ সঠিক)। ভুল উত্তরগুলোর ব্যাখ্যা পুনরায় পড়ে আরেকবার চেষ্টা করতে পারেন।`;
+        }
+      }
+    }
+
+    function updatePartBadge(partNum, ansCount, correctCount) {
+      const navBadge = document.getElementById('status-badge-' + partNum);
+      const partPill = document.getElementById('part' + partNum + '-mastery-pill');
+      const text = ansCount === 2
+        ? `সম্পন্ন (সঠিক ${toBnDigits(correctCount)}/২)`
+        : `অগ্রগতি (${toBnDigits(ansCount)}/২)`;
+
+      if (navBadge) {
+        navBadge.textContent = ansCount === 0 ? `পাঠ বাকি (০/২)` : text;
+        navBadge.className = ansCount === 2 ? 'badge-emerald' : 'badge-brass';
+      }
+      if (partPill) {
+        partPill.textContent = `যাচাই: ${toBnDigits(ansCount)}/২ সম্পন্ন`;
+      }
+    }
+
+    // Two-step inline reset (no confirm())
+    function handleReset(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `নিশ্চিত করতে আবার ক্লিক করুন`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `সব উত্তর রিসেট করুন`;
+      appState.quizAnswers = {};
+      for (let q = 1; q <= 6; q++) {
+        renderQuizState(q);
+      }
+      updateOverallMastery();
+      saveAppState();
+    }
+
+    function toBnDigits(num) {
+      const bn = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+      return String(num).replace(/\d/g, function(d) { return bn[Number(d)]; });
+    }
+
+    // --- INIT ---
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = {
+              journeyStep: saved.journeyStep || 1,
+              threeQ: saved.threeQ || 1,
+              nightDay: typeof saved.nightDay === 'number' ? saved.nightDay : 0,
+              denialIndex: saved.denialIndex || 1,
+              ruhIndex: saved.ruhIndex || 1,
+              quizAnswers: saved.quizAnswers || {}
+            };
+          }
+        } catch (e) {
+          // Use defaults
+        }
+      }
+
+      setJourneyStep(appState.journeyStep);
+      selectThreeQ(appState.threeQ);
+      jumpToNight(appState.nightDay);
+      selectDenial(appState.denialIndex);
+      selectRuh(appState.ruhIndex);
+      for (let q = 1; q <= 6; q++) {
+        renderQuizState(q);
+      }
+      updateOverallMastery();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
