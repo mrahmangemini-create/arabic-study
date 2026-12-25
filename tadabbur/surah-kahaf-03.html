@@ -135,34 +135,50 @@
     .topbar-tabs-row {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 7px;
       overflow-x: auto;
       scrollbar-width: none;
       margin-top: 8px;
+      padding: 6px 0;
       border-top: 1px solid var(--outline-variant);
     }
     .topbar-tabs-row::-webkit-scrollbar { display: none; }
     .topbar-sec-link {
       position: relative;
       flex: none;
-      min-height: 38px;
-      padding: 8px 11px;
+      min-height: 36px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1.5px solid #d5bfa8;
+      background: #ffffff;
       text-decoration: none;
       font-size: 0.82rem;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--on-surface-muted);
       white-space: nowrap;
+      box-shadow: 0 1px 3px rgb(38 27 21 / 0.06);
+      transition: transform 0.14s ease, background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
     }
-    .topbar-sec-link:hover,
+    .topbar-sec-link:nth-child(3n+1):not(.is-active) { border-color: #d9a087; background: #fff7f2; color: #7d2e12; }
+    .topbar-sec-link:nth-child(3n+2):not(.is-active) { border-color: #9ec9bc; background: #f0f9f5; color: #13473d; }
+    .topbar-sec-link:nth-child(3n+3):not(.is-active) { border-color: #dfc18a; background: #fdf8ec; color: #704b0e; }
+    .topbar-sec-link:hover:not(.is-active) {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgb(38 27 21 / 0.12);
+    }
     .topbar-sec-link.is-active {
-      color: var(--primary);
+      color: #ffffff;
+      border-color: #9c3818;
+      background: linear-gradient(135deg, #c75127 0%, #8f3214 100%);
+      box-shadow: 0 4px 12px rgba(184, 74, 36, 0.34);
       font-weight: 700;
     }
     .topbar-sec-link.is-active::after {
       content: "";
       position: absolute;
-      inset: auto 6px 0;
-      border-block-end: 2.5px solid var(--primary-vivid);
+      inset: auto 12px -4px;
+      border-block-end: 3px solid #f0b24a;
+      border-radius: 99px;
     }
     html.in-study-portal .topbar-tabs-row {
       display: none;

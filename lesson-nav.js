@@ -167,19 +167,19 @@
         margin: 24px auto 28px;
         padding: 14px 16px;
         max-width: 1060px;
-        background: #fcf8f3;
-        border: 1px solid #dfd0be;
-        border-radius: 14px;
-        box-shadow: 0 4px 16px rgba(38, 27, 21, 0.05);
+        background: linear-gradient(135deg, #fbf0e5 0%, #f6efe4 52%, #e6f3ee 100%);
+        border: 1.5px solid #d5bfa8;
+        border-radius: 16px;
+        box-shadow: 0 6px 20px rgba(38, 27, 21, 0.08);
         font-family: 'Noto Sans Bengali', system-ui, sans-serif;
       }
       .portal-pager-btn {
         min-height: 42px;
         padding: 8px 16px;
-        border-radius: 10px;
-        border: 1px solid #c4b29e;
-        background: #f3e9dc;
-        color: #261b15;
+        border-radius: 999px;
+        border: 1.5px solid #9ec9bc;
+        background: #ffffff;
+        color: #13473d;
         font-family: inherit;
         font-size: 13.5px;
         font-weight: 700;
@@ -187,19 +187,23 @@
         display: inline-flex;
         align-items: center;
         gap: 6px;
+        box-shadow: 0 2px 6px rgba(29, 99, 86, 0.12);
       }
       .portal-pager-btn:hover:not(:disabled) {
-        border-color: #b84a24;
-        color: #8b3a1e;
+        background: #1d6356;
+        border-color: #1d6356;
+        color: #ffffff;
       }
       .portal-pager-btn.is-primary {
-        background: #b84a24;
-        border-color: #b84a24;
-        color: #fff;
+        background: linear-gradient(135deg, #c75127 0%, #8f3214 100%);
+        border-color: #9c3818;
+        color: #ffffff;
+        box-shadow: 0 4px 12px rgba(184, 74, 36, 0.28);
       }
       .portal-pager-btn.is-primary:hover:not(:disabled) {
-        background: #963716;
-        color: #fff;
+        background: linear-gradient(135deg, #a83f1a 0%, #74260c 100%);
+        border-color: #74260c;
+        color: #ffffff;
       }
       .portal-pager-btn:disabled {
         opacity: 0.42;
@@ -208,7 +212,11 @@
       .portal-pager-meta {
         font-size: 13px;
         font-weight: 700;
-        color: #57483f;
+        color: #7d2e12;
+        background: #fff7f2;
+        border: 1px solid #d9a087;
+        padding: 4px 12px;
+        border-radius: 999px;
       }
       @media (max-width: 640px) {
         .portal-panel-pager {
