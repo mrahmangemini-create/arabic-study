@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet">
   <script src="auth.js"></script>
-  <script src="lesson-nav.js?v=20261225"></script>
+  <script src="lesson-nav.js?v=20261225-2"></script>
   <script>
     const PORTAL_SESSION = window.AuthService ? window.AuthService.requireAuth("index.html") : null;
   </script>
@@ -582,6 +582,9 @@
       initial-value: 0px;
     }
     .lesson-tabs-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
       background: rgba(252, 248, 243, 0.96);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
@@ -590,7 +593,12 @@
       z-index: 15;
       box-shadow: 0 3px 12px rgba(38, 27, 21, 0.05);
     }
+    .lesson-tabs-bar[hidden] {
+      display: none !important;
+    }
     .lesson-tabs-scroller {
+      flex: 1;
+      min-width: 0;
       display: flex;
       align-items: center;
       gap: 4px;
@@ -645,20 +653,33 @@
     }
     .lesson-sec-tab.is-active {
       color: var(--primary-ink);
+      background: var(--primary-container);
+      border-radius: 8px 8px 0 0;
       font-weight: 700;
     }
     .lesson-sec-tab.is-active::after {
       content: "";
       position: absolute;
-      inset: auto 8px 0;
+      inset: auto 6px 0;
       border-block-end: 2.5px solid var(--primary);
     }
-    .lesson-sec-tab.is-top-btn {
-      color: var(--tertiary);
+    .lesson-mode-btn {
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: var(--surface-low);
+      color: var(--ink-muted);
+      border-radius: 8px;
+      padding: 5px 10px;
+      min-height: 30px;
+      font-family: inherit;
+      font-size: 11.5px;
       font-weight: 700;
-      border-inline-end: 1px solid var(--border);
-      margin-inline-end: 4px;
-      padding-inline-end: 12px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .lesson-mode-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary-ink);
     }
     @media (max-width: 768px) {
       .lesson-tabs-bar { padding: 0 8px; }
@@ -1045,6 +1066,9 @@
       initial-value: 0px;
     }
     .lesson-tabs-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
       background: rgba(252, 248, 243, 0.96);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
@@ -1053,7 +1077,12 @@
       z-index: 15;
       box-shadow: 0 3px 12px rgba(38, 27, 21, 0.05);
     }
+    .lesson-tabs-bar[hidden] {
+      display: none !important;
+    }
     .lesson-tabs-scroller {
+      flex: 1;
+      min-width: 0;
       display: flex;
       align-items: center;
       gap: 4px;
@@ -1108,20 +1137,33 @@
     }
     .lesson-sec-tab.is-active {
       color: var(--primary-ink);
+      background: var(--primary-container);
+      border-radius: 8px 8px 0 0;
       font-weight: 700;
     }
     .lesson-sec-tab.is-active::after {
       content: "";
       position: absolute;
-      inset: auto 8px 0;
+      inset: auto 6px 0;
       border-block-end: 2.5px solid var(--primary);
     }
-    .lesson-sec-tab.is-top-btn {
-      color: var(--tertiary);
+    .lesson-mode-btn {
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: var(--surface-low);
+      color: var(--ink-muted);
+      border-radius: 8px;
+      padding: 5px 10px;
+      min-height: 30px;
+      font-family: inherit;
+      font-size: 11.5px;
       font-weight: 700;
-      border-inline-end: 1px solid var(--border);
-      margin-inline-end: 4px;
-      padding-inline-end: 12px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .lesson-mode-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary-ink);
     }
     @media (max-width: 768px) {
       .lesson-tabs-bar { padding: 0 8px; }
@@ -1279,6 +1321,7 @@
     <div class="portal-notice-bar" id="portalNoticeBar" role="status" hidden></div>
     <nav class="lesson-tabs-bar" id="lessonSectionsBar" aria-label="পাঠের বিভাগসমূহ" hidden>
       <div class="lesson-tabs-scroller" id="lessonSectionsScroller"></div>
+      <button type="button" class="lesson-mode-btn" id="lessonTabModeBtn">⊞ একপৃষ্ঠা</button>
     </nav>
 
     <div class="viewer-wrapper">
@@ -1439,6 +1482,7 @@
     const syncTextEl = document.getElementById("syncText");
     const sectionNavBarEl = document.getElementById("lessonSectionsBar");
     const sectionNavScrollerEl = document.getElementById("lessonSectionsScroller");
+    const sectionNavModeBtnEl = document.getElementById("lessonTabModeBtn");
     const sectionNavCtrl = window.LessonSectionNav ? window.LessonSectionNav.createController() : null;
 
     function updateNavControls(index, lessonFile) {
@@ -2397,7 +2441,8 @@
           sectionNavCtrl.attach({
             iframe: viewerEl,
             barEl: sectionNavBarEl,
-            scrollerEl: sectionNavScrollerEl
+            scrollerEl: sectionNavScrollerEl,
+            modeBtnEl: sectionNavModeBtnEl
           });
         }
       });

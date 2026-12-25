@@ -1675,21 +1675,63 @@
         obs.observe(stickyShell);
       }
 
-      const secLinks = Array.from(document.querySelectorAll(".topbar-sec-link"));
-      const secTargets = secLinks.map((a) => ({ link: a, el: document.querySelector(a.getAttribute("href")) })).filter((x) => x.el);
-      if (secTargets.length > 0) {
-        let raf = null;
-        window.addEventListener("scroll", () => {
-          if (raf) return;
-          raf = requestAnimationFrame(() => {
-            raf = null;
-            let active = secTargets[0];
-            for (const item of secTargets) {
-              if (item.el.getBoundingClientRect().top <= 150) active = item;
-            }
-            secTargets.forEach((item) => item.link.classList.toggle("is-active", item === active));
+      // Standalone tabbed panel mode (only when NOT inside portal.html iframe)
+      if (!document.documentElement.classList.contains("in-study-portal") && window.self === window.top) {
+        const secLinks = Array.from(document.querySelectorAll(".topbar-sec-link"));
+        const heroEl = document.querySelector(".hero-section");
+        const sectionsList = secLinks
+          .map((a) => ({ link: a, el: document.querySelector(a.getAttribute("href")) }))
+          .filter((x) => x.el);
+
+        if (sectionsList.length > 0) {
+          let activeStandaloneIdx = 0;
+          const pager = document.createElement("nav");
+          pager.className = "module-card";
+          pager.style.cssText = "display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding:14px 16px;";
+          const pPrev = document.createElement("button");
+          pPrev.type = "button";
+          pPrev.className = "btn";
+          const pMeta = document.createElement("span");
+          pMeta.style.cssText = "font-size:0.86rem; font-weight:700; color:var(--on-surface-muted);";
+          const pNext = document.createElement("button");
+          pNext.type = "button";
+          pNext.className = "btn btn-primary";
+          pager.append(pPrev, pMeta, pNext);
+
+          function showStandaloneTab(idx, scrollTop) {
+            activeStandaloneIdx = Math.max(0, Math.min(sectionsList.length - 1, idx));
+            if (heroEl) heroEl.hidden = activeStandaloneIdx !== 0;
+            sectionsList.forEach((item, i) => {
+              item.el.hidden = i !== activeStandaloneIdx;
+              item.link.classList.toggle("is-active", i === activeStandaloneIdx);
+            });
+            const curSec = sectionsList[activeStandaloneIdx].el;
+            if (curSec.parentNode) curSec.parentNode.insertBefore(pager, curSec.nextSibling);
+            pPrev.disabled = activeStandaloneIdx === 0;
+            pPrev.textContent = activeStandaloneIdx > 0 ? `← ${sectionsList[activeStandaloneIdx - 1].link.textContent}` : "← আগের ট্যাব";
+            pMeta.textContent = `অংশ ${toBanglaDigits(activeStandaloneIdx + 1)} / ${toBanglaDigits(sectionsList.length)}`;
+            pNext.textContent = activeStandaloneIdx < sectionsList.length - 1
+              ? `পরবর্তী: ${sectionsList[activeStandaloneIdx + 1].link.textContent} →`
+              : "↑ ১ম ট্যাবে ফিরুন";
+            if (scrollTop) window.scrollTo({ top: 0, behavior: "smooth" });
+          }
+
+          secLinks.forEach((link, idx) => {
+            link.addEventListener("click", (e) => {
+              e.preventDefault();
+              showStandaloneTab(idx, true);
+            });
           });
-        }, { passive: true });
+          document.querySelectorAll(".section-jump-pills .jump-pill").forEach((pill, idx) => {
+            pill.addEventListener("click", (e) => {
+              e.preventDefault();
+              showStandaloneTab(idx, true);
+            });
+          });
+          pPrev.addEventListener("click", () => showStandaloneTab(activeStandaloneIdx - 1, true));
+          pNext.addEventListener("click", () => showStandaloneTab(activeStandaloneIdx < sectionsList.length - 1 ? activeStandaloneIdx + 1 : 0, true));
+          showStandaloneTab(0, false);
+        }
       }
     }
 
