@@ -66,6 +66,7 @@
 
     html {
       scroll-behavior: smooth;
+      scroll-padding-top: 108px;
       background-color: var(--background);
     }
 
@@ -106,15 +107,71 @@
       padding-inline: clamp(14px, 3vw, 28px);
     }
 
-    /* Sticky Study Progress Bar */
-    .study-topbar {
+    /* State-Aware Sticky Study Progress + Section Nav Bar */
+    .sticky-header-shell {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(252, 248, 243, 0.95);
+      container-type: scroll-state;
+      container-name: kahaf-sticky-bar;
+    }
+    .study-topbar {
+      background: rgba(252, 248, 243, 0.96);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--outline-variant);
-      padding-block: 10px;
+      padding-top: 10px;
+      transition: box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+    @container kahaf-sticky-bar scroll-state(stuck: top) {
+      .study-topbar {
+        background: rgba(252, 248, 243, 0.99);
+        box-shadow: 0 6px 20px rgb(38 27 21 / 0.1);
+      }
+    }
+    .sticky-header-shell.is-stuck .study-topbar {
+      background: rgba(252, 248, 243, 0.99);
+      box-shadow: 0 6px 20px rgb(38 27 21 / 0.1);
+    }
+    .topbar-tabs-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin-top: 8px;
+      border-top: 1px solid var(--outline-variant);
+    }
+    .topbar-tabs-row::-webkit-scrollbar { display: none; }
+    .topbar-sec-link {
+      position: relative;
+      flex: none;
+      min-height: 38px;
+      padding: 8px 11px;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--on-surface-muted);
+      white-space: nowrap;
+    }
+    .topbar-sec-link:hover,
+    .topbar-sec-link.is-active {
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .topbar-sec-link.is-active::after {
+      content: "";
+      position: absolute;
+      inset: auto 6px 0;
+      border-block-end: 2.5px solid var(--primary-vivid);
+    }
+    html.in-study-portal .topbar-tabs-row {
+      display: none;
+    }
+    html.in-study-portal .study-topbar {
+      padding-bottom: 10px;
+    }
+    html:not(.in-study-portal) .study-topbar {
+      padding-bottom: 0;
     }
     .topbar-inner {
       display: flex;
@@ -766,20 +823,29 @@
 <body>
   <a href="#main-content" class="skip-link">মূল পাঠে যান</a>
 
-  <header class="study-topbar">
-    <div class="container topbar-inner">
-      <div class="topbar-meta">
-        <span class="surah-chip">সূরা ১৮: আল-কাহফ • পর্ব ৩</span>
-        <span class="topbar-progress-label" id="hdr-quiz-count">কুইজ সম্পন্ন: ০ / ১০</span>
-      </div>
-      <div class="progress-bar-wrap">
-        <div class="progress-track" role="progressbar" aria-label="পাঠের সামগ্রিক অগ্রগতি" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="lesson-progress-role">
-          <div class="progress-fill" id="progress-fill-el"></div>
+  <div class="sticky-header-shell" id="stickyHeaderShell">
+    <header class="study-topbar">
+      <div class="container topbar-inner">
+        <div class="topbar-meta">
+          <span class="surah-chip">সূরা ১৮: আল-কাহফ • পর্ব ৩</span>
+          <span class="topbar-progress-label" id="hdr-quiz-count">কুইজ সম্পন্ন: ০ / ১০</span>
         </div>
-        <span class="progress-pct-text" id="hdr-pct-label">০%</span>
+        <div class="progress-bar-wrap">
+          <div class="progress-track" role="progressbar" aria-label="পাঠের সামগ্রিক অগ্রগতি" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="lesson-progress-role">
+            <div class="progress-fill" id="progress-fill-el"></div>
+          </div>
+          <span class="progress-pct-text" id="hdr-pct-label">০%</span>
+        </div>
       </div>
-    </div>
-  </header>
+      <nav class="container topbar-tabs-row" aria-label="স্টিকি বিভাগসমূহ">
+        <a href="#sec-structure" class="topbar-sec-link is-active">১. ৪ কাহিনী ও ৩ প্রশ্ন</a>
+        <a href="#sec-hadith-virtues" class="topbar-sec-link">২. ফজিলত ও তিলাওয়াত</a>
+        <a href="#sec-dajjal-timeline" class="topbar-sec-link">৩. দাজ্জালের ফিতনা ও ঈসা (আঃ)</a>
+        <a href="#sec-paradox" class="topbar-sec-link">৪. বস্তুবাদ বনাম আখিরাত</a>
+        <a href="#sec-quiz" class="topbar-sec-link">৫. ১০ প্রশ্নের কুইজ</a>
+      </nav>
+    </header>
+  </div>
 
   <section class="hero-section" aria-labelledby="lesson-heading">
     <div class="container hero-grid">
@@ -1597,6 +1663,33 @@
 
       if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === "function") {
         window.notebookAppApi.notifyAppReady();
+      }
+
+      // Standalone stuck state & active section highlight
+      const stickyShell = document.getElementById("stickyHeaderShell");
+      if (stickyShell && typeof IntersectionObserver !== "undefined" && !CSS.supports("container-type", "scroll-state")) {
+        const obs = new IntersectionObserver(
+          ([entry]) => stickyShell.classList.toggle("is-stuck", entry.intersectionRatio < 1),
+          { threshold: [1], rootMargin: "-1px 0px 0px 0px" }
+        );
+        obs.observe(stickyShell);
+      }
+
+      const secLinks = Array.from(document.querySelectorAll(".topbar-sec-link"));
+      const secTargets = secLinks.map((a) => ({ link: a, el: document.querySelector(a.getAttribute("href")) })).filter((x) => x.el);
+      if (secTargets.length > 0) {
+        let raf = null;
+        window.addEventListener("scroll", () => {
+          if (raf) return;
+          raf = requestAnimationFrame(() => {
+            raf = null;
+            let active = secTargets[0];
+            for (const item of secTargets) {
+              if (item.el.getBoundingClientRect().top <= 150) active = item;
+            }
+            secTargets.forEach((item) => item.link.classList.toggle("is-active", item === active));
+          });
+        }, { passive: true });
       }
     }
 

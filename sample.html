@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet">
   <script src="auth.js"></script>
+  <script src="lesson-nav.js?v=20261225"></script>
   <style>
     :root {
       --bg: #f9f3eb;
@@ -186,6 +187,80 @@
       color: var(--ink);
     }
 
+    @property --fade-start {
+      syntax: "<length>";
+      inherits: false;
+      initial-value: 0px;
+    }
+    @property --fade-end {
+      syntax: "<length>";
+      inherits: false;
+      initial-value: 0px;
+    }
+    .lesson-tabs-bar {
+      background: rgba(252, 248, 243, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 14px;
+      flex-shrink: 0;
+      z-index: 15;
+    }
+    .lesson-tabs-scroller {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      scroll-padding-inline: 2.5rem;
+      --fade-size: 2.5rem;
+      --fade-start: 0px;
+      --fade-end: 0px;
+      mask:
+        linear-gradient(black, black) no-clip subtract,
+        linear-gradient(to right, black, transparent) 0 0 / var(--fade-start) 100% no-repeat no-clip,
+        linear-gradient(to right, transparent, black) 100% 0 / var(--fade-end) 100% no-repeat no-clip;
+      animation: sample-fade-start linear both, sample-fade-end linear both;
+      animation-timeline: scroll(self inline);
+      animation-range: 0 var(--fade-size), calc(100% - var(--fade-size)) 100%;
+    }
+    .lesson-tabs-scroller::-webkit-scrollbar { display: none; }
+    @keyframes sample-fade-start { to { --fade-start: var(--fade-size); } }
+    @keyframes sample-fade-end { from { --fade-end: var(--fade-size); } }
+    @supports not (animation-timeline: scroll()) {
+      .lesson-tabs-scroller { transition: --fade-start 0.2s, --fade-end 0.2s; }
+      .lesson-tabs-scroller.more-start { --fade-start: var(--fade-size); }
+      .lesson-tabs-scroller.more-end { --fade-end: var(--fade-size); }
+    }
+    .lesson-sec-tab {
+      position: relative;
+      flex: none;
+      min-height: 40px;
+      padding: 8px 11px;
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .lesson-sec-tab:hover { color: var(--primary-ink); background: rgba(184, 74, 36, 0.06); }
+    .lesson-sec-tab.is-active { color: var(--primary-ink); font-weight: 700; }
+    .lesson-sec-tab.is-active::after {
+      content: "";
+      position: absolute;
+      inset: auto 8px 0;
+      border-block-end: 2.5px solid var(--primary);
+    }
+    .lesson-sec-tab.is-top-btn {
+      color: var(--tertiary);
+      font-weight: 700;
+      border-inline-end: 1px solid var(--border);
+      margin-inline-end: 4px;
+      padding-inline-end: 12px;
+    }
+
     .viewer-wrapper {
       flex: 1;
       min-height: 0;
@@ -275,6 +350,9 @@
     <span>এটি মূল কোর্সের <strong>১ম পাঠের বাস্তব নমুনা</strong> (ব্যাখ্যা, উদাহরণ ও অনুশীলনীসহ)। লগইন ছাড়াই অনুশীলনী চেষ্টা করতে পারেন।</span>
     <span>বাকি পাঠ ও অগ্রগতি সেভ করতে লগইন প্রয়োজন</span>
   </div>
+  <nav class="lesson-tabs-bar" id="sampleSectionsBar" aria-label="পাঠের বিভাগসমূহ" hidden>
+    <div class="lesson-tabs-scroller" id="sampleSectionsScroller"></div>
+  </nav>
 
   <main class="viewer-wrapper">
     <div class="loader" id="sampleLoader">নমুনা পাঠ লোড হচ্ছে...</div>
@@ -386,10 +464,21 @@
         if (pollTries > 150) clearInterval(preLoadPoll);
       }, 15);
 
+      const sectionNavCtrl = window.LessonSectionNav ? window.LessonSectionNav.createController() : null;
+      const sampleBarEl = document.getElementById("sampleSectionsBar");
+      const sampleScrollerEl = document.getElementById("sampleSectionsScroller");
+
       viewer.addEventListener("load", () => {
         clearInterval(preLoadPoll);
         attachSampleBridge();
         loader.style.display = "none";
+        if (sectionNavCtrl) {
+          sectionNavCtrl.attach({
+            iframe: viewer,
+            barEl: sampleBarEl,
+            scrollerEl: sampleScrollerEl
+          });
+        }
       });
 
       viewer.src = SAMPLE_LESSON_FILE;

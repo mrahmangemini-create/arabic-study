@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet">
   <script src="auth.js"></script>
+  <script src="lesson-nav.js?v=20261225"></script>
   <script>
     const PORTAL_SESSION = window.AuthService ? window.AuthService.requireAuth("index.html") : null;
   </script>
@@ -569,6 +570,101 @@
       gap: 12px;
     }
 
+    /* Sticky Section Tabs Bar above Lesson Viewer */
+    @property --fade-start {
+      syntax: "<length>";
+      inherits: false;
+      initial-value: 0px;
+    }
+    @property --fade-end {
+      syntax: "<length>";
+      inherits: false;
+      initial-value: 0px;
+    }
+    .lesson-tabs-bar {
+      background: rgba(252, 248, 243, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 12px;
+      flex-shrink: 0;
+      z-index: 15;
+      box-shadow: 0 3px 12px rgba(38, 27, 21, 0.05);
+    }
+    .lesson-tabs-scroller {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      scroll-padding-inline: 2.5rem;
+      --fade-size: 2.5rem;
+      --fade-start: 0px;
+      --fade-end: 0px;
+      mask:
+        linear-gradient(black, black) no-clip subtract,
+        linear-gradient(to right, black, transparent) 0 0 / var(--fade-start) 100% no-repeat no-clip,
+        linear-gradient(to right, transparent, black) 100% 0 / var(--fade-end) 100% no-repeat no-clip;
+      animation: portal-fade-start linear both, portal-fade-end linear both;
+      animation-timeline: scroll(self inline);
+      animation-range: 0 var(--fade-size), calc(100% - var(--fade-size)) 100%;
+    }
+    .lesson-tabs-scroller::-webkit-scrollbar {
+      display: none;
+    }
+    @keyframes portal-fade-start {
+      to { --fade-start: var(--fade-size); }
+    }
+    @keyframes portal-fade-end {
+      from { --fade-end: var(--fade-size); }
+    }
+    @supports not (animation-timeline: scroll()) {
+      .lesson-tabs-scroller {
+        transition: --fade-start 0.2s, --fade-end 0.2s;
+      }
+      .lesson-tabs-scroller.more-start { --fade-start: var(--fade-size); }
+      .lesson-tabs-scroller.more-end { --fade-end: var(--fade-size); }
+    }
+    .lesson-sec-tab {
+      position: relative;
+      flex: none;
+      min-height: 40px;
+      padding: 8px 11px;
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+    .lesson-sec-tab:hover {
+      color: var(--primary-ink);
+      background: rgba(184, 74, 36, 0.06);
+    }
+    .lesson-sec-tab.is-active {
+      color: var(--primary-ink);
+      font-weight: 700;
+    }
+    .lesson-sec-tab.is-active::after {
+      content: "";
+      position: absolute;
+      inset: auto 8px 0;
+      border-block-end: 2.5px solid var(--primary);
+    }
+    .lesson-sec-tab.is-top-btn {
+      color: var(--tertiary);
+      font-weight: 700;
+      border-inline-end: 1px solid var(--border);
+      margin-inline-end: 4px;
+      padding-inline-end: 12px;
+    }
+    @media (max-width: 768px) {
+      .lesson-tabs-bar { padding: 0 8px; }
+      .lesson-sec-tab { min-height: 38px; padding: 7px 9px; font-size: 12px; }
+    }
+
     .topbar-left {
       display: flex;
       align-items: center;
@@ -937,7 +1033,102 @@
         padding: 6px 10px;
         gap: 6px;
       }
-      .topbar-left {
+      /* Sticky Section Tabs Bar above Lesson Viewer */
+    @property --fade-start {
+      syntax: "<length>";
+      inherits: false;
+      initial-value: 0px;
+    }
+    @property --fade-end {
+      syntax: "<length>";
+      inherits: false;
+      initial-value: 0px;
+    }
+    .lesson-tabs-bar {
+      background: rgba(252, 248, 243, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 12px;
+      flex-shrink: 0;
+      z-index: 15;
+      box-shadow: 0 3px 12px rgba(38, 27, 21, 0.05);
+    }
+    .lesson-tabs-scroller {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      scroll-padding-inline: 2.5rem;
+      --fade-size: 2.5rem;
+      --fade-start: 0px;
+      --fade-end: 0px;
+      mask:
+        linear-gradient(black, black) no-clip subtract,
+        linear-gradient(to right, black, transparent) 0 0 / var(--fade-start) 100% no-repeat no-clip,
+        linear-gradient(to right, transparent, black) 100% 0 / var(--fade-end) 100% no-repeat no-clip;
+      animation: portal-fade-start linear both, portal-fade-end linear both;
+      animation-timeline: scroll(self inline);
+      animation-range: 0 var(--fade-size), calc(100% - var(--fade-size)) 100%;
+    }
+    .lesson-tabs-scroller::-webkit-scrollbar {
+      display: none;
+    }
+    @keyframes portal-fade-start {
+      to { --fade-start: var(--fade-size); }
+    }
+    @keyframes portal-fade-end {
+      from { --fade-end: var(--fade-size); }
+    }
+    @supports not (animation-timeline: scroll()) {
+      .lesson-tabs-scroller {
+        transition: --fade-start 0.2s, --fade-end 0.2s;
+      }
+      .lesson-tabs-scroller.more-start { --fade-start: var(--fade-size); }
+      .lesson-tabs-scroller.more-end { --fade-end: var(--fade-size); }
+    }
+    .lesson-sec-tab {
+      position: relative;
+      flex: none;
+      min-height: 40px;
+      padding: 8px 11px;
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+    .lesson-sec-tab:hover {
+      color: var(--primary-ink);
+      background: rgba(184, 74, 36, 0.06);
+    }
+    .lesson-sec-tab.is-active {
+      color: var(--primary-ink);
+      font-weight: 700;
+    }
+    .lesson-sec-tab.is-active::after {
+      content: "";
+      position: absolute;
+      inset: auto 8px 0;
+      border-block-end: 2.5px solid var(--primary);
+    }
+    .lesson-sec-tab.is-top-btn {
+      color: var(--tertiary);
+      font-weight: 700;
+      border-inline-end: 1px solid var(--border);
+      margin-inline-end: 4px;
+      padding-inline-end: 12px;
+    }
+    @media (max-width: 768px) {
+      .lesson-tabs-bar { padding: 0 8px; }
+      .lesson-sec-tab { min-height: 38px; padding: 7px 9px; font-size: 12px; }
+    }
+
+    .topbar-left {
         gap: 8px;
       }
       .icon-btn {
@@ -1086,6 +1277,9 @@
       </div>
     </header>
     <div class="portal-notice-bar" id="portalNoticeBar" role="status" hidden></div>
+    <nav class="lesson-tabs-bar" id="lessonSectionsBar" aria-label="পাঠের বিভাগসমূহ" hidden>
+      <div class="lesson-tabs-scroller" id="lessonSectionsScroller"></div>
+    </nav>
 
     <div class="viewer-wrapper">
       <div class="loader" id="loader">স্টাডি গাইড লোড হচ্ছে...</div>
@@ -1243,6 +1437,9 @@
     const nextBtnMobile = document.getElementById("nextBtnMobile");
     const newTabBtnMobile = document.getElementById("newTabBtnMobile");
     const syncTextEl = document.getElementById("syncText");
+    const sectionNavBarEl = document.getElementById("lessonSectionsBar");
+    const sectionNavScrollerEl = document.getElementById("lessonSectionsScroller");
+    const sectionNavCtrl = window.LessonSectionNav ? window.LessonSectionNav.createController() : null;
 
     function updateNavControls(index, lessonFile) {
       const atStart = index <= 0;
@@ -2196,6 +2393,13 @@
         if (FLAT_LESSONS[currentIndex]) {
           attachProgressBridge(FLAT_LESSONS[currentIndex].id, true);
         }
+        if (sectionNavCtrl) {
+          sectionNavCtrl.attach({
+            iframe: viewerEl,
+            barEl: sectionNavBarEl,
+            scrollerEl: sectionNavScrollerEl
+          });
+        }
       });
 
       syncLessons(false);
@@ -2284,6 +2488,9 @@
       if (preLoadBridgePoll) {
         clearInterval(preLoadBridgePoll);
         preLoadBridgePoll = null;
+      }
+      if (sectionNavCtrl) {
+        sectionNavCtrl.reset(sectionNavBarEl);
       }
 
       currentIndex = index;
