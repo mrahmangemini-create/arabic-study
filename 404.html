@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <script>try{var t=localStorage.getItem("bdb-theme");if(t==="dark"||t==="light"){document.documentElement.dataset.theme=t;document.querySelector('meta[name="color-scheme"]').content=t;}}catch(_){}</script>
+  <link rel="stylesheet" href="/tokens.css" />
+  <script src="/theme.js" defer></script>
+  <title>পৃষ্ঠাটি পাওয়া যায়নি (৪০৪) — বাইয়্যানা ড্রিম বাঙলা</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#b84a24" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Noto Sans Bengali', sans-serif;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(184, 74, 36, 0.10), transparent 45%),
+        radial-gradient(circle at 88% 82%, rgba(29, 99, 86, 0.10), transparent 45%),
+        var(--bg);
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      line-height: 1.65;
+    }
+
+    .topbar {
+      padding: 16px clamp(20px, 4vw, 48px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: linear-gradient(140deg, var(--primary) 0%, var(--primary-deep) 100%);
+      color: var(--on-solid);
+      display: grid;
+      place-items: center;
+      font-family: 'Amiri', serif;
+      font-size: 22px;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(184, 74, 36, 0.24);
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-family: 'Noto Serif Bengali', serif;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .main-wrap {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      padding: 24px 20px 48px;
+    }
+
+    .card-404 {
+      width: 100%;
+      max-width: 560px;
+      background: var(--surface-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: clamp(28px, 5vw, 44px);
+      box-shadow: var(--shadow-lg);
+      text-align: center;
+    }
+
+    .code-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--primary-container);
+      border: 1px solid var(--primary-border);
+      color: var(--primary-ink);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-family: 'Noto Serif Bengali', serif;
+      font-size: clamp(24px, 4vw, 32px);
+      line-height: 1.32;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    .desc {
+      font-size: 15.5px;
+      color: var(--ink-muted);
+      margin-bottom: 26px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border: 1px solid var(--primary);
+      color: var(--on-solid);
+      box-shadow: 0 6px 16px rgba(184, 74, 36, 0.22);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface-white);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-low);
+      border-color: var(--primary-border);
+      color: var(--primary-ink);
+    }
+
+    .foot-note {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+  </style>
+</head>
+<body>
+  <a href="#main404" class="skip-link">মূল বার্তায় যান</a>
+
+  <header class="topbar">
+    <a href="/index.html" class="brand">
+      <span class="brand-mark" aria-hidden="true">ع</span>
+      <span class="brand-name">বাইয়্যানা ড্রিম বাঙলা</span>
+    </a>
+    <button type="button" class="theme-toggle-btn" data-theme-toggle aria-pressed="false" aria-label="রাতের থিম চালু করুন" title="রাতের থিম চালু করুন">
+      <svg class="ui-icon ui-icon-md icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="ui-icon ui-icon-md icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+    </button>
+  </header>
+
+  <main id="main404" class="main-wrap">
+    <section class="card-404" aria-labelledby="heading404">
+      <div class="code-badge">
+        <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></svg>
+        <span>ত্রুটি ৪০৪ • পৃষ্ঠা পাওয়া যায়নি</span>
+      </div>
+      <h1 id="heading404">দুঃখিত, আপনি যে পৃষ্ঠাটি খুঁজছেন তা পাওয়া যায়নি</h1>
+      <p class="desc">
+        লিংকটি পুরোনো হতে পারে অথবা ঠিকানাটি ভুল লেখা হয়েছে। নিচের বাটন থেকে মূল পাতা বা নমুনা পাঠে ফিরে যেতে পারেন।
+      </p>
+      <div class="actions">
+        <a href="/index.html" class="btn-primary">
+          <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M9 22V12h6v10"/></svg>
+          হোমে ফিরে যান
+        </a>
+        <a href="/sample.html" class="btn-secondary">
+          <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>
+          নমুনা পাঠ দেখুন
+        </a>
+      </div>
+      <p class="foot-note">বাইয়্যানা ড্রিম বাঙলা • study.deepayah.com</p>
+    </section>
+  </main>
+</body>
+</html>
