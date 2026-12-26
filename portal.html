@@ -1530,7 +1530,16 @@
         padding: 6px 8px;
       }
       .mobile-bar-btn.compact {
-        flex: 0 0 42px;
+        flex: 0 0 38px;
+        padding: 6px 4px;
+      }
+      .mobile-bar-btn.is-bookmarked {
+        background: var(--primary-container-soft);
+        border-color: var(--primary-border);
+        color: var(--primary-ink);
+      }
+      .mobile-bar-btn.is-bookmarked svg {
+        fill: currentColor;
       }
       .mobile-bar-btn:disabled {
         opacity: 0.4;
@@ -1803,6 +1812,9 @@
       <button type="button" class="mobile-bar-btn" onclick="toggleSidebar(true)"><svg class="ui-icon ui-icon-md" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg> পাঠসমূহ</button>
       <button type="button" class="mobile-bar-btn" id="prevBtnMobile" onclick="navigateLesson(-1)" disabled>← আগের</button>
       <button type="button" class="mobile-bar-btn" id="nextBtnMobile" onclick="navigateLesson(1)" disabled>পরবর্তী →</button>
+      <button type="button" class="mobile-bar-btn compact" id="bookmarkBtnMobile" onclick="toggleCurrentLessonBookmark()" aria-pressed="false" title="পাঠটি বুকমার্ক করুন" aria-label="পাঠটি বুকমার্ক করুন"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z"/></svg></button>
+      <button type="button" class="mobile-bar-btn compact" data-theme-toggle aria-pressed="false" aria-label="রাতের থিম চালু করুন" title="রাতের থিম চালু করুন"><svg class="ui-icon ui-icon-sm icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="ui-icon ui-icon-sm icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg></button>
+      <button type="button" class="mobile-bar-btn compact" data-font-inc aria-label="লেখা বড় করুন" title="লেখা বড় করুন">A+</button>
       <a class="mobile-bar-btn compact" id="newTabBtnMobile" href="#" target="_blank" rel="noopener noreferrer" title="নতুন ট্যাবে খুলুন" aria-label="নতুন ট্যাবে খুলুন">↗</a>
     </nav>
   </main>
@@ -2020,6 +2032,12 @@
         bmBtn.classList.toggle("is-bookmarked", isBm);
         bmBtn.setAttribute("aria-pressed", String(isBm));
         bmBtn.setAttribute("title", isBm ? "বুকমার্ক সরান" : "পাঠটি বুকমার্ক করুন");
+      }
+      const bmMobileBtn = document.getElementById("bookmarkBtnMobile");
+      if (bmMobileBtn) {
+        bmMobileBtn.classList.toggle("is-bookmarked", isBm);
+        bmMobileBtn.setAttribute("aria-pressed", String(isBm));
+        bmMobileBtn.setAttribute("title", isBm ? "বুকমার্ক সরান" : "পাঠটি বুকমার্ক করুন");
       }
       const filterBtn = document.getElementById("bookmarkFilterBtn");
       const countEl = document.getElementById("bookmarkFilterCount");
