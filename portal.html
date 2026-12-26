@@ -164,6 +164,38 @@
       box-shadow: var(--focus-ring);
     }
 
+    .lesson-filter-chips {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin: 8px 0 4px;
+    }
+    .filter-chip {
+      flex: 1;
+      padding: 5px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .filter-chip:hover {
+      border-color: var(--primary-border-soft);
+      color: var(--ink);
+    }
+    .filter-chip.is-active {
+      background: var(--primary-container-soft);
+      border-color: var(--primary-border);
+      color: var(--primary-ink);
+      font-weight: 700;
+    }
+
     .sync-status {
       margin-top: 8px;
       font-size: 11px;
@@ -1503,7 +1535,7 @@
         class="search-box"
         id="searchInput"
         name="lesson_filter"
-        placeholder="অধ্যায় বা টপিক খুঁজুন..."
+        placeholder="অধ্যায় বা টপিক খুঁজুন... (/)"
         autocomplete="off"
         autocapitalize="off"
         autocorrect="off"
@@ -1514,6 +1546,11 @@
         aria-label="অধ্যায় বা টপিক খুঁজুন"
         readonly
       />
+      <div class="lesson-filter-chips" role="group" aria-label="পাঠের অবস্থা অনুযায়ী ফিল্টার">
+        <button type="button" class="filter-chip is-active" data-filter="all" onclick="setStatusFilter('all')" aria-pressed="true">সব</button>
+        <button type="button" class="filter-chip" data-filter="remaining" onclick="setStatusFilter('remaining')" aria-pressed="false">বাকি আছে</button>
+        <button type="button" class="filter-chip" data-filter="completed" onclick="setStatusFilter('completed')" aria-pressed="false">সম্পন্ন</button>
+      </div>
       <div class="sync-status">
         <span id="syncText">প্রস্তুত</span>
         <div class="sync-actions">
@@ -1764,6 +1801,17 @@
     let LESSON_PROGRESS = {};
     let BOOKMARKED_IDS = new Set();
     let showBookmarksOnly = false;
+    let statusFilter = "all";
+
+    function setStatusFilter(nextFilter) {
+      statusFilter = (nextFilter === "remaining" || nextFilter === "completed") ? nextFilter : "all";
+      document.querySelectorAll(".filter-chip[data-filter]").forEach((btn) => {
+        const isActive = btn.getAttribute("data-filter") === statusFilter;
+        btn.classList.toggle("is-active", isActive);
+        btn.setAttribute("aria-pressed", String(isActive));
+      });
+      renderList();
+    }
 
     function getUserStorageSuffix() {
       return (PORTAL_SESSION && PORTAL_SESSION.username) ? PORTAL_SESSION.username : "guest";
@@ -2989,6 +3037,23 @@
           toggleFocusMode(false);
           return;
         }
+        if (e.key === "/") {
+          e.preventDefault();
+          if (document.body.classList.contains("focus-mode")) {
+            toggleFocusMode(false);
+          }
+          if (window.innerWidth <= 768) {
+            toggleSidebar(true);
+          } else if (sidebarEl.classList.contains("collapsed")) {
+            toggleSidebar(true);
+          }
+          if (searchInputEl) {
+            searchInputEl.removeAttribute("readonly");
+            searchInputEl.focus();
+            searchInputEl.select();
+          }
+          return;
+        }
         if (e.key === "ArrowLeft") {
           if (currentIndex > 0) {
             e.preventDefault();
@@ -3048,12 +3113,17 @@
         if (showBookmarksOnly) {
           visibleItems = visibleItems.filter(item => BOOKMARKED_IDS.has(item.id));
         }
+        if (statusFilter === "remaining") {
+          visibleItems = visibleItems.filter(item => !getLessonRecord(item.id).completed);
+        } else if (statusFilter === "completed") {
+          visibleItems = visibleItems.filter(item => getLessonRecord(item.id).completed);
+        }
 
         if (visibleItems.length === 0) return "";
         totalMatches += visibleItems.length;
 
         const hasActiveLesson = itemsWithIdx.some(item => item.originalIndex === currentIndex);
-        const isOpen = (searchQuery || showBookmarksOnly) ? true : openMenuIds.has(menu.menuId);
+        const isOpen = (searchQuery || showBookmarksOnly || statusFilter !== "all") ? true : openMenuIds.has(menu.menuId);
         const doneInMenu = itemsWithIdx.filter(item => getLessonRecord(item.id).completed).length;
         const menuBadgeText = doneInMenu > 0
           ? `${toBanglaDigits(doneInMenu)}/${toBanglaDigits(visibleItems.length)}`
@@ -3099,7 +3169,15 @@
       }).filter(Boolean);
 
       if (totalMatches === 0) {
-        lessonListEl.innerHTML = `<div class="u-cell-empty-sm u-fs-13">${showBookmarksOnly ? "কোনো বুকমার্ক করা পাঠ নেই — উপরের বুকমার্ক বাটনে ক্লিক করে সংরক্ষণ করুন।" : "কোনো পাঠ পাওয়া যায়নি"}</div>`;
+        let emptyMsg = "কোনো পাঠ পাওয়া যায়নি";
+        if (showBookmarksOnly) {
+          emptyMsg = "কোনো বুকমার্ক করা পাঠ নেই — উপরের বুকমার্ক বাটনে ক্লিক করে সংরক্ষণ করুন।";
+        } else if (statusFilter === "remaining") {
+          emptyMsg = "মাশাআল্লাহ! এই বিষয়ের সব পাঠ সম্পন্ন হয়ে গেছে।";
+        } else if (statusFilter === "completed") {
+          emptyMsg = "এখনো কোনো পাঠ সম্পন্ন করা হয়নি।";
+        }
+        lessonListEl.innerHTML = `<div class="u-cell-empty-sm u-fs-13">${emptyMsg}</div>`;
         return;
       }
 
