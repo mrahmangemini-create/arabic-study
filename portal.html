@@ -888,6 +888,24 @@
       -webkit-overflow-scrolling: touch;
     }
 
+    .reading-progress-track {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: transparent;
+      z-index: 6;
+      pointer-events: none;
+    }
+
+    .reading-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--tertiary));
+      transition: width 0.1s linear;
+    }
+
     iframe#studyViewer {
       width: 100%;
       height: 100%;
@@ -1751,6 +1769,9 @@
     </nav>
 
     <div class="viewer-wrapper">
+      <div class="reading-progress-track" aria-hidden="true">
+        <div class="reading-progress-fill" id="readingProgressFill"></div>
+      </div>
       <div class="loader" id="loader" role="status" aria-live="polite">
         <div class="skeleton-lesson-card" aria-hidden="true">
           <span class="skeleton skeleton-line w-40"></span>
@@ -2872,8 +2893,20 @@
             activeBridgeCleanup = null;
           }
 
+          const syncReadingBar = () => {
+            try {
+              const fillEl = document.getElementById("readingProgressFill");
+              if (!fillEl) return;
+              const scEl = doc.scrollingElement || doc.documentElement || doc.body;
+              const maxScroll = scEl ? Math.max(0, scEl.scrollHeight - win.innerHeight) : 0;
+              const pct = maxScroll > 20 ? Math.max(0, Math.min(100, (win.scrollY / maxScroll) * 100)) : 0;
+              fillEl.style.width = `${pct.toFixed(1)}%`;
+            } catch (e) {}
+          };
+
           const syncScrollAndInternal = () => {
             try {
+              syncReadingBar();
               const scEl = doc.scrollingElement || doc.documentElement || doc.body;
               let scrollPct = 0;
               if (scEl && scEl.scrollHeight > 0) {
@@ -2888,14 +2921,24 @@
             } catch (e) {}
           };
 
+          let scrollRafPending = false;
           let scrollThrottle = null;
           const onScroll = () => {
+            if (!scrollRafPending) {
+              scrollRafPending = true;
+              requestAnimationFrame(() => {
+                scrollRafPending = false;
+                syncReadingBar();
+              });
+            }
             if (scrollThrottle) return;
             scrollThrottle = setTimeout(() => {
               scrollThrottle = null;
               syncScrollAndInternal();
             }, 350);
           };
+
+          syncReadingBar();
 
           let interactionThrottle = null;
           const onInteraction = () => {
@@ -3496,6 +3539,8 @@
     function loadLesson(index, closeMobileMenu = true) {
       if (index < 0 || index >= FLAT_LESSONS.length) return;
       hideCompletionToast();
+      const readingFillEl = document.getElementById("readingProgressFill");
+      if (readingFillEl) readingFillEl.style.width = "0%";
       if (quickNotesSaveTimer) {
         saveCurrentLessonNote(true);
       }
