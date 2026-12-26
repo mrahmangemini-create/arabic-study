@@ -1269,7 +1269,7 @@
           </h2>
 
           <p class="hero-subtitle">
-            যারা শিক্ষক ছাড়াই একদম গোড়া থেকে বাংলায় আরবি ব্যাকরণ ও কুরআনের তাফসির-তাদাব্বুর বুঝতে চান, তাদের জন্য এই স্ব-শিক্ষণ পোর্টাল। ইসম, ফি‘ল, মুসলিমুন ছক, সর্বনাম ও ইদাফার পাশাপাশি রয়েছে <strong>সূরা আন-নাস (৭ পর্ব)</strong> ও <strong>সূরা আল-কাহফ তাদাব্বুর (৪ পর্ব)</strong>—সহজ বাংলা ব্যাখ্যা ও অনুশীলনীসহ।
+            যারা শিক্ষক ছাড়াই একদম গোড়া থেকে বাংলায় আরবি ব্যাকরণ ও কুরআনের তাফসির-তাদাব্বুর বুঝতে চান, তাদের জন্য এই স্ব-শিক্ষণ পোর্টাল। ইসম, ফি‘ল, মুসলিমুন ছক, সর্বনাম ও ইদাফার পাশাপাশি রয়েছে <span id="heroTadabburSummary"><strong>সূরা আন-নাস (৭ পর্ব)</strong> ও <strong>সূরা আল-কাহফ তাদাব্বুর (৪ পর্ব)</strong></span>—সহজ বাংলা ব্যাখ্যা ও অনুশীলনীসহ।
           </p>
 
           <div class="hero-cta-row">
@@ -1277,7 +1277,7 @@
             <a href="#curriculum" class="hero-cta-secondary">শেখার পথ দেখুন</a>
           </div>
 
-          <div class="topic-pills" aria-label="প্রধান বিষয়সমূহ">
+          <div class="topic-pills" id="heroTopicPills" aria-label="প্রধান বিষয়সমূহ">
             <span class="topic-pill">আরবি ব্যাকরণ: ইসম ও মুসলিমুন ছক</span>
             <span class="topic-pill">সর্বনাম (দমাইর) ও ইদাফা</span>
             <span class="topic-pill">সূরা আন-নাস তাদাব্বুর (৭ পর্ব)</span>
@@ -1715,7 +1715,7 @@
             <h2 class="section-title" id="curriculumHeading">ধাপে ধাপে পাঠ্যক্রম সূচি</h2>
           </div>
           <p class="section-desc">
-            পোর্টালে ২টি আলাদা বিষয় রয়েছে—<strong>আরবি ব্যাকরণ</strong> ও <strong>তাদাব্বুরে কুরআন (সূরা আন-নাস ও সূরা আল-কাহফ)</strong>। প্রতিটির ১ম পাঠ লগইন ছাড়াই নমুনা হিসেবে দেখতে পারবেন; সব পাঠ ও অগ্রগতি সেভ করতে অ্যাকাউন্টে প্রবেশ করুন।
+            পোর্টালে ২টি আলাদা বিষয় রয়েছে—<strong>আরবি ব্যাকরণ</strong> ও <strong id="curriculumTadabburSummary">তাদাব্বুরে কুরআন (সূরা আন-নাস ও সূরা আল-কাহফ)</strong>। প্রতিটির ১ম পাঠ লগইন ছাড়াই নমুনা হিসেবে দেখতে পারবেন; সব পাঠ ও অগ্রগতি সেভ করতে অ্যাকাউন্টে প্রবেশ করুন।
           </p>
         </div>
 
@@ -2052,6 +2052,51 @@
       }).join("");
     }
 
+    function formatBanglaList(items) {
+      if (!items || items.length === 0) return "";
+      if (items.length === 1) return items[0];
+      if (items.length === 2) return `${items[0]} ও ${items[1]}`;
+      return `${items.slice(0, -1).join(", ")} ও ${items[items.length - 1]}`;
+    }
+
+    function formatTadabburMenuLabel(menu) {
+      const count = Array.isArray(menu.lessons) ? menu.lessons.length : 0;
+      const baseTitle = String(menu.menuTitle || "")
+        .replace(/\s*\([০-৯0-9]+\s*পর্ব\)\s*/g, "")
+        .trim();
+      return count > 0 ? `${baseTitle} (${toBanglaDigits(count)} পর্ব)` : baseTitle;
+    }
+
+    function updateDynamicTopicSummaries(grammarMenus, tadabburMenus) {
+      const grammarCount = grammarMenus.reduce((sum, m) => sum + ((m.lessons && m.lessons.length) || 0), 0);
+      const tadabburLabels = tadabburMenus.map(formatTadabburMenuLabel).filter(Boolean);
+
+      const heroSummaryEl = document.getElementById("heroTadabburSummary");
+      if (heroSummaryEl && tadabburLabels.length > 0) {
+        const strongItems = tadabburLabels.map((lbl) => `<strong>${escapeHTML(lbl)}</strong>`);
+        heroSummaryEl.innerHTML = formatBanglaList(strongItems);
+      }
+
+      const currSummaryEl = document.getElementById("curriculumTadabburSummary");
+      if (currSummaryEl && tadabburMenus.length > 0) {
+        const shortNames = tadabburMenus
+          .map((m) => String(m.menuTitle || "").replace(/\s*তাদাব্বুর.*$/g, "").replace(/\s*\([০-৯0-9]+\s*পর্ব\)\s*/g, "").trim())
+          .filter(Boolean);
+        currSummaryEl.textContent = `তাদাব্বুরে কুরআন (${formatBanglaList(shortNames)})`;
+      }
+
+      const pillsEl = document.getElementById("heroTopicPills");
+      if (pillsEl) {
+        const pills = [
+          grammarCount > 0 ? `আরবি ব্যাকরণ (${toBanglaDigits(grammarCount)}টি পাঠ)` : "আরবি ব্যাকরণ: ইসম ও মুসলিমুন ছক",
+          "সর্বনাম (দমাইর) ও ইদাফা",
+          ...tadabburLabels,
+          "অনুশীলনী ও অগ্রগতি সংরক্ষণ"
+        ];
+        pillsEl.innerHTML = pills.map((p) => `<span class="topic-pill">${escapeHTML(p)}</span>`).join("");
+      }
+    }
+
     async function loadCurriculumStats() {
       const lessonsEl = document.getElementById("statLessons");
       const menusEl = document.getElementById("statMenus");
@@ -2091,6 +2136,7 @@
         if (combinedMenus.length > 0) {
           menusEl.textContent = `${toBanglaDigits(combinedMenus.length)}টি`;
         }
+        updateDynamicTopicSummaries(grammarMenus, tadabburMenus);
         renderCurriculumPreview(combinedMenus);
         const curSession = window.AuthService && window.AuthService.getSession();
         if (curSession) {
