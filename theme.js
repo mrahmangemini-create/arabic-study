@@ -149,7 +149,7 @@
     const isTopWindow = window.self === window.top;
     if (!isTopWindow) return;
     if (document.querySelector("[data-theme-toggle]")) return;
-    if (!document.querySelector('link[href$="lesson-theme.css"]')) return;
+    if (!document.querySelector('link[href*="lesson-theme.css"]')) return;
 
     const wrap = document.createElement("div");
     wrap.className = "lesson-floating-controls";
