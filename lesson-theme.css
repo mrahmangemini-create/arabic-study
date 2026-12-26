@@ -1,8 +1,22 @@
 /* ==========================================================================
    বাইয়্যানা ড্রিম বাঙলা — Shared Lesson & Tadabbur Warm Dark Mode Layer
    Loaded by all 33 lesson HTML files (lessons/* and tadabbur/*).
-   Provides shared base rules, font-scaling, and Warm Dark Mode overrides.
+   Provides shared base rules, Kalpurush Bangla font, font-scaling, and Warm Dark Mode overrides.
    ========================================================================== */
+
+@font-face {
+  font-family: 'Kalpurush';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/kalpurush.woff2') format('woff2');
+}
+
+:root {
+  --font-headline: 'Kalpurush', 'Noto Serif Bengali', 'Cormorant Garamond', serif;
+  --font-body: 'Kalpurush', 'Noto Sans Bengali', 'Plus Jakarta Sans', sans-serif;
+  --font-label: 'Kalpurush', 'Noto Sans Bengali', 'Plus Jakarta Sans', sans-serif;
+}
 
 *, *::before, *::after { box-sizing: border-box; }
 button, input, select, textarea { font-family: inherit; }
