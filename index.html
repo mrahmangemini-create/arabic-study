@@ -164,15 +164,76 @@
     }
 
     .nav-text-link {
+      position: relative;
       font-size: 14px;
       font-weight: 600;
       color: var(--ink-muted);
       text-decoration: none;
+      padding: 4px 0;
       transition: color 0.15s ease;
     }
 
     .nav-text-link:hover {
       color: var(--primary);
+    }
+
+    .nav-text-link.is-active {
+      color: var(--primary-ink);
+      font-weight: 700;
+    }
+
+    .nav-text-link.is-active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 2px;
+      border-radius: 999px;
+      background: var(--primary);
+    }
+
+    #features, #curriculum, #faq {
+      scroll-margin-top: 76px;
+    }
+
+    .back-to-top-btn {
+      position: fixed;
+      right: 20px;
+      bottom: 22px;
+      z-index: 90;
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-card);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.2s ease, transform 0.2s ease, border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .back-to-top-btn.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .back-to-top-btn:hover {
+      border-color: var(--primary-border);
+      background: var(--surface-low);
+      color: var(--primary-ink);
+    }
+
+    .back-to-top-btn svg {
+      width: 20px;
+      height: 20px;
     }
 
     .header-actions {
@@ -1965,6 +2026,10 @@
     </div>
   </footer>
 
+  <button type="button" class="back-to-top-btn" id="backToTopBtn" aria-label="পৃষ্ঠার উপরে যান" title="উপরে যান">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+  </button>
+
   <script>
     const EYE_OPEN_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>`;
     const EYE_OFF_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/></svg>`;
@@ -2529,6 +2594,60 @@
     });
 
     renderSessionUI();
+    (function setupScrollSpyAndBackToTop() {
+      const topBtn = document.getElementById("backToTopBtn");
+      const navLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
+      const sections = navLinks
+        .map((a) => document.getElementById(a.getAttribute("href").slice(1)))
+        .filter(Boolean);
+
+      function setActiveLink(id) {
+        navLinks.forEach((a) => {
+          const match = id && a.getAttribute("href") === `#${id}`;
+          a.classList.toggle("is-active", !!match);
+          if (match) {
+            a.setAttribute("aria-current", "location");
+          } else {
+            a.removeAttribute("aria-current");
+          }
+        });
+      }
+
+      if (topBtn) {
+        topBtn.addEventListener("click", () => {
+          const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+        });
+      }
+
+      function onScroll() {
+        const y = window.scrollY || window.pageYOffset || 0;
+        if (topBtn) {
+          topBtn.classList.toggle("is-visible", y > 360);
+        }
+        if (y < 240) {
+          setActiveLink("");
+        }
+      }
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+
+      if ("IntersectionObserver" in window && sections.length > 0) {
+        const observer = new IntersectionObserver((entries) => {
+          const visible = entries
+            .filter((e) => e.isIntersecting)
+            .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+          if (visible.length > 0 && (window.scrollY || 0) >= 240) {
+            setActiveLink(visible[0].target.id);
+          }
+        }, {
+          rootMargin: "-20% 0px -55% 0px",
+          threshold: [0.1, 0.35, 0.6]
+        });
+        sections.forEach((sec) => observer.observe(sec));
+      }
+    })();
+
     loadCurriculumStats();
 
     // WAI-ARIA keyboard navigation for Auth Tabs
