@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light" />
   <script>try{var t=localStorage.getItem("bdb-theme");if(t==="dark"||t==="light"){document.documentElement.dataset.theme=t;document.querySelector('meta[name="color-scheme"]').content=t;}}catch(_){}</script>
-  <link rel="stylesheet" href="tokens.css?v=20261226-6" />
+  <link rel="stylesheet" href="tokens.css?v=20261226-7" />
   <script src="theme.js?v=20261226-1" defer></script>
   <title>বাইয়্যানা ড্রিম বাঙলা — ইন্টারঅ্যাকটিভ স্টাডি পোর্টাল</title>
   <meta name="description" content="বাইয়্যানা ড্রিম বাঙলা — শিক্ষার্থীদের ইন্টারঅ্যাকটিভ আরবি ব্যাকরণ ও তাদাব্বুরে কুরআন স্টাডি পোর্টাল।" />
@@ -1313,7 +1313,14 @@
         </div>
       </div>
     </div>
-    <div class="lesson-list" id="lessonList"></div>
+    <div class="lesson-list" id="lessonList">
+      <div class="u-mt-10" style="padding:0 12px;" aria-hidden="true">
+        <span class="skeleton skeleton-line lg w-80"></span>
+        <span class="skeleton skeleton-line w-100"></span>
+        <span class="skeleton skeleton-line w-60"></span>
+        <span class="skeleton skeleton-line w-80"></span>
+      </div>
+    </div>
   </aside>
 
   <main class="main">
@@ -1349,7 +1356,17 @@
     </nav>
 
     <div class="viewer-wrapper">
-      <div class="loader" id="loader">স্টাডি গাইড লোড হচ্ছে...</div>
+      <div class="loader" id="loader" role="status" aria-live="polite">
+        <div class="skeleton-lesson-card" aria-hidden="true">
+          <span class="skeleton skeleton-line w-40"></span>
+          <span class="skeleton skeleton-line lg w-80" style="margin-top:14px;"></span>
+          <span class="skeleton skeleton-line w-100" style="margin-top:18px;"></span>
+          <span class="skeleton skeleton-line w-100"></span>
+          <span class="skeleton skeleton-line w-80"></span>
+          <span class="skeleton skeleton-line w-60"></span>
+          <div class="skeleton-loader-caption">স্টাডি গাইড লোড হচ্ছে...</div>
+        </div>
+      </div>
       <iframe id="studyViewer" title="Interactive Study Content"></iframe>
     </div>
 

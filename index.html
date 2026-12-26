@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light" />
   <script>try{var t=localStorage.getItem("bdb-theme");if(t==="dark"||t==="light"){document.documentElement.dataset.theme=t;document.querySelector('meta[name="color-scheme"]').content=t;}}catch(_){}</script>
-  <link rel="stylesheet" href="tokens.css?v=20261226-6" />
+  <link rel="stylesheet" href="tokens.css?v=20261226-7" />
   <script src="theme.js?v=20261226-1" defer></script>
   <title>বাইয়্যানা ড্রিম বাঙলা — হোম ও স্টুডেন্ট লগইন</title>
   <meta name="description" content="শিক্ষক ছাড়াই সহজ বাংলায় কুরআনের আরবি ব্যাকরণ (ইসম, ফি‘ল, মুসলিমুন ছক, সর্বনাম ও ইদাফা) এবং সূরা আন-নাস (৭ পর্ব) ও সূরা আল-কাহফ তাদাব্বুর (৪ পর্ব) শেখার ইন্টারঅ্যাকটিভ স্ব-শিক্ষণ পোর্টাল।" />
@@ -1400,11 +1400,11 @@
 
           <div class="stats-row" aria-label="পাঠ্যক্রম পরিসংখ্যান">
             <div class="stat-chip">
-              <div class="stat-value" id="statLessons">...</div>
+              <div class="stat-value" id="statLessons"><span class="skeleton skeleton-stat" aria-label="লোড হচ্ছে"></span></div>
               <div class="stat-label">ইন্টারঅ্যাকটিভ পাঠ</div>
             </div>
             <div class="stat-chip">
-              <div class="stat-value" id="statMenus">...</div>
+              <div class="stat-value" id="statMenus"><span class="skeleton skeleton-stat" aria-label="লোড হচ্ছে"></span></div>
               <div class="stat-label">সুশৃঙ্খল অধ্যায়</div>
             </div>
             <div class="stat-chip">
@@ -1842,11 +1842,34 @@
           </p>
         </div>
 
-        <div class="curriculum-grid" id="curriculumPreviewGrid">
-          <article class="chapter-card">
-            <div class="chapter-card-top">
-              <h3>পাঠ্যক্রম লোড হচ্ছে...</h3>
-            </div>
+        <div class="curriculum-grid" id="curriculumPreviewGrid" aria-busy="true" aria-label="পাঠ্যক্রম লোড হচ্ছে">
+          <article class="chapter-card" aria-hidden="true">
+            <span class="skeleton skeleton-line w-40"></span>
+            <span class="skeleton skeleton-line lg w-80" style="margin-top:12px;"></span>
+            <span class="skeleton skeleton-line w-100" style="margin-top:16px;"></span>
+            <span class="skeleton skeleton-line w-80"></span>
+            <span class="skeleton skeleton-line w-60"></span>
+          </article>
+          <article class="chapter-card" aria-hidden="true">
+            <span class="skeleton skeleton-line w-40"></span>
+            <span class="skeleton skeleton-line lg w-80" style="margin-top:12px;"></span>
+            <span class="skeleton skeleton-line w-100" style="margin-top:16px;"></span>
+            <span class="skeleton skeleton-line w-80"></span>
+            <span class="skeleton skeleton-line w-60"></span>
+          </article>
+          <article class="chapter-card" aria-hidden="true">
+            <span class="skeleton skeleton-line w-40"></span>
+            <span class="skeleton skeleton-line lg w-80" style="margin-top:12px;"></span>
+            <span class="skeleton skeleton-line w-100" style="margin-top:16px;"></span>
+            <span class="skeleton skeleton-line w-80"></span>
+            <span class="skeleton skeleton-line w-60"></span>
+          </article>
+          <article class="chapter-card" aria-hidden="true">
+            <span class="skeleton skeleton-line w-40"></span>
+            <span class="skeleton skeleton-line lg w-80" style="margin-top:12px;"></span>
+            <span class="skeleton skeleton-line w-100" style="margin-top:16px;"></span>
+            <span class="skeleton skeleton-line w-80"></span>
+            <span class="skeleton skeleton-line w-60"></span>
           </article>
         </div>
       </div>
@@ -2174,11 +2197,13 @@
       const isLoggedIn = !!(window.AuthService && window.AuthService.getSession());
       LAST_RENDERED_MENUS = Array.isArray(menus) ? menus : [];
       if (!menus || menus.length === 0) {
+        grid.removeAttribute("aria-busy");
         grid.innerHTML = "";
         return;
       }
 
       const subjectCounters = {};
+      grid.removeAttribute("aria-busy");
       grid.innerHTML = menus.map((menu, mIdx) => {
         const subjectKey = menu.subjectKey || "grammar";
         if (!subjectCounters[subjectKey]) subjectCounters[subjectKey] = 0;
@@ -2344,8 +2369,8 @@
         }
       } catch (e) {}
 
-      if (lessonsEl.textContent === "...") lessonsEl.textContent = "—";
-      if (menusEl.textContent === "...") menusEl.textContent = "—";
+      if (lessonsEl.querySelector(".skeleton")) lessonsEl.textContent = "—";
+      if (menusEl.querySelector(".skeleton")) menusEl.textContent = "—";
     }
 
     document.getElementById("loginForm").addEventListener("submit", async (e) => {

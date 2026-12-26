@@ -385,6 +385,61 @@
 .u-cell-empty-sm { text-align: center; padding: 20px; color: var(--ink-muted); }
 .u-cell-error { text-align: center; padding: 20px; color: var(--danger); }
 
+/* Shared Skeleton Shimmer Loaders */
+@keyframes bdb-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.skeleton {
+  display: block;
+  border-radius: 8px;
+  background: linear-gradient(
+    90deg,
+    var(--surface-low) 25%,
+    var(--surface-mid) 50%,
+    var(--surface-low) 75%
+  );
+  background-size: 200% 100%;
+  animation: bdb-shimmer 1.4s ease-in-out infinite;
+}
+
+.skeleton-stat {
+  display: inline-block;
+  width: 52px;
+  height: 26px;
+  border-radius: 8px;
+  vertical-align: middle;
+}
+
+.skeleton-line {
+  height: 13px;
+  margin-top: 10px;
+}
+
+.skeleton-line.lg { height: 20px; margin-top: 0; }
+.skeleton-line.w-40 { width: 40%; }
+.skeleton-line.w-60 { width: 60%; }
+.skeleton-line.w-80 { width: 80%; }
+.skeleton-line.w-100 { width: 100%; }
+
+.skeleton-lesson-card {
+  width: min(640px, calc(100% - 32px));
+  background: var(--surface-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.skeleton-loader-caption {
+  margin-top: 16px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
 /* Legacy scrollbar fallback for browsers without scrollbar-color */
 @supports not (scrollbar-color: auto) {
   ::-webkit-scrollbar {
