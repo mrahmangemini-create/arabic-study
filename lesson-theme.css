@@ -254,6 +254,26 @@
 @media print {
   .lesson-floating-controls,
   .lesson-theme-fab { display: none !important; }
+  :root,
+  :root[data-theme="dark"] {
+    color-scheme: light !important;
+    --background: #ffffff !important;
+    --surface-card: #ffffff !important;
+    --surface-card-pure: #ffffff !important;
+    --surface-card-white: #ffffff !important;
+    --surface-white: #ffffff !important;
+    --surface-low: #f7f7f7 !important;
+    --surface-container-low: #f7f7f7 !important;
+    --surface-container: #f0f0f0 !important;
+    --on-surface: #111111 !important;
+    --on-surface-variant: #333333 !important;
+    --on-surface-muted: #333333 !important;
+    --outline-variant: #cccccc !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

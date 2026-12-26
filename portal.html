@@ -1269,6 +1269,7 @@
         <button type="button" class="nav-btn hide-mobile" id="prevBtn" onclick="navigateLesson(-1)" title="আগের পাঠ (কীবোর্ড: ←)" disabled>← আগেরটি</button>
         <button type="button" class="nav-btn hide-mobile" id="nextBtn" onclick="navigateLesson(1)" title="পরবর্তী পাঠ (কীবোর্ড: →)" disabled>পরবর্তী →</button>
         <a class="nav-btn hide-mobile" id="newTabBtn" href="#" target="_blank" rel="noopener noreferrer" title="নতুন ট্যাবে খুলুন">↗</a>
+        <button type="button" class="nav-btn hide-mobile" id="printLessonBtn" onclick="printCurrentLesson()" aria-label="পাঠ প্রিন্ট বা PDF সেভ করুন" title="পাঠ প্রিন্ট / PDF সেভ করুন"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></button>
         <button type="button" class="nav-btn hide-mobile" onclick="logoutPortal()" title="লগআউট করুন">লগআউট</button>
         <div class="font-scale-group" role="group" aria-label="পাঠের লেখার আকার">
           <button type="button" class="font-scale-btn" data-font-dec aria-label="লেখা ছোট করুন" title="লেখা ছোট করুন">A-</button>
@@ -1566,6 +1567,17 @@
         newTabBtn.href = lessonFile;
         if (newTabBtnMobile) newTabBtnMobile.href = lessonFile;
       }
+    }
+
+    function printCurrentLesson() {
+      try {
+        if (viewerEl && viewerEl.contentWindow) {
+          viewerEl.contentWindow.focus();
+          viewerEl.contentWindow.print();
+          return;
+        }
+      } catch (_) {}
+      window.print();
     }
 
     // অ্যাডমিন বাটন কন্ট্রোল (শুধুমাত্র টোকেন সেভ থাকলে বা #admin দিলে বা ৫ বার ট্যাপ করলে দেখাবে)
