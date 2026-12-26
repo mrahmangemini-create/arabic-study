@@ -1,13 +1,17 @@
 /* ==========================================================================
    বাইয়্যানা ড্রিম বাঙলা — Shared Lesson & Tadabbur Warm Dark Mode Layer
    Loaded by all 33 lesson HTML files (lessons/* and tadabbur/*).
-   Provides shared base rules, Tiro Bangla + Hind Siliguri fonts, font-scaling, and Warm Dark Mode overrides.
+   Provides shared base rules, unified Hind Siliguri Bangla font, font-scaling, and Warm Dark Mode overrides.
    ========================================================================== */
 
 :root {
-  --font-headline: 'Tiro Bangla', 'Noto Serif Bengali', 'Cormorant Garamond', serif;
-  --font-body: 'Hind Siliguri', 'Noto Sans Bengali', 'Plus Jakarta Sans', sans-serif;
-  --font-label: 'Hind Siliguri', 'Noto Sans Bengali', 'Plus Jakarta Sans', sans-serif;
+  --font-headline: 'Hind Siliguri', sans-serif;
+  --font-body: 'Hind Siliguri', sans-serif;
+  --font-label: 'Hind Siliguri', sans-serif;
+  --font-numeral: 'Hind Siliguri', sans-serif;
+  --font-latin-label: 'Hind Siliguri', sans-serif;
+  --font-latin-display: 'Hind Siliguri', sans-serif;
+  --font-serif-latin: 'Hind Siliguri', sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
