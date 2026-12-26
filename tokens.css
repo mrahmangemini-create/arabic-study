@@ -3,27 +3,10 @@
    Supports Light (editorial parchment default) and Warm Dark Mode.
    ========================================================================== */
 
-@font-face {
-  font-family: 'Kalpurush';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url('/fonts/kalpurush.woff2') format('woff2');
-}
-
-body {
-  font-weight: 600;
-  font-synthesis-weight: auto;
-}
-
-[lang="ar"], .arabic {
-  font-weight: 400;
-}
-
 :root {
   color-scheme: light;
-  --font-bn: 'Kalpurush', 'Noto Sans Bengali', sans-serif;
-  --font-bn-serif: 'Kalpurush', 'Noto Serif Bengali', serif;
+  --font-bn: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+  --font-bn-serif: 'Tiro Bangla', 'Noto Serif Bengali', serif;
 
   /* Surfaces */
   --bg: #f9f3eb;
