@@ -1538,7 +1538,7 @@
   <main class="main">
     <header class="topbar">
       <div class="topbar-left">
-        <button type="button" class="icon-btn" onclick="toggleSidebar()" title="মেনু চালু/বন্ধ করুন" aria-label="পাঠের মেনু চালু বা বন্ধ করুন"><svg class="ui-icon ui-icon-md" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        <button type="button" class="icon-btn" id="sidebarToggleBtn" onclick="toggleSidebar()" title="মেনু চালু/বন্ধ করুন" aria-label="পাঠের মেনু চালু বা বন্ধ করুন" aria-expanded="true"><svg class="ui-icon ui-icon-md" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
         <h1 class="current-title" id="currentTitle">লোড হচ্ছে...</h1>
       </div>
       <div class="nav-controls">
@@ -1849,6 +1849,16 @@
     let preLoadBridgePoll = null;
 
     const sidebarEl = document.getElementById("sidebar");
+    const SIDEBAR_COLLAPSED_KEY = "bdb_desktop_sidebar_collapsed_v1";
+    (function restoreDesktopSidebarState() {
+      try {
+        if (window.innerWidth > 768 && localStorage.getItem(SIDEBAR_COLLAPSED_KEY) === "1") {
+          sidebarEl.classList.add("collapsed");
+          const btn = document.getElementById("sidebarToggleBtn");
+          if (btn) btn.setAttribute("aria-expanded", "false");
+        }
+      } catch (e) {}
+    })();
     const overlayEl = document.getElementById("overlay");
     const lessonListEl = document.getElementById("lessonList");
     const searchInputEl = document.getElementById("searchInput");
@@ -3169,7 +3179,13 @@
         sidebarEl.classList.toggle("open", shouldOpen);
         overlayEl.classList.toggle("open", shouldOpen);
       } else {
-        sidebarEl.classList.toggle("collapsed");
+        const shouldCollapse = typeof forceState === "boolean" ? !forceState : !sidebarEl.classList.contains("collapsed");
+        sidebarEl.classList.toggle("collapsed", shouldCollapse);
+        try {
+          localStorage.setItem(SIDEBAR_COLLAPSED_KEY, shouldCollapse ? "1" : "0");
+        } catch (e) {}
+        const btn = document.getElementById("sidebarToggleBtn");
+        if (btn) btn.setAttribute("aria-expanded", String(!shouldCollapse));
       }
     }
 
