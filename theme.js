@@ -213,6 +213,10 @@
         applyFontScale(e.newValue === null ? 1 : e.newValue);
       }
     });
+
+    if (window.self === window.top && "serviceWorker" in navigator) {
+      navigator.serviceWorker.register("/sw.js").catch(() => {});
+    }
   }
 
   window.ThemeService = {

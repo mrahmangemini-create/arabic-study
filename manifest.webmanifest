@@ -1,0 +1,33 @@
+{
+  "name": "বাইয়্যানা ড্রিম বাঙলা",
+  "short_name": "বাইয়্যানা ড্রিম",
+  "description": "কুরআনের ভাষা আরবি ব্যাকরণ ও তাদাব্বুরে কুরআন শেখার স্ব-শিক্ষণ পোর্টাল",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f9f3eb",
+  "theme_color": "#b84a24",
+  "lang": "bn",
+  "dir": "ltr",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
