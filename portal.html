@@ -318,6 +318,37 @@
       font-size: 11px;
       color: var(--ink-muted);
     }
+    .study-streak-row {
+      margin-top: 8px;
+      padding-top: 7px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11.5px;
+    }
+    .study-streak-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--primary-container-soft);
+      border: 1px solid var(--primary-border-soft);
+      color: var(--primary-ink);
+      font-weight: 700;
+    }
+    .study-streak-badge .ui-icon {
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+    .study-streak-best {
+      color: var(--ink-muted);
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
     .menu-badge.all-done {
       background: var(--tertiary-light);
       color: var(--tertiary);
@@ -1301,6 +1332,13 @@
           <span id="completedLessonsCount">০ / ০টি পাঠ সম্পন্ন</span>
           <span id="progressSyncHint">অটো-সেভ চালু</span>
         </div>
+        <div class="study-streak-row" id="studyStreakRow" title="প্রতিদিন অন্তত একটি পাঠ পড়লে ধারাবাহিকতা বাড়বে">
+          <span class="study-streak-badge" id="studyStreakBadge">
+            <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.5 3.2-1.5 5.2-3 7-1.3 1.5-2 3-2 4.8A5 5 0 0 0 12 19a5 5 0 0 0 5-5.2c0-2.5-1.4-4.7-3.2-6.5-.3 1.6-1 2.7-1.8 3.2.2-2.2.3-5.2 0-8.5Z"/></svg>
+            <span id="studyStreakText">১ দিনের ধারাবাহিকতা</span>
+          </span>
+          <span class="study-streak-best" id="studyStreakBest">সর্বোচ্চ: ১ দিন</span>
+        </div>
       </div>
       <input
         type="search"
@@ -1850,6 +1888,72 @@
     function setSyncHint(text) {
       const el = document.getElementById("progressSyncHint");
       if (el) el.textContent = text;
+    }
+
+    function getLocalDateKey(d = new Date()) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function getStreakStorageKey() {
+      const rawUser = (PORTAL_SESSION && PORTAL_SESSION.username) ? PORTAL_SESSION.username : "guest";
+      const normUser = (window.AuthService && window.AuthService.normalizeUsername)
+        ? window.AuthService.normalizeUsername(rawUser)
+        : String(rawUser).trim().toLowerCase();
+      return `bayyinah_streak_${normUser || "guest"}_v1`;
+    }
+
+    function readStudyStreak() {
+      try {
+        const raw = localStorage.getItem(getStreakStorageKey());
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") {
+            return {
+              current: Math.max(0, Number(parsed.current) || 0),
+              best: Math.max(0, Number(parsed.best) || 0),
+              lastDate: typeof parsed.lastDate === "string" ? parsed.lastDate : ""
+            };
+          }
+        }
+      } catch (e) {}
+      return { current: 0, best: 0, lastDate: "" };
+    }
+
+    function renderStudyStreak(data = readStudyStreak()) {
+      const textEl = document.getElementById("studyStreakText");
+      const bestEl = document.getElementById("studyStreakBest");
+      const cur = Math.max(1, Number(data.current) || 1);
+      const best = Math.max(cur, Number(data.best) || cur);
+      if (textEl) {
+        textEl.textContent = `${toBanglaDigits(cur)} দিনের ধারাবাহিকতা`;
+      }
+      if (bestEl) {
+        bestEl.textContent = `সর্বোচ্চ: ${toBanglaDigits(best)} দিন`;
+      }
+    }
+
+    function recordStudyActivity() {
+      const now = new Date();
+      const todayKey = getLocalDateKey(now);
+      const yesterdayKey = getLocalDateKey(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1));
+      const data = readStudyStreak();
+
+      if (data.lastDate !== todayKey) {
+        if (data.lastDate === yesterdayKey) {
+          data.current = (data.current || 0) + 1;
+        } else {
+          data.current = 1;
+        }
+        data.lastDate = todayKey;
+        data.best = Math.max(data.best || 0, data.current);
+        try {
+          localStorage.setItem(getStreakStorageKey(), JSON.stringify(data));
+        } catch (e) {}
+      }
+      renderStudyStreak(data);
     }
 
     async function flushLessonProgress(lessonId) {
@@ -2781,6 +2885,7 @@
       currentIndex = index;
       const lesson = FLAT_LESSONS[index];
       saveLastLessonId(activeSubject, lesson.id);
+      recordStudyActivity();
       updateBookmarkUI();
 
       openMenuIds.add(lesson.menuId);
