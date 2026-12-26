@@ -274,9 +274,57 @@ header { position: static !important; }
 :root[data-theme="dark"] .lesson-theme-fab .icon-sun { display: block; }
 :root[data-theme="dark"] .lesson-theme-fab .icon-moon { display: none; }
 
+.lesson-back-to-top {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 95;
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  border: 1px solid var(--outline-variant, #d6ccc2);
+  background: var(--surface-card, #ffffff);
+  color: var(--on-surface, #261b15);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(38, 27, 21, 0.14);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity 0.2s ease, transform 0.2s ease, border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+body:has(.lesson-floating-controls) .lesson-back-to-top {
+  bottom: 74px;
+}
+
+.lesson-back-to-top.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.lesson-back-to-top:hover {
+  border-color: var(--primary, #b84a24);
+  color: var(--primary, #b84a24);
+}
+
+.lesson-back-to-top svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 @media print {
   .lesson-floating-controls,
-  .lesson-theme-fab { display: none !important; }
+  .lesson-theme-fab,
+  .lesson-back-to-top { display: none !important; }
   :root,
   :root[data-theme="dark"] {
     color-scheme: light !important;

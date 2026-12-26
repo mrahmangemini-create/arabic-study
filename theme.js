@@ -177,6 +177,31 @@
     syncFontControls();
   }
 
+  function injectLessonBackToTopIfNeeded() {
+    if (!document.querySelector('link[href*="lesson-theme.css"]')) return;
+    if (document.querySelector(".lesson-back-to-top")) return;
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "lesson-back-to-top";
+    btn.setAttribute("aria-label", "পাঠের উপরে ফিরুন");
+    btn.setAttribute("title", "উপরে ফিরুন");
+    btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg>';
+
+    const updateVisibility = () => {
+      btn.classList.toggle("is-visible", window.scrollY > 320);
+    };
+
+    btn.addEventListener("click", () => {
+      const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+    });
+
+    document.body.appendChild(btn);
+    window.addEventListener("scroll", updateVisibility, { passive: true });
+    updateVisibility();
+  }
+
   let deferredInstallPrompt = null;
 
   function isStandaloneMode() {
@@ -228,6 +253,7 @@
     applyTheme(theme);
     applyFontScale(scale);
     injectStandaloneControlsIfNeeded();
+    injectLessonBackToTopIfNeeded();
     syncInstallButtons();
 
     document.querySelectorAll("iframe").forEach((frame) => {
