@@ -802,6 +802,89 @@
     }
     .prog-bar > span { display: block; height: 100%; background: var(--tertiary); }
 
+    .analytics-toolbar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .analytics-chip {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .analytics-chip.is-active {
+      background: var(--primary-container-soft);
+      border-color: var(--primary-border);
+      color: var(--primary-ink);
+      font-weight: 700;
+    }
+    .analytics-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      max-height: 430px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .analytics-row {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-white);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .analytics-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .analytics-lesson-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .analytics-lesson-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+    .analytics-subj-pill {
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--surface-mid);
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .analytics-track {
+      width: 100%;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--surface-mid);
+      overflow: hidden;
+    }
+    .analytics-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+    .analytics-fill.tier-high { background: var(--tertiary); }
+    .analytics-fill.tier-mid { background: var(--primary); }
+    .analytics-fill.tier-low { background: #c88a2e; }
+
     /* Native Dialog (Modern Web Guidance) */
     dialog {
       margin: auto;
@@ -1106,6 +1189,22 @@
             <span><span class="quick-title">রোল ও অডিট লগ</span><br><span class="quick-sub">সাব-অ্যাডমিন যুক্ত ও কার্যক্রম দেখা</span></span>
           </button>
         </div>
+      </div>
+
+      <div class="panel-card" id="lessonAnalyticsCard" style="margin-top:16px;">
+        <div class="panel-head">
+          <div>
+            <h2>পাঠভিত্তিক সমাপ্তি অ্যানালিটিক্স</h2>
+            <p class="panel-desc">কোন পাঠ কত শতাংশ শিক্ষার্থী সম্পন্ন করেছেন তার ভিজ্যুয়াল চিত্র।</p>
+          </div>
+          <div class="analytics-toolbar">
+            <button type="button" class="analytics-chip is-active" data-analytics-subj="all" onclick="setAnalyticsSubject('all')">সব</button>
+            <button type="button" class="analytics-chip" data-analytics-subj="আরবি ব্যাকরণ" onclick="setAnalyticsSubject('আরবি ব্যাকরণ')">ব্যাকরণ</button>
+            <button type="button" class="analytics-chip" data-analytics-subj="তাদাব্বুরে কুরআন" onclick="setAnalyticsSubject('তাদাব্বুরে কুরআন')">তাদাব্বুর</button>
+            <button type="button" class="btn btn-sm" onclick="loadLessonAnalyticsUI(true)">↻ বিশ্লেষণ</button>
+          </div>
+        </div>
+        <div id="lessonAnalyticsBody" class="muted-empty">তথ্য লোড হচ্ছে...</div>
       </div>
 
       <div class="panel-card" style="margin-top:16px;">
@@ -1603,7 +1702,9 @@
         editingRoleIsNew: true,
         editingLessonPath: null,
         editingLessonSha: null,
-        activeTab: "overview"
+        activeTab: "overview",
+        analyticsCache: null,
+        analyticsSubject: "all"
       };
 
       const ROLE_LABELS = {
@@ -1943,6 +2044,112 @@
           jobs.push(loadGithubSecretUI());
         }
         await Promise.allSettled(jobs);
+        loadLessonAnalyticsUI(false);
+      };
+
+      window.setAnalyticsSubject = function (subj) {
+        state.analyticsSubject = subj || "all";
+        document.querySelectorAll("[data-analytics-subj]").forEach((btn) => {
+          btn.classList.toggle("is-active", btn.getAttribute("data-analytics-subj") === state.analyticsSubject);
+        });
+        renderLessonAnalytics();
+      };
+
+      function renderLessonAnalytics() {
+        const body = document.getElementById("lessonAnalyticsBody");
+        if (!body) return;
+        const rows = state.analyticsCache;
+        if (!rows) {
+          body.className = "muted-empty";
+          body.textContent = "তথ্য লোড হচ্ছে...";
+          return;
+        }
+        const filtered = state.analyticsSubject === "all"
+          ? rows
+          : rows.filter((r) => r.subject === state.analyticsSubject);
+        if (!filtered.length) {
+          body.className = "muted-empty";
+          body.textContent = "এই বিভাগে কোনো পাঠ পাওয়া যায়নি।";
+          return;
+        }
+        body.className = "analytics-list";
+        body.innerHTML = filtered.map((r) => {
+          const tier = r.completionRate >= 70 ? "tier-high" : r.completionRate >= 30 ? "tier-mid" : "tier-low";
+          return `
+            <div class="analytics-row">
+              <div class="analytics-row-top">
+                <span class="analytics-lesson-title">${esc(r.title)}</span>
+                <span class="analytics-lesson-meta">
+                  <span class="analytics-subj-pill">${esc(r.subject)}</span>
+                  <span>${bnDigits(r.completedCount)}/${bnDigits(r.totalStudents)} জন</span>
+                  <strong>${bnDigits(r.completionRate)}%</strong>
+                </span>
+              </div>
+              <div class="analytics-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${r.completionRate}" aria-label="${esc(r.title)}">
+                <div class="analytics-fill ${tier}" style="width:${r.completionRate}%"></div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      window.loadLessonAnalyticsUI = async function (forceRefresh = false) {
+        const body = document.getElementById("lessonAnalyticsBody");
+        if (!body) return;
+        if (!state.auth || !state.auth.permissions.students) {
+          body.className = "muted-empty";
+          body.textContent = "অ্যানালিটিক্স দেখার অনুমতি প্রয়োজন।";
+          return;
+        }
+        if (state.analyticsCache && !forceRefresh) {
+          renderLessonAnalytics();
+          return;
+        }
+        const students = state.students || [];
+        const catalog = state.allLessonCatalog || [];
+        if (!students.length || !catalog.length) {
+          body.className = "muted-empty";
+          body.textContent = "শিক্ষার্থী বা পাঠের তালিকা পাওয়া যায়নি।";
+          return;
+        }
+        body.className = "muted-empty";
+        body.textContent = `${bnDigits(students.length)} জন শিক্ষার্থীর পাঠ সমাপ্তি বিশ্লেষণ করা হচ্ছে...`;
+
+        const counts = new Map();
+        catalog.forEach((l) => counts.set(l.id, 0));
+
+        const chunkSize = 8;
+        for (let i = 0; i < students.length; i += chunkSize) {
+          const slice = students.slice(i, i + chunkSize);
+          const maps = await Promise.all(
+            slice.map((s) => window.AdminService.loadStudentProgress(s.username).catch(() => ({})))
+          );
+          maps.forEach((map) => {
+            if (!map || typeof map !== "object") return;
+            catalog.forEach((l) => {
+              const rec = map[l.id];
+              const pct = rec ? Math.round(Number(rec.percent) || 0) : 0;
+              if (rec && (rec.completed || rec.manualCompleted || pct >= 100)) {
+                counts.set(l.id, (counts.get(l.id) || 0) + 1);
+              }
+            });
+          });
+        }
+
+        const total = students.length;
+        state.analyticsCache = catalog.map((l) => {
+          const completedCount = counts.get(l.id) || 0;
+          const completionRate = total > 0 ? Math.round((completedCount / total) * 100) : 0;
+          return {
+            id: l.id,
+            title: l.title || l.id,
+            subject: l.subject || "পাঠ",
+            completedCount,
+            totalStudents: total,
+            completionRate
+          };
+        });
+        renderLessonAnalytics();
       };
 
       async function loadLessonCatalog() {
