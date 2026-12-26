@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>সূরা আল-কাহাফ: অবতরণের প্রেক্ষাপট — ৩ডি ইন্টারেক্টিভ পাঠ</title>
+  <title>সূরা আল-কাহাফ: অবতরণের প্রেক্ষাপট — ইন্টারেক্টিভ পাঠ</title>
 
   <!-- বাংলা ও আরবি ফন্ট (Tiro Bangla এবং Amiri) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -16,9 +16,7 @@
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Three.js CDN (r128) -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-
-  <style>
+<style>
     /* =====================================================================
        ১. মূল ডিজাইন টোকেন ও থিম ভেরিয়েবল (ডার্ক ও লাইট উভয়ের জন্যই উচ্চ কনট্রাস্ট)
        ===================================================================== */
@@ -699,12 +697,181 @@
       border-bottom: none;
     }
   </style>
+
+  <style id="clean-no3d-theme">
+    /* ===== Clean Non-3D High-Contrast Colorful Theme (Light & Dark) ===== */
+    html[data-theme="light"] {
+      --bg-fallback: #f8fafc;
+      --text-main: #0f172a;
+      --text-primary: #0f172a;
+      --text-muted: #334155;
+      --text-secondary: #334155;
+      --text-shadow-main: none;
+      --glass-topbar: #ffffff;
+      --glass-bottombar: #ffffff;
+      --glass-panel: #ffffff;
+      --glass-panel-strong: #ffffff;
+      --glass-card: #f8fafc;
+      --glass-input: #ffffff;
+      --glass-border: #cbd5e1;
+      --shadow-elev: 0 2px 10px rgba(15, 23, 42, 0.06);
+      --grad-gold: linear-gradient(92deg, #78350f 0%, #b45309 52%, #c2410c 100%);
+      --grad-cyan: linear-gradient(92deg, #0c4a6e 0%, #0369a1 52%, #3730a3 100%);
+      --grad-emerald: linear-gradient(92deg, #064e3b 0%, #047857 52%, #0f766e 100%);
+      --grad-violet: linear-gradient(92deg, #581c87 0%, #7e22ce 52%, #4338ca 100%);
+      --grad-rose: linear-gradient(92deg, #881337 0%, #be123c 52%, #b45309 100%);
+    }
+
+    html[data-theme="dark"] {
+      --bg-fallback: #0b1120;
+      --text-main: #f1f5f9;
+      --text-primary: #f8fafc;
+      --text-muted: #cbd5e1;
+      --text-secondary: #cbd5e1;
+      --text-shadow-main: none;
+      --glass-topbar: #111827;
+      --glass-bottombar: #111827;
+      --glass-panel: #131c2e;
+      --glass-panel-strong: #111827;
+      --glass-card: #1a2438;
+      --glass-input: #0f172a;
+      --glass-border: rgba(148, 163, 184, 0.24);
+      --shadow-elev: 0 4px 16px rgba(0, 0, 0, 0.35);
+      --grad-gold: linear-gradient(92deg, #fde68a 0%, #fbbf24 52%, #fb923c 100%);
+      --grad-cyan: linear-gradient(92deg, #bae6fd 0%, #38bdf8 52%, #a5b4fc 100%);
+      --grad-emerald: linear-gradient(92deg, #a7f3d0 0%, #34d399 52%, #5eead4 100%);
+      --grad-violet: linear-gradient(92deg, #e9d5ff 0%, #c084fc 52%, #93c5fd 100%);
+      --grad-rose: linear-gradient(92deg, #fecdd3 0%, #fb7185 52%, #fcd34d 100%);
+    }
+
+    html, body {
+      background: var(--bg-fallback) !important;
+      color: var(--text-main) !important;
+    }
+
+    /* Hide all 3D-only elements */
+    #three-bg,
+    #bg-canvas,
+    #btn-3d-toggle,
+    #floating-3d-hud,
+    #floating-3d-lens,
+    #scene-caption-pill,
+    .drag-hint,
+    .hint-3d {
+      display: none !important;
+    }
+
+    /* Crisp solid surfaces — no distracting blur haze behind text */
+    .glass-bar,
+    .glass-topbar,
+    .glass-bottombar,
+    .glass-panel,
+    .glass-card,
+    #toast-box {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      text-shadow: none !important;
+    }
+
+    html[data-theme="light"] .glass-bar,
+    html[data-theme="light"] .glass-topbar,
+    html[data-theme="light"] .glass-bottombar,
+    html[data-theme="light"] .glass-panel {
+      background: #ffffff !important;
+      border-color: #cbd5e1 !important;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06) !important;
+    }
+
+    html[data-theme="light"] .glass-card {
+      background: #f8fafc !important;
+      border-color: #cbd5e1 !important;
+      box-shadow: none !important;
+    }
+
+    html[data-theme="dark"] .glass-bar,
+    html[data-theme="dark"] .glass-topbar,
+    html[data-theme="dark"] .glass-bottombar,
+    html[data-theme="dark"] .glass-panel {
+      background: #131c2e !important;
+      border-color: rgba(148, 163, 184, 0.24) !important;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35) !important;
+    }
+
+    html[data-theme="dark"] .glass-card {
+      background: #1a2438 !important;
+      border-color: rgba(148, 163, 184, 0.2) !important;
+      box-shadow: none !important;
+    }
+
+    /* Ensure high-contrast body text inside cards and inputs */
+    html[data-theme="light"] p,
+    html[data-theme="light"] li,
+    html[data-theme="light"] td,
+    html[data-theme="light"] summary,
+    html[data-theme="light"] label {
+      text-shadow: none !important;
+    }
+
+    html[data-theme="dark"] p,
+    html[data-theme="dark"] li,
+    html[data-theme="dark"] td,
+    html[data-theme="dark"] summary,
+    html[data-theme="dark"] label {
+      text-shadow: none !important;
+    }
+
+    /* Solid readable inputs & details */
+    html[data-theme="light"] textarea,
+    html[data-theme="light"] input[type="text"],
+    html[data-theme="light"] details.answer-reveal {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      border-color: #94a3b8 !important;
+    }
+
+    html[data-theme="dark"] textarea,
+    html[data-theme="dark"] input[type="text"],
+    html[data-theme="dark"] details.answer-reveal {
+      background: #0f172a !important;
+      color: #f8fafc !important;
+      border-color: rgba(148, 163, 184, 0.35) !important;
+    }
+
+    /* Keep colorful tint cards softly tinted and ultra-readable */
+    html[data-theme="light"] .tint-gold { background: #fffbeb !important; border-color: #fcd34d !important; }
+    html[data-theme="light"] .tint-emerald { background: #ecfdf5 !important; border-color: #6ee7b7 !important; }
+    html[data-theme="light"] .tint-cyan { background: #f0f9ff !important; border-color: #7dd3fc !important; }
+    html[data-theme="light"] .tint-rose { background: #fff1f2 !important; border-color: #fda4af !important; }
+    html[data-theme="light"] .tint-violet { background: #f5f3ff !important; border-color: #c4b5fd !important; }
+
+    html[data-theme="dark"] .tint-gold { background: rgba(120, 53, 15, 0.28) !important; border-color: rgba(251, 191, 36, 0.4) !important; }
+    html[data-theme="dark"] .tint-emerald { background: rgba(6, 78, 59, 0.32) !important; border-color: rgba(52, 211, 153, 0.4) !important; }
+    html[data-theme="dark"] .tint-cyan { background: rgba(12, 74, 110, 0.34) !important; border-color: rgba(56, 189, 248, 0.4) !important; }
+    html[data-theme="dark"] .tint-rose { background: rgba(136, 19, 55, 0.3) !important; border-color: rgba(251, 113, 133, 0.4) !important; }
+    html[data-theme="dark"] .tint-violet { background: rgba(88, 28, 135, 0.32) !important; border-color: rgba(192, 132, 252, 0.4) !important; }
+
+    /* Ensure colorful highlight badges stay crisp in both themes */
+    html[data-theme="light"] .hl-mark-gold { background: #fef3c7 !important; color: #78350f !important; }
+    html[data-theme="light"] .hl-mark-cyan { background: #e0f2fe !important; color: #0c4a6e !important; }
+    html[data-theme="light"] .hl-mark-emerald { background: #d1fae5 !important; color: #064e3b !important; }
+    html[data-theme="light"] .hl-mark-violet { background: #ede9fe !important; color: #4c1d95 !important; }
+    html[data-theme="light"] .hl-mark-rose { background: #ffe4e6 !important; color: #881337 !important; }
+
+    html[data-theme="dark"] .hl-mark-gold { background: rgba(245, 158, 11, 0.22) !important; color: #fde68a !important; }
+    html[data-theme="dark"] .hl-mark-cyan { background: rgba(14, 165, 233, 0.22) !important; color: #bae6fd !important; }
+    html[data-theme="dark"] .hl-mark-emerald { background: rgba(16, 185, 129, 0.22) !important; color: #a7f3d0 !important; }
+    html[data-theme="dark"] .hl-mark-violet { background: rgba(168, 85, 247, 0.24) !important; color: #e9d5ff !important; }
+    html[data-theme="dark"] .hl-mark-rose { background: rgba(244, 63, 94, 0.22) !important; color: #fecdd3 !important; }
+
+    /* Remove blurry text-shadow on colorful gradient headings */
+    .grad-text {
+      filter: none !important;
+    }
+  </style>
 </head>
 <body>
   <!-- পূর্ণ-স্ক্রিন Three.js ৩ডি ব্যাকগ্রাউন্ড ক্যানভাস -->
-  <canvas id="three-bg" aria-label="সূরা আল-কাহাফের প্রতীকী ৩ডি দৃশ্য"></canvas>
-
-  <!-- কাস্টম টোস্ট নোটিফিকেশন -->
+<!-- কাস্টম টোস্ট নোটিফিকেশন -->
   <div id="toast-box" role="status" aria-live="polite"></div>
 
   <!-- মূল অ্যাপ কন্টেইনার (পোর্টালের স্বয়ংক্রিয় ট্যাব-হাইজ্যাক প্রতিরোধে data-custom-nav="true") -->
@@ -800,7 +967,7 @@
             <div class="flex flex-wrap items-center gap-2.5 mb-3">
               <span class="hl-mark hl-mark-gold text-xs sm:text-sm">সূরা নং ১৮ • মাক্কী সূরা</span>
               <span class="hl-mark hl-mark-emerald text-xs sm:text-sm">⏱ আনুমানিক সময়: ১২–১৫ মিনিট</span>
-              <span class="hl-mark hl-mark-cyan text-xs sm:text-sm">✦ ইন্টারেক্টিভ ৩ডি পাঠ</span>
+              <span class="hl-mark hl-mark-cyan text-xs sm:text-sm">✦ ইন্টারেক্টিভ পাঠ</span>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
@@ -2171,448 +2338,7 @@
       /* -----------------------------------------------------------------------
          ৬. Three.js ৩ডি পরিবেশ (গুহা, যাত্রাপথ, ৩টি প্রতীক, ১৫টি নক্ষত্র, ওহীর রশ্মি)
          ----------------------------------------------------------------------- */
-      function initThreeScene() {
-        if (typeof THREE === 'undefined') {
-          return; /* অফলাইন বা CDN ব্যর্থ হলে নিরাপদ CSS ফলব্যাক ব্যাকগ্রাউন্ড থাকবে */
-        }
-
-        const canvas = document.getElementById('three-bg');
-        if (!canvas) return;
-
-        let renderer;
-        try {
-          renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
-        } catch (err) {
-          return;
-        }
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-        renderer.setSize(window.innerWidth, window.innerHeight);
-
-        /* WebGL কন্টেক্সট লস্ট হলে নিরাপদে সামলানো */
-        canvas.addEventListener('webglcontextlost', (e) => {
-          e.preventDefault();
-        }, false);
-
-        const scene = new THREE.Scene();
-        scene.background = new THREE.Color(0x060c1d);
-        scene.fog = new THREE.FogExp2(0x081226, 0.017);
-
-        const camera = new THREE.PerspectiveCamera(56, window.innerWidth / window.innerHeight, 0.1, 260);
-        camera.position.set(0, 6.5, 24);
-
-        /* আলো ব্যবস্থা */
-        const ambientLight = new THREE.AmbientLight(0x88b4ff, 0.55);
-        scene.add(ambientLight);
-
-        const moonLight = new THREE.DirectionalLight(0xcbe8ff, 0.9);
-        moonLight.position.set(16, 26, 12);
-        scene.add(moonLight);
-
-        const caveGlowLight = new THREE.PointLight(0xfbbf24, 2.2, 26, 1.5);
-        caveGlowLight.position.set(0, 2.6, -2.5);
-        scene.add(caveGlowLight);
-
-        /* ১) মরু-পাহাড়ি ঢেউখেলানো ভূমি */
-        const terrainGeo = new THREE.PlaneGeometry(140, 140, 44, 44);
-        terrainGeo.rotateX(-Math.PI / 2);
-        const pos = terrainGeo.attributes.position;
-        for (let i = 0; i < pos.count; i++) {
-          const x = pos.getX(i);
-          const z = pos.getZ(i);
-          const dist = Math.hypot(x, z + 2);
-          let y = Math.sin(x * 0.11) * Math.cos(z * 0.1) * 1.1;
-          if (dist > 11) {
-            y += Math.min((dist - 11) * 0.22, 8) * (0.4 + 0.6 * Math.abs(Math.sin(x * 0.09 + z * 0.07)));
-          }
-          if (dist < 6.5) y *= 0.18;
-          pos.setY(i, y - 0.2);
-        }
-        terrainGeo.computeVertexNormals();
-        const terrainMat = new THREE.MeshStandardMaterial({
-          color: 0x162447,
-          roughness: 0.92,
-          metalness: 0.08,
-          flatShading: true
-        });
-        const terrain = new THREE.Mesh(terrainGeo, terrainMat);
-        scene.add(terrain);
-
-        /* ২) আল-কাহাফের পাথুরে গুহার তোরণ (Cave Arch) */
-        const caveGroup = new THREE.Group();
-        caveGroup.position.set(0, 0, -4);
-        const archStoneMat = new THREE.MeshStandardMaterial({
-          color: 0x26355d,
-          roughness: 0.88,
-          metalness: 0.12,
-          flatShading: true
-        });
-        const archSegments = 13;
-        for (let i = 0; i < archSegments; i++) {
-          const angle = Math.PI * (i / (archSegments - 1));
-          const r = 6.2;
-          const stone = new THREE.Mesh(
-            new THREE.DodecahedronGeometry(1.45 + (i % 3) * 0.28, 0),
-            archStoneMat
-          );
-          stone.position.set(Math.cos(angle) * r, Math.sin(angle) * r + 0.2, (Math.sin(i * 1.7) * 0.55));
-          stone.rotation.set(i * 0.4, i * 0.7, i * 0.2);
-          stone.scale.set(1.3, 1.05, 1.85);
-          caveGroup.add(stone);
-        }
-        /* গুহার ভেতরের মৃদু আলোকছটা */
-        const sanctuaryCoreMat = new THREE.MeshBasicMaterial({
-          color: 0xfde68a,
-          transparent: true,
-          opacity: 0.24
-        });
-        const sanctuaryCore = new THREE.Mesh(new THREE.SphereGeometry(2.3, 20, 20), sanctuaryCoreMat);
-        sanctuaryCore.position.set(0, 2.3, -1.6);
-        caveGroup.add(sanctuaryCore);
-        scene.add(caveGroup);
-
-        /* ৩) আকাশের বাঁকা চাঁদ/সূর্য */
-        const skyOrbMat = new THREE.MeshBasicMaterial({ color: 0xfef08a });
-        const skyOrb = new THREE.Mesh(new THREE.SphereGeometry(2.6, 24, 24), skyOrbMat);
-        skyOrb.position.set(16, 18, -32);
-        scene.add(skyOrb);
-
-        /* ৪) মক্কা–মদীনা যাত্রাপথ (Caravan Path) ও চলমান ২টি প্রতিনিধির আলোকবিন্দু */
-        const trailPoints = [
-          new THREE.Vector3(-19, 0.45, 12),
-          new THREE.Vector3(-11, 0.35, 8.5),
-          new THREE.Vector3(-3, 0.3, 5.2),
-          new THREE.Vector3(6, 0.32, 3.8),
-          new THREE.Vector3(16, 0.48, 0.5)
-        ];
-        const trailCurve = new THREE.CatmullRomCurve3(trailPoints);
-        const trailGeo = new THREE.TubeGeometry(trailCurve, 64, 0.08, 8, false);
-        const trailMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.55 });
-        scene.add(new THREE.Mesh(trailGeo, trailMat));
-
-        const traveler1 = new THREE.Mesh(
-          new THREE.SphereGeometry(0.32, 16, 16),
-          new THREE.MeshBasicMaterial({ color: 0xfbbf24 })
-        );
-        const traveler2 = new THREE.Mesh(
-          new THREE.SphereGeometry(0.28, 16, 16),
-          new THREE.MeshBasicMaterial({ color: 0xfb7185 })
-        );
-        scene.add(traveler1);
-        scene.add(traveler2);
-
-        /* ৫) ৩টি ভাসমান প্রতীকী অবজেক্ট (গুহাবাসী, জুল কারনাইন, রূহ) */
-        const orbCave = new THREE.Group();
-        const caveCrystal = new THREE.Mesh(
-          new THREE.OctahedronGeometry(0.95, 0),
-          new THREE.MeshStandardMaterial({ color: 0x34d399, emissive: 0x059669, emissiveIntensity: 0.65, roughness: 0.25, metalness: 0.4 })
-        );
-        orbCave.add(caveCrystal);
-        orbCave.position.set(-5.8, 4.4, 2.2);
-        scene.add(orbCave);
-
-        const orbCompass = new THREE.Group();
-        const cRing1 = new THREE.Mesh(
-          new THREE.TorusGeometry(1.05, 0.08, 12, 36),
-          new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0xb45309, emissiveIntensity: 0.5, metalness: 0.7, roughness: 0.2 })
-        );
-        const cRing2 = new THREE.Mesh(
-          new THREE.TorusGeometry(0.75, 0.06, 12, 36),
-          new THREE.MeshStandardMaterial({ color: 0xfef08a, emissive: 0xd97706, emissiveIntensity: 0.4, metalness: 0.6, roughness: 0.25 })
-        );
-        cRing2.rotation.x = Math.PI / 2;
-        const cCore = new THREE.Mesh(
-          new THREE.SphereGeometry(0.32, 16, 16),
-          new THREE.MeshStandardMaterial({ color: 0xfde047, emissive: 0xf59e0b, emissiveIntensity: 0.7 })
-        );
-        orbCompass.add(cRing1, cRing2, cCore);
-        orbCompass.position.set(5.9, 4.9, 1.8);
-        scene.add(orbCompass);
-
-        const orbRuh = new THREE.Group();
-        const ruhCore = new THREE.Mesh(
-          new THREE.IcosahedronGeometry(0.8, 0),
-          new THREE.MeshStandardMaterial({ color: 0xc084fc, emissive: 0x7e22ce, emissiveIntensity: 0.75, roughness: 0.2, metalness: 0.35 })
-        );
-        const ruhHalo = new THREE.Mesh(
-          new THREE.TorusGeometry(1.22, 0.04, 10, 42),
-          new THREE.MeshBasicMaterial({ color: 0x67e8f9, transparent: true, opacity: 0.68 })
-        );
-        ruhHalo.rotation.x = Math.PI / 3;
-        orbRuh.add(ruhCore, ruhHalo);
-        orbRuh.position.set(0, 8.7, -3.5);
-        scene.add(orbRuh);
-
-        /* ৬) ১৫ রাতের নক্ষত্র-মণিমালা (15 Star Orbs Arc) */
-        const dayOrbs = [];
-        for (let i = 0; i < 15; i++) {
-          const frac = i / 14;
-          const ang = Math.PI * (0.12 + frac * 0.76);
-          const isFinal = i === 14;
-          const mat = new THREE.MeshBasicMaterial({
-            color: isFinal ? 0x34d399 : 0x67e8f9,
-            transparent: true,
-            opacity: isFinal ? 0.95 : 0.62
-          });
-          const m = new THREE.Mesh(new THREE.SphereGeometry(isFinal ? 0.36 : 0.22, 12, 12), mat);
-          m.position.set(Math.cos(ang) * 11.2, Math.sin(ang) * 6.8 + 4.8, -6.5);
-          scene.add(m);
-          dayOrbs.push({ mesh: m, mat, baseY: m.position.y, phase: i * 0.48, pulse: 0 });
-        }
-
-        window.__pulseDayOrb = function (idx) {
-          dayOrbs.forEach((o, i) => {
-            o.pulse = i === idx ? 1.8 : Math.max(0, o.pulse * 0.3);
-            if (i === idx) o.mat.color.setHex(i === 14 ? 0xfde047 : 0xfbbf24);
-            else o.mat.color.setHex(i === 14 ? 0x34d399 : 0x67e8f9);
-          });
-        };
-
-        /* ৭) ওহীর আলোকরশ্মি (Revelation Beam) */
-        const beamGeo = new THREE.CylinderGeometry(0.4, 3.8, 30, 24, 1, true);
-        const beamMat = new THREE.MeshBasicMaterial({
-          color: 0xfde68a,
-          transparent: true,
-          opacity: 0.08,
-          side: THREE.DoubleSide,
-          depthWrite: false,
-          blending: THREE.AdditiveBlending
-        });
-        const revBeam = new THREE.Mesh(beamGeo, beamMat);
-        revBeam.position.set(0, 15, -4);
-        scene.add(revBeam);
-
-        /* ৮) নক্ষত্রখচিত আকাশ ও ভাসমান কণা */
-        const starCount = 950;
-        const starPositions = new Float32Array(starCount * 3);
-        for (let i = 0; i < starCount; i++) {
-          const r = 45 + Math.random() * 85;
-          const theta = Math.random() * Math.PI * 2;
-          const phi = Math.random() * Math.PI * 0.48;
-          starPositions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
-          starPositions[i * 3 + 1] = r * Math.cos(phi) + 4;
-          starPositions[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta) - 8;
-        }
-        const starGeo = new THREE.BufferGeometry();
-        starGeo.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));
-        const starMat = new THREE.PointsMaterial({ color: 0xe2e8f0, size: 0.28, transparent: true, opacity: 0.88 });
-        const stars = new THREE.Points(starGeo, starMat);
-        scene.add(stars);
-
-        /* ক্যামেরা প্রিসেট (প্রতিটি ধাপে স্মুথভাবে নতুন অবস্থানে যাবে) */
-        const CAMERA_TARGETS = [
-          { r: 24, theta: 0.02, phi: 1.24, lx: 0, ly: 3.8, lz: -3, beam: 0.08 },
-          { r: 26, theta: -0.62, phi: 1.15, lx: -1, ly: 2.2, lz: 4, beam: 0.04 },
-          { r: 21, theta: 0.35, phi: 1.18, lx: 0, ly: 5.2, lz: -1.5, beam: 0.1 },
-          { r: 23, theta: -0.1, phi: 1.1, lx: 0, ly: 5.6, lz: -4.5, beam: 0.24 },
-          { r: 28, theta: 0.78, phi: 1.28, lx: 0, ly: 4.0, lz: -3, beam: 0.09 },
-          { r: 25, theta: -0.88, phi: 1.2, lx: 0, ly: 3.6, lz: -2, beam: 0.07 },
-          { r: 19, theta: 0.22, phi: 1.08, lx: 0, ly: 5.6, lz: -2.2, beam: 0.14 },
-          { r: 24, theta: 0.56, phi: 1.26, lx: 1, ly: 3.4, lz: -1, beam: 0.1 },
-          { r: 20, theta: -0.3, phi: 1.16, lx: 0, ly: 5.0, lz: -2.5, beam: 0.16 },
-          { r: 22, theta: 0.0, phi: 1.2, lx: 0, ly: 4.6, lz: -3.5, beam: 0.26 }
-        ];
-
-        const camState = {
-          r: 24, theta: 0.02, phi: 1.24,
-          targetR: 24, targetTheta: 0.02, targetPhi: 1.24,
-          lx: 0, ly: 3.8, lz: -3,
-          tlx: 0, tly: 3.8, tlz: -3
-        };
-        let targetBeamOpacity = 0.08;
-
-        window.__setSceneStep = function (stepIdx) {
-          const p = CAMERA_TARGETS[stepIdx] || CAMERA_TARGETS[0];
-          camState.targetR = p.r;
-          camState.targetTheta = p.theta;
-          camState.targetPhi = p.phi;
-          camState.tlx = p.lx;
-          camState.tly = p.ly;
-          camState.tlz = p.lz;
-          targetBeamOpacity = p.beam;
-        };
-
-        /* থিম অনুযায়ী ৩ডি রঙ পরিবর্তন */
-        window.__applySceneTheme = function (theme) {
-          if (theme === 'light') {
-            scene.background = new THREE.Color(0xdbeafe);
-            scene.fog.color.setHex(0xdfeeff);
-            scene.fog.density = 0.013;
-            terrainMat.color.setHex(0xd4b58b);
-            archStoneMat.color.setHex(0x8a7969);
-            ambientLight.color.setHex(0xfffbeb);
-            ambientLight.intensity = 1.0;
-            moonLight.color.setHex(0xfde68a);
-            moonLight.intensity = 1.15;
-            skyOrbMat.color.setHex(0xf59e0b);
-            beamMat.color.setHex(0xd97706);
-            beamMat.blending = THREE.NormalBlending;
-            beamMat.needsUpdate = true;
-            sanctuaryCoreMat.color.setHex(0xf59e0b);
-            starMat.opacity = 0.35;
-            starMat.size = 0.2;
-          } else {
-            scene.background = new THREE.Color(0x060c1d);
-            scene.fog.color.setHex(0x081226);
-            scene.fog.density = 0.017;
-            terrainMat.color.setHex(0x162447);
-            archStoneMat.color.setHex(0x26355d);
-            ambientLight.color.setHex(0x88b4ff);
-            ambientLight.intensity = 0.55;
-            moonLight.color.setHex(0xcbe8ff);
-            moonLight.intensity = 0.9;
-            skyOrbMat.color.setHex(0xfef08a);
-            beamMat.color.setHex(0xfde68a);
-            beamMat.blending = THREE.AdditiveBlending;
-            beamMat.needsUpdate = true;
-            sanctuaryCoreMat.color.setHex(0xfde68a);
-            starMat.opacity = 0.86;
-            starMat.size = 0.28;
-          }
-        };
-        window.__applySceneTheme(currentTheme);
-
-        /* মাউস ড্র্যাগ, টাচ ড্র্যাগ ও স্ক্রল জুম কন্ট্রোল */
-        let isDragging = false;
-        let lastX = 0;
-        let lastY = 0;
-
-        function startDrag(x, y) {
-          isDragging = true;
-          lastX = x;
-          lastY = y;
-        }
-        function moveDrag(x, y) {
-          if (!isDragging) return;
-          const dx = x - lastX;
-          const dy = y - lastY;
-          lastX = x;
-          lastY = y;
-          camState.targetTheta -= dx * 0.0055;
-          camState.targetPhi = Math.max(0.45, Math.min(1.48, camState.targetPhi - dy * 0.0045));
-        }
-        function endDrag() {
-          isDragging = false;
-        }
-
-        function isInteractiveTarget(tgt) {
-          if (!tgt) return false;
-          return Boolean(
-            tgt.closest('button, a, textarea, input, select, details, summary, table, .quiz-option, #top-bar, #bottom-bar')
-          );
-        }
-
-        canvas.addEventListener('mousedown', (e) => startDrag(e.clientX, e.clientY));
-        window.addEventListener('mousemove', (e) => moveDrag(e.clientX, e.clientY));
-        window.addEventListener('mouseup', endDrag);
-
-        document.addEventListener('mousedown', (e) => {
-          if (!is3DOnly && isInteractiveTarget(e.target)) return;
-          if (e.target === canvas || e.target.id === 'slides-viewport') {
-            startDrag(e.clientX, e.clientY);
-          }
-        });
-
-        canvas.addEventListener('touchstart', (e) => {
-          if (e.touches.length === 1) startDrag(e.touches[0].clientX, e.touches[0].clientY);
-        }, { passive: true });
-        canvas.addEventListener('touchmove', (e) => {
-          if (e.touches.length === 1 && isDragging) {
-            moveDrag(e.touches[0].clientX, e.touches[0].clientY);
-          }
-        }, { passive: true });
-        window.addEventListener('touchend', endDrag);
-
-        window.addEventListener('wheel', (e) => {
-          if (!is3DOnly && e.target.closest && e.target.closest('textarea')) return;
-          if (is3DOnly || e.ctrlKey || e.target === canvas) {
-            camState.targetR = Math.max(12, Math.min(44, camState.targetR + e.deltaY * 0.018));
-          }
-        }, { passive: true });
-
-        /* রিসাইজ হ্যান্ডলার */
-        window.addEventListener('resize', () => {
-          const w = window.innerWidth;
-          const h = window.innerHeight;
-          camera.aspect = w / h;
-          camera.updateProjectionMatrix();
-          renderer.setSize(w, h);
-        });
-
-        /* মূল অ্যানিমেশন লুপ */
-        const clock = new THREE.Clock();
-        const lookVec = new THREE.Vector3();
-
-        function animate() {
-          requestAnimationFrame(animate);
-          const t = clock.getElapsedTime();
-
-          /* ক্যামেরার স্মুথ ইন্টারপোলেশন */
-          camState.r += (camState.targetR - camState.r) * 0.055;
-          camState.theta += (camState.targetTheta - camState.theta) * 0.055;
-          camState.phi += (camState.targetPhi - camState.phi) * 0.055;
-          camState.lx += (camState.tlx - camState.lx) * 0.055;
-          camState.ly += (camState.tly - camState.ly) * 0.055;
-          camState.lz += (camState.tlz - camState.lz) * 0.055;
-
-          const idleSway = isDragging ? 0 : Math.sin(t * 0.22) * 0.05;
-          const th = camState.theta + idleSway;
-          camera.position.set(
-            camState.lx + camState.r * Math.sin(camState.phi) * Math.sin(th),
-            camState.ly + camState.r * Math.cos(camState.phi),
-            camState.lz + camState.r * Math.sin(camState.phi) * Math.cos(th)
-          );
-          lookVec.set(camState.lx, camState.ly, camState.lz);
-          camera.lookAt(lookVec);
-
-          /* ২ জন প্রতিনিধির যাত্রাপথে চলাচল */
-          const speed = currentStep === 1 ? 0.085 : 0.04;
-          const p1 = (t * speed) % 1;
-          const p2 = ((t * speed) + 0.045) % 1;
-          trailCurve.getPointAt(p1, traveler1.position);
-          trailCurve.getPointAt(p2, traveler2.position);
-
-          /* ৩টি প্রতীকী বস্তুর ভাসমান, উজ্জ্বলতা ও ঘূর্ণন গতি (ধাপ অনুযায়ী সক্রিয় হয়) */
-          const speedBoost = currentStep === 8 ? 1.85 : currentStep === 2 ? 1.5 : 1.0;
-          const focusArtifacts = currentStep === 2 || currentStep === 6 || currentStep === 8;
-          caveCrystal.material.emissiveIntensity = focusArtifacts ? 1.05 + Math.sin(t * 2.5) * 0.2 : 0.65;
-          cCore.material.emissiveIntensity = focusArtifacts ? 1.0 + Math.cos(t * 2.3) * 0.2 : 0.6;
-          ruhCore.material.emissiveIntensity = focusArtifacts ? 1.1 + Math.sin(t * 2.7) * 0.2 : 0.72;
-
-          orbCave.position.y = 4.4 + Math.sin(t * 1.15) * 0.55;
-          orbCave.rotation.y = t * 0.7 * speedBoost;
-          orbCave.rotation.x = t * 0.35;
-
-          orbCompass.position.y = 4.9 + Math.cos(t * 0.95) * 0.5;
-          cRing1.rotation.y = t * 0.85 * speedBoost;
-          cRing2.rotation.z = -t * 1.15 * speedBoost;
-
-          orbRuh.position.y = 8.7 + Math.sin(t * 1.35 + 1.2) * 0.5;
-          ruhCore.rotation.y = -t * 0.6 * speedBoost;
-          ruhHalo.rotation.z = t * 0.9 * speedBoost;
-
-          /* ১৫ রাতের নক্ষত্র-মণিমালা */
-          dayOrbs.forEach((o) => {
-            o.pulse *= 0.95;
-            const s = 1 + o.pulse * 0.75 + Math.sin(t * 1.8 + o.phase) * 0.12;
-            o.mesh.scale.set(s, s, s);
-            o.mesh.position.y = o.baseY + Math.sin(t * 1.1 + o.phase) * 0.28;
-          });
-
-          /* ওহীর আলোকরশ্মির তীব্রতা স্মুথভাবে পরিবর্তন */
-          const effTargetBeam = currentTheme === 'light' ? targetBeamOpacity * 0.7 : targetBeamOpacity;
-          beamMat.opacity += (effTargetBeam - beamMat.opacity) * 0.04;
-          revBeam.rotation.y = t * 0.12;
-          sanctuaryCoreMat.opacity = (currentStep === 9 ? 0.34 : 0.2) + Math.sin(t * 1.6) * 0.05;
-          caveGlowLight.intensity = 2.0 + Math.sin(t * 1.9) * 0.35;
-
-          /* আকাশের নক্ষত্র মৃদুভাবে ঘোরে */
-          stars.rotation.y = t * 0.008;
-
-          renderer.render(scene, camera);
-        }
-
-        animate();
-      }
+      function initThreeScene() { /* 3D disabled for clean readability */ }
 
       /* -----------------------------------------------------------------------
          ৭. ইভেন্ট বাইন্ডিং ও অ্যাপ আরম্ভ (window.onload)
