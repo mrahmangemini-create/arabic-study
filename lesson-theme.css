@@ -7,9 +7,14 @@
 @font-face {
   font-family: 'Kalpurush';
   font-style: normal;
-  font-weight: 400 700;
+  font-weight: 400;
   font-display: swap;
   src: url('/fonts/kalpurush.woff2') format('woff2');
+}
+
+body {
+  font-weight: 600;
+  font-synthesis-weight: auto;
 }
 
 :root {
