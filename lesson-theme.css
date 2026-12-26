@@ -1,8 +1,21 @@
 /* ==========================================================================
    বাইয়্যানা ড্রিম বাঙলা — Shared Lesson & Tadabbur Warm Dark Mode Layer
    Loaded by all 33 lesson HTML files (lessons/* and tadabbur/*).
-   Overrides Material/Terracotta custom properties when data-theme="dark".
+   Provides shared base rules, font-scaling, and Warm Dark Mode overrides.
    ========================================================================== */
+
+*, *::before, *::after { box-sizing: border-box; }
+button, input, select, textarea { font-family: inherit; }
+header { position: static !important; }
+.page-grid * { min-width: 0; }
+
+.ornament-rule::before,
+.ornament-rule::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--brass-gradient);
+}
 
 :root[data-theme="dark"],
 :root:has(> head > meta[name="color-scheme"][content="dark"]) {
