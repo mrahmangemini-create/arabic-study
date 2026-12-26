@@ -1,0 +1,2801 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <!-- মোবাইল ও সব ডিভাইসে পূর্ণ রেসপনসিভ দেখার জন্য ভিউপোর্ট -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>সূরা আল-কাহাফ: অবতরণের প্রেক্ষাপট — ইন্টারেক্টিভ ৩ডি পাঠ</title>
+
+  <!-- Google Fonts: বাংলার জন্য Tiro Bangla এবং আরবির জন্য Amiri -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tiro+Bangla:ital@0;1&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    /* Tailwind কাস্টম ফন্ট ও রঙের কনফিগারেশন */
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            bn: ['"Tiro Bangla"', 'Georgia', 'serif'],
+            ar: ['"Amiri"', '"Traditional Arabic"', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Three.js r128 CDN (৩ডি দৃশ্যের জন্য) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <style>
+    /* =====================================================================
+       ১. মূল থিম ভ্যারিয়েবল (ডার্ক গ্লাসমরফিজম ডিফল্ট + লাইট পার্সমেন্ট থিম)
+       উভয় ব্যাকগ্রাউন্ডেই কালারফুল টাইপোগ্রাফি ও উচ্চ কনট্রাস্ট নিশ্চিত করা হয়েছে।
+       ===================================================================== */
+    :root,
+    html[data-theme="dark"] {
+      --bg-fallback: radial-gradient(circle at 50% 25%, #162447 0%, #0b1120 55%, #040712 100%);
+      --glass-panel: rgba(8, 14, 30, 0.72);
+      --glass-panel-strong: rgba(7, 12, 26, 0.84);
+      --glass-card: rgba(15, 25, 50, 0.62);
+      --glass-card-hover: rgba(22, 36, 68, 0.78);
+      --glass-border: rgba(148, 197, 255, 0.22);
+      --glass-border-gold: rgba(251, 191, 36, 0.42);
+      --glass-border-emerald: rgba(52, 211, 153, 0.4);
+      --glass-border-rose: rgba(251, 113, 133, 0.4);
+      --glass-border-violet: rgba(192, 132, 252, 0.4);
+
+      --text-primary: #f8fafc;
+      --text-secondary: #dbeafe;
+      --text-muted: #cbd5e1;
+      --text-shadow-base: 0 2px 6px rgba(0, 0, 0, 0.58);
+
+      --arabic-gold: #fde68a;
+      --arabic-emerald: #6ee7b7;
+      --arabic-cyan: #7dd3fc;
+      --arabic-rose: #fda4af;
+      --arabic-violet: #d8b4fe;
+      --arabic-shadow: 0 0 18px rgba(251, 191, 36, 0.28), 0 2px 6px rgba(0, 0, 0, 0.7);
+      --arabic-bg: linear-gradient(135deg, rgba(17, 24, 48, 0.85), rgba(30, 27, 56, 0.72));
+
+      /* কালারফুল গ্র্যাডিয়েন্ট টাইপোগ্রাফি (ডার্ক ব্যাকগ্রাউন্ডে উজ্জ্বল ও আরামদায়ক) */
+      --grad-gold: linear-gradient(95deg, #fef08a 0%, #fbbf24 48%, #fb923c 100%);
+      --grad-cyan: linear-gradient(95deg, #bae6fd 0%, #38bdf8 50%, #a5b4fc 100%);
+      --grad-emerald: linear-gradient(95deg, #bbf7d0 0%, #34d399 48%, #2dd4bf 100%);
+      --grad-rose: linear-gradient(95deg, #fecdd3 0%, #fb7185 52%, #fdba74 100%);
+      --grad-violet: linear-gradient(95deg, #f3e8ff 0%, #c084fc 50%, #67e8f9 100%);
+      --grad-rainbow: linear-gradient(95deg, #fde68a 0%, #34d399 35%, #38bdf8 70%, #d8b4fe 100%);
+
+      /* হাইলাইট রঙ (বাক্যের ভেতর গুরুত্বপূর্ণ শব্দে) */
+      --hl-gold: #fde047;
+      --hl-cyan: #67e8f9;
+      --hl-emerald: #6ee7b7;
+      --hl-rose: #fda4af;
+      --hl-violet: #d8b4fe;
+
+      --input-bg: rgba(4, 9, 22, 0.75);
+      --input-border: rgba(125, 211, 252, 0.3);
+      --input-focus: rgba(251, 191, 36, 0.8);
+      --bar-bg: rgba(148, 163, 184, 0.2);
+      --details-bg: rgba(6, 78, 59, 0.3);
+      --chip-bg: rgba(30, 41, 79, 0.78);
+      --quiz-neutral-bg: rgba(15, 23, 42, 0.72);
+      --shadow-elev: 0 18px 46px -14px rgba(0, 0, 0, 0.65);
+    }
+
+    html[data-theme="light"] {
+      --bg-fallback: radial-gradient(circle at 50% 15%, #fef3c7 0%, #e0f2fe 52%, #dbeafe 100%);
+      --glass-panel: rgba(255, 252, 245, 0.8);
+      --glass-panel-strong: rgba(255, 253, 248, 0.92);
+      --glass-card: rgba(255, 255, 255, 0.82);
+      --glass-card-hover: rgba(255, 255, 255, 0.95);
+      --glass-border: rgba(30, 64, 125, 0.16);
+      --glass-border-gold: rgba(180, 83, 9, 0.38);
+      --glass-border-emerald: rgba(4, 120, 87, 0.36);
+      --glass-border-rose: rgba(190, 18, 60, 0.34);
+      --glass-border-violet: rgba(109, 40, 217, 0.35);
+
+      --text-primary: #0f172a;
+      --text-secondary: #1e293b;
+      --text-muted: #334155;
+      --text-shadow-base: 0 1px 0 rgba(255, 255, 255, 0.6);
+
+      --arabic-gold: #78350f;
+      --arabic-emerald: #065f46;
+      --arabic-cyan: #075985;
+      --arabic-rose: #881337;
+      --arabic-violet: #581c87;
+      --arabic-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+      --arabic-bg: linear-gradient(135deg, rgba(255, 251, 235, 0.94), rgba(240, 249, 255, 0.92));
+
+      /* লাইট ব্যাকগ্রাউন্ডে গভীর, প্রাণবন্ত ও চোখ-আরামদায়ক গ্র্যাডিয়েন্ট */
+      --grad-gold: linear-gradient(95deg, #92400e 0%, #c2410c 50%, #a16207 100%);
+      --grad-cyan: linear-gradient(95deg, #075985 0%, #0369a1 50%, #3730a3 100%);
+      --grad-emerald: linear-gradient(95deg, #065f46 0%, #047857 50%, #0f766e 100%);
+      --grad-rose: linear-gradient(95deg, #9f1239 0%, #be123c 55%, #b45309 100%);
+      --grad-violet: linear-gradient(95deg, #5b21b6 0%, #7e22ce 50%, #0e7490 100%);
+      --grad-rainbow: linear-gradient(95deg, #92400e 0%, #047857 35%, #0369a1 70%, #6d28d9 100%);
+
+      --hl-gold: #b45309;
+      --hl-cyan: #0369a1;
+      --hl-emerald: #047857;
+      --hl-rose: #be123c;
+      --hl-violet: #6d28d9;
+
+      --input-bg: rgba(255, 255, 255, 0.92);
+      --input-border: rgba(3, 105, 161, 0.28);
+      --input-focus: rgba(180, 83, 9, 0.72);
+      --bar-bg: rgba(30, 64, 125, 0.14);
+      --details-bg: rgba(209, 250, 229, 0.72);
+      --chip-bg: rgba(241, 245, 249, 0.92);
+      --quiz-neutral-bg: rgba(255, 255, 255, 0.88);
+      --shadow-elev: 0 18px 40px -14px rgba(15, 23, 42, 0.16);
+    }
+
+    /* =====================================================================
+       ২. বেস টাইপোগ্রাফি ও লেআউট স্টাইল
+       ===================================================================== */
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100dvh;
+      font-family: 'Tiro Bangla', Georgia, serif;
+      color: var(--text-primary);
+      background: var(--bg-fallback);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Three.js ফুল-স্ক্রিন ক্যানভাস */
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 0;
+      touch-action: none;
+      cursor: grab;
+    }
+    #bg-canvas:active {
+      cursor: grabbing;
+    }
+
+    /* হালকা ভিনিয়েট ওভারলে যেন লেখা সবসময় স্পষ্ট থাকে */
+    #scene-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      transition: opacity 0.55s ease;
+    }
+    html[data-theme="dark"] #scene-vignette {
+      background: radial-gradient(circle at 50% 42%, rgba(4, 9, 22, 0.18) 0%, rgba(2, 6, 18, 0.58) 100%);
+    }
+    html[data-theme="light"] #scene-vignette {
+      background: radial-gradient(circle at 50% 42%, rgba(255, 251, 235, 0.16) 0%, rgba(219, 234, 254, 0.48) 100%);
+    }
+    body.view-3d-only #scene-vignette {
+      opacity: 0.15;
+    }
+
+    /* গ্লাসমরফিজম প্যানেল ও কার্ড */
+    .glass-bar {
+      background: var(--glass-panel-strong);
+      backdrop-filter: blur(18px) saturate(145%);
+      -webkit-backdrop-filter: blur(18px) saturate(145%);
+      border-color: var(--glass-border);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.22);
+    }
+
+    .glass-panel {
+      background: var(--glass-panel);
+      backdrop-filter: blur(16px) saturate(135%);
+      -webkit-backdrop-filter: blur(16px) saturate(135%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-elev);
+    }
+
+    .glass-card {
+      background: var(--glass-card);
+      backdrop-filter: blur(14px) saturate(130%);
+      -webkit-backdrop-filter: blur(14px) saturate(130%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-elev);
+      transition: transform 0.28s ease, background 0.28s ease, border-color 0.28s ease;
+    }
+    .glass-card:hover {
+      background: var(--glass-card-hover);
+      transform: translateY(-2px);
+    }
+
+    .border-gold { border-color: var(--glass-border-gold) !important; }
+    .border-emerald { border-color: var(--glass-border-emerald) !important; }
+    .border-rose { border-color: var(--glass-border-rose) !important; }
+    .border-violet { border-color: var(--glass-border-violet) !important; }
+
+    /* =====================================================================
+       ৩. কালারফুল গ্র্যাডিয়েন্ট ও আরবি টাইপোগ্রাফি (মাত্রা ও হরকত যেন না কাটে)
+       ===================================================================== */
+    .bn-text {
+      font-family: 'Tiro Bangla', Georgia, serif;
+      line-height: 1.82;
+      text-shadow: var(--text-shadow-base);
+    }
+
+    .grad-text {
+      display: inline;
+      padding-top: 0.14em;
+      padding-bottom: 0.16em;
+      line-height: 1.48;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+      text-shadow: none;
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2));
+    }
+    .grad-gold { background-image: var(--grad-gold); }
+    .grad-cyan { background-image: var(--grad-cyan); }
+    .grad-emerald { background-image: var(--grad-emerald); }
+    .grad-rose { background-image: var(--grad-rose); }
+    .grad-violet { background-image: var(--grad-violet); }
+    .grad-rainbow { background-image: var(--grad-rainbow); }
+
+    /* লেখার ভেতরের প্রাণবন্ত হাইলাইট */
+    .hl-gold { color: var(--hl-gold); font-weight: 700; }
+    .hl-cyan { color: var(--hl-cyan); font-weight: 700; }
+    .hl-emerald { color: var(--hl-emerald); font-weight: 700; }
+    .hl-rose { color: var(--hl-rose); font-weight: 700; }
+    .hl-violet { color: var(--hl-violet); font-weight: 700; }
+
+    .hl-mark {
+      padding: 0.06em 0.38em;
+      border-radius: 0.45rem;
+      display: inline;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+    }
+    html[data-theme="dark"] .hl-mark-gold { background: rgba(251, 191, 36, 0.18); color: #fde68a; border: 1px solid rgba(251, 191, 36, 0.32); }
+    html[data-theme="light"] .hl-mark-gold { background: rgba(251, 191, 36, 0.25); color: #78350f; border: 1px solid rgba(180, 83, 9, 0.28); }
+    html[data-theme="dark"] .hl-mark-emerald { background: rgba(52, 211, 153, 0.16); color: #a7f3d0; border: 1px solid rgba(52, 211, 153, 0.3); }
+    html[data-theme="light"] .hl-mark-emerald { background: rgba(16, 185, 129, 0.18); color: #064e3b; border: 1px solid rgba(4, 120, 87, 0.28); }
+    html[data-theme="dark"] .hl-mark-rose { background: rgba(251, 113, 133, 0.16); color: #fecdd3; border: 1px solid rgba(251, 113, 133, 0.3); }
+    html[data-theme="light"] .hl-mark-rose { background: rgba(244, 63, 94, 0.14); color: #881337; border: 1px solid rgba(190, 18, 60, 0.28); }
+    html[data-theme="dark"] .hl-mark-cyan { background: rgba(56, 189, 248, 0.16); color: #bae6fd; border: 1px solid rgba(56, 189, 248, 0.3); }
+    html[data-theme="light"] .hl-mark-cyan { background: rgba(14, 165, 233, 0.16); color: #0c4a6e; border: 1px solid rgba(3, 105, 161, 0.28); }
+    html[data-theme="dark"] .hl-mark-violet { background: rgba(192, 132, 252, 0.16); color: #e9d5ff; border: 1px solid rgba(192, 132, 252, 0.32); }
+    html[data-theme="light"] .hl-mark-violet { background: rgba(139, 92, 246, 0.15); color: #4c1d95; border: 1px solid rgba(109, 40, 217, 0.28); }
+
+    /* আরবি আয়াত ও পরিভাষা বক্স */
+    .arabic-text {
+      font-family: 'Amiri', 'Traditional Arabic', serif;
+      direction: rtl;
+      unicode-bidi: isolate;
+      line-height: 2.15;
+      letter-spacing: 0;
+    }
+
+    .arabic-box {
+      background: var(--arabic-bg);
+      border: 1px solid var(--glass-border-gold);
+      border-right: 4px solid #f59e0b;
+      border-radius: 1.1rem;
+      padding: 1.15rem 1.35rem;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), var(--shadow-elev);
+    }
+    .arabic-box.emerald {
+      border-color: var(--glass-border-emerald);
+      border-right-color: #10b981;
+    }
+    .arabic-box.cyan {
+      border-color: rgba(56, 189, 248, 0.42);
+      border-right-color: #0ea5e9;
+    }
+    .arabic-box.rose {
+      border-color: var(--glass-border-rose);
+      border-right-color: #f43f5e;
+    }
+    .arabic-box.violet {
+      border-color: var(--glass-border-violet);
+      border-right-color: #a855f7;
+    }
+
+    .arabic-verse-gold { color: var(--arabic-gold); text-shadow: var(--arabic-shadow); }
+    .arabic-verse-emerald { color: var(--arabic-emerald); text-shadow: var(--arabic-shadow); }
+    .arabic-verse-cyan { color: var(--arabic-cyan); text-shadow: var(--arabic-shadow); }
+    .arabic-verse-rose { color: var(--arabic-rose); text-shadow: var(--arabic-shadow); }
+    .arabic-verse-violet { color: var(--arabic-violet); text-shadow: var(--arabic-shadow); }
+
+    /* =====================================================================
+       ৪. ধাপ/স্লাইড ট্রানজিশন, ৩ডি-অনলি মোড, এবং ইন্টারেক্টিভ উপাদান
+       ===================================================================== */
+    #app-ui {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    body.view-3d-only #ui-main-stage,
+    body.view-3d-only #ui-footer {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(14px);
+    }
+    body.view-3d-only #ui-header {
+      background: transparent;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      border-color: transparent;
+      box-shadow: none;
+      pointer-events: none;
+    }
+    body.view-3d-only #header-brand-wrap,
+    body.view-3d-only #header-progress-wrap {
+      opacity: 0;
+      pointer-events: none;
+    }
+    body.view-3d-only #header-actions-wrap {
+      pointer-events: auto;
+    }
+
+    /* ৩ডি-অনলি মোডে নিচের ভাসমান কন্ট্রোল বার */
+    #floating-3d-hud {
+      position: fixed;
+      bottom: 1.25rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(24px);
+      z-index: 25;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+    body.view-3d-only #floating-3d-hud {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .step-slide {
+      display: none;
+      width: 100%;
+      flex: 1;
+      animation: slideFadeIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .step-slide.active {
+      display: flex;
+      flex-direction: column;
+    }
+
+    @keyframes slideFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* টেক্সটএরিয়া ও ইনপুট স্টাইল */
+    .note-textarea {
+      width: 100%;
+      min-height: 120px;
+      background: var(--input-bg);
+      color: var(--text-primary);
+      border: 1.5px solid var(--input-border);
+      border-radius: 0.95rem;
+      padding: 0.95rem 1.1rem;
+      font-family: 'Tiro Bangla', Georgia, serif;
+      font-size: 1.05rem;
+      line-height: 1.75;
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .note-textarea:focus {
+      border-color: var(--input-focus);
+      box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.22);
+    }
+    .note-textarea::placeholder {
+      color: var(--text-muted);
+      opacity: 0.72;
+    }
+
+    /* ভাঁজ করে রাখা উত্তর (<details>) */
+    details.answer-reveal {
+      background: var(--details-bg);
+      border: 1px solid var(--glass-border-emerald);
+      border-radius: 0.95rem;
+      overflow: hidden;
+      transition: all 0.25s ease;
+    }
+    details.answer-reveal summary {
+      cursor: pointer;
+      padding: 0.85rem 1.15rem;
+      font-weight: 700;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      user-select: none;
+    }
+    details.answer-reveal summary::-webkit-details-marker {
+      display: none;
+    }
+    details.answer-reveal .chevron {
+      transition: transform 0.25s ease;
+    }
+    details.answer-reveal[open] .chevron {
+      transform: rotate(180deg);
+    }
+
+    /* কুইজ অপশন */
+    .quiz-option {
+      width: 100%;
+      text-align: left;
+      background: var(--quiz-neutral-bg);
+      color: var(--text-primary);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 0.95rem;
+      padding: 0.85rem 1.05rem;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      font-family: 'Tiro Bangla', Georgia, serif;
+      font-size: 1.02rem;
+      line-height: 1.65;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+    }
+    .quiz-option:hover:not(:disabled) {
+      transform: translateX(3px);
+      border-color: var(--glass-border-gold);
+    }
+    .quiz-option:disabled {
+      cursor: default;
+    }
+    .quiz-option.correct {
+      background: rgba(16, 185, 129, 0.22) !important;
+      border-color: #10b981 !important;
+    }
+    html[data-theme="light"] .quiz-option.correct {
+      background: rgba(16, 185, 129, 0.18) !important;
+      color: #064e3b !important;
+    }
+    .quiz-option.wrong {
+      background: rgba(244, 63, 94, 0.2) !important;
+      border-color: #f43f5e !important;
+    }
+    html[data-theme="light"] .quiz-option.wrong {
+      background: rgba(244, 63, 94, 0.15) !important;
+      color: #881337 !important;
+    }
+
+    /* ১৫ দিনের অপেক্ষা সূচক */
+    .day-orb {
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .day-orb:hover {
+      transform: scale(1.18);
+    }
+
+    /* ডট ইন্ডিকেটর */
+    .step-dot {
+      width: 0.68rem;
+      height: 0.68rem;
+      border-radius: 9999px;
+      background: rgba(148, 163, 184, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      transition: all 0.3s ease;
+      cursor: pointer;
+      padding: 0;
+    }
+    html[data-theme="light"] .step-dot {
+      background: rgba(100, 116, 139, 0.35);
+      border-color: rgba(15, 23, 42, 0.2);
+    }
+    .step-dot.active {
+      width: 2rem;
+      background: linear-gradient(90deg, #f59e0b, #10b981, #38bdf8);
+      border-color: transparent;
+      box-shadow: 0 0 12px rgba(251, 191, 36, 0.55);
+    }
+
+    /* বাটন গ্র্যাডিয়েন্ট ও শ্যাডো */
+    .btn-primary {
+      background: linear-gradient(135deg, #f59e0b 0%, #ea580c 55%, #d97706 100%);
+      color: #ffffff;
+      border: 1px solid rgba(254, 240, 138, 0.45);
+      box-shadow: 0 8px 22px -6px rgba(245, 158, 11, 0.6);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 26px -6px rgba(245, 158, 11, 0.72);
+    }
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-emerald {
+      background: linear-gradient(135deg, #10b981 0%, #0d9488 100%);
+      color: #ffffff;
+      border: 1px solid rgba(167, 243, 208, 0.45);
+      box-shadow: 0 8px 22px -6px rgba(16, 185, 129, 0.58);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-emerald:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 26px -6px rgba(16, 185, 129, 0.72);
+    }
+
+    .btn-ghost {
+      background: var(--chip-bg);
+      color: var(--text-primary);
+      border: 1px solid var(--glass-border);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .btn-ghost:hover:not(:disabled) {
+      transform: translateY(-1px);
+      border-color: var(--glass-border-gold);
+    }
+    .btn-ghost:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    /* কাস্টম টোস্ট নোটিফিকেশন (alert/confirm এর বদলে) */
+    #toast-container {
+      position: fixed;
+      top: 5.1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      pointer-events: none;
+      width: min(92vw, 440px);
+    }
+    .toast-item {
+      background: var(--glass-panel-strong);
+      color: var(--text-primary);
+      border: 1px solid var(--glass-border-gold);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 0.9rem;
+      padding: 0.78rem 1.1rem;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+      text-align: center;
+      font-size: 0.98rem;
+      animation: toastPop 0.3s ease forwards;
+    }
+    @keyframes toastPop {
+      from { opacity: 0; transform: translateY(-10px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* প্রগ্রেস বার অ্যানিমেটেড ফিল */
+    #progress-fill {
+      background: linear-gradient(90deg, #f59e0b 0%, #10b981 48%, #38bdf8 80%, #a855f7 100%);
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 0 12px rgba(52, 211, 153, 0.55);
+    }
+
+    /* কাস্টম স্ক্রলবার */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(251, 191, 36, 0.55);
+    }
+
+    /* রেসপনসিভ টেবিল */
+    .compare-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+    }
+    .compare-table th,
+    .compare-table td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--glass-border);
+      text-align: left;
+      vertical-align: top;
+    }
+    .compare-table tr:last-child td {
+      border-bottom: none;
+    }
+    html[data-theme="dark"] .compare-table thead th {
+      background: rgba(30, 58, 138, 0.38);
+    }
+    html[data-theme="light"] .compare-table thead th {
+      background: rgba(14, 165, 233, 0.14);
+    }
+
+    /* মৃদু পালস অ্যানিমেশন ব্যাজের জন্য */
+    @keyframes gentlePulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.65; }
+    }
+    .pulse-soft { animation: gentlePulse 2.8s ease-in-out infinite; }
+  </style>
+</head>
+<body class="bn-text">
+  <!-- ৩ডি ব্যাকগ্রাউন্ড ক্যানভাস (Three.js) -->
+  <canvas id="bg-canvas" aria-label="সূরা আল-কাহাফ থিমভিত্তিক ইন্টারেক্টিভ ৩ডি দৃশ্য"></canvas>
+  <div id="scene-vignette" aria-hidden="true"></div>
+
+  <!-- কাস্টম টোস্ট নোটিফিকেশন ধারক -->
+  <div id="toast-container" role="status" aria-live="polite"></div>
+
+  <!-- মূল অ্যাপ কন্টেইনার (পোর্টালের স্বয়ংক্রিয় ট্যাব-হাইজ্যাক প্রতিরোধে data-custom-nav="true") -->
+  <div id="app-ui" data-custom-nav="true">
+    <!-- =================================================================
+         উপরের নেভিগেশন বার: শিরোনাম, ধাপের ব্যাজ, প্রগ্রেস বার ও টগল বাটনসমূহ
+         ================================================================= -->
+    <header
+      id="ui-header"
+      class="glass-bar sticky top-0 z-30 w-full border-b px-3 sm:px-6 lg:px-10 py-2.5 transition-all duration-300"
+    >
+      <div class="w-full flex flex-wrap items-center justify-between gap-2.5">
+        <!-- বাম অংশ: শিরোনাম ও ধাপের ব্যাজ -->
+        <div id="header-brand-wrap" class="flex items-center gap-2.5 sm:gap-3.5 min-w-0 transition-opacity duration-300">
+          <div
+            class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center shrink-0 border border-gold"
+            style="background: linear-gradient(135deg, rgba(245,158,11,0.28), rgba(16,185,129,0.24));"
+            aria-hidden="true"
+          >
+            <span class="arabic-text text-lg sm:text-xl font-bold arabic-verse-gold" style="line-height:1;">١٨</span>
+          </div>
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-base sm:text-lg lg:text-xl font-bold grad-text grad-gold truncate">
+                সূরা আল-কাহাফ: অবতরণের প্রেক্ষাপট
+              </span>
+              <span
+                id="step-badge"
+                class="text-xs sm:text-sm px-2.5 py-0.5 rounded-full border border-emerald font-bold whitespace-nowrap"
+                style="background: rgba(16, 185, 129, 0.16); color: var(--hl-emerald);"
+              >
+                ধাপ ১ / ১০
+              </span>
+            </div>
+            <div id="header-sub-title" class="text-xs sm:text-sm opacity-85 truncate">
+              পরিচিতি ও শেখার লক্ষ্য
+            </div>
+          </div>
+        </div>
+
+        <!-- ডান অংশ: থিম টগল ও "৩ডি দৃশ্য" বাটন -->
+        <div id="header-actions-wrap" class="flex items-center gap-2 shrink-0 ml-auto">
+          <button
+            id="btn-theme-toggle"
+            type="button"
+            class="btn-ghost px-3 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5"
+            aria-label="রাত ও দিন থিম পরিবর্তন করুন"
+            title="আলো/রাত থিম পরিবর্তন করুন"
+          >
+            <span id="theme-icon" aria-hidden="true">☀️</span>
+            <span id="theme-label" class="hidden sm:inline">দিনের আলো</span>
+          </button>
+          <button
+            id="btn-3d-toggle"
+            type="button"
+            class="btn-emerald px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5"
+            aria-pressed="false"
+          >
+            <span aria-hidden="true">🌌</span>
+            <span id="toggle-3d-label">৩ডি দৃশ্য</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- পোর্টাল-সিঙ্কযোগ্য প্রগ্রেস বার (role="progressbar", aria-valuemin/max/now) -->
+      <div id="header-progress-wrap" class="w-full mt-2 transition-opacity duration-300">
+        <div class="flex items-center justify-between text-xs mb-1 opacity-85">
+          <span>পাঠের অগ্রগতি</span>
+          <span id="progress-text" class="font-bold hl-gold">১০% সম্পন্ন</span>
+        </div>
+        <div
+          id="course-progress-bar"
+          role="progressbar"
+          aria-label="পাঠের অগ্রগতি"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="10"
+          class="w-full h-2.5 rounded-full overflow-hidden"
+          style="background: var(--bar-bg);"
+        >
+          <div id="progress-fill" class="h-full rounded-full" style="width: 10%;"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- =================================================================
+         মূল পাঠ মঞ্চ: প্রতিটি ধাপে <section> নয়, <div class="step-slide"> ব্যবহার করা হয়েছে
+         ================================================================= -->
+    <main id="ui-main-stage" class="w-full flex-1 flex flex-col px-3 sm:px-6 md:px-10 lg:px-12 xl:px-14 py-5 sm:py-7 pb-28 sm:pb-32 transition-all duration-300">
+
+      <!-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+           ধাপ ০: পরিচিতি ও শেখার লক্ষ্য
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ -->
+      <div class="step-slide active" data-step="0" data-title="পরিচিতি ও শেখার লক্ষ্য">
+        <div class="w-full flex-1 flex flex-col justify-between gap-5">
+          <!-- হিরো ব্যানার -->
+          <div class="glass-panel border-gold rounded-2xl p-5 sm:p-8 lg:p-10 w-full relative overflow-hidden">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+              <div class="flex-1 space-y-4">
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <span class="px-3 py-1 rounded-full text-xs sm:text-sm font-bold hl-mark hl-mark-gold">
+                    সূরা ১৮ • মাক্কী সূরা
+                  </span>
+                  <span class="px-3 py-1 rounded-full text-xs sm:text-sm font-bold hl-mark hl-mark-cyan">
+                    আসবাবে নুযুল (অবতরণের প্রেক্ষাপট)
+                  </span>
+                  <span class="px-3 py-1 rounded-full text-xs sm:text-sm font-bold hl-mark hl-mark-emerald">
+                    সময়: আনুমানিক ১২–১৫ মিনিট
+                  </span>
+                </div>
+
+                <h1 class="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold leading-snug">
+                  <span class="grad-text grad-rainbow">সূরা আল-কাহাফ:</span><br />
+                  <span class="grad-text grad-gold">তিনটি কঠিন প্রশ্ন, ১৫ দিনের নীরবতা</span>
+                  <span class="grad-text grad-cyan">ও সত্যের অবতরণ</span>
+                </h1>
+
+                <p class="text-lg sm:text-xl leading-relaxed opacity-95">
+                  মক্কার কঠিন সময়ে কুরাইশরা মদীনার আহলুল কিতাব পণ্ডিতদের কাছে দূত পাঠিয়েছিল। তাদের উদ্দেশ্য ছিল রাসূলুল্লাহ (সা.)-কে তিনটি জটিল প্রশ্নে পরীক্ষা করা—আর সেই পরীক্ষার জবাবেই নাযিল হয়
+                  <span class="hl-mark hl-mark-emerald">সূরা আল-কাহাফ</span>
+                  । এই পাঠটিতে আপনি ধাপে ধাপে জানবেন কীভাবে সেই কূটনৈতিক ষড়যন্ত্র গড়ে উঠেছিল, কেন পনেরো দিন ওহী স্থগিত ছিল এবং কুরআন কীভাবে প্রতিটি ফাঁদকে চিরন্তন সত্যে রূপান্তরিত করেছে।
+                </p>
+              </div>
+
+              <!-- আরবি ক্যালিগ্রাফিক কার্ড -->
+              <div class="lg:w-[360px] xl:w-[420px] shrink-0 arabic-box text-center space-y-2">
+                <div class="text-xs sm:text-sm font-bold hl-gold tracking-wide">
+                  سُورَةُ الْكَهْفِ • أَسْبَابُ النُّزُولِ
+                </div>
+                <div class="arabic-text text-3xl sm:text-4xl lg:text-5xl font-bold arabic-verse-gold py-1">
+                  سُورَةُ الْكَهْفِ
+                </div>
+                <div class="text-sm sm:text-base opacity-90">
+                  ইবনে আব্বাস (রা.)-এর দীর্ঘ বর্ণনা ও সংশ্লিষ্ট কুরআনিক আয়াতের আলোকে একটি স্বয়ংসম্পূর্ণ পাঠ
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- পাঠ শেষে আপনি কী জানতে পারবেন (৪টি কার্ড গ্রিড) -->
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 w-full">
+            <div class="glass-card border-gold rounded-2xl p-5 space-y-2">
+              <div class="text-2xl" aria-hidden="true">🧭</div>
+              <h2 class="text-xl font-bold"><span class="grad-text grad-gold">মক্কা-মদীনা পটভূমি</span></h2>
+              <p class="text-base sm:text-lg opacity-90">
+                কুরাইশদের দুই প্রতিনিধি কেন মদীনায় গেলেন এবং পণ্ডিতদের দেওয়া ৩টি প্রশ্ন কেন ছিল অত্যন্ত চতুরভাবে সাজানো।
+              </p>
+            </div>
+            <div class="glass-card border-cyan rounded-2xl p-5 space-y-2">
+              <div class="text-2xl" aria-hidden="true">⏳</div>
+              <h2 class="text-xl font-bold"><span class="grad-text grad-cyan">১৫ দিনের ওহীর বিরতি</span></h2>
+              <p class="text-base sm:text-lg opacity-90">
+                ভবিষ্যতের কথায় <span class="hl-cyan">“ইন শা আল্লাহ”</span> না বলার ফলে কী ঘটল এবং কীভাবে পুরো সূরা আল-কাহাফ একসাথে নাজিল হলো।
+              </p>
+            </div>
+            <div class="glass-card border-rose rounded-2xl p-5 space-y-2">
+              <div class="text-2xl" aria-hidden="true">🔍</div>
+              <h2 class="text-xl font-bold"><span class="grad-text grad-rose">প্রশ্নের নেপথ্য উদ্দেশ্য</span></h2>
+              <p class="text-base sm:text-lg opacity-90">
+                নবীদের ৪টি মৌলিক বার্তা এড়িয়ে কেন জুল কারনাইন, রূহ ও গুহাবাসী যুবকদের নিয়ে প্রশ্ন করা হয়েছিল।
+              </p>
+            </div>
+            <div class="glass-card border-emerald rounded-2xl p-5 space-y-2">
+              <div class="text-2xl" aria-hidden="true">💡</div>
+              <h2 class="text-xl font-bold"><span class="grad-text grad-emerald">বাস্তব প্রয়োগ ও যাচাই</span></h2>
+              <p class="text-base sm:text-lg opacity-90">
+                আধুনিক সমালোচনার জবাব, চিন্তামূলক লেখা, কুইজ এবং ব্যক্তিগত নোট সংরক্ষণের মাধ্যমে নিজেকে যাচাই করুন।
+              </p>
+            </div>
+          </div>
+
+          <!-- গুরুত্বপূর্ণ পরিভাষা পরিচিতি ও নির্দেশিকা -->
+          <div class="glass-panel rounded-2xl p-5 sm:p-6 w-full grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="p-3.5 rounded-xl border border-gold" style="background: rgba(245,158,11,0.08);">
+              <div class="font-bold text-lg hl-gold">আসবাবে নুযুল (أسباب النزول)</div>
+              <p class="text-base mt-1 opacity-90">কোনো সূরা বা আয়াত কোন ঐতিহাসিক ঘটনা বা প্রশ্নের প্রেক্ষিতে অবতীর্ণ হয়েছিল তার বিবরণ।</p>
+            </div>
+            <div class="p-3.5 rounded-xl border border-emerald" style="background: rgba(16,185,129,0.08);">
+              <div class="font-bold text-lg hl-emerald">মাক্কী সূরা ও মুফাসসির</div>
+              <p class="text-base mt-1 opacity-90">হিজরতের আগে মক্কায় নাজিলকৃত সূরাকে <strong>মাক্কী</strong> এবং কুরআনের ব্যাখ্যাকারক আলেমদের <strong>মুফাসসির</strong> বলা হয়।</p>
+            </div>
+            <div class="p-3.5 rounded-xl border border-violet" style="background: rgba(168,85,247,0.08);">
+              <div class="font-bold text-lg hl-violet">আহলুল কিতাব (أهل الكتاب)</div>
+              <p class="text-base mt-1 opacity-90">পূর্ববর্তী আসমানি কিতাবধারী সম্প্রদায়—অর্থাৎ তাওরাত ও ইঞ্জিলের অনুসারী ইহুদি ও খ্রিস্টানগণ।</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+           ধাপ ১: নাজিলের সময় ও মক্কা থেকে মদীনায় যাত্রা
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ -->
+      <div class="step-slide" data-step="1" data-title="ধাপ ১: মক্কা-মদীনা কূটনৈতিক যাত্রা">
+        <div class="w-full flex-1 flex flex-col gap-5">
+          <div class="glass-panel border-cyan rounded-2xl p-5 sm:p-7">
+            <span class="px-3 py-1 rounded-full text-xs sm:text-sm font-bold hl-mark hl-mark-cyan">ধাপ ১ • ঐতিহাসিক প্রেক্ষাপট</span>
+            <h2 class="text-2xl sm:text-4xl font-bold mt-3">
+              <span class="grad-text grad-cyan">মক্কার শেষভাগ:</span>
+              <span class="grad-text grad-gold">যখন কুরাইশরা মদীনায় সাহায্য চাইল</span>
+            </h2>
+            <p class="text-lg sm:text-xl mt-3 leading-relaxed">
+              বেশিরভাগ মুফাসসিরদের মতে সূরা আল-কাহাফ একটি <span class="hl-mark hl-mark-emerald">মাক্কী সূরা</span>, যা মাক্কী জীবনের শেষভাগে নাজিল হয়েছিল। কেউ কেউ কিছু আয়াত মদীনায় নাজিল হয়েছে বলে মত দিলেও, অধিকাংশের অভিমত হলো—
+              <span class="hl-gold">পুরো সূরাটি একসাথে অবতীর্ণ হয়েছে।</span>
+            </p>
+          </div>
+
+          <!-- ইবনে আব্বাস (রা.)-এর বর্ণনা -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 w-full">
+            <div class="glass-card border-gold rounded-2xl p-5 sm:p-6 space-y-4">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <h3 class="text-xl sm:text-2xl font-bold"><span class="grad-text grad-gold">কুরাইশদের দুই দূত</span></h3>
+                <span class="text-xs sm:text-sm px-2.5 py-1 rounded-full hl-mark hl-mark-gold">ইবনে আব্বাস (রা.)-এর বর্ণনা</span>
+              </div>
+              <div class="arabic-box">
+                <p class="arabic-text text-xl sm:text-2xl lg:text-3xl arabic-verse-gold">
+                  بَعَثَتْ قُرَيْشٌ النَّضْرَ بْنَ الْحَارِثِ وَعُقْبَةَ بْنَ أَبِي مُعَيْطٍ إِلَى أَحْبَارِ يَهُودَ بِالْمَدِينَةِ
+                </p>
+              </div>
+              <p class="text-base sm:text-lg leading-relaxed">
+                মক্কার কুরাইশরা মদীনার ইহুদি পণ্ডিতদের সাথে পরামর্শের জন্য দুজন প্রতিনিধিকে পাঠাল:
+                <span class="hl-mark hl-mark-rose">নাদর বিন হারিস</span> এবং
+                <span class="hl-mark hl-mark-rose">উকবা ইবনে আবী মু‘আইত</span>।
+                কারণ কুরাইশদের ধারণা ছিল, পূর্ববর্তী আসমানি কিতাবের অধিকারী হওয়ায় ইহুদি পণ্ডিতদের কাছে নবীগণ সম্পর্কে এমন জ্ঞান আছে যা মক্কাবাসীর কাছে নেই।
+              </p>
+
+              <!-- ৩ ধাপের যাত্রা কার্ড -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+                <div class="rounded-xl p-3 border border-gold text-center" style="background: rgba(245,158,11,0.1);">
+                  <div class="text-xl">১</div>
+                  <div class="font-bold hl-gold">মুহাম্মদ (সা.)-এর বিবরণ</div>
+                  <div class="text-sm opacity-90">তাঁর পরিচয় ও বৈশিষ্ট্য তুলে ধরা</div>
+                </div>
+                <div class="rounded-xl p-3 border border-cyan text-center" style="background: rgba(56,189,248,0.1);">
+                  <div class="text-xl">২</div>
+                  <div class="font-bold hl-cyan">কুরআনের বাণী শোনানো</div>
+                  <div class="text-sm opacity-90">আল্লাহর পক্ষ থেকে প্রাপ্ত দাবি করা বাণী</div>
+                </div>
+                <div class="rounded-xl p-3 border border-emerald text-center" style="background: rgba(16,185,129,0.1);">
+                  <div class="text-xl">৩</div>
+                  <div class="font-bold hl-emerald">পণ্ডিতদের মতামত গ্রহণ</div>
+                  <div class="text-sm opacity-90">কারণ তাঁরা প্রথম কিতাবের অনুসারী</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="glass-card border-emerald rounded-2xl p-5 sm:p-6 space-y-4">
+              <h3 class="text-xl sm:text-2xl font-bold"><span class="grad-text grad-emerald">একটি সূক্ষ্ম ভাষাতাত্ত্বিক ইঙ্গিত</span></h3>
+              <div class="arabic-box emerald">
+                <p class="arabic-text text-xl sm:text-2xl lg:text-3xl arabic-verse-emerald">
+                  فَسَأَلُوا أَحْبَارَ يَهُودَ عَنْ رَسُولِ اللَّهِ ﷺ وَوَصَفُوا لَهُمْ أَمْرَهُ وَبَعْضَ قَوْلِهِ
+                </p>
+              </div>
+              <p class="text-base sm:text-lg leading-relaxed">
+                বর্ণনায় এসেছে, কুরাইশ দূতরা মদীনায় পৌঁছে নবীজি (সা.)-এর দাওয়াত এবং <span class="hl-emerald">“তাঁর কিছু বক্তব্য” (وَبَعْضَ قَوْلِهِ)</span> পণ্ডিতদের সামনে তুলে ধরেছিল। উৎসনির্ভর বিশ্লেষণে এখান থেকে দুটি গুরুত্বপূর্ণ দিক স্পষ্ট হয়:
+              </p>
+              <div class="space-y-3">
+                <div class="flex items-start gap-3 p-3.5 rounded-xl border border-emerald" style="background: rgba(16,185,129,0.09);">
+                  <span class="text-xl shrink-0">✨</span>
+                  <p class="text-base sm:text-lg">
+                    হয়তো বিরোধীরাও <span class="hl-gold">কুরআনের কিছু অংশ মুখস্থ করে</span> মদীনার পণ্ডিতদের কাছে আবৃত্তি করে শুনিয়েছিল!
+                  </p>
+                </div>
+                <div class="flex items-start gap-3 p-3.5 rounded-xl border border-cyan" style="background: rgba(56,189,248,0.09);">
+                  <span class="text-xl shrink-0">📜</span>
+                  <p class="text-base sm:text-lg">
+                    কুরআনের বক্তব্য এতটাই <span class="hl-cyan">প্রভাবশালী, স্পষ্ট ও মনমুগ্ধকর</span> ছিল যে তা ভুলে যাওয়া অসম্ভব ছিল; পুনরাবৃত্তি ও শক্তির কারণে এটি সমাজের মানুষের ভাষায় ও স্মৃতিতে প্রজন্মের পর প্রজন্ম ধরে গেঁথে যায়।
+                  </p>
+                </div>
+              </div>
+              <div class="p-3.5 rounded-xl border border-gold text-sm sm:text-base opacity-95" style="background: rgba(245,158,11,0.08);">
+                <strong>মদীনায় কুরাইশদের বক্তব্য:</strong> <span class="arabic-text text-lg arabic-verse-gold">إِنَّكُمْ أَهْلُ التَّوْرَاةِ وَقَدْ جِئْنَاكُمْ لِتُخْبِرُونَا عَنْ صَاحِبِنَا هٰذَا</span> — “আপনারা তাওরাতের অনুসারী; আমরা আমাদের এই সঙ্গী সম্পর্কে আপনাদের কাছ থেকে জানতে এসেছি।”
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+           ধাপ ২: তিনটি প্রশ্ন — বুদ্ধিবৃত্তিক ফাঁদের নকশা
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ -->
+      <div class="step-slide" data-step="2" data-title="ধাপ ২: তিনটি প্রশ্ন ও চতুর শর্ত">
+        <div class="w-full flex-1 flex flex-col gap-5">
+          <div class="glass-panel border-violet rounded-2xl p-5 sm:p-7">
+            <span class="px-3 py-1 rounded-full text-xs sm:text-sm font-bold hl-mark hl-mark-violet">ধাপ ২ • তিনটি রহস্যময় প্রশ্ন</span>
+            <h2 class="text-2xl sm:text-4xl font-bold mt-3">
+              <span class="grad-text grad-violet">তিনটি অস্পষ্ট প্রশ্ন</span>
+              <span class="grad-text grad-rose">ও দায়-এড়ানো চতুর শর্ত</span>
+            </h2>
+            <p class="text-lg sm:text-xl mt-2.5">
+              মদীনার পণ্ডিতরা কুরাইশ প্রতিনিধিদের সরাসরি কোনো মতামত দিলেন না। বরং বললেন—তাঁকে তিনটি প্রশ্ন করুন। উত্তর দিতে পারলে তিনি প্রেরিত নবী; না পারলে তিনি
+              <span class="hl-mark hl-mark-rose">মুতাকাওয়িল (مُتَقَوِّل)</span>—অর্থাৎ এমন ব্যক্তি যে নিজে কথা বানিয়ে মিথ্যাভাবে আল্লাহর নামে চালিয়ে দেয়!
+            </p>
+          </div>
+
+          <!-- তিনটি প্রশ্নের কার্ড গ্রিড -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 w-full">
+            <!-- প্রশ্ন ১ -->
+            <div class="glass-card border-emerald rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-4">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="px-3 py-1 rounded-full text-xs font-bold hl-mark hl-mark-emerald">প্রশ্ন ১</span>
+                  <span class="text-2xl" aria-hidden="true">🕳️</span>
+                </div>
+                <h3 class="text-2xl font-bold"><span class="grad-text grad-emerald">প্রাচীনকালের যুবকদের ঘটনা</span></h3>
+                <div class="arabic-box emerald">
+                  <p class="arabic-text text-xl sm:text-2xl arabic-verse-emerald">
+                    سَلُوهُ عَنْ فِتْيَةٍ ذَهَبُوا فِي الدَّهْرِ الْأَوَّلِ مَا كَانَ مِنْ أَمْرِهِمْ، فَإِنَّهُمْ قَدْ كَانَ لَهُمْ شَأْنٌ عَجِيبٌ
+                  </p>
+                </div>
+                <p class="text-base sm:text-lg opacity-95">
+                  “তাঁকে এমন কিছু যুবকের কথা জিজ্ঞাসা করুন যারা বহু যুগ আগে চলে গিয়েছিল; তাদের অবস্থা কী হয়েছিল? তাদের ঘটনা সত্যিই অনন্য ও বিস্ময়কর (<span class="arabic-text text-xl arabic-verse-gold">عَجِيب</span>)!”
+                </p>
+              </div>
+              <div class="rounded-xl p-3.5 border border-emerald text-sm sm:text-base space-y-1.5" style="background: rgba(16,185,129,0.09);">
+                <div class="font-bold hl-emerald">লক্ষ্য করুন:</div>
+                <p>প্রশ্নটি অত্যন্ত <strong>সাধারণ ও অস্পষ্ট</strong>। কোনো <strong>গুহা</strong> বা <strong>ঘুমের</strong> কথা বলা হয়নি—কেবল বলা হয়েছে তারা যুবক ছিল ও হারিয়ে গিয়েছিল।</p>
+                <p class="pt-1 border-t border-emerald/40">
+                  <strong>আয়াতের মিল:</strong> পণ্ডিতদের ব্যবহৃত <span class="arabic-text text-lg arabic-verse-gold">عَجِيب</span> শব্দটিই সূরা কাহাফের ৯ নং আয়াতে সরাসরি এসেছে:
+                </p>
+                <p class="arabic-text text-lg sm:text-xl arabic-verse-gold text-center pt-1">
+                  أَمْ حَسِبْتَ أَنَّ أَصْحَابَ الْكَهْفِ وَالرَّقِيمِ كَانُوا مِنْ آيَاتِنَا عَجَبًا
+                </p>
+              </div>
+            </div>
+
+            <!-- প্রশ্ন ২ -->
+            <div class="glass-card border-gold rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-4">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="px-3 py-1 rounded-full text-xs font-bold hl-mark hl-mark-gold">প্রশ্ন ২</span>
+                  <span class="text-2xl" aria-hidden="true">🧭</span>
+                </div>
+                <h3 class="text-2xl font-bold"><span class="grad-text grad-gold">পূর্ব-পশ্চিম ভ্রমণকারী ব্যক্তি</span></h3>
+                <div class="arabic-box">
+                  <p class="arabic-text text-xl sm:text-2xl arabic-verse-gold">
+                    وَسَلُوهُ عَنْ رَجُلٍ طَوَّافٍ بَلَغَ مَشَارِقَ الْأَرْضِ وَمَغَارِبَهَا، مَا كَانَ نَبَؤُهُ؟
+                  </p>
+                </div>
+                <p class="text-base sm:text-lg opacity-95">
+                  “তাঁকে এমন এক ব্যক্তির বিষয়ে জিজ্ঞাসা করুন যিনি চারদিকে ঘুরে বেড়াতেন (<span class="arabic-text text-xl arabic-verse-gold">طَوَّاف</span>) এবং ভ্রমণ করে পৃথিবীর পূর্ব ও পশ্চিমের শেষ প্রান্তে পৌঁছেছিলেন—তাঁর সংবাদ কী?”
+                </p>
+              </div>
+              <div class="rounded-xl p-3.5 border border-gold text-sm sm:text-base space-y-1.5" style="background: rgba(245,158,11,0.09);">
+                <div class="font-bold hl-gold">লক্ষ্য করুন:</div>
+                <p>তাঁরা মূলত <strong>জুল কারনাইন</strong> সম্পর্কে জানতে চাইছিলেন, কিন্তু সরাসরি নাম উল্লেখ করেননি! কেবল একজন অতি-ভ্রমণকারীর ইঙ্গিত দিয়েছেন।</p>
+                <p>এই অস্পষ্টতাই পরবর্তী ধাপে দেখবেন কীভাবে একটি বুদ্ধিবৃত্তিক ফাঁদ তৈরি করেছিল।</p>
+              </div>
+            </div>
+
+            <!-- প্রশ্ন ৩ -->
+            <div class="glass-card border-violet rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-4">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="px-3 py-1 rounded-full text-xs font-bold hl-mark hl-mark-violet">প্রশ্ন ৩</span>
+                  <span class="text-2xl" aria-hidden="true">✨</span>
+                </div>
+                <h3 class="text-2xl font-bold"><span class="grad-text grad-violet">রূহের স্বরূপ কী?</span></h3>
+                <div class="arabic-box violet">
+                  <p class="arabic-text text-xl sm:text-2xl arabic-verse-violet">
+                    وَسَلُوهُ عَنِ الرُّوحِ مَا هُوَ؟
+                  </p>
+                </div>
+                <p class="text-base sm:text-lg opacity-95">
+                  “তাঁকে <span class="hl-violet">রূহ (الرُّوح)</span> সম্পর্কে জিজ্ঞাসা করুন—এই রূহ জিনিসটি আসলে কী?”
+                </p>
+              </div>
+              <div class="rounded-xl p-3.5 border border-violet text-sm sm:text-base space-y-1.5" style="background: rgba(168,85,247,0.1);">
+                <div class="font-bold hl-violet">লক্ষ্য করুন:</div>
+                <p>ইসলামী ও কুরআনিক ভাষায় <strong>রূহ</strong> শব্দটি একাধিক অর্থে ব্যবহৃত হয়—তাই এর বাস্তবতা বোঝা ও এককভাবে সংজ্ঞায়িত করা মানুষের জন্য অত্যন্ত জটিল।</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- চতুরভাবে দায় এড়ানোর ভাষা -->
+          <div class="glass-panel border-rose rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="space-y-1.5 flex-1">
+              <div class="font-bold text-lg sm:text-xl hl-rose">পণ্ডিতদের কৌশলী মন্তব্য: সরাসরি হুকুম না দিয়ে উস্কানি!</div>
+              <p class="text-base sm:text-lg opacity-95">
+                তাঁরা বললেন—যদি উত্তর না দেন তবে <em>“আপনাদের যা উপযুক্ত মনে হয় তাঁর ব্যাপারে সেই সিদ্ধান্ত নিন।”</em> এভাবে তাঁরা নিজেরা সরাসরি জড়িত না হয়ে কুরাইশদেরই নবীজির বিরুদ্ধে ব্যবস্থা নেওয়ার দিকে ঠেলে দিলেন।
+              </p>
+            </div>
+            <div class="arabic-box rose md:min-w-[300px] text-center">
+              <div class="arabic-text text-xl sm:text-2xl arabic-verse-rose">فَرُوا فِيهِ رَأْيَكُمْ • فَاصْنَعُوا فِي أَمْرِهِ مَا بَدَا لَكُمْ</div>
+              <div class="text-xs sm:text-sm opacity-85 mt-1">“অতঃপর তাঁর বিষয়ে আপনারা নিজেদের সিদ্ধান্ত স্থির করুন”</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+           ধাপ ৩: আগামীকালের প্রতিশ্রুতি ও ১৫ দিনের নীরব পরীক্ষা
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ -->
+      <div class="step-slide" data-step="3" data-title="ধাপ ৩: ১৫ দিনের নীরব পরীক্ষা ও ওহী">
+        <div class="w-full flex-1 flex flex-col gap-5">
+          <div class="glass-panel border-gold rounded-2xl p-5 sm:p-7">
+            <span class="px-3 py-1 rounded-full text-xs sm:text-sm font-bold hl-mark hl-mark-gold">ধাপ ৩ • ওহীর বিরতি ও পুনরাগমন</span>
+            <h2 class="text-2xl sm:text-4xl font-bold mt-3">
+              <span class="grad-text grad-gold">“আগামীকাল বলব”—</span>
+              <span class="grad-text grad-rose">১৫ রাতের নীরবতা ও সমগ্র সূরার অবতরণ</span>
+            </h2>
+            <p class="text-lg sm:text-xl mt-2.5">
+              মক্কায় ফিরে নাদর ও উকবা ঘোষণা দিল, তারা বিবাদের চূড়ান্ত মীমাংসাকারী যুক্তি নিয়ে এসেছে (<span class="arabic-text text-xl arabic-verse-cyan">فَصْلُ مَا بَيْنَكُمْ وَبَيْنَ مُحَمَّدٍ</span>)। কুরাইশরা তিনটি প্রশ্ন করলে রাসূলুল্লাহ (সা.) ওহী আসার আশায় উত্তর দিলেন—
+              <span class="arabic-text text-2xl arabic-verse-gold">أُخْبِرُكُمْ غَدًا عَمَّا سَأَلْتُمْ عَنْهُ</span>
+              (“আপনারা যা জিজ্ঞাসা করেছেন, আগামীকাল আমি জানিয়ে দেব”)। কিন্তু বর্ণনায় এসেছে:
+              <span class="hl-mark hl-mark-rose">وَلَمْ يَسْتَثْنِ</span>—তিনি ব্যতিক্রম করেননি, অর্থাৎ <strong>“ইন শা আল্লাহ” (আল্লাহ ইচ্ছা করলে)</strong> বলেননি!
+            </p>
+          </div>
+
+          <!-- ১৫ রাতের ইন্টারেক্টিভ ভিজ্যুয়াল টাইমলাইন -->
+          <div class="glass-card border-cyan rounded-2xl p-5 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-xl sm:text-2xl font-bold"><span class="grad-text grad-cyan">পনেরোটি নীরব রাতের পরিক্রমা</span></h3>
+              <span class="text-xs sm:text-sm px-3 py-1 rounded-full hl-mark hl-mark-violet">১৫ রাত ওহী স্থগিত</span>
+            </div>
+            <div id="fifteen-days-grid" class="grid grid-cols-5 sm:grid-cols-10 lg:grid-cols-15 gap-2.5">
+              <!-- জাভাস্ক্রিপ্ট দিয়ে ১–১৫ দিন ডায়নামিকভাবে তৈরি হবে -->
+            </div>
+            <p id="day-status-text" class="text-base sm:text-lg p-3.5 rounded-xl border border-cyan/40" style="background: rgba(14,165,233,0.1);">
+              যে কোনো একটি দিনের ওপর ক্লিক করুন—সেই অপেক্ষার আবহ অনুভব করুন। ১৫তম রাত পেরোনোর পর জিবরীল (আ.) পুরো সূরা নিয়ে অবতীর্ণ হন!
+            </p>
+          </div>
+
+          <!-- দুটি প্রধান আয়াত -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 w-full">
+            <div class="glass-card border-gold rounded-2xl p-5 sm:p-6 space-y-3">
+              <div class="flex items-center justify-between flex-wrap gap-2">
+                <h3 class="text-xl font-bold"><span class="grad-text grad-gold">ভবিষ্যতের প্রতিশ্রুতিতে শিক্ষা</span></h3>
+                <span class="text-xs sm:text-sm hl-mark hl-mark-gold">সূরা আল-কাহাফ ১৮:২৩–২৪</span>
+              </div>
+              <div class="arabic-box">
+                <p class="arabic-text text-2xl sm:text-3xl arabic-verse-gold">
+                  وَلَا تَقُولَنَّ لِشَيْءٍ إِنِّي فَاعِلٌ ذٰلِكَ غَدًا ۝ إِلَّا أَنْ يَشَاءَ اللَّهُ
+                </p>
+              </div>
+              <p class="text-base sm:text-lg leading-relaxed">
+                <strong>অর্থ:</strong> “আর কোনো বিষয়ে কখনো বলো না—‘আমি এটি নিশ্চয়ই আগামীকাল করব’, যদি না বলো—‘আল্লাহ ইচ্ছা করেন’।”
+              </p>
+            </div>
+
+            <div class="glass-card border-emerald rounded-2xl p-5 sm:p-6 space-y-3">
+              <div class="flex items-center justify-between flex-wrap gap-2">
+                <h3 class="text-xl font-bold"><span class="grad-text grad-emerald">নবীজির বেদনায় আল্লাহর সান্ত্বনা</span></h3>
+                <span class="text-xs sm:text-sm hl-mark hl-mark-emerald">সূরা আল-কাহাফ ১৮:৬</span>
+              </div>
+              <div class="arabic-box emerald">
+                <p class="arabic-text text-2xl sm:text-3xl arabic-verse-emerald">
+                  فَلَعَلَّكَ بَاخِعٌ نَّفْسَكَ عَلَىٰ آثَارِهِمْ إِن لَّمْ يُؤْمِنُوا بِهٰذَا الْحَدِيثِ أَسَفًا
+                </p>
+              </div>
+              <p class="text-base sm:text-lg leading-relaxed">
+                <strong>অর্থ:</strong> “তবে কি তারা এই বাণীতে বিশ্বাস না করলে, তাদের পেছনে দুঃখে তুমি নিজেকেই ধ্বংস করে ফেলবে?” — মক্কার মানুষের উপহাস (<span class="arabic-text text-lg arabic-verse-rose">حَتَّىٰ أَرْجَفَ أَهْلُ مَكَّةَ</span>) নবীজিকে গভীরভাবে ব্যথিত করেছিল; এই আয়াতে আল্লাহ তাঁকে অতিরিক্ত দুশ্চিন্তাগ্রস্ত না হওয়ার আহ্বান জানান।
+              </p>
+            </div>
+          </div>
+
+          <!-- একসাথে নাজিলের প্রমাণ -->
+          <div class="glass-panel border-emerald rounded-2xl p-5 sm:p-6 grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+            <div class="space-y-1.5">
+              <div class="text-lg sm:text-xl font-bold hl-emerald">একসাথে পুরো সূরা অবতরণের দলিল</div>
+              <p class="text-base sm:text-lg opacity-95">
+                বর্ণনায় বলা হয়েছে: জিবরীল (আ.) এসেছেন <strong>“গুহাবাসীদের সূরা”</strong> নিয়ে—এটি বলা হয়নি যে তিনি সূরার <em>“কিছু অংশ”</em> (<span class="arabic-text text-lg arabic-verse-rose">بِبَعْضِ سُورَةِ أَصْحَابِ الْكَهْفِ</span>) নিয়ে এসেছেন। এতে প্রমাণিত হয় পুরো সূরা আল-কাহাফ একসাথে নাজিল হয়েছিল। একই সাথে তৃতীয় প্রশ্নের জবাবে নাযিল হয় <strong>সূরা বানি ইসরাইলের (আল-ইসরা)</strong> সংশ্লিষ্ট আয়াত।
+              </p>
+            </div>
+            <div class="arabic-box cyan text-center">
+              <div class="arabic-text text-xl sm:text-2xl arabic-verse-cyan">
+                ثُمَّ جَاءَهُ جِبْرِيلُ عَلَيْهِ الصَّلَاةُ وَالسَّلَامُ مِنَ اللَّهِ عَزَّ وَجَلَّ بِسُورَةِ أَصْحَابِ الْكَهْفِ
+              </div>
+              <div class="text-xs sm:text-sm opacity-85 mt-1">আল্লাহর পক্ষ থেকে সূরা আল-কাহাফ নিয়ে জিবরীল (আ.)-এর আগমন</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+           ধাপ ৪: ভাবুন বা লিখুন (চিন্তামূলক অনুশীলন)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ -->
+      <div class="step-slide" data-step="4" data-title="ধাপ ৪: ভাবুন বা লিখুন">
+        <div class="w-full flex-1 flex flex-col gap-5">
+          <div class="glass-panel border-emerald rounded-2xl p-5 sm:p-7">
+            <span class="px-3 py-1 rounded-full text-xs sm:text-sm font-bold hl-mark hl-mark-emerald">ধাপ ৪ • আত্মজিজ্ঞাসা ও লিখন</span>
+            <h2 class="text-2xl sm:text-4xl font-bold mt-3">
+              <span class="grad-text grad-emerald">একটু থামুন, ভাবুন</span>
+              <span class="grad-text grad-gold">এবং নিজের ভাষায় লিখুন</span>
+            </h2>
+            <p class="text-lg sm:text-xl mt-2 opacity-95">
+              আপনার লেখা প্রতিটি উত্তর স্বয়ংক্রিয়ভাবে আপনার ব্রাউজারে (<span class="hl-cyan">localStorage</span>) সংরক্ষিত হবে—পাঠের শেষে আপনি সব নোট একসাথে কপি করতে পারবেন।
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 w-full flex-1">
+            <!-- চিন্তার প্রশ্ন ১ -->
+            <div class="glass-card border-gold rounded-2xl p-5 sm:p-6 flex flex-col gap-4">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <span class="text-xs sm:text-sm font-bold hl-gold">ভাবুন বা লিখুন • ১</span>
+                  <h3 class="text-xl sm:text-2xl font-bold mt-1">“ইন শা আল্লাহ” বলার প্রকৃত তাৎপর্য</h3>
+                </div>
+                <span id="save-status-reflect1" class="text-xs px-2.5 py-1 rounded-full hl-mark hl-mark-emerald whitespace-nowrap">সংরক্ষণের জন্য প্রস্তুত</span>
+              </div>
+              <p class="text-base sm:text-lg leading-relaxed opacity-95">
+                মক্কার মানুষের প্রবল উপহাস ও চাপের মধ্যেও পনেরো রাত ওহী স্থগিত রাখা হলো। আপনার মতে, কেবল একটি বাক্যাংশ—<strong>“আল্লাহ ইচ্ছা করলে”</strong>—না বলার কারণে এত দীর্ঘ বিরতি থেকে মুমিনের দৈনন্দিন পরিকল্পনায় কী গভীর শিক্ষা লুকিয়ে আছে?
+              </p>
+              <textarea
+                id="note-reflect-1"
+                data-note-key="reflect1"
+                class="note-textarea flex-1"
+                placeholder="এখানে আপনার নিজস্ব ভাবনা লিখুন..."
+              ></textarea>
+              <details class="answer-reveal">
+                <summary>
+                  <span class="hl-emerald">💡 সম্ভাব্য দৃষ্টিভঙ্গি দেখতে ক্লিক করুন</span>
+                  <span class="chevron" aria-hidden="true">▾</span>
+                </summary>
+                <div class="px-4 pb-4 pt-1 text-base leading-relaxed space-y-2 border-t border-emerald/25">
+                  <p>• আগামীকালের নিয়ন্ত্রণ মানুষের হাতে নেই—এমনকি নবীজির কাছেও ওহী কখন আসবে তা সম্পূর্ণ আল্লাহর ইচ্ছার ওপর নির্ভরশীল।</p>
+                  <p>• <strong>“ইন শা আল্লাহ”</strong> কেবল একটি আনুষ্ঠানিক শব্দ নয়; এটি অহংকার ভেঙে দিয়ে বিনয় ও আল্লাহর ওপর পূর্ণ নির্ভরতার চর্চা।</p>
+                  <p>• এই বিরতি এটিও প্রমাণ করে যে, কুরআন কখনোই নবীজির নিজের বানানো কথা ছিল না; নিজের বানানো হলে তিনি কখনোই ১৫ দিন অপমান ও চাপের মুখে অপেক্ষা করতেন না!</p>
+                </div>
+              </details>
+            </div>
+
+            <!-- চিন্তার প্রশ্ন ২ -->
+            <div class="glass-card border-cyan rounded-2xl p-5 sm:p-6 flex flex-col gap-4">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <span class="text-xs sm:text-sm font-bold hl-cyan">ভাবুন বা লিখুন • ২</span>
+                  <h3 class="text-xl sm:text-2xl font-bold mt-1">বিরোধীদের উপহাস বনাম মানসিক প্রশান্তি</h3>
+                </div>
+                <span id="save-status-reflect2" class="text-xs px-2.5 py-1 rounded-full hl-mark hl-mark-emerald whitespace-nowrap">সংরক্ষণের জন্য প্রস্তুত</span>
+              </div>
+              <p class="text-base sm:text-lg leading-relaxed opacity-95">
+                মক্কার মানুষের কটূক্তি নবীজিকে ব্যথিত করলে আল্লাহ সূরা কাহাফের ৬ নং আয়াতে তাঁকে নিজেকে দুঃখে শেষ না করতে বলেছেন। সত্যের পথে হাঁটতে গিয়ে যখন অন্যরা আপনার কথা প্রত্যাখ্যান করে বা উপহাস করে, তখন এই আয়াত আপনাকে কীভাবে সাহায্য করতে পারে?
+              </p>
+              <textarea
+                id="note-reflect-2"
+                data-note-key="reflect2"
+                class="note-textarea flex-1"
+                placeholder="আপনার উপলব্ধি এখানে লিখুন..."
+              ></textarea>
+              <details class="answer-reveal">
+                <summary>
+                  <span class="hl-emerald">💡 সম্ভাব্য দৃষ্টিভঙ্গি দেখতে ক্লিক করুন</span>
+                  <span class="chevron" aria-hidden="true">▾</span>
+                </summary>
+                <div class="px-4 pb-4 pt-1 text-base leading-relaxed space-y-2 border-t border-emerald/25">
+                  <p>• অন্যকে জোর করে বিশ্বাস করানো বা সবার প্রশংসা পাওয়া আপনার দায়িত্ব নয়; আপনার দায়িত্ব কেবল আন্তরিকতা ও প্রজ্ঞার সাথে সত্য পৌঁছে দেওয়া।</p>
+                  <p>• প্রত্যাখ্যানের কষ্ট স্বাভাবিক মানবিক অনুভূতি, কিন্তু সেই কষ্ট যেন আপনাকে মানসিকভাবে ভেঙে না দেয়—সেটিই আল্লাহর স্নেহময় নির্দেশনা।</p>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+           ধাপ ৫: প্রশ্নের নেপথ্য উদ্দেশ্য (৪টি মৌলিক প্রশ্ন বনাম ষড়যন্ত্র)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ -->
+      <div class="step-slide" data-step="5" data-title="ধাপ ৫: মৌলিক প্রশ্ন বনাম গোপন উদ্দেশ্য">
+        <div class="w-full flex-1 flex flex-col gap-5">
+          <div class="glass-panel border-rose rounded-2xl p-5 sm:p-7">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-3 py-1 rounded-full text-xs sm:text-sm font-bold hl-mark hl-mark-rose">ধাপ ৫ • উৎসনির্ভর বিশ্লেষণ</span>
+              <span class="px-3 py-1 rounded-full text-xs sm:text-sm font-bold hl-mark hl-mark-gold">কুরআনিক প্রমাণসহ</span>
+            </div>
+            <h2 class="text-2xl sm:text-4xl font-bold mt-3">
+              <span class="grad-text grad-rose">তাঁরা কি সত্যিই নবী চিনতে চেয়েছিলেন?</span>
+              <span class="grad-text grad-cyan">মৌলিক প্রশ্ন বনাম ষড়যন্ত্র</span>
+            </h2>
+            <p class="text-lg sm:text-xl mt-2.5">
+              উৎসনির্ভর বিশ্লেষণে উঠে আসে—আহলুল কিতাব হিসেবে মদীনার পণ্ডিতদের কাছে কয়েক ডজন নবী-রাসূলের জ্ঞান ছিল। তাঁরা ভালো করেই জানতেন সকল নবীর মূল বার্তা অভিন্ন। তবুও তাঁরা তিনটি প্রশ্নে সেই মৌলিক বিষয়গুলোর একটিও জানতে চাননি!
+            </p>
+          </div>
+
+          <!-- তুলনামূলক টেবিল -->
+          <div class="glass-card border-cyan rounded-2xl overflow-hidden w-full">
+            <div class="overflow-x-auto">
+              <table class="compare-table text-base sm:text-lg">
+                <thead>
+                  <tr>
+                    <th class="font-bold hl-emerald w-1/2">নবীদের চিরন্তন ৪টি মৌলিক প্রশ্ন (যা তাঁরা করেননি)</th>
+                    <th class="font-bold hl-rose w-1/2">পণ্ডিতদের করা ৩টি প্রশ্ন ও তার প্রকৃত লক্ষণ</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>১. <span class="hl-gold">আল্লাহ কে?</span></td>
+                    <td>গুহাবাসী যুবকদের রহস্যময় গল্প (অস্পষ্টভাবে উত্থাপিত)</td>
+                  </tr>
+                  <tr>
+                    <td>২. <span class="hl-emerald">মানুষের জীবনের উদ্দেশ্য কী?</span></td>
+                    <td>পূর্ব-পশ্চিম ভ্রমণকারী এক ব্যক্তির বিবরণ (নাম গোপন রাখা)</td>
+                  </tr>
+                  <tr>
+                    <td>৩. <span class="hl-cyan">আল্লাহর সাথে মানুষের সম্পর্ক কী?</span></td>
+                    <td>রূহের স্বরূপ কী (বহুমাত্রিক ও অস্পষ্ট পরিভাষা)</td>
+                  </tr>
+                  <tr>
+                    <td>৪. <span class="hl-violet">মৃত্যুর পরে মানুষের কী হতে চলেছে?</span></td>
+                    <td><strong>মূল্যায়ন:</strong> এসব প্রশ্নের উত্তর কারও নবুয়ত প্রমাণ বা বাতিল করার প্রকৃত মানদণ্ড নয়—উদ্দেশ্য ছিল কুরাইশদের বোঝানো যে তিনি নবী নন এবং তাঁকে ক্ষতিগ্রস্ত/হত্যার দিকে ঠেলে দেওয়া!</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- ঐতিহাসিক আচরণ ও তিনটি কুরআনিক রেফারেন্স -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 w-full">
+            <div class="glass-card border-gold rounded-2xl p-5 space-y-3">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="font-bold hl-gold">সন্তানের মতো চেনার পরও গোপন করা</span>
+                <span class="text-xs px-2 py-0.5 rounded-full hl-mark hl-mark-gold">সূরা আল-বাকারাহ ২:১৪৬*</span>
+              </div>
+              <div class="arabic-box">
+                <p class="arabic-text text-xl arabic-verse-gold">
+                  الَّذِينَ آتَيْنَاهُمُ الْكِتَابَ يَعْرِفُونَهُ كَمَا يَعْرِفُونَ أَبْنَاءَهُمْ ۖ وَإِنَّ فَرِيقًا مِّنْهُمْ لَيَكْتُمُونَ الْحَقَّ وَهُمْ يَعْلَمُونَ
+                </p>
+              </div>
+              <p class="text-base opacity-95">
+                “যাদের আমি কিতাব দিয়েছি, তারা তাঁকে চেনে যেমন চেনে নিজেদের সন্তানদের; কিন্তু তাদের একদল জেনেশুনেই সত্য গোপন করে।”
+              </p>
+              <p class="text-xs opacity-75">*উল্লেখ্য: মূল নথিতে মুদ্রণত্রুটিতে ৩৮৬ লেখা থাকলেও এটি সূরা আল-বাকারাহর ১৪৬ নং আয়াত।</p>
+            </div>
+
+            <div class="glass-card border-rose rounded-2xl p-5 space-y-3">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="font-bold hl-rose">আরব গোত্রে আসায় অসন্তোষ ও অস্বীকার</span>
+                <span class="text-xs px-2 py-0.5 rounded-full hl-mark hl-mark-rose">সূরা আল-বাকারাহ ২:৮৯</span>
+              </div>
+              <div class="arabic-box rose">
+                <p class="arabic-text text-xl arabic-verse-rose">
+                  وَلَمَّا جَاءَهُمْ كِتَابٌ مِّنْ عِندِ اللَّهِ مُصَدِّقٌ لِّمَا مَعَهُمْ وَكَانُوا مِن قَبْلُ يَسْتَفْتِحُونَ عَلَى الَّذِينَ كَفَرُوا فَلَمَّا جَاءَهُم مَّا عَرَفُوا كَفَرُوا بِهِ ۚ فَلَعْنَةُ اللَّهِ عَلَى الْكَافِرِينَ
+                </p>
+              </div>
+              <p class="text-base opacity-95">
+                শেষ নবী মদীনায় অবস্থান করবেন জেনে তাঁরা গবেষণা করে মদীনায় বসতি গড়েছিলেন এবং কাফিরদের বিরুদ্ধে বিজয়ের প্রত্যাশা করতেন। কিন্তু নবী আরব গোত্রে আসায় ক্ষুব্ধ হয়ে তাঁকে অস্বীকার করেন।
+              </p>
+            </div>
+
+            <div class="glass-card border-violet rounded-2xl p-5 space-y-3">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="font-bold hl-violet">ইতিহাসের পুনরাবৃত্ত আচরণ</span>
+                <span class="text-xs px-2 py-0.5 rounded-full hl-mark hl-mark-violet">সূরা আল-বাকারাহ ২:৮৭</span>
+              </div>
+              <div class="arabic-box violet">
+                <p class="arabic-text text-xl arabic-verse-violet">
+                  وَلَقَدْ آتَيْنَا مُوسَى الْكِتَابَ وَقَفَّيْنَا مِن بَعْدِهِ بِالرُّسُلِ ۖ وَآتَيْنَا عِيسَى ابْنَ مَرْيَمَ الْبَيِّنَاتِ وَأَيَّدْنَاهُ بِرُوحِ الْقُدُسِ ۗ أَفَكُلَّمَا جَاءَكُمْ رَسُولٌ بِمَا لَا تَهْوَىٰ أَنفُسُكُمُ اسْتَكْبَرْتُمْ فَفَرِيقًا كَذَّبْتُمْ وَفَرِيقًا تَقْتُلُونَ
+                </p>
+              </div>
+              <p class="text-base opacity-95">
+                মূসা (আ.)-কে কিতাব ও ঈসা (আ.)-কে সুস্পষ্ট নিদর্শন এবং <strong>পবিত্র আত্মা (জিবরীল আ.)</strong> দিয়ে শক্তিশালী করার পরও, যখনই কোনো রাসূল তাঁদের মনঃপূত না হওয়া বাণী এনেছেন, তাঁরা অহংকার করে একদলকে মিথ্যাবাদী বলেছেন ও একদলকে হত্যা করেছেন।
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+           ধাপ ৬: তিনটি ফাঁদের গভীর ব্যবচ্ছেদ ও কুরআনিক সমাধান
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ -->
+      <div class="step-slide" data-step="6" data-title="ধাপ ৬: তিনটি ফাঁদের ব্যবচ্ছেদ ও জবাব">
+        <div class="w-full flex-1 flex flex-col gap-5">
+          <div class="glass-panel border-gold rounded-2xl p-5 sm:p-7">
+            <span class="px-3 py-1 rounded-full text-xs sm:text-sm font-bold hl-mark hl-mark-gold">ধাপ ৬ • গভীর বিশ্লেষণ</span>
+            <h2 class="text-2xl sm:text-4xl font-bold mt-3">
+              <span class="grad-text grad-cyan">কেন প্রতিটি প্রশ্ন ছিল একটি ফাঁদ</span>
+              <span class="grad-text grad-emerald">এবং কুরআন কীভাবে তার সমাধান দিল?</span>
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 w-full">
+            <!-- বিশ্লেষণ ১: জুল কারনাইন -->
+            <div class="glass-card border-gold rounded-2xl p-5 sm:p-6 space-y-3.5">
+              <div class="flex items-center gap-2.5">
+                <span class="text-2xl" aria-hidden="true">🌍</span>
+                <h3 class="text-2xl font-bold"><span class="grad-text grad-gold">জুল কারনাইন</span></h3>
+              </div>
+              <div class="px-3 py-1 rounded-full inline-block text-xs sm:text-sm font-bold hl-mark hl-mark-gold">
+                পরিচয় নিয়ে আজও ৪০টি মতামত
+              </div>
+              <ul class="space-y-2.5 text-base sm:text-lg leading-relaxed">
+                <li>• <strong>ফাঁদ:</strong> জুল কারনাইন ইতিহাসের এক রহস্যময় ব্যক্তিত্ব। নবীজি (সা.) যদি নির্দিষ্ট করে কোনো একজনের নাম বলতেন, তবে অসংখ্য মানুষ আপত্তি তুলে বলত—“না, তিনি অন্য কেউ!”</li>
+                <li>• এভাবে তিনি অকারণে এক অন্তহীন ঐতিহাসিক বিতর্কে জড়িয়ে পড়তেন।</li>
+                <li>• <strong>কুরআনের প্রজ্ঞা:</strong> সূরা আল-কাহাফে ব্যক্তিনাম ও অপ্রয়োজনীয় বিতর্ক এড়িয়ে জুল কারনাইনের ন্যায়পরায়ণতা, শক্তি ও আল্লাহর ওপর নির্ভরতার চিরন্তন সংবাদ তুলে ধরা হয়েছে।</li>
+              </ul>
+            </div>
+
+            <!-- বিশ্লেষণ ২: রূহ -->
+            <div class="glass-card border-violet rounded-2xl p-5 sm:p-6 space-y-3.5">
+              <div class="flex items-center gap-2.5">
+                <span class="text-2xl" aria-hidden="true">🕊️</span>
+                <h3 class="text-2xl font-bold"><span class="grad-text grad-violet">রূহ (الرُّوح)</span></h3>
+              </div>
+              <div class="px-3 py-1 rounded-full inline-block text-xs sm:text-sm font-bold hl-mark hl-mark-violet">
+                একই শব্দের ৩টি প্রধান অর্থ
+              </div>
+              <div class="space-y-2 text-base">
+                <div class="p-2.5 rounded-lg border border-violet/40" style="background: rgba(168,85,247,0.09);">
+                  <strong>১) মানুষের আত্মা:</strong> যা আল্লাহ মাতৃগর্ভে সৃষ্টির শুরুতে প্রেরণ করেন।
+                </div>
+                <div class="p-2.5 rounded-lg border border-cyan/40" style="background: rgba(56,189,248,0.09);">
+                  <strong>২) জিবরীল (আ.):</strong> যেমন <span class="arabic-text text-lg arabic-verse-cyan">رُوحُ الْقُدُسِ</span> (পবিত্র আত্মা)।
+                </div>
+                <div class="p-2.5 rounded-lg border border-gold/40" style="background: rgba(245,158,11,0.09);">
+                  <strong>৩) কুরআন/ওহী:</strong> সূরা আশ-শূরা ৪২:৫২:
+                  <span class="arabic-text text-lg arabic-verse-gold block text-center mt-0.5">وَكَذٰلِكَ أَوْحَيْنَا إِلَيْكَ رُوحًا مِّنْ أَمْرِنَا</span>
+                </div>
+              </div>
+              <p class="text-sm sm:text-base opacity-95">
+                <strong>ফাঁদ ও জবাব:</strong> যেকোনো একটি অর্থ বললেই তারা বলতে পারত—“আমরা অন্যটি বোঝাইনি!” তাই সূরা আল-ইসরা ১৭:৮৫-এ চূড়ান্ত উত্তর এল:
+              </p>
+              <div class="arabic-box violet">
+                <p class="arabic-text text-lg sm:text-xl arabic-verse-violet">
+                  وَيَسْأَلُونَكَ عَنِ الرُّوحِ ۖ قُلِ الرُّوحُ مِنْ أَمْرِ رَبِّي وَمَا أُوتِيتُم مِّنَ الْعِلْمِ إِلَّا قَلِيلًا
+                </p>
+              </div>
+              <p class="text-sm sm:text-base">
+                “বলো—রূহ আমার প্রতিপালকের নির্দেশাধীন (আমর), আর তোমাদের তো সামান্য জ্ঞানই দেওয়া হয়েছে।”
+              </p>
+            </div>
+
+            <!-- বিশ্লেষণ ৩: গুহাবাসী যুবক -->
+            <div class="glass-card border-emerald rounded-2xl p-5 sm:p-6 space-y-3.5">
+              <div class="flex items-center gap-2.5">
+                <span class="text-2xl" aria-hidden="true">🏔️</span>
+                <h3 class="text-2xl font-bold"><span class="grad-text grad-emerald">গুহাবাসী যুবকগণ</span></h3>
+              </div>
+              <div class="px-3 py-1 rounded-full inline-block text-xs sm:text-sm font-bold hl-mark hl-mark-emerald">
+                খ্রিস্টান ঐতিহ্য • তাওহীদের পরীক্ষা
+              </div>
+              <ul class="space-y-2.5 text-base sm:text-lg leading-relaxed">
+                <li>• ইহুদিদের ধর্মগ্রন্থের সাথে এর সরাসরি সম্পর্ক ছিল না; এটি মূলত <strong>খ্রিস্টানদের দ্বারা উদযাপিত</strong> একটি গল্প (বাইবেল বা নিউ টেস্টামেন্টে নেই)।</li>
+                <li>• খ্রিস্টানদের সবচেয়ে গ্রহণযোগ্য ঐতিহাসিক রেকর্ড অনুযায়ী, গুহাবাসীদের জীবদ্দশায় ফিরে আসার ঘটনাটি রাসূল (সা.)-এর জন্মের প্রায় <strong>১২০ বছর আগে</strong> আবিষ্কৃত হয়েছিল।</li>
+                <li>• <strong>ফাঁদ:</strong> প্রচলিত খ্রিস্টান কিংবদন্তিতে ঐ যুবকদের ঘিরে এমন বিশ্বাস ছিল যা সরাসরি ইসলামের <span class="hl-emerald">তাওহীদ (একত্ববাদ)</span>-এর পরিপন্থী! সেগুলো মেনে নিলে নবুয়তের মূল ভিত্তিই প্রশ্নবিদ্ধ হতো।</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- আধুনিক সমালোচনা বনাম সংশোধনমূলক রেকর্ড -->
+          <div class="glass-panel border-cyan rounded-2xl p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-5 gap-4 items-center">
+            <div class="lg:col-span-3 space-y-2">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold hl-mark hl-mark-cyan">উৎসে উল্লিখিত আধুনিক প্রসঙ্গ</span>
+                <h3 class="text-xl sm:text-2xl font-bold"><span class="grad-text grad-cyan">কুরআন কি পূর্ববর্তী গল্পের ভুল অনুকরণ?</span></h3>
+              </div>
+              <p class="text-base sm:text-lg leading-relaxed opacity-95">
+                গ্যাব্রিয়েল সাইদ রেইনল্ডস তাঁর <em>“The Quran and Its Biblical Subtext”</em> বইয়ে এমন দাবি করেছেন যে কুরআন নাকি আহলুল কিতাবদের কাহিনী নকল করে ভুলভাবে উপস্থাপন করেছে।
+              </p>
+            </div>
+            <div class="lg:col-span-2 p-4 rounded-xl border border-emerald space-y-1.5" style="background: rgba(16,185,129,0.12);">
+              <div class="font-bold text-lg hl-emerald">প্রকৃত বাস্তবতা (উৎসের ব্যাখ্যা):</div>
+              <p class="text-base leading-relaxed">
+                রাসূল (সা.) পূর্বে গুহাবাসীদের সম্পর্কে কিছুই জানতেন না। কুরআন কোনো কিংবদন্তির অনুকরণ নয়; বরং এটি পুরোনো বিকৃত রেকর্ডকে <strong>সংশোধন করার সত্য বিবরণ (corrective record)</strong> হিসেবে অবতীর্ণ হয়েছে—তাই পূর্বের প্রচলিত বর্ণনার চেয়ে ভিন্ন মনে হওয়াটাই স্বাভাবিক।
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+           ধাপ ৭: প্রয়োগমূলক অনুশীলন (বাস্তব জীবনের দৃশ্যপট)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ -->
+      <div class="step-slide" data-step="7" data-title="ধাপ ৭: বাস্তব জীবনে প্রয়োগ">
+        <div class="w-full flex-1 flex flex-col gap-5">
+          <div class="glass-panel border-violet rounded-2xl p-5 sm:p-7">
+            <span class="px-3 py-1 rounded-full text-xs sm:text-sm font-bold hl-mark hl-mark-violet">ধাপ ৭ • প্রয়োগমূলক অনুশীলন</span>
+            <h2 class="text-2xl sm:text-4xl font-bold mt-3">
+              <span class="grad-text grad-violet">দৃশ্যপট অনুশীলন:</span>
+              <span class="grad-text grad-gold">আজকের দিনে সূরা কাহাফের শিক্ষা</span>
+            </h2>
+          </div>
+
+          <!-- দৃশ্যপট কার্ড -->
+          <div class="glass-card border-rose rounded-2xl p-5 sm:p-6 space-y-3">
+            <div class="flex items-center gap-2">
+              <span class="text-2xl" aria-hidden="true">🎭</span>
+              <h3 class="text-xl sm:text-2xl font-bold"><span class="grad-text grad-rose">বাস্তব দৃশ্যপট</span></h3>
+            </div>
+            <p class="text-lg sm:text-xl leading-relaxed">
+              ধরুন, আপনার কর্মক্ষেত্র, বিশ্ববিদ্যালয় বা সামাজিক যোগাযোগমাধ্যমে একজন সহকর্মী সত্যিকারের কৌতূহল দেখানোর ভান করে আপনার বিশ্বাসের ওপর এমন একটি জটিল ও অস্পষ্ট ঐতিহাসিক বিতর্ক ছুড়ে দিলেন—যেখানে কোনো নির্দিষ্ট নাম বললেই আপনাকে আরও বড় তর্কে জড়ানো হবে। একই সময়ে, আপনি আগের দিন আত্মবিশ্বাসের সাথে একটি কাজের প্রতিশ্রুতি দিয়েছিলেন, কিন্তু <strong>“ইন শা আল্লাহ”</strong> বলেননি; অপ্রত্যাশিত কারণে কাজটি পিছিয়ে যাওয়ায় আশপাশের মানুষ আপনাকে নিয়ে হাসাহাসি শুরু করেছে।
+            </p>
+          </div>
+
+          <!-- লেখার দুটি বক্স -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 w-full flex-1">
+            <div class="glass-card border-emerald rounded-2xl p-5 sm:p-6 flex flex-col gap-3.5">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <h4 class="text-xl font-bold hl-emerald">১) আপনি কীভাবে সেই ফাঁদময় তর্ক সামলাবেন?</h4>
+                <span id="save-status-apply1" class="text-xs px-2.5 py-1 rounded-full hl-mark hl-mark-emerald">স্বয়ংক্রিয় সেভ</span>
+              </div>
+              <p class="text-base opacity-90">মদীনার পণ্ডিতদের ৩টি প্রশ্নের বিপরীতে কুরআনের কৌশল অনুসরণ করে লিখুন—কীভাবে আপনি বিতর্ক থেকে বেরিয়ে মৌলিক প্রশ্নে আলোচনা ফিরিয়ে আনবেন?</p>
+              <textarea
+                id="note-apply-1"
+                data-note-key="apply1"
+                class="note-textarea flex-1"
+                placeholder="আপনার কৌশল ও উত্তর এখানে লিখুন..."
+              ></textarea>
+            </div>
+
+            <div class="glass-card border-gold rounded-2xl p-5 sm:p-6 flex flex-col gap-3.5">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <h4 class="text-xl font-bold hl-gold">২) প্রতিশ্রুতি বিলম্ব ও সমালোচনায় আপনার মানসিক অবস্থান</h4>
+                <span id="save-status-apply2" class="text-xs px-2.5 py-1 rounded-full hl-mark hl-mark-emerald">স্বয়ংক্রিয় সেভ</span>
+              </div>
+              <p class="text-base opacity-90">১৫ রাতের নীরবতা এবং সূরা কাহাফের ১৮:৬ ও ১৮:২৩–২৪ আয়াত অনুসরণ করে আপনি নিজেকে ও অন্যদের কী বলবেন?</p>
+              <textarea
+                id="note-apply-2"
+                data-note-key="apply2"
+                class="note-textarea flex-1"
+                placeholder="আপনার করণীয় পদক্ষেপ লিখুন..."
+              ></textarea>
+            </div>
+          </div>
+
+          <details class="answer-reveal">
+            <summary>
+              <span class="hl-emerald">🧭 বাস্তবসম্মত নমুনা কর্মপরিকল্পনা দেখতে ক্লিক করুন</span>
+              <span class="chevron" aria-hidden="true">▾</span>
+            </summary>
+            <div class="px-5 pb-4 pt-2 text-base sm:text-lg leading-relaxed grid grid-cols-1 md:grid-cols-2 gap-4 border-t border-emerald/25">
+              <div>
+                <div class="font-bold hl-cyan mb-1">বিতর্ক সামলানোর কৌশল:</div>
+                <p>• অস্পষ্ট প্রশ্নে অনুমান করে জবাব দেবেন না; স্পষ্টভাবে স্বীকার করুন কোনটির জ্ঞান কেবল আল্লাহর কাছে বা কোনটি ঐতিহাসিক মতভেদের বিষয়।</p>
+                <p>• শান্তভাবে মৌলিক প্রশ্নে ফিরে যান: <em>“এই বিষয়টির মূল নীতি—স্রষ্টার অস্তিত্ব, জীবনের উদ্দেশ্য ও নৈতিক দায়বদ্ধতা—সম্পর্কে আপনার কী ধারণা?”</em></p>
+              </div>
+              <div>
+                <div class="font-bold hl-gold mb-1">প্রতিশ্রুতি ও মানসিক স্থিরতা:</div>
+                <p>• বিনয়ের সাথে মেনে নিন যে পরিকল্পনাটি আল্লাহর ইচ্ছাধীন ছিল এবং ভবিষ্যতে সর্বদা সচেতনভাবে <strong>“ইন শা আল্লাহ”</strong> বলার অভ্যাস গড়ে তুলুন।</p>
+                <p>• উপহাসে নিজেকে ভেঙে পড়তে না দিয়ে (১৮:৬) ধৈর্য ধারণ করুন এবং কাজের মাধ্যমেই সত্যতা প্রমাণ করুন।</p>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <!-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+           ধাপ ৮: দ্রুত যাচাই (ইন্টারেক্টিভ কুইজ)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ -->
+      <div class="step-slide" data-step="8" data-title="ধাপ ৮: দ্রুত যাচাই (কুইজ)">
+        <div class="w-full flex-1 flex flex-col gap-5">
+          <div class="glass-panel border-cyan rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <span class="px-3 py-1 rounded-full text-xs sm:text-sm font-bold hl-mark hl-mark-cyan">ধাপ ৮ • দ্রুত যাচাই</span>
+              <h2 class="text-2xl sm:text-4xl font-bold mt-2">
+                <span class="grad-text grad-cyan">ইন্টারেক্টিভ কুইজ:</span>
+                <span class="grad-text grad-emerald">আপনার বোঝাপড়া যাচাই করুন</span>
+              </h2>
+            </div>
+            <div class="flex items-center gap-3 shrink-0">
+              <div class="px-4 py-2.5 rounded-xl border border-gold text-center" style="background: rgba(245,158,11,0.12);">
+                <div class="text-xs opacity-85">বর্তমান স্কোর</div>
+                <div id="quiz-score-display" class="text-xl sm:text-2xl font-bold hl-gold">০ / ৬</div>
+              </div>
+              <button id="btn-reset-quiz" type="button" class="btn-ghost px-3.5 py-2.5 rounded-xl text-sm font-bold">
+                ↺ আবার চেষ্টা
+              </button>
+            </div>
+          </div>
+
+          <!-- কুইজ কার্ড গ্রিড (জাভাস্ক্রিপ্ট দিয়ে রেন্ডার হবে) -->
+          <div id="quiz-container" class="grid grid-cols-1 lg:grid-cols-2 gap-5 w-full"></div>
+        </div>
+      </div>
+
+      <!-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+           ধাপ ৯: ব্যক্তিগত নোট, মূল সারসংক্ষেপ ও সমাপ্তি
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ -->
+      <div class="step-slide" data-step="9" data-title="ধাপ ৯: সারসংক্ষেপ ও ব্যক্তিগত নোট">
+        <div class="w-full flex-1 flex flex-col gap-5">
+          <div class="glass-panel border-gold rounded-2xl p-5 sm:p-7">
+            <span class="px-3 py-1 rounded-full text-xs sm:text-sm font-bold hl-mark hl-mark-gold">ধাপ ৯ • সমাপ্তি ও সংকলন</span>
+            <h2 class="text-2xl sm:text-4xl font-bold mt-3">
+              <span class="grad-text grad-rainbow">মূল শিক্ষাগুলোর সারসংক্ষেপ</span>
+              <span class="grad-text grad-emerald">ও আপনার ব্যক্তিগত নোট</span>
+            </h2>
+          </div>
+
+          <!-- ৫টি মূল শিক্ষার গ্রিড -->
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-3.5 w-full">
+            <div class="glass-card border-gold rounded-2xl p-4 space-y-1.5">
+              <div class="text-xl font-bold hl-gold">১. একসাথে অবতরণ</div>
+              <p class="text-sm sm:text-base opacity-90">অধিকাংশ মুফাসসিরের মতে সূরা আল-কাহাফ মাক্কী জীবনের শেষভাগে পুরোটা একসাথে নাজিল হয়েছিল।</p>
+            </div>
+            <div class="glass-card border-rose rounded-2xl p-4 space-y-1.5">
+              <div class="text-xl font-bold hl-rose">২. হীন উদ্দেশ্য</div>
+              <p class="text-sm sm:text-base opacity-90">৪টি মৌলিক প্রশ্ন এড়িয়ে ৩টি অস্পষ্ট প্রশ্ন ছিল সত্য খোঁজার নয়, বরং নবীজিকে ফাঁদে ফেলার কৌশল।</p>
+            </div>
+            <div class="glass-card border-cyan rounded-2xl p-4 space-y-1.5">
+              <div class="text-xl font-bold hl-cyan">৩. ১৫ রাতের শিক্ষা</div>
+              <p class="text-sm sm:text-base opacity-90">ভবিষ্যতের প্রতিটি পরিকল্পনায় “ইন শা আল্লাহ” (১৮:২৩–২৪) বলা ঈমানী বিনয় ও তাওয়াক্কুলের অংশ।</p>
+            </div>
+            <div class="glass-card border-violet rounded-2xl p-4 space-y-1.5">
+              <div class="text-xl font-bold hl-violet">৪. প্রজ্ঞাপূর্ণ জবাব</div>
+              <p class="text-sm sm:text-base opacity-90">জুল কারনাইনের ৪০টি মতভেদ ও রূহের বহুমাত্রিক অর্থ পেরিয়ে কুরআন চিরন্তন ও নিখুঁত উত্তর দিয়েছে।</p>
+            </div>
+            <div class="glass-card border-emerald rounded-2xl p-4 space-y-1.5">
+              <div class="text-xl font-bold hl-emerald">৫. সংশোধিত রেকর্ড</div>
+              <p class="text-sm sm:text-base opacity-90">কুরআন পূর্ববর্তী কোনো কিংবদন্তির অনুকরণ নয়; তাওহীদকে অক্ষুণ্ণ রাখা বিশুদ্ধ ও সংশোধিত সত্য বিবরণ।</p>
+            </div>
+          </div>
+
+          <!-- ব্যক্তিগত নোট ও অমীমাংসিত প্রশ্ন -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 w-full flex-1">
+            <div class="glass-card border-emerald rounded-2xl p-5 sm:p-6 flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-xl sm:text-2xl font-bold hl-emerald">✨ আমার মূল উপলব্ধি</h3>
+                <span id="save-status-takeaway" class="text-xs px-2.5 py-1 rounded-full hl-mark hl-mark-emerald">সংরক্ষণের জন্য প্রস্তুত</span>
+              </div>
+              <textarea
+                id="note-takeaway"
+                data-note-key="takeaway"
+                class="note-textarea flex-1"
+                placeholder="এই পুরো পাঠ থেকে কোন শিক্ষাটি আপনার হৃদয়ে সবচেয়ে গভীরভাবে দাগ কেটেছে?"
+              ></textarea>
+            </div>
+
+            <div class="glass-card border-violet rounded-2xl p-5 sm:p-6 flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-xl sm:text-2xl font-bold hl-violet">❓ অমীমাংসিত প্রশ্ন ও পরবর্তী অধ্যয়ন</h3>
+                <span id="save-status-questions" class="text-xs px-2.5 py-1 rounded-full hl-mark hl-mark-emerald">সংরক্ষণের জন্য প্রস্তুত</span>
+              </div>
+              <textarea
+                id="note-questions"
+                data-note-key="questions"
+                class="note-textarea flex-1"
+                placeholder="কোনো বিষয় নিয়ে আরও জানতে চান বা কোন প্রশ্নটি এখনো ভাবাচ্ছে?"
+              ></textarea>
+            </div>
+          </div>
+
+          <!-- কপি ও নোট পরিচালনা অ্যাকশন প্যানেল -->
+          <div class="glass-panel border-gold rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="space-y-1 text-center md:text-left">
+              <div class="text-lg sm:text-xl font-bold hl-gold">আপনার সব লেখা এক ক্লিকে সংগ্রহ করুন</div>
+              <p id="notes-summary-count" class="text-sm sm:text-base opacity-85">সংরক্ষিত নোট গণনা হচ্ছে...</p>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-3">
+              <button
+                id="btn-copy-all-notes"
+                type="button"
+                class="btn-emerald px-5 py-3 rounded-xl text-base sm:text-lg font-bold flex items-center gap-2"
+              >
+                <span aria-hidden="true">📋</span>
+                <span>সব নোট কপি করুন</span>
+              </button>
+              <button
+                id="btn-clear-notes"
+                type="button"
+                class="btn-ghost px-4 py-3 rounded-xl text-sm sm:text-base font-bold"
+              >
+                🗑️ নোট মুছুন
+              </button>
+            </div>
+          </div>
+
+          <div class="text-center text-sm opacity-80 pb-2">
+            মাউস ড্র্যাগ / টাচ ড্র্যাগ ও স্ক্রল জুম দিয়ে উপরের <strong class="hl-cyan">“৩ডি দৃশ্য”</strong> বাটনে ক্লিক করে সম্পূর্ণ ৩ডি পরিবেশটি কাছ থেকে ঘুরে দেখতে পারেন।
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- =================================================================
+         নিচের নেভিগেশন বার: পূর্ববর্তী / পরবর্তী বাটন, ডট ইন্ডিকেটর ও দৃশ্যের ক্যাপশন
+         ================================================================= -->
+    <footer
+      id="ui-footer"
+      class="glass-bar fixed bottom-0 left-0 right-0 z-30 w-full border-t px-3 sm:px-6 lg:px-10 py-2.5 sm:py-3 transition-all duration-300"
+    >
+      <div class="w-full flex flex-col sm:flex-row items-center justify-between gap-2.5">
+        <!-- পূর্ববর্তী বাটন -->
+        <div class="w-full sm:w-auto flex items-center justify-between sm:justify-start gap-3">
+          <button
+            id="btn-prev"
+            type="button"
+            class="btn-ghost px-4 py-2.5 rounded-xl text-sm sm:text-base font-bold flex items-center gap-1.5 min-w-[116px] justify-center"
+          >
+            <span aria-hidden="true">←</span>
+            <span>পূর্ববর্তী</span>
+          </button>
+          <!-- মোবাইলে ডটস মাঝখানে বা নিচে -->
+          <button
+            id="btn-next-mobile"
+            type="button"
+            class="btn-primary sm:hidden px-4 py-2.5 rounded-xl text-sm font-bold flex items-center gap-1.5 min-w-[116px] justify-center"
+          >
+            <span>পরবর্তী ধাপ</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+
+        <!-- মাঝের অংশ: ডট ইন্ডিকেটর ও ৩ডি দৃশ্যের সংক্ষিপ্ত ক্যাপশন -->
+        <div class="flex flex-col items-center gap-1.5 flex-1 min-w-0">
+          <div id="dot-indicators" class="flex items-center justify-center gap-1.5 sm:gap-2 flex-wrap" aria-label="ধাপ নির্বাচন"></div>
+          <div id="scene-caption" class="text-xs sm:text-sm opacity-90 text-center truncate max-w-full px-2">
+            রাতের মরু আকাশের নিচে আল-কাহাফ গুহার আলোকিত তোরণ ও তিনটি ভাসমান প্রতীক
+          </div>
+        </div>
+
+        <!-- ডেস্কটপে পরবর্তী বাটন -->
+        <button
+          id="btn-next"
+          type="button"
+          class="hidden sm:flex btn-primary px-5 py-2.5 rounded-xl text-sm sm:text-base font-bold items-center gap-1.5 min-w-[140px] justify-center"
+        >
+          <span>পরবর্তী ধাপ</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ৩ডি-অনলি মোডে নিচের ভাসমান নির্দেশনা ও ক্যামেরা রিসেট পিল -->
+  <div id="floating-3d-hud" class="glass-bar border border-gold rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-center gap-3 w-[min(94vw,680px)]">
+    <span id="hud-3d-caption" class="text-xs sm:text-sm font-bold hl-gold text-center">
+      মাউস/টাচ ড্র্যাগে ঘোরান • স্ক্রল/পিঞ্চে জুম করুন
+    </span>
+    <div class="flex items-center gap-2">
+      <button id="btn-auto-orbit" type="button" class="btn-ghost px-3 py-1.5 rounded-lg text-xs font-bold">
+        ⟳ অটো-ঘূর্ণন: চালু
+      </button>
+      <button id="btn-reset-cam" type="button" class="btn-ghost px-3 py-1.5 rounded-lg text-xs font-bold">
+        🎯 ক্যামেরা রিসেট
+      </button>
+      <button id="btn-exit-3d" type="button" class="btn-primary px-3 py-1.5 rounded-lg text-xs font-bold">
+        📖 পাঠে ফিরুন
+      </button>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       সূরা আল-কাহাফ: অবতরণের প্রেক্ষাপট — সম্পূর্ণ ইন্টারেক্টিভ ৩ডি এডুকেশন লজিক
+       ========================================================================= */
+    (function () {
+      'use strict';
+
+      /* -----------------------------------------------------------------------
+         ১. কনস্ট্যান্ট ও নিরাপদ স্টোরেজ (প্রতিটি পাঠের জন্য সম্পূর্ণ ইউনিক প্রিফিক্স)
+         ----------------------------------------------------------------------- */
+      const STORAGE_PREFIX = 'bdb_3d_surah_kahf_context_v1_';
+      const TOTAL_STEPS = 10;
+
+      const STEP_META = [
+        { title: 'পরিচিতি ও শেখার লক্ষ্য', caption: 'রাতের মরু আকাশে আল-কাহাফ গুহার আলোকিত তোরণ ও তিনটি ভাসমান প্রতীক' },
+        { title: 'ধাপ ১: মক্কা-মদীনা কূটনৈতিক যাত্রা', caption: 'মরুভূমির বুক চিরে মক্কা থেকে মদীনার পথে আলোকিত দূত-যাত্রার রেখা' },
+        { title: 'ধাপ ২: তিনটি প্রশ্ন ও চতুর শর্ত', caption: 'গুহাবাসী, পূর্ব-পশ্চিম ভ্রমণকারী ও রূহের প্রতীকী তিনটি ঘূর্ণায়মান গোলক' },
+        { title: 'ধাপ ৩: ১৫ দিনের নীরব পরীক্ষা ও ওহী', caption: 'আকাশজুড়ে ১৫ রাতের নক্ষত্র-মণিমালা ও নেমে আসা ওহীর সোনালি আলোকরশ্মি' },
+        { title: 'ধাপ ৪: ভাবুন বা লিখুন', caption: 'শান্ত নক্ষত্রখচিত দিগন্তে স্থির লণ্ঠন—আত্মজিজ্ঞাসা ও বিনয়ের আবহ' },
+        { title: 'ধাপ ৫: মৌলিক প্রশ্ন বনাম গোপন উদ্দেশ্য', caption: 'সুশৃঙ্খল আলোকিত কেন্দ্রের বিপরীতে চারপাশের ছায়াময় বিভ্রান্তিকর স্তর' },
+        { title: 'ধাপ ৬: তিনটি ফাঁদের ব্যবচ্ছেদ ও জবাব', caption: 'অ্যাস্ট্রোল্যাব, আত্মার স্ফটিক ও গুহার একত্ববাদী জ্যোতির সমন্বয়' },
+        { title: 'ধাপ ৭: বাস্তব জীবনে প্রয়োগ', caption: 'সম্মুখে বিস্তৃত উজ্জ্বল সরল পথ—প্রজ্ঞা ও তাওয়াক্কুলের যাত্রা' },
+        { title: 'ধাপ ৮: দ্রুত যাচাই (কুইজ)', caption: 'উজ্জ্বল গতিশীল কক্ষপথে জ্ঞানের তিনটি রত্ন ও সোনালি আলোর উৎসব' },
+        { title: 'ধাপ ৯: সারসংক্ষেপ ও ব্যক্তিগত নোট', caption: 'ভোরের প্রশান্ত আকাশে সমগ্র আল-কাহাফ অভয়ারণ্যের বিস্তৃত দৃশ্য' },
+      ];
+
+      /* বাংলা সংখ্যায় রূপান্তর হেল্পার */
+      function toBnDigits(num) {
+        const map = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+        return String(num).replace(/\d/g, (d) => map[d]);
+      }
+
+      /* iframe/প্রাইভেট মোডে এরর প্রতিরোধে try/catch সহ localStorage হেল্পার */
+      function safeGet(key) {
+        try {
+          return window.localStorage.getItem(STORAGE_PREFIX + key);
+        } catch (e) {
+          return null;
+        }
+      }
+      function safeSet(key, value) {
+        try {
+          window.localStorage.setItem(STORAGE_PREFIX + key, value);
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+      function safeRemove(key) {
+        try {
+          window.localStorage.removeItem(STORAGE_PREFIX + key);
+        } catch (e) {
+          /* স্টোরেজ অনুপলব্ধ হলে নীরবে উপেক্ষা করা হলো */
+        }
+      }
+
+      /* কাস্টম টোস্ট নোটিফিকেশন (alert/confirm এর বিকল্প) */
+      function showToast(message) {
+        try {
+          const container = document.getElementById('toast-container');
+          if (!container) return;
+          const item = document.createElement('div');
+          item.className = 'toast-item';
+          item.textContent = message;
+          container.appendChild(item);
+          window.setTimeout(() => {
+            item.style.transition = 'opacity 0.35s ease, transform 0.35s ease';
+            item.style.opacity = '0';
+            item.style.transform = 'translateY(-8px)';
+            window.setTimeout(() => item.remove(), 380);
+          }, 2700);
+        } catch (e) {
+          /* নিরাপদ ফলব্যাক */
+        }
+      }
+
+      /* -----------------------------------------------------------------------
+         ২. স্টেট ম্যানেজমেন্ট, থিম ও ধাপ নেভিগেশন
+         ----------------------------------------------------------------------- */
+      let currentStep = 0;
+      let is3DOnly = false;
+      let currentTheme = safeGet('theme') || 'dark';
+      let clearConfirmArmed = false;
+      let clearConfirmTimer = null;
+
+      /* ১৫ দিনের প্রতিটি রাতের বর্ণনামূলক বার্তা */
+      const DAY_NOTES = [
+        'রাত ১: “আগামীকাল জানাব” বলেছিলেন নবীজি (সা.)—ওহীর অপেক্ষা শুরু হলো।',
+        'রাত ২: মক্কার আকাশে নীরবতা; এখনো কোনো প্রত্যাদেশ আসেনি।',
+        'রাত ৩: কুরাইশরা কৌতূহল ও অপেক্ষায় দিন গুনছে।',
+        'রাত ৪: জিবরীল (আ.)-এর কোনো আগমন ঘটেনি—নবীজি (সা.) প্রতীক্ষায়।',
+        'রাত ৫: শহরের গুজব ও কানাঘুষা ধীরে ধীরে বাড়তে শুরু করেছে।',
+        'রাত ৬: নীরবতার পরীক্ষা আরও গভীর হচ্ছে; তবুও তিনি স্থির ও সত্যনিষ্ঠ।',
+        'রাত ৭: এক সপ্তাহ পেরোল—বিরোধীদের কণ্ঠে বিদ্রূপের সুর তীব্র হচ্ছে।',
+        'রাত ৮: ওহী নবীজির নিজের ইচ্ছাধীন নয়—তা কেবল আল্লাহর আদেশের অপেক্ষা।',
+        'রাত ৯: মক্কাবাসীর চাপ ও উপহাস বহন করা ক্রমেই কঠিন হয়ে উঠছে।',
+        'রাত ১০: দশম রাত—নবীজির অন্তরে গভীর বেদনা, তবুও ধৈর্য অটুট।',
+        'রাত ১১: অপেক্ষা দীর্ঘ হচ্ছে; সত্যবাদীর জন্য এটি কঠিনতম মানসিক পরীক্ষা।',
+        'রাত ১২: বিরোধীরা শহরে অশান্তি ও অপপ্রচার চালিয়ে যাচ্ছে।',
+        'রাত ১৩: পবিত্র বাণী আসার মুহূর্ত ক্রমেই ঘনিয়ে আসছে।',
+        'রাত ১৪: “আজ পনেরোতম রাত হতে চলল!”—কুরাইশদের উপহাস চরমে পৌঁছাল।',
+        'রাত ১৫: অপেক্ষার অবসান! জিবরীল (আ.) পুরো সূরা আল-কাহাফ ও সূরা ইসরার অংশ নিয়ে অবতীর্ণ হলেন!',
+      ];
+
+      /* কুইজ ডেটা (উৎসের প্রতিটি মূল ধারণা যাচাইয়ে ৬টি বহুনির্বাচনি প্রশ্ন) */
+      const QUIZ_DATA = [
+        {
+          id: 'q1',
+          question: '১. কুরাইশরা মদীনার ইহুদি পণ্ডিতদের সাথে পরামর্শের জন্য কাদেরকে পাঠিয়েছিল?',
+          options: [
+            'আবু জাহল ও উমাইয়া ইবনে খালাফ',
+            'নাদর বিন হারিস ও উকবা ইবনে আবী মু‘আইত',
+            'আবু সুফিয়ান ও খালিদ ইবনে ওয়ালিদ',
+            'উতবা ইবনে রাবিআ ও হাকিম ইবনে হিযাম',
+          ],
+          correct: 1,
+          explanation: 'ইবনে আব্বাস (রা.)-এর বর্ণনায় এসেছে: কুরাইশরা নাদর বিন হারিস ও উকবা ইবনে আবী মু‘আইতকে মদীনার পণ্ডিতদের কাছে পাঠিয়েছিল।',
+        },
+        {
+          id: 'q2',
+          question: '২. পণ্ডিতদের প্রশ্নে ব্যবহৃত “মুতাকাওয়িল (مُتَقَوِّل)” শব্দের অর্থ কী?',
+          options: [
+            'অতি-ভ্রমণকারী ব্যক্তি',
+            'নিজেকে গুহায় লুকিয়ে রাখা যুবক',
+            'যে মনগড়া কথা বলে মিথ্যাভাবে আল্লাহর নামে চালিয়ে দেয়',
+            'প্রাচীন কিতাবের বিশ্বস্ত ব্যাখ্যাকারক',
+          ],
+          correct: 2,
+          explanation: 'মুতাকাওয়িল অর্থ এমন ব্যক্তি যে নিজে কথা বানিয়ে মিথ্যাভাবে সেগুলোকে আল্লাহর সাথে সম্পৃক্ত করে।',
+        },
+        {
+          id: 'q3',
+          question: '৩. কত রাত ওহী স্থগিত থাকার পর জিবরীল (আ.) সূরা আল-কাহাফ নিয়ে এসেছিলেন?',
+          options: ['৭ রাত', '১০ রাত', '১৫ রাত', '৪০ রাত'],
+          correct: 2,
+          explanation: 'রাসূলুল্লাহ (সা.) “ইন শা আল্লাহ” না বলায় পনেরো রাত (خمس عشرة ليلة) ওহী স্থগিত ছিল; এরপর পুরো সূরা আল-কাহাফ একসাথে নাজিল হয়।',
+        },
+        {
+          id: 'q4',
+          question: '৪. উৎসের তথ্য অনুযায়ী, আজ অবধি জুল কারনাইনের পরিচয় নিয়ে কতগুলো মতামত রয়েছে?',
+          options: ['১২টি', '২৫টি', '৪০টি', '৭০টি'],
+          correct: 2,
+          explanation: 'উৎসে উল্লেখ রয়েছে যে, জুল কারনাইন ইতিহাসের এক রহস্যময় ব্যক্তিত্ব এবং আজও তাঁর পরিচয় নিয়ে প্রায় ৪০টি মতামত প্রচলিত।',
+        },
+        {
+          id: 'q5',
+          question: '৫. সূরা আশ-শূরা (৪২:৫২) আয়াতে “রূহ (رُوحًا)” শব্দটি দ্বারা কী নির্দেশ করা হয়েছে?',
+          options: ['কুরআন / ওহী', 'কেবল বাতাস ও আলো', 'পৃথিবীর ভৌগোলিক সীমানা', 'গুহাবাসীদের পোষা প্রাণী'],
+          correct: 0,
+          explanation: 'রূহ শব্দটি মানুষের আত্মা, জিবরীল (আ.) এবং কুরআন/ওহী—এই তিনটি অর্থেই ব্যবহৃত হয়; সূরা ৪২:৫২ আয়াতে তা ওহী/কুরআনকে নির্দেশ করেছে।',
+        },
+        {
+          id: 'q6',
+          question: '৬. গ্যাব্রিয়েল সাইদ রেইনল্ডসের অভিযোগের বিপরীতে উৎসের মূল অবস্থান কোনটি?',
+          options: [
+            'কুরআনে গুহাবাসীদের কোনো কাহিনী নেই',
+            'কুরআন খ্রিস্টান কিংবদন্তির হুবহু অনুলিপি করেছে',
+            'কুরআন পূর্ববর্তী বিকৃত রেকর্ডকে সংশোধনকারী সত্য বিবরণ হিসেবে এসেছে',
+            'গুহাবাসীদের ঘটনা কেবল মদীনায় তৈরি হয়েছে',
+          ],
+          correct: 2,
+          explanation: 'উৎস অনুযায়ী কুরআন কোনো অনুকরণ নয়; বরং পূর্ববর্তী প্রচলিত ও বিকৃত বর্ণনাকে সংশোধন করার বিশুদ্ধ রেকর্ড হিসেবে অবতীর্ণ হয়েছে।',
+        },
+      ];
+
+      let quizAnswers = {};
+      try {
+        const savedQuiz = safeGet('quiz_answers');
+        if (savedQuiz) quizAnswers = JSON.parse(savedQuiz) || {};
+      } catch (e) {
+        quizAnswers = {};
+      }
+
+      /* থিম প্রয়োগ (ডার্ক ও লাইট ব্যাকগ্রাউন্ডের পাশাপাশি ৩ডি দৃশ্যের রঙও বদলায়) */
+      function applyTheme(theme) {
+        currentTheme = theme === 'light' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', currentTheme);
+        safeSet('theme', currentTheme);
+        const icon = document.getElementById('theme-icon');
+        const label = document.getElementById('theme-label');
+        if (icon && label) {
+          if (currentTheme === 'light') {
+            icon.textContent = '🌙';
+            label.textContent = 'রাতের আকাশ';
+          } else {
+            icon.textContent = '☀️';
+            label.textContent = 'দিনের আলো';
+          }
+        }
+        if (typeof window.__applySceneTheme === 'function') {
+          window.__applySceneTheme(currentTheme);
+        }
+      }
+
+      /* ধাপ পরিবর্তন ও প্রগ্রেস বার সিঙ্ক */
+      function goToStep(stepIndex, skipSave) {
+        const clamped = Math.max(0, Math.min(TOTAL_STEPS - 1, stepIndex));
+        currentStep = clamped;
+
+        const slides = document.querySelectorAll('.step-slide');
+        slides.forEach((slide) => {
+          const s = Number(slide.getAttribute('data-step'));
+          slide.classList.toggle('active', s === clamped);
+        });
+
+        /* প্রগ্রেস শতাংশ গণনা ও ARIA লাইভ আপডেট */
+        const pct = Math.round(((clamped + 1) / TOTAL_STEPS) * 100);
+        const progressBar = document.getElementById('course-progress-bar');
+        const progressFill = document.getElementById('progress-fill');
+        const progressText = document.getElementById('progress-text');
+        if (progressBar) progressBar.setAttribute('aria-valuenow', String(pct));
+        if (progressFill) progressFill.style.width = pct + '%';
+        if (progressText) progressText.textContent = toBnDigits(pct) + '% সম্পন্ন';
+
+        /* ব্যাজ ও শিরোনাম আপডেট */
+        const badge = document.getElementById('step-badge');
+        const subTitle = document.getElementById('header-sub-title');
+        const caption = document.getElementById('scene-caption');
+        if (badge) badge.textContent = `ধাপ ${toBnDigits(clamped + 1)} / ${toBnDigits(TOTAL_STEPS)}`;
+        if (subTitle) subTitle.textContent = STEP_META[clamped].title;
+        if (caption) caption.textContent = STEP_META[clamped].caption;
+
+        /* বাটন নিষ্ক্রিয়/সক্রিয় করা */
+        const btnPrev = document.getElementById('btn-prev');
+        const btnNext = document.getElementById('btn-next');
+        const btnNextMob = document.getElementById('btn-next-mobile');
+        if (btnPrev) btnPrev.disabled = clamped === 0;
+        const isLast = clamped === TOTAL_STEPS - 1;
+        if (btnNext) {
+          btnNext.disabled = isLast;
+          btnNext.innerHTML = isLast
+            ? '<span>পাঠ সমাপ্ত ✓</span>'
+            : '<span>পরবর্তী ধাপ</span><span aria-hidden="true">→</span>';
+        }
+        if (btnNextMob) {
+          btnNextMob.disabled = isLast;
+          btnNextMob.innerHTML = isLast
+            ? '<span>সমাপ্ত ✓</span>'
+            : '<span>পরবর্তী</span><span aria-hidden="true">→</span>';
+        }
+
+        /* ডট ইন্ডিকেটর আপডেট */
+        const dots = document.querySelectorAll('.step-dot');
+        dots.forEach((d, idx) => {
+          d.classList.toggle('active', idx === clamped);
+          d.setAttribute('aria-current', idx === clamped ? 'step' : 'false');
+        });
+
+        /* ৩ডি ক্যামেরা নতুন ধাপে স্মুথভাবে পাঠানো */
+        if (typeof window.__focusStepCamera === 'function') {
+          window.__focusStepCamera(clamped);
+        }
+
+        /* নোট সারসংক্ষেপ আপডেট */
+        if (clamped === TOTAL_STEPS - 1) updateNotesSummaryCount();
+
+        if (!skipSave) safeSet('last_step', String(clamped));
+
+        /* ধাপ বদলালে পেজের শীর্ষে স্মুথ স্ক্রল */
+        try {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } catch (e) {
+          window.scrollTo(0, 0);
+        }
+      }
+
+      /* "৩ডি দৃশ্য" টগল */
+      function set3DOnly(enabled) {
+        is3DOnly = Boolean(enabled);
+        document.body.classList.toggle('view-3d-only', is3DOnly);
+        const btn = document.getElementById('btn-3d-toggle');
+        const lbl = document.getElementById('toggle-3d-label');
+        if (btn) btn.setAttribute('aria-pressed', String(is3DOnly));
+        if (lbl) lbl.textContent = is3DOnly ? 'পাঠে ফিরুন' : '৩ডি দৃশ্য';
+        if (is3DOnly) {
+          showToast('৩ডি দৃশ্য চালু: মাউস বা আঙুল দিয়ে দৃশ্যটি ঘুরিয়ে ও জুম করে দেখুন।');
+        }
+      }
+
+      /* ডট ইন্ডিকেটর তৈরি */
+      function buildDots() {
+        const wrap = document.getElementById('dot-indicators');
+        if (!wrap) return;
+        wrap.innerHTML = '';
+        for (let i = 0; i < TOTAL_STEPS; i++) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'step-dot' + (i === 0 ? ' active' : '');
+          btn.setAttribute('aria-label', `${toBnDigits(i + 1)} নম্বর ধাপে যান: ${STEP_META[i].title}`);
+          btn.title = STEP_META[i].title;
+          btn.addEventListener('click', () => goToStep(i));
+          wrap.appendChild(btn);
+        }
+      }
+
+      /* ১৫ দিনের ইন্টারেক্টিভ গ্রিড তৈরি */
+      function buildFifteenDays() {
+        const grid = document.getElementById('fifteen-days-grid');
+        const statusEl = document.getElementById('day-status-text');
+        if (!grid || !statusEl) return;
+        grid.innerHTML = '';
+        for (let d = 1; d <= 15; d++) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const isFinal = d === 15;
+          btn.className =
+            'day-orb rounded-xl py-2.5 px-1 text-center font-bold border text-sm sm:text-base cursor-pointer ' +
+            (isFinal ? 'border-emerald' : 'border-cyan');
+          btn.style.background = isFinal
+            ? 'linear-gradient(135deg, rgba(16,185,129,0.42), rgba(245,158,11,0.38))'
+            : `rgba(30, 58, 138, ${(0.22 + (d / 15) * 0.25).toFixed(2)})`;
+          btn.textContent = isFinal ? '১৫ ★' : toBnDigits(d);
+          btn.title = `দিন ${toBnDigits(d)}`;
+          btn.addEventListener('click', () => {
+            statusEl.textContent = DAY_NOTES[d - 1];
+            statusEl.style.borderColor = isFinal ? 'rgba(16,185,129,0.7)' : 'rgba(251,191,36,0.55)';
+            if (typeof window.__pulseDayOrb === 'function') {
+              window.__pulseDayOrb(d - 1);
+            }
+          });
+          grid.appendChild(btn);
+        }
+      }
+
+      /* -----------------------------------------------------------------------
+         ৩. নোট অটো-সেভ (localStorage) ও ক্লিপবোর্ড কপি (iframe-নিরাপদ execCommand)
+         ----------------------------------------------------------------------- */
+      const NOTE_FIELDS = [
+        { id: 'note-reflect-1', key: 'reflect1', label: 'ভাবুন বা লিখুন ১ — “ইন শা আল্লাহ” বলার তাৎপর্য', statusId: 'save-status-reflect1' },
+        { id: 'note-reflect-2', key: 'reflect2', label: 'ভাবুন বা লিখুন ২ — উপহাস ও মানসিক প্রশান্তি (১৮:৬)', statusId: 'save-status-reflect2' },
+        { id: 'note-apply-1', key: 'apply1', label: 'প্রয়োগমূলক অনুশীলন ১ — ফাঁদময় তর্ক সামলানোর কৌশল', statusId: 'save-status-apply1' },
+        { id: 'note-apply-2', key: 'apply2', label: 'প্রয়োগমূলক অনুশীলন ২ — প্রতিশ্রুতি বিলম্ব ও মানসিক অবস্থান', statusId: 'save-status-apply2' },
+        { id: 'note-takeaway', key: 'takeaway', label: 'আমার মূল উপলব্ধি', statusId: 'save-status-takeaway' },
+        { id: 'note-questions', key: 'questions', label: 'অমীমাংসিত প্রশ্ন ও পরবর্তী অধ্যয়ন', statusId: 'save-status-questions' },
+      ];
+
+      function initNotes() {
+        NOTE_FIELDS.forEach((f) => {
+          const el = document.getElementById(f.id);
+          const st = document.getElementById(f.statusId);
+          if (!el) return;
+          const saved = safeGet('note_' + f.key);
+          if (saved) {
+            el.value = saved;
+            if (st) st.textContent = '✓ সংরক্ষিত আছে';
+          }
+          let timer = null;
+          el.addEventListener('input', () => {
+            if (st) st.textContent = 'সংরক্ষণ হচ্ছে...';
+            if (timer) window.clearTimeout(timer);
+            timer = window.setTimeout(() => {
+              const ok = safeSet('note_' + f.key, el.value);
+              if (st) st.textContent = ok ? '✓ স্বয়ংক্রিয়ভাবে সংরক্ষিত' : 'অস্থায়ীভাবে রাখা হয়েছে';
+              updateNotesSummaryCount();
+            }, 320);
+          });
+        });
+        updateNotesSummaryCount();
+      }
+
+      function updateNotesSummaryCount() {
+        const el = document.getElementById('notes-summary-count');
+        if (!el) return;
+        let filledCount = 0;
+        let totalChars = 0;
+        NOTE_FIELDS.forEach((f) => {
+          const ta = document.getElementById(f.id);
+          const val = ta ? ta.value.trim() : '';
+          if (val.length > 0) {
+            filledCount++;
+            totalChars += val.length;
+          }
+        });
+        el.textContent = `মোট ${toBnDigits(filledCount)}টি ঘরে নোট লেখা আছে (${toBnDigits(totalChars)} অক্ষর)।`;
+      }
+
+      /* সব নোট কপি করার ফাংশন (document.execCommand('copy') ব্যবহার করে) */
+      function copyAllNotes() {
+        const lines = [
+          '=== সূরা আল-কাহাফ: অবতরণের প্রেক্ষাপট — আমার পাঠের নোট ===',
+          '',
+        ];
+        let hasAny = false;
+        NOTE_FIELDS.forEach((f) => {
+          const ta = document.getElementById(f.id);
+          const val = ta ? ta.value.trim() : '';
+          lines.push(`■ ${f.label}:`);
+          lines.push(val || '(এখনো কিছু লেখা হয়নি)');
+          lines.push('');
+          if (val) hasAny = true;
+        });
+
+        /* কুইজ স্কোর যুক্ত করা */
+        const score = calculateQuizScore();
+        lines.push(`■ কুইজ ফলাফল: ${toBnDigits(score.correct)} / ${toBnDigits(QUIZ_DATA.length)} সঠিক (মোট উত্তর: ${toBnDigits(score.answered)})`);
+
+        const fullText = lines.join('\n');
+        try {
+          const hiddenTa = document.createElement('textarea');
+          hiddenTa.value = fullText;
+          hiddenTa.setAttribute('readonly', '');
+          hiddenTa.style.position = 'fixed';
+          hiddenTa.style.top = '-9999px';
+          hiddenTa.style.left = '-9999px';
+          hiddenTa.style.opacity = '0';
+          document.body.appendChild(hiddenTa);
+          hiddenTa.focus();
+          hiddenTa.select();
+          hiddenTa.setSelectionRange(0, fullText.length);
+          const success = document.execCommand('copy');
+          document.body.removeChild(hiddenTa);
+
+          if (success) {
+            showToast(hasAny ? '✓ আপনার সব নোট সফলভাবে কপি করা হয়েছে!' : '✓ নোটের কাঠামো ও কুইজ স্কোর কপি করা হয়েছে।');
+          } else {
+            showToast('কপি করা সম্ভব হয়নি; অনুগ্রহ করে ব্রাউজার অনুমতি পরীক্ষা করুন।');
+          }
+        } catch (err) {
+          showToast('ক্লিপবোর্ডে কপি করতে সমস্যা হয়েছে।');
+        }
+      }
+
+      /* confirm() ছাড়া নিরাপদ ইনলাইন দুই-ক্লিক নোট মোছা */
+      function handleClearNotes() {
+        const btn = document.getElementById('btn-clear-notes');
+        if (!clearConfirmArmed) {
+          clearConfirmArmed = true;
+          if (btn) btn.textContent = '⚠️ নিশ্চিত করতে আবার ক্লিক করুন';
+          showToast('সব নোট মুছে ফেলতে বাটনটিতে আরেকবার ক্লিক করুন।');
+          if (clearConfirmTimer) window.clearTimeout(clearConfirmTimer);
+          clearConfirmTimer = window.setTimeout(() => {
+            clearConfirmArmed = false;
+            if (btn) btn.textContent = '🗑️ নোট মুছুন';
+          }, 4200);
+          return;
+        }
+        clearConfirmArmed = false;
+        if (clearConfirmTimer) window.clearTimeout(clearConfirmTimer);
+        if (btn) btn.textContent = '🗑️ নোট মুছুন';
+        NOTE_FIELDS.forEach((f) => {
+          const ta = document.getElementById(f.id);
+          const st = document.getElementById(f.statusId);
+          if (ta) ta.value = '';
+          if (st) st.textContent = 'সংরক্ষণের জন্য প্রস্তুত';
+          safeRemove('note_' + f.key);
+        });
+        updateNotesSummaryCount();
+        showToast('সব ব্যক্তিগত নোট মুছে ফেলা হয়েছে।');
+      }
+
+      /* -----------------------------------------------------------------------
+         ৪. ইন্টারেক্টিভ কুইজ রেন্ডার ও মূল্যায়ন
+         ----------------------------------------------------------------------- */
+      function calculateQuizScore() {
+        let correct = 0;
+        let answered = 0;
+        QUIZ_DATA.forEach((q) => {
+          if (typeof quizAnswers[q.id] === 'number') {
+            answered++;
+            if (quizAnswers[q.id] === q.correct) correct++;
+          }
+        });
+        return { correct, answered };
+      }
+
+      function renderQuiz() {
+        const container = document.getElementById('quiz-container');
+        const scoreEl = document.getElementById('quiz-score-display');
+        if (!container) return;
+        container.innerHTML = '';
+
+        const score = calculateQuizScore();
+        if (scoreEl) {
+          scoreEl.textContent = `${toBnDigits(score.correct)} / ${toBnDigits(QUIZ_DATA.length)}`;
+        }
+
+        QUIZ_DATA.forEach((q) => {
+          const picked = quizAnswers[q.id];
+          const isAnswered = typeof picked === 'number';
+          const isRight = isAnswered && picked === q.correct;
+
+          const card = document.createElement('div');
+          card.className = 'glass-card rounded-2xl p-5 space-y-3.5 ' +
+            (isAnswered ? (isRight ? 'border-emerald' : 'border-rose') : 'border-cyan');
+
+          const qTitle = document.createElement('h3');
+          qTitle.className = 'text-lg sm:text-xl font-bold leading-snug';
+          qTitle.textContent = q.question;
+          card.appendChild(qTitle);
+
+          const optsWrap = document.createElement('div');
+          optsWrap.className = 'space-y-2.5';
+
+          const letters = ['ক', 'খ', 'গ', 'ঘ'];
+          q.options.forEach((optText, idx) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'quiz-option';
+            if (isAnswered) {
+              btn.disabled = true;
+              if (idx === q.correct) btn.classList.add('correct');
+              else if (idx === picked && picked !== q.correct) btn.classList.add('wrong');
+            }
+            const badge = document.createElement('span');
+            badge.className = 'w-7 h-7 rounded-lg shrink-0 flex items-center justify-center font-bold text-sm border border-gold/40';
+            badge.style.background = 'rgba(245,158,11,0.14)';
+            badge.textContent = isAnswered && idx === q.correct ? '✓' : isAnswered && idx === picked ? '✗' : letters[idx];
+
+            const txt = document.createElement('span');
+            txt.textContent = optText;
+
+            btn.appendChild(badge);
+            btn.appendChild(txt);
+
+            btn.addEventListener('click', () => {
+              quizAnswers[q.id] = idx;
+              safeSet('quiz_answers', JSON.stringify(quizAnswers));
+              renderQuiz();
+              showToast(idx === q.correct ? '✓ দারুণ! উত্তরটি সঠিক হয়েছে।' : '✗ সঠিক নয়—ব্যাখ্যাটি পড়ে নিন।');
+            });
+
+            optsWrap.appendChild(btn);
+          });
+          card.appendChild(optsWrap);
+
+          if (isAnswered) {
+            const fb = document.createElement('div');
+            fb.className = 'p-3.5 rounded-xl text-sm sm:text-base border ' +
+              (isRight ? 'border-emerald' : 'border-rose');
+            fb.style.background = isRight ? 'rgba(16,185,129,0.14)' : 'rgba(244,63,94,0.14)';
+            fb.innerHTML = `<strong class="${isRight ? 'hl-emerald' : 'hl-rose'}">${isRight ? 'সঠিক উত্তর!' : 'আবার দেখে নিন:'}</strong> ${q.explanation}`;
+            card.appendChild(fb);
+          }
+
+          container.appendChild(card);
+        });
+      }
+
+      /* -----------------------------------------------------------------------
+         ৫. Three.js ৩ডি দৃশ্য: আল-কাহাফ গুহার তোরণ, মরু পথ, ৩টি প্রতীকী গোলক ও ১৫ নক্ষত্র
+         ----------------------------------------------------------------------- */
+      function initThreeScene() {
+        const canvas = document.getElementById('bg-canvas');
+        if (!canvas || typeof THREE === 'undefined') {
+          return; /* WebGL/Three.js অনুপলব্ধ থাকলে CSS ফলব্যাক ব্যাকগ্রাউন্ড কাজ করবে */
+        }
+
+        let renderer;
+        try {
+          renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
+        } catch (err) {
+          return; /* নিরাপদ ফলব্যাক: কোনো কনসোল এরর নয় */
+        }
+
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(window.innerWidth, window.innerHeight);
+
+        const scene = new THREE.Scene();
+        scene.fog = new THREE.FogExp2(0x091326, 0.017);
+
+        const camera = new THREE.PerspectiveCamera(54, window.innerWidth / window.innerHeight, 0.1, 200);
+        camera.position.set(0, 6.2, 22);
+
+        /* আলোকসজ্জা */
+        const ambientLight = new THREE.AmbientLight(0x88b4ff, 0.55);
+        scene.add(ambientLight);
+
+        const moonLight = new THREE.DirectionalLight(0xcbe8ff, 0.9);
+        moonLight.position.set(-14, 22, -16);
+        scene.add(moonLight);
+
+        const caveGlowLight = new THREE.PointLight(0xfbbf24, 2.2, 34);
+        caveGlowLight.position.set(0, 3.6, -5.5);
+        scene.add(caveGlowLight);
+
+        const emeraldLight = new THREE.PointLight(0x10b981, 1.5, 28);
+        emeraldLight.position.set(-8, 5, 2);
+        scene.add(emeraldLight);
+
+        const violetLight = new THREE.PointLight(0xa855f7, 1.4, 28);
+        violetLight.position.set(8, 5.5, 2);
+        scene.add(violetLight);
+
+        /* ১) মরুভূমির ঢেউখেলানো ভূমি (প্রসিডিউরাল মেস, কোনো এক্সটার্নাল টেক্সচার নয়) */
+        const terrainGeo = new THREE.PlaneGeometry(110, 110, 48, 48);
+        terrainGeo.rotateX(-Math.PI / 2);
+        const posAttr = terrainGeo.attributes.position;
+        for (let i = 0; i < posAttr.count; i++) {
+          const x = posAttr.getX(i);
+          const z = posAttr.getZ(i);
+          const distCenter = Math.sqrt(x * x + (z + 6) * (z + 6));
+          let y = Math.sin(x * 0.11) * Math.cos(z * 0.09) * 1.6 + Math.sin((x + z) * 0.07) * 0.9;
+          /* গুহার মুখের সামনে মসৃণ প্রান্তর */
+          if (distCenter < 11) {
+            y *= distCenter / 11;
+          }
+          /* পেছনে পাহাড়ি উচ্চতা */
+          if (z < -10) {
+            y += Math.min(10, (-10 - z) * 0.28) * (1 + Math.sin(x * 0.2) * 0.25);
+          }
+          posAttr.setY(i, y - 2.6);
+        }
+        terrainGeo.computeVertexNormals();
+        const terrainMat = new THREE.MeshStandardMaterial({
+          color: 0x162447,
+          roughness: 0.92,
+          metalness: 0.08,
+          flatShading: true,
+        });
+        const terrain = new THREE.Mesh(terrainGeo, terrainMat);
+        scene.add(terrain);
+
+        /* ২) আল-কাহাফ (গুহার আলোকিত পাথুরে তোরণ ও একত্ববাদী জ্যোতি) */
+        const caveGroup = new THREE.Group();
+        caveGroup.position.set(0, -1.6, -7.2);
+        scene.add(caveGroup);
+
+        const archStoneMat = new THREE.MeshStandardMaterial({
+          color: 0x26355d,
+          roughness: 0.85,
+          metalness: 0.18,
+          flatShading: true,
+        });
+        const outerArch = new THREE.Mesh(new THREE.TorusGeometry(6.6, 1.35, 7, 22, Math.PI), archStoneMat);
+        outerArch.position.y = 0.8;
+        caveGroup.add(outerArch);
+
+        const midArch = new THREE.Mesh(new THREE.TorusGeometry(5.1, 0.72, 7, 20, Math.PI), new THREE.MeshStandardMaterial({
+          color: 0x334155,
+          roughness: 0.8,
+          metalness: 0.22,
+          flatShading: true,
+        }));
+        midArch.position.set(0, 0.8, 0.55);
+        caveGroup.add(midArch);
+
+        /* গুহার ভেতরের উষ্ণ সোনালি আভা ও ভাসমান রিং */
+        const sanctuaryCoreMat = new THREE.MeshBasicMaterial({
+          color: 0xfde68a,
+          transparent: true,
+          opacity: 0.22,
+          side: THREE.DoubleSide,
+        });
+        const sanctuaryCore = new THREE.Mesh(new THREE.CircleGeometry(4.5, 32, 0, Math.PI), sanctuaryCoreMat);
+        sanctuaryCore.position.set(0, 0.8, -0.4);
+        caveGroup.add(sanctuaryCore);
+
+        const glowRing = new THREE.Mesh(
+          new THREE.TorusGeometry(4.45, 0.09, 10, 48, Math.PI),
+          new THREE.MeshBasicMaterial({ color: 0xfbbf24, transparent: true, opacity: 0.85 })
+        );
+        glowRing.position.set(0, 0.8, 0.7);
+        caveGroup.add(glowRing);
+
+        /* গুহার প্রবেশপথের দুই পাশে আলোর মিনার/লণ্ঠন */
+        const lanternMat = new THREE.MeshBasicMaterial({ color: 0xfef08a });
+        [-4.9, 4.9].forEach((lx) => {
+          const post = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.26, 2.2, 6), archStoneMat);
+          post.position.set(lx, 1.1, 2.3);
+          caveGroup.add(post);
+          const bulb = new THREE.Mesh(new THREE.OctahedronGeometry(0.42, 0), lanternMat);
+          bulb.position.set(lx, 2.45, 2.3);
+          caveGroup.add(bulb);
+        });
+
+        /* ৩) ওহীর অবতরণ আলোকরশ্মি (কোণাকার ট্রান্সলুসেন্ট বিম) */
+        const beamMat = new THREE.MeshBasicMaterial({
+          color: 0xfde68a,
+          transparent: true,
+          opacity: 0.08,
+          side: THREE.DoubleSide,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending,
+        });
+        const revBeam = new THREE.Mesh(new THREE.ConeGeometry(4.8, 30, 28, 1, true), beamMat);
+        revBeam.position.set(0, 12.5, -5.2);
+        scene.add(revBeam);
+
+        /* ৪) মক্কা-মদীনা যাত্রাপথ: মরুভূমির ওপর দিয়ে সোনালি আলোক-বিন্দু */
+        const caravanGroup = new THREE.Group();
+        scene.add(caravanGroup);
+        for (let i = 0; i < 18; i++) {
+          const t = i / 17;
+          const x = -16 + t * 32;
+          const z = 9.5 - Math.sin(t * Math.PI) * 10.5;
+          const y = -1.7 + Math.sin(t * Math.PI) * 0.6;
+          const beacon = new THREE.Mesh(
+            new THREE.SphereGeometry(i % 4 === 0 ? 0.24 : 0.14, 10, 10),
+            new THREE.MeshBasicMaterial({ color: i % 2 === 0 ? 0xfbbf24 : 0x38bdf8, transparent: true, opacity: 0.78 })
+          );
+          beacon.position.set(x, y, z);
+          caravanGroup.add(beacon);
+        }
+
+        /* ৫) তিনটি প্রতীকী ভাসমান ৩ডি বস্তু (৩টি প্রশ্নের প্রতীক) */
+        const artifactsGroup = new THREE.Group();
+        scene.add(artifactsGroup);
+
+        /* (ক) আসহাবুল কাহাফ লণ্ঠন (সবুজ-সোনালি) */
+        const orbCave = new THREE.Group();
+        orbCave.position.set(-7.2, 4.4, 1.5);
+        const caveCrystal = new THREE.Mesh(
+          new THREE.OctahedronGeometry(1.15, 0),
+          new THREE.MeshStandardMaterial({ color: 0x10b981, emissive: 0x059669, emissiveIntensity: 0.75, metalness: 0.4, roughness: 0.2 })
+        );
+        const caveOrbitRing = new THREE.Mesh(
+          new THREE.TorusGeometry(1.85, 0.06, 10, 40),
+          new THREE.MeshBasicMaterial({ color: 0x6ee7b7, transparent: true, opacity: 0.85 })
+        );
+        orbCave.add(caveCrystal, caveOrbitRing);
+        artifactsGroup.add(orbCave);
+
+        /* (খ) জুল কারনাইন অ্যাস্ট্রোল্যাব/কম্পাস (সোনালি বলয়) */
+        const orbCompass = new THREE.Group();
+        orbCompass.position.set(0, 8.2, -1.8);
+        const cCore = new THREE.Mesh(
+          new THREE.DodecahedronGeometry(0.95, 0),
+          new THREE.MeshStandardMaterial({ color: 0xf59e0b, emissive: 0xd97706, emissiveIntensity: 0.7, metalness: 0.7, roughness: 0.2 })
+        );
+        const ring1 = new THREE.Mesh(new THREE.TorusGeometry(1.65, 0.075, 10, 42), new THREE.MeshBasicMaterial({ color: 0xfde047 }));
+        const ring2 = new THREE.Mesh(new THREE.TorusGeometry(2.05, 0.055, 10, 42), new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.8 }));
+        ring2.rotation.x = Math.PI / 2.2;
+        orbCompass.add(cCore, ring1, ring2);
+        artifactsGroup.add(orbCompass);
+
+        /* (গ) আর-রূহ আলোক-স্ফটিক (বেগুনি-নীল) */
+        const orbRuh = new THREE.Group();
+        orbRuh.position.set(7.2, 4.6, 1.5);
+        const ruhCore = new THREE.Mesh(
+          new THREE.IcosahedronGeometry(1.08, 1),
+          new THREE.MeshStandardMaterial({ color: 0xa855f7, emissive: 0x7e22ce, emissiveIntensity: 0.8, wireframe: true })
+        );
+        const ruhInner = new THREE.Mesh(
+          new THREE.SphereGeometry(0.55, 16, 16),
+          new THREE.MeshBasicMaterial({ color: 0xe9d5ff, transparent: true, opacity: 0.88 })
+        );
+        orbRuh.add(ruhCore, ruhInner);
+        artifactsGroup.add(orbRuh);
+
+        /* ৬) ১৫টি নীরব রাতের নক্ষত্র-মণিমালা (আকাশে অর্ধবৃত্তাকার) */
+        const dayBeads = [];
+        const dayBeadGroup = new THREE.Group();
+        scene.add(dayBeadGroup);
+        for (let i = 0; i < 15; i++) {
+          const angle = Math.PI * 0.14 + (i / 14) * Math.PI * 0.72;
+          const bx = -Math.cos(angle) * 14.5;
+          const by = 4.5 + Math.sin(angle) * 9.8;
+          const bz = -9.5;
+          const isFinal = i === 14;
+          const mat = new THREE.MeshBasicMaterial({
+            color: isFinal ? 0x34d399 : 0x7dd3fc,
+            transparent: true,
+            opacity: isFinal ? 0.95 : 0.72,
+          });
+          const bead = new THREE.Mesh(new THREE.SphereGeometry(isFinal ? 0.48 : 0.28, 14, 14), mat);
+          bead.position.set(bx, by, bz);
+          dayBeadGroup.add(bead);
+          dayBeads.push({ mesh: bead, mat: mat, baseScale: 1, pulse: 0 });
+        }
+
+        /* ৭) চাঁদ/সূর্যের গোলক */
+        const skyOrbMat = new THREE.MeshBasicMaterial({ color: 0xfef08a });
+        const skyOrb = new THREE.Mesh(new THREE.SphereGeometry(2.6, 28, 28), skyOrbMat);
+        skyOrb.position.set(-18, 18, -36);
+        scene.add(skyOrb);
+
+        /* ৮) নক্ষত্র ও আলোক-কণা */
+        const starCount = 1100;
+        const starGeo = new THREE.BufferGeometry();
+        const starPos = new Float32Array(starCount * 3);
+        const starCol = new Float32Array(starCount * 3);
+        const palette = [
+          new THREE.Color(0xfef08a),
+          new THREE.Color(0xbae6fd),
+          new THREE.Color(0xa7f3d0),
+          new THREE.Color(0xe9d5ff),
+        ];
+        for (let i = 0; i < starCount; i++) {
+          starPos[i * 3] = (Math.random() - 0.5) * 110;
+          starPos[i * 3 + 1] = Math.random() * 48 - 2;
+          starPos[i * 3 + 2] = (Math.random() - 0.5) * 100 - 12;
+          const c = palette[i % palette.length];
+          starCol[i * 3] = c.r;
+          starCol[i * 3 + 1] = c.g;
+          starCol[i * 3 + 2] = c.b;
+        }
+        starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+        starGeo.setAttribute('color', new THREE.BufferAttribute(starCol, 3));
+        const starMat = new THREE.PointsMaterial({
+          size: 0.28,
+          vertexColors: true,
+          transparent: true,
+          opacity: 0.86,
+        });
+        const stars = new THREE.Points(starGeo, starMat);
+        scene.add(stars);
+
+        /* ধাপ অনুযায়ী ক্যামেরার অবস্থান (spherical base + target + beam intensity) */
+        const STEP_CAMERAS = [
+          { theta: 0.0, phi: 1.24, radius: 24, targetY: 3.5, beam: 0.1 },
+          { theta: -0.62, phi: 1.32, radius: 22, targetY: 1.8, beam: 0.06 },
+          { theta: 0.35, phi: 1.15, radius: 19, targetY: 5.5, beam: 0.09 },
+          { theta: 0.0, phi: 1.08, radius: 25, targetY: 7.4, beam: 0.22 },
+          { theta: -0.45, phi: 1.26, radius: 18, targetY: 3.8, beam: 0.12 },
+          { theta: 0.55, phi: 1.05, radius: 23, targetY: 4.5, beam: 0.08 },
+          { theta: -0.2, phi: 1.18, radius: 17.5, targetY: 5.0, beam: 0.15 },
+          { theta: 0.72, phi: 1.34, radius: 21, targetY: 2.2, beam: 0.13 },
+          { theta: -0.35, phi: 1.1, radius: 20, targetY: 5.2, beam: 0.19 },
+          { theta: 0.0, phi: 1.14, radius: 27, targetY: 4.8, beam: 0.21 },
+        ];
+
+        /* ক্যামেরা অরবিট ও স্মুথ লার্প স্টেট */
+        let targetTheta = STEP_CAMERAS[0].theta;
+        let targetPhi = STEP_CAMERAS[0].phi;
+        let targetRadius = STEP_CAMERAS[0].radius;
+        let targetLookY = STEP_CAMERAS[0].targetY;
+        let targetBeamOpacity = STEP_CAMERAS[0].beam;
+
+        let curTheta = targetTheta;
+        let curPhi = targetPhi;
+        let curRadius = targetRadius;
+        let curLookY = targetLookY;
+
+        let autoOrbit = true;
+        let isDragging = false;
+        let lastX = 0;
+        let lastY = 0;
+        let pinchDistStart = null;
+        let pinchRadiusStart = 24;
+
+        /* বাইরে থেকে ধাপ বদলানো ও থিম বদলানোর ব্রিজ */
+        window.__focusStepCamera = function (stepIdx) {
+          const preset = STEP_CAMERAS[stepIdx] || STEP_CAMERAS[0];
+          targetTheta = preset.theta;
+          targetPhi = preset.phi;
+          targetRadius = preset.radius;
+          targetLookY = preset.targetY;
+          targetBeamOpacity = preset.beam;
+        };
+
+        window.__pulseDayOrb = function (idx) {
+          if (dayBeads[idx]) {
+            dayBeads[idx].pulse = 1.65;
+          }
+        };
+
+        window.__applySceneTheme = function (theme) {
+          if (theme === 'light') {
+            scene.background = new THREE.Color(0xdbeafe);
+            scene.fog.color.setHex(0xdfeeff);
+            scene.fog.density = 0.014;
+            terrainMat.color.setHex(0xc8a97e);
+            archStoneMat.color.setHex(0x7c6f64);
+            ambientLight.color.setHex(0xfff7ed);
+            ambientLight.intensity = 0.95;
+            moonLight.color.setHex(0xfde68a);
+            moonLight.intensity = 1.1;
+            skyOrbMat.color.setHex(0xf59e0b);
+            starMat.opacity = 0.48;
+            starMat.size = 0.22;
+          } else {
+            scene.background = new THREE.Color(0x060c1d);
+            scene.fog.color.setHex(0x081226);
+            scene.fog.density = 0.017;
+            terrainMat.color.setHex(0x162447);
+            archStoneMat.color.setHex(0x26355d);
+            ambientLight.color.setHex(0x88b4ff);
+            ambientLight.intensity = 0.55;
+            moonLight.color.setHex(0xcbe8ff);
+            moonLight.intensity = 0.9;
+            skyOrbMat.color.setHex(0xfef08a);
+            starMat.opacity = 0.86;
+            starMat.size = 0.28;
+          }
+        };
+        window.__applySceneTheme(currentTheme);
+
+        /* মাউস ও টাচ ড্র্যাগ (ক্যামেরা ঘোরানো এবং স্ক্রল জুম) */
+        canvas.addEventListener('mousedown', (e) => {
+          isDragging = true;
+          lastX = e.clientX;
+          lastY = e.clientY;
+        });
+        window.addEventListener('mousemove', (e) => {
+          if (!isDragging) return;
+          const dx = e.clientX - lastX;
+          const dy = e.clientY - lastY;
+          lastX = e.clientX;
+          lastY = e.clientY;
+          targetTheta -= dx * 0.0065;
+          targetPhi = Math.max(0.55, Math.min(1.48, targetPhi - dy * 0.0055));
+        });
+        window.addEventListener('mouseup', () => { isDragging = false; });
+
+        canvas.addEventListener('wheel', (e) => {
+          targetRadius = Math.max(11, Math.min(38, targetRadius + e.deltaY * 0.018));
+        }, { passive: true });
+
+        /* টাচ ড্র্যাগ ও দুই আঙুলে পিঞ্চ জুম */
+        canvas.addEventListener('touchstart', (e) => {
+          if (e.touches.length === 1) {
+            isDragging = true;
+            lastX = e.touches[0].clientX;
+            lastY = e.touches[0].clientY;
+            pinchDistStart = null;
+          } else if (e.touches.length === 2) {
+            isDragging = false;
+            const dx = e.touches[0].clientX - e.touches[1].clientX;
+            const dy = e.touches[0].clientY - e.touches[1].clientY;
+            pinchDistStart = Math.hypot(dx, dy);
+            pinchRadiusStart = targetRadius;
+          }
+        }, { passive: true });
+
+        canvas.addEventListener('touchmove', (e) => {
+          if (e.touches.length === 1 && isDragging) {
+            const dx = e.touches[0].clientX - lastX;
+            const dy = e.touches[0].clientY - lastY;
+            lastX = e.touches[0].clientX;
+            lastY = e.touches[0].clientY;
+            targetTheta -= dx * 0.0075;
+            targetPhi = Math.max(0.55, Math.min(1.48, targetPhi - dy * 0.006));
+          } else if (e.touches.length === 2 && pinchDistStart) {
+            const dx = e.touches[0].clientX - e.touches[1].clientX;
+            const dy = e.touches[0].clientY - e.touches[1].clientY;
+            const dist = Math.hypot(dx, dy);
+            const scale = pinchDistStart / Math.max(10, dist);
+            targetRadius = Math.max(11, Math.min(38, pinchRadiusStart * scale));
+          }
+        }, { passive: true });
+
+        window.addEventListener('touchend', () => {
+          isDragging = false;
+          pinchDistStart = null;
+        });
+
+        /* ৩ডি HUD বাটনসমূহ */
+        const btnOrbit = document.getElementById('btn-auto-orbit');
+        const btnResetCam = document.getElementById('btn-reset-cam');
+        if (btnOrbit) {
+          btnOrbit.addEventListener('click', () => {
+            autoOrbit = !autoOrbit;
+            btnOrbit.textContent = autoOrbit ? '⟳ অটো-ঘূর্ণন: চালু' : '⟳ অটো-ঘূর্ণন: বন্ধ';
+          });
+        }
+        if (btnResetCam) {
+          btnResetCam.addEventListener('click', () => {
+            window.__focusStepCamera(currentStep);
+            showToast('ক্যামেরা মূল অবস্থানে ফিরে এসেছে।');
+          });
+        }
+
+        /* রিসাইজ হ্যান্ডলার */
+        window.addEventListener('resize', () => {
+          camera.aspect = window.innerWidth / window.innerHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        /* মূল অ্যানিমেশন লুপ */
+        const clock = new THREE.Clock();
+        function animate() {
+          window.requestAnimationFrame(animate);
+          const t = clock.getElapsedTime();
+
+          /* হালকা স্বয়ংক্রিয় ঘূর্ণন */
+          if (autoOrbit && !isDragging) {
+            targetTheta += 0.0009;
+          }
+
+          /* ক্যামেরা স্মুথ ইন্টারপোলেশন */
+          curTheta += (targetTheta - curTheta) * 0.055;
+          curPhi += (targetPhi - curPhi) * 0.055;
+          curRadius += (targetRadius - curRadius) * 0.055;
+          curLookY += (targetLookY - curLookY) * 0.055;
+
+          camera.position.x = curRadius * Math.sin(curPhi) * Math.sin(curTheta);
+          camera.position.y = curRadius * Math.cos(curPhi) + 2.2;
+          camera.position.z = curRadius * Math.sin(curPhi) * Math.cos(curTheta) - 2.0;
+          camera.lookAt(0, curLookY, -3.5);
+
+          /* ৩টি প্রতীকী বস্তুর ভাসমান ও ঘূর্ণন গতি */
+          const speedBoost = currentStep === 8 ? 1.8 : currentStep === 2 ? 1.45 : 1.0;
+
+          orbCave.position.y = 4.4 + Math.sin(t * 1.15) * 0.55;
+          caveCrystal.rotation.y = t * 0.7 * speedBoost;
+          caveOrbitRing.rotation.x = t * 0.85 * speedBoost;
+          caveOrbitRing.rotation.z = t * 0.35;
+
+          orbCompass.position.y = 8.2 + Math.cos(t * 0.9) * 0.45;
+          cCore.rotation.y = -t * 0.55 * speedBoost;
+          ring1.rotation.y = t * 0.7 * speedBoost;
+          ring1.rotation.x = Math.sin(t * 0.5) * 0.6;
+          ring2.rotation.z = -t * 0.65 * speedBoost;
+
+          orbRuh.position.y = 4.6 + Math.sin(t * 1.25 + 1.8) * 0.6;
+          ruhCore.rotation.x = t * 0.55 * speedBoost;
+          ruhCore.rotation.y = t * 0.8 * speedBoost;
+          const ruhScale = 1 + Math.sin(t * 2.2) * 0.14;
+          ruhInner.scale.set(ruhScale, ruhScale, ruhScale);
+
+          /* ১৫টি নক্ষত্র-মণিমালার প্রাণবন্ত পালস */
+          for (let i = 0; i < dayBeads.length; i++) {
+            const b = dayBeads[i];
+            if (b.pulse > 0) b.pulse = Math.max(0, b.pulse - 0.03);
+            const wave = currentStep === 3 ? (Math.sin(t * 3.0 - i * 0.45) * 0.25 + 1.15) : (Math.sin(t * 1.4 + i * 0.6) * 0.08 + 1.0);
+            const sc = wave + b.pulse * 0.55;
+            b.mesh.scale.set(sc, sc, sc);
+          }
+
+          /* ওহীর আলোকরশ্মির তীব্রতা স্মুথভাবে পরিবর্তন */
+          beamMat.opacity += (targetBeamOpacity - beamMat.opacity) * 0.04;
+          revBeam.rotation.y = t * 0.12;
+          sanctuaryCoreMat.opacity = (currentStep === 9 ? 0.34 : 0.2) + Math.sin(t * 1.6) * 0.05;
+          caveGlowLight.intensity = 2.0 + Math.sin(t * 1.9) * 0.35;
+
+          /* তারার আকাশ ধীরগতিতে ঘূর্ণায়মান */
+          stars.rotation.y = t * 0.012;
+
+          renderer.render(scene, camera);
+        }
+
+        animate();
+      }
+
+      /* -----------------------------------------------------------------------
+         ৬. ইভেন্ট লিসেনার ও পেজ লোড সূচনা (window.onload)
+         ----------------------------------------------------------------------- */
+      function bindEvents() {
+        document.getElementById('btn-prev')?.addEventListener('click', () => goToStep(currentStep - 1));
+        document.getElementById('btn-next')?.addEventListener('click', () => goToStep(currentStep + 1));
+        document.getElementById('btn-next-mobile')?.addEventListener('click', () => goToStep(currentStep + 1));
+
+        document.getElementById('btn-theme-toggle')?.addEventListener('click', () => {
+          applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
+          showToast(currentTheme === 'light' ? '☀️ দিনের আলো থিম চালু হয়েছে।' : '🌙 রাতের আকাশ থিম চালু হয়েছে।');
+        });
+
+        document.getElementById('btn-3d-toggle')?.addEventListener('click', () => set3DOnly(!is3DOnly));
+        document.getElementById('btn-exit-3d')?.addEventListener('click', () => set3DOnly(false));
+
+        document.getElementById('btn-copy-all-notes')?.addEventListener('click', copyAllNotes);
+        document.getElementById('btn-clear-notes')?.addEventListener('click', handleClearNotes);
+
+        document.getElementById('btn-reset-quiz')?.addEventListener('click', () => {
+          quizAnswers = {};
+          safeRemove('quiz_answers');
+          renderQuiz();
+          showToast('কুইজ নতুন করে শুরু হয়েছে!');
+        });
+
+        /* কীবোর্ড শর্টকাট (ইনপুট/টেক্সটএরিয়ায় টাইপ করার সময় স্লাইড বদলাবে না!) */
+        document.addEventListener('keydown', (e) => {
+          const active = document.activeElement;
+          const tag = active ? active.tagName.toUpperCase() : '';
+          if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (active && active.isContentEditable)) {
+            return;
+          }
+          if (e.key === 'ArrowRight') {
+            goToStep(currentStep + 1);
+          } else if (e.key === 'ArrowLeft') {
+            goToStep(currentStep - 1);
+          } else if (e.key === 'Escape' && is3DOnly) {
+            set3DOnly(false);
+          }
+        });
+
+        /* মোবাইলে পাঠের ওপর অনুভূমিক সোয়াইপে ধাপ পরিবর্তন (৩ডি-অনলি মোড ছাড়া) */
+        let swStartX = 0;
+        let swStartY = 0;
+        const mainStage = document.getElementById('ui-main-stage');
+        if (mainStage) {
+          mainStage.addEventListener('touchstart', (e) => {
+            if (is3DOnly || e.touches.length !== 1) return;
+            const tgt = e.target;
+            if (tgt && (tgt.tagName === 'TEXTAREA' || tgt.tagName === 'INPUT' || tgt.closest('table'))) return;
+            swStartX = e.touches[0].clientX;
+            swStartY = e.touches[0].clientY;
+          }, { passive: true });
+
+          mainStage.addEventListener('touchend', (e) => {
+            if (is3DOnly || !swStartX) return;
+            const endX = e.changedTouches[0].clientX;
+            const endY = e.changedTouches[0].clientY;
+            const dx = endX - swStartX;
+            const dy = endY - swStartY;
+            swStartX = 0;
+            swStartY = 0;
+            if (Math.abs(dx) > 90 && Math.abs(dy) < 42) {
+              if (dx < 0 && currentStep < TOTAL_STEPS - 1) goToStep(currentStep + 1);
+              else if (dx > 0 && currentStep > 0) goToStep(currentStep - 1);
+            }
+          }, { passive: true });
+        }
+      }
+
+      /* পেজ সম্পূর্ণ লোড হওয়ার পর অ্যাপ ও ৩ডি অ্যানিমেশন শুরু করা */
+      window.onload = function () {
+        applyTheme(currentTheme);
+        buildDots();
+        buildFifteenDays();
+        initNotes();
+        renderQuiz();
+        bindEvents();
+        initThreeScene();
+
+        /* সর্বশেষ দেখা ধাপ পুনরুদ্ধার */
+        const savedStep = parseInt(safeGet('last_step') || '0', 10);
+        if (!Number.isNaN(savedStep) && savedStep >= 0 && savedStep < TOTAL_STEPS) {
+          goToStep(savedStep, true);
+        } else {
+          goToStep(0, true);
+        }
+      };
+    })();
+  </script>
+</body>
+</html>
