@@ -273,6 +273,76 @@
   display: none;
 }
 
+/* Shared Lesson Font-Size Control (A- / 100% / A+) */
+.font-scale-group {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--surface-white);
+  overflow: hidden;
+  flex-shrink: 0;
+  height: 34px;
+}
+
+.font-scale-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 0 9px;
+  height: 100%;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.font-scale-btn:hover:not(:disabled) {
+  background: var(--surface-low);
+  color: var(--primary-ink);
+}
+
+.font-scale-btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+.font-scale-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  padding: 0 6px;
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  height: 100%;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  background: transparent;
+  border-top: none;
+  border-bottom: none;
+  font-family: inherit;
+}
+
+.font-scale-label:hover {
+  color: var(--primary-ink);
+  background: var(--surface-low);
+}
+
+@media (max-width: 560px) {
+  .font-scale-label {
+    display: none;
+  }
+  .font-scale-btn + .font-scale-btn {
+    border-left: 1px solid var(--border);
+  }
+}
+
 /* Shared Skip Link */
 .skip-link {
   position: absolute;
