@@ -1205,6 +1205,97 @@
       }
     }
 
+    .onboarding-tip-card {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      z-index: 8;
+      width: min(350px, calc(100% - 28px));
+      background: var(--surface-card);
+      border: 1.5px solid var(--primary-border);
+      border-radius: 14px;
+      box-shadow: 0 14px 32px rgba(38, 27, 21, 0.16);
+      padding: 13px 14px;
+    }
+
+    .onboarding-tip-card[hidden] {
+      display: none !important;
+    }
+
+    .onboarding-tip-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .onboarding-tip-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--primary-ink);
+    }
+
+    .onboarding-tip-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 7px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--ink-body);
+    }
+
+    .onboarding-tip-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+    }
+
+    .onboarding-tip-badge {
+      flex-shrink: 0;
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: var(--primary-container-soft);
+      border: 1px solid var(--primary-border-soft);
+      color: var(--primary-ink);
+      font-size: 11px;
+      font-weight: 700;
+      margin-top: 1px;
+    }
+
+    .onboarding-tip-actions {
+      margin-top: 10px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .onboarding-tip-btn {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: var(--on-solid);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .onboarding-tip-btn:hover {
+      opacity: 0.92;
+    }
+
+    @media (max-width: 640px) {
+      .onboarding-tip-card {
+        left: 10px;
+        right: 10px;
+        top: 10px;
+        width: auto;
+      }
+    }
+
     .loader {
       position: absolute;
       inset: 0;
@@ -1822,6 +1913,32 @@
           </div>
         </div>
       </aside>
+
+      <aside class="onboarding-tip-card" id="onboardingTipCard" role="region" aria-label="নতুন শিক্ষার্থীর জন্য দ্রুত গাইড" hidden>
+        <div class="onboarding-tip-head">
+          <span class="onboarding-tip-title">পোর্টালে স্বাগতম! দ্রুত টিপস</span>
+          <button type="button" class="completion-toast-close" onclick="dismissOnboardingTip()" aria-label="গাইড বন্ধ করুন" title="বন্ধ করুন">
+            <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <ul class="onboarding-tip-list">
+          <li>
+            <span class="onboarding-tip-badge">থিম</span>
+            <span>উপরের ডানদিকে চাঁদ/সূর্য আইকন দিয়ে দিন ও রাতের মোড বদলানো যায়।</span>
+          </li>
+          <li>
+            <span class="onboarding-tip-badge">A-/A+</span>
+            <span>টপবার থেকে আরবি ও বাংলা লেখার আকার নিজের মতো ছোট-বড় করতে পারবেন।</span>
+          </li>
+          <li>
+            <span class="onboarding-tip-badge">বুকমার্ক</span>
+            <span>জরুরি পাঠ সেভ করে রাখতে <strong>বুকমার্ক</strong> ও লিখতে <strong>নোট</strong> ব্যবহার করুন।</span>
+          </li>
+        </ul>
+        <div class="onboarding-tip-actions">
+          <button type="button" class="onboarding-tip-btn" onclick="dismissOnboardingTip()">ঠিক আছে, শুরু করি</button>
+        </div>
+      </aside>
     </div>
 
     <button type="button" class="focus-exit-btn" id="focusExitBtn" onclick="toggleFocusMode(false)" aria-label="মনোযোগ মোড বন্ধ করুন" title="স্বাভাবিক মোডে ফিরুন (Esc)">
@@ -2214,6 +2331,35 @@
           toggleQuickNotes(false);
         }
       });
+    })();
+
+    function getOnboardingStorageKey() {
+      return `bdb_portal_onboarding_seen_v1_${getUserStorageSuffix()}`;
+    }
+
+    function dismissOnboardingTip() {
+      const card = document.getElementById("onboardingTipCard");
+      if (card) card.hidden = true;
+      try {
+        localStorage.setItem(getOnboardingStorageKey(), "1");
+      } catch (_) {}
+    }
+
+    (function maybeShowOnboardingTip() {
+      const card = document.getElementById("onboardingTipCard");
+      if (!card) return;
+      try {
+        if (localStorage.getItem(getOnboardingStorageKey()) === "1") return;
+      } catch (_) {
+        return;
+      }
+      setTimeout(() => {
+        try {
+          if (localStorage.getItem(getOnboardingStorageKey()) !== "1") {
+            card.hidden = false;
+          }
+        } catch (_) {}
+      }, 650);
     })();
     function toggleBookmarkFilter() {
       showBookmarksOnly = !showBookmarksOnly;
