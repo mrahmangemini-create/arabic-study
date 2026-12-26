@@ -6,9 +6,9 @@
   <meta name="artifact-type" content="narrative">
   <meta name="design-style" content="terracotta">
   <title>আরবি ব্যাকরণে শব্দের অবস্থা (হাল / Status) নির্ণয় — স্ব-অধ্যয়ন সহায়িকা</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       color-scheme: light;
@@ -103,10 +103,7 @@
       --dur-long: 420ms;
     }
 
-    /* Base reset */
-    *, *::before, *::after { box-sizing: border-box; }
     html, body { overflow-x: clip; margin: 0; padding: 0; }
-    header { position: static !important; }
 
     body {
       background-color: var(--background);
@@ -117,9 +114,6 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    button, input, select, textarea {
-      font-family: inherit;
-    }
 
     .page-grid {
       display: grid;
@@ -129,7 +123,6 @@
       margin: 0 auto;
       overflow: hidden;
     }
-    .page-grid * { min-width: 0; }
 
     /* Focus rings */
     :focus-visible {
@@ -258,13 +251,6 @@
       text-transform: none;
     }
 
-    .ornament-rule::before,
-    .ornament-rule::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: var(--brass-gradient);
-    }
 
     /* Riad Arch Cards (Terracotta Treatment #1) */
     .arch-grid {
@@ -1042,17 +1028,10 @@
       }
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-      }
-    }
   </style>
-  <link rel="stylesheet" href="../lesson-theme.css" />
+  <link rel="stylesheet" href="../lesson-theme.css?v=20261226-1" />
   <script>try{var t=localStorage.getItem("bdb-theme");if(t==="dark"||t==="light"){document.documentElement.dataset.theme=t;}}catch(_){}</script>
-  <script src="../theme.js" defer></script>
+  <script src="../theme.js?v=20261226-1" defer></script>
 </head>
 <body>
   <main class="page-grid">

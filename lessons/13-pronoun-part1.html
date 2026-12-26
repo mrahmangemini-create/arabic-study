@@ -6,9 +6,9 @@
   <meta name="artifact-type" content="narrative">
   <meta name="design-style" content="terracotta">
   <title>আরবি সর্বনাম (ضَمَائِر): বাংলা থেকে আরবির সহজ মানচিত্র</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       color-scheme: light;
@@ -98,8 +98,6 @@
       --dur-long: 420ms;
     }
 
-    /* Base reset */
-    *, *::before, *::after { box-sizing: border-box; }
     html, body {
       overflow-x: clip;
       margin: 0;
@@ -112,7 +110,6 @@
       letter-spacing: 0;
       -webkit-font-smoothing: antialiased;
     }
-    header { position: static !important; }
 
     button, input, select, textarea {
       font-family: inherit;
@@ -127,7 +124,6 @@
       margin: 0 auto;
       overflow: hidden;
     }
-    .page-grid * { min-width: 0; }
 
     /* Focus rings */
     :focus-visible {
@@ -250,13 +246,6 @@
       font-size: var(--label-size);
       font-weight: 700;
       letter-spacing: 0;
-    }
-    .ornament-rule::before,
-    .ornament-rule::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: var(--brass-gradient);
     }
 
     /* Riad arch metric & feature cards */
@@ -925,9 +914,9 @@
       .reveal { opacity: 1; transform: none; }
     }
   </style>
-  <link rel="stylesheet" href="../lesson-theme.css" />
+  <link rel="stylesheet" href="../lesson-theme.css?v=20261226-1" />
   <script>try{var t=localStorage.getItem("bdb-theme");if(t==="dark"||t==="light"){document.documentElement.dataset.theme=t;}}catch(_){}</script>
-  <script src="../theme.js" defer></script>
+  <script src="../theme.js?v=20261226-1" defer></script>
 </head>
 <body>
   <div class="page-grid">
