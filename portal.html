@@ -1266,8 +1266,8 @@
         <span class="lesson-pct-pill" id="currentLessonPctPill" title="এই পাঠের অগ্রগতি">০%</span>
         <button type="button" class="nav-btn complete-toggle-btn" id="completeLessonBtn" onclick="toggleCurrentLessonCompleted()" title="পাঠটি সম্পন্ন হিসেবে চিহ্নিত করুন"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> সম্পন্ন</button>
         <button type="button" class="nav-btn bookmark-toggle-btn" id="bookmarkLessonBtn" onclick="toggleCurrentLessonBookmark()" aria-pressed="false" title="পাঠটি বুকমার্ক করুন"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z"/></svg> <span class="hide-mobile">বুকমার্ক</span></button>
-        <button type="button" class="nav-btn hide-mobile" id="prevBtn" onclick="navigateLesson(-1)" disabled>← আগেরটি</button>
-        <button type="button" class="nav-btn hide-mobile" id="nextBtn" onclick="navigateLesson(1)" disabled>পরবর্তী →</button>
+        <button type="button" class="nav-btn hide-mobile" id="prevBtn" onclick="navigateLesson(-1)" title="আগের পাঠ (কীবোর্ড: ←)" disabled>← আগেরটি</button>
+        <button type="button" class="nav-btn hide-mobile" id="nextBtn" onclick="navigateLesson(1)" title="পরবর্তী পাঠ (কীবোর্ড: →)" disabled>পরবর্তী →</button>
         <a class="nav-btn hide-mobile" id="newTabBtn" href="#" target="_blank" rel="noopener noreferrer" title="নতুন ট্যাবে খুলুন">↗</a>
         <button type="button" class="nav-btn hide-mobile" onclick="logoutPortal()" title="লগআউট করুন">লগআউট</button>
         <div class="font-scale-group" role="group" aria-label="পাঠের লেখার আকার">
@@ -2502,12 +2502,39 @@
         renderList();
       });
 
+      function handleLessonKeyboardNav(e) {
+        if (!e || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+        const modal = document.getElementById("menuManagerModal");
+        if (modal && modal.classList.contains("open")) return;
+        const target = e.target;
+        if (target && target.closest && target.closest("input, textarea, select, [contenteditable='true'], [contenteditable='']")) {
+          return;
+        }
+        if (e.key === "ArrowLeft") {
+          if (currentIndex > 0) {
+            e.preventDefault();
+            navigateLesson(-1);
+          }
+        } else if (e.key === "ArrowRight") {
+          if (currentIndex < FLAT_LESSONS.length - 1) {
+            e.preventDefault();
+            navigateLesson(1);
+          }
+        }
+      }
+      window.addEventListener("keydown", handleLessonKeyboardNav);
+
       viewerEl.addEventListener("load", () => {
         if (preLoadBridgePoll) {
           clearInterval(preLoadBridgePoll);
           preLoadBridgePoll = null;
         }
         loaderEl.style.display = "none";
+        try {
+          if (viewerEl.contentDocument) {
+            viewerEl.contentDocument.addEventListener("keydown", handleLessonKeyboardNav);
+          }
+        } catch (_) {}
         if (FLAT_LESSONS[currentIndex]) {
           attachProgressBridge(FLAT_LESSONS[currentIndex].id, true);
         }
