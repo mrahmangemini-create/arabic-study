@@ -162,12 +162,60 @@
   color: inherit;
 }
 
-/* Standalone floating toggle button (shown only when lesson is opened directly outside portal/sample iframe) */
-.lesson-theme-fab {
+/* Standalone floating controls (shown only when lesson is opened directly outside portal/sample iframe) */
+:root {
+  font-size: calc(100% * var(--lesson-font-scale, 1));
+}
+
+.lesson-floating-controls {
   position: fixed;
   right: 16px;
   bottom: 16px;
   z-index: 999;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lesson-font-fab {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid var(--outline-variant, #dfd0be);
+  background: var(--surface-card, #fcf8f3);
+  color: var(--on-surface, #261b15);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+  overflow: hidden;
+}
+
+.lesson-font-fab button {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-family: var(--font-body, 'Noto Sans Bengali', sans-serif);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 0 11px;
+  height: 100%;
+  cursor: pointer;
+}
+
+.lesson-font-fab button + button {
+  border-left: 1px solid var(--outline-variant, #dfd0be);
+}
+
+.lesson-font-fab button:hover:not(:disabled) {
+  color: var(--primary, #b84a24);
+}
+
+.lesson-font-fab button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.lesson-theme-fab {
   width: 40px;
   height: 40px;
   border-radius: 999px;
@@ -204,6 +252,7 @@
 :root[data-theme="dark"] .lesson-theme-fab .icon-moon { display: none; }
 
 @media print {
+  .lesson-floating-controls,
   .lesson-theme-fab { display: none !important; }
 }
 
