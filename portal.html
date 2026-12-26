@@ -1187,7 +1187,66 @@
     .builder-menu-top .ui-icon { color: var(--secondary-ink); }
     .menu-folder-icon .ui-icon { color: var(--secondary-ink); }
     .theme-toggle-btn { width: 32px; height: 32px; }
-</style>
+
+    .portal-toast-host {
+      position: fixed;
+      right: 16px;
+      bottom: 18px;
+      z-index: 300;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: min(380px, calc(100vw - 32px));
+      pointer-events: none;
+    }
+    .portal-toast {
+      pointer-events: auto;
+      background: var(--toast-bg);
+      color: var(--toast-ink);
+      border-left: 4px solid var(--tertiary);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.45;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .portal-toast.error {
+      background: var(--danger-toast-bg);
+      border-left-color: var(--danger-border-strong);
+      color: var(--on-solid);
+    }
+    .portal-toast.warn {
+      background: var(--warn-ink);
+      border-left-color: var(--warn-border);
+      color: var(--on-solid);
+    }
+    .portal-toast-close {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: inherit;
+      opacity: 0.82;
+      cursor: pointer;
+      padding: 2px 4px;
+      font-size: 15px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .portal-toast-close:hover { opacity: 1; }
+    @media (max-width: 768px) {
+      .portal-toast-host {
+        bottom: 66px;
+        right: 12px;
+        left: 12px;
+        max-width: none;
+      }
+    }
+  </style>
 </head>
 <body>
 
@@ -1567,6 +1626,34 @@
       if (lessonFile) {
         newTabBtn.href = lessonFile;
         if (newTabBtnMobile) newTabBtnMobile.href = lessonFile;
+      }
+    }
+
+    function showPortalToast(message, type = "info", durationMs = 3600) {
+      const host = document.getElementById("portalToastHost");
+      if (!host || !message) return;
+      const toast = document.createElement("div");
+      toast.className = `portal-toast${type === "error" ? " error" : type === "warn" ? " warn" : ""}`;
+      toast.setAttribute("role", type === "error" ? "alert" : "status");
+
+      const msgSpan = document.createElement("span");
+      msgSpan.textContent = String(message);
+
+      const closeBtn = document.createElement("button");
+      closeBtn.type = "button";
+      closeBtn.className = "portal-toast-close";
+      closeBtn.setAttribute("aria-label", "বার্তা বন্ধ করুন");
+      closeBtn.textContent = "×";
+      closeBtn.addEventListener("click", () => toast.remove());
+
+      toast.appendChild(msgSpan);
+      toast.appendChild(closeBtn);
+      host.appendChild(toast);
+
+      if (durationMs > 0) {
+        setTimeout(() => {
+          if (toast.isConnected) toast.remove();
+        }, durationMs);
       }
     }
 
@@ -2415,8 +2502,8 @@
           window.AuthService.verifySessionStatus(PORTAL_SESSION.username)
             .then((check) => {
               if (check && check.valid === false) {
-                alert(check.reason || "আপনার অ্যাকাউন্টটি আর সক্রিয় নেই।");
-                logoutPortal();
+                showPortalToast(check.reason || "আপনার অ্যাকাউন্টটি আর সক্রিয় নেই।", "error", 2400);
+                setTimeout(logoutPortal, 1800);
               }
             })
             .catch(() => {});
@@ -2788,7 +2875,9 @@
       if (!menu) return;
       if (menu.lessons && menu.lessons.length > 0) {
         if (draftMenus.length === 1) {
-          alert("সবশেষ মেনুটি মুছে ফেলা যাবে না। আগে আরেকটি মেনু তৈরি করুন।");
+          const msg = "সবশেষ মেনুটি মুছে ফেলা যাবে না। আগে আরেকটি মেনু তৈরি করুন।";
+          setFeedback(msg, true);
+          showPortalToast(msg, "warn");
           return;
         }
         const fallbackIdx = mIdx === 0 ? 1 : 0;
@@ -2929,5 +3018,6 @@
 
     init();
   </script>
+  <div class="portal-toast-host" id="portalToastHost" aria-live="polite" aria-atomic="true"></div>
 </body>
 </html>
