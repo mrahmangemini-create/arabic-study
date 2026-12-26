@@ -561,6 +561,47 @@
       height: 18px;
     }
 
+    .pw-strength {
+      margin-top: 7px;
+    }
+    .pw-strength[hidden] {
+      display: none;
+    }
+    .pw-strength-bars {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 5px;
+      margin-bottom: 5px;
+    }
+    .pw-seg {
+      height: 5px;
+      border-radius: 999px;
+      background: var(--border);
+      transition: background-color 0.2s ease;
+    }
+    .pw-strength[data-level="1"] .pw-seg:nth-child(1) { background: var(--danger); }
+    .pw-strength[data-level="2"] .pw-seg:nth-child(-n+2) { background: var(--warn); }
+    .pw-strength[data-level="3"] .pw-seg:nth-child(-n+3) { background: var(--secondary); }
+    .pw-strength[data-level="4"] .pw-seg { background: var(--tertiary); }
+    .pw-strength-text {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+    .pw-strength[data-level="1"] .pw-strength-text { color: var(--danger); }
+    .pw-strength[data-level="2"] .pw-strength-text { color: var(--warn); }
+    .pw-strength[data-level="3"] .pw-strength-text { color: var(--secondary-ink); }
+    .pw-strength[data-level="4"] .pw-strength-text { color: var(--tertiary); }
+
+    .pw-match-hint {
+      margin-top: 6px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .pw-match-hint[hidden] { display: none; }
+    .pw-match-hint.ok { color: var(--tertiary); }
+    .pw-match-hint.mismatch { color: var(--danger); }
+
     .field-hint {
       display: block;
       font-size: 11.5px;
@@ -1507,6 +1548,15 @@
                         </svg>
                       </button>
                     </div>
+                    <div class="pw-strength" id="pwStrengthMeter" data-level="0" hidden>
+                      <div class="pw-strength-bars" aria-hidden="true">
+                        <span class="pw-seg"></span>
+                        <span class="pw-seg"></span>
+                        <span class="pw-seg"></span>
+                        <span class="pw-seg"></span>
+                      </div>
+                      <div class="pw-strength-text" id="pwStrengthText" role="status" aria-live="polite"></div>
+                    </div>
                   </div>
 
                   <div class="field-group">
@@ -1535,6 +1585,7 @@
                         </svg>
                       </button>
                     </div>
+                    <div class="pw-match-hint" id="pwMatchHint" role="status" aria-live="polite" hidden></div>
                   </div>
 
                   <button type="submit" class="submit-btn" id="registerSubmitBtn">
@@ -2167,6 +2218,74 @@
         btn.disabled = false;
       }
     });
+
+    function evaluatePasswordStrength(pw) {
+      const val = String(pw || "");
+      if (!val) return { level: 0, text: "" };
+      if (val.length < 6) {
+        return { level: 1, text: "খুব ছোট — কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দিন" };
+      }
+      let classes = 0;
+      if (/[a-z]/.test(val)) classes++;
+      if (/[A-Z]/.test(val)) classes++;
+      if (/\d/.test(val)) classes++;
+      if (/[^A-Za-z0-9]/.test(val)) classes++;
+
+      if (val.length >= 10 && classes >= 3 || (val.length >= 8 && classes >= 4)) {
+        return { level: 4, text: "শক্তিশালী পাসওয়ার্ড" };
+      }
+      if ((val.length >= 8 && classes >= 2) || classes >= 3) {
+        return { level: 3, text: "মাঝারি — বিশেষ চিহ্ন (!@#) দিলে আরও শক্তিশালী হবে" };
+      }
+      return { level: 2, text: "দুর্বল — সংখ্যা বা বড় হাতের অক্ষর যোগ করুন" };
+    }
+
+    (function setupSignupPasswordHelpers() {
+      const pwInput = document.getElementById("regPassword");
+      const confirmInput = document.getElementById("regConfirmPassword");
+      const meterEl = document.getElementById("pwStrengthMeter");
+      const textEl = document.getElementById("pwStrengthText");
+      const matchEl = document.getElementById("pwMatchHint");
+
+      function updateStrength() {
+        if (!pwInput || !meterEl || !textEl) return;
+        const res = evaluatePasswordStrength(pwInput.value);
+        if (res.level === 0) {
+          meterEl.hidden = true;
+          meterEl.dataset.level = "0";
+          textEl.textContent = "";
+        } else {
+          meterEl.hidden = false;
+          meterEl.dataset.level = String(res.level);
+          textEl.textContent = res.text;
+        }
+      }
+
+      function updateMatch() {
+        if (!pwInput || !confirmInput || !matchEl) return;
+        const c = confirmInput.value;
+        if (!c) {
+          matchEl.hidden = true;
+          matchEl.textContent = "";
+          matchEl.className = "pw-match-hint";
+          return;
+        }
+        const matches = pwInput.value === c;
+        matchEl.hidden = false;
+        matchEl.textContent = matches ? "✓ পাসওয়ার্ড মিলেছে" : "পাসওয়ার্ড দুটি মিলছে না";
+        matchEl.className = `pw-match-hint ${matches ? "ok" : "mismatch"}`;
+      }
+
+      if (pwInput) {
+        pwInput.addEventListener("input", () => {
+          updateStrength();
+          updateMatch();
+        });
+      }
+      if (confirmInput) {
+        confirmInput.addEventListener("input", updateMatch);
+      }
+    })();
 
     document.getElementById("registerForm").addEventListener("submit", async (e) => {
       e.preventDefault();
