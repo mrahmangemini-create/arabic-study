@@ -1597,8 +1597,8 @@
         gap: 8px;
       }
       .icon-btn {
-        min-width: 38px;
-        min-height: 38px;
+        min-width: 42px;
+        min-height: 42px;
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -1607,7 +1607,28 @@
         font-size: 14px;
       }
       .nav-controls { gap: 5px; }
-      .nav-btn { padding: 6px 10px; font-size: 12px; min-height: 36px; }
+      .nav-btn { padding: 6px 10px; font-size: 12px; min-height: 40px; }
+      .font-scale-btn,
+      .font-scale-label,
+      .topbar .theme-toggle-btn {
+        min-height: 40px;
+        min-width: 40px;
+      }
+      .sync-btn,
+      .mini-btn,
+      .session-link-btn,
+      .filter-chip,
+      .quick-notes-mini-btn,
+      .modal-close,
+      .completion-toast-close,
+      .lesson-sec-tab,
+      .lesson-mode-btn {
+        min-height: 40px;
+        min-width: 40px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
       .lesson-pct-pill { padding: 4px 8px; font-size: 11px; }
       .mobile-bottom-bar {
         display: flex;
@@ -1622,7 +1643,7 @@
       }
       .mobile-bar-btn {
         flex: 1;
-        min-height: 40px;
+        min-height: 44px;
         border: 1px solid var(--border-input);
         background: var(--surface-low);
         border-radius: 10px;
@@ -1639,7 +1660,8 @@
         padding: 6px 8px;
       }
       .mobile-bar-btn.compact {
-        flex: 0 0 38px;
+        flex: 0 0 40px;
+        min-height: 44px;
         padding: 6px 4px;
       }
       .mobile-bar-btn.is-bookmarked {
