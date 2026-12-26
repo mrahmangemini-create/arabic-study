@@ -921,6 +921,10 @@
       display: none !important;
     }
 
+    body.is-tadabbur-lesson .mobile-bottom-bar {
+      display: none !important;
+    }
+
     body.focus-mode .main {
       width: 100%;
       height: 100vh;
@@ -3734,6 +3738,8 @@
       updateBookmarkUI();
       syncQuickNotesUI();
 
+      const isTadabburPage = /(^|\/)tadabbur\//i.test(String(lesson.file || ""));
+      document.body.classList.toggle("is-tadabbur-lesson", isTadabburPage);
       openMenuIds.add(lesson.menuId);
 
       loaderEl.style.display = "flex";
