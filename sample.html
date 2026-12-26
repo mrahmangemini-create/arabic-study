@@ -397,6 +397,7 @@
         <svg class="ui-icon ui-icon-sm icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
       </button>
       <a href="lessons/1-arabic-words.html" target="_blank" rel="noopener noreferrer" class="back-btn" id="sampleNewTabDesktop" title="নতুন ট্যাবে খুলুন">নতুন ট্যাবে ↗</a>
+      <button type="button" class="back-btn" id="samplePrintBtn" aria-label="পাঠ প্রিন্ট বা PDF সেভ করুন" title="পাঠ প্রিন্ট / PDF সেভ করুন"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></button>
       <a href="index.html#authCard" class="cta-btn" id="sampleAuthCta">সব পাঠ পেতে লগইন করুন →</a>
     </div>
   </header>
@@ -538,6 +539,20 @@
           });
         }
       });
+
+      const samplePrintBtn = document.getElementById("samplePrintBtn");
+      if (samplePrintBtn) {
+        samplePrintBtn.addEventListener("click", () => {
+          try {
+            if (viewer && viewer.contentWindow) {
+              viewer.contentWindow.focus();
+              viewer.contentWindow.print();
+              return;
+            }
+          } catch (_) {}
+          window.print();
+        });
+      }
 
       viewer.src = SAMPLE_LESSON_FILE;
     })();
