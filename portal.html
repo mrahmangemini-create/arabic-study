@@ -390,6 +390,41 @@
       border-color: var(--tertiary-hover);
       color: var(--on-solid);
     }
+    .nav-btn.bookmark-toggle-btn {
+      border-color: var(--secondary-border);
+      background: var(--surface-card);
+      color: var(--secondary-ink);
+    }
+    .nav-btn.bookmark-toggle-btn:hover {
+      background: var(--secondary-bg);
+      border-color: var(--secondary);
+    }
+    .nav-btn.bookmark-toggle-btn.is-bookmarked {
+      background: var(--secondary-bg);
+      border-color: var(--secondary);
+      color: var(--secondary-ink);
+      font-weight: 700;
+    }
+    .nav-btn.bookmark-toggle-btn.is-bookmarked svg {
+      fill: currentColor;
+    }
+    .sync-btn.is-active {
+      background: var(--secondary-bg);
+      border-color: var(--secondary);
+      color: var(--secondary-ink);
+      font-weight: 700;
+    }
+    .lesson-bm-icon {
+      display: inline-flex;
+      align-items: center;
+      color: var(--secondary-ink);
+      flex-shrink: 0;
+    }
+    .lesson-bm-icon svg {
+      width: 12px;
+      height: 12px;
+      fill: currentColor;
+    }
 
     .lesson-list {
       flex: 1;
@@ -1212,6 +1247,7 @@
         <div class="sync-actions">
           <a class="sync-btn builder-btn" href="admin.html" title="সম্পূর্ণ সুপার অ্যাডমিন প্যানেল খুলুন"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 18 2-10 5 4 3-6 3 6 5-4 2 10Z"/><path d="M4 21h16"/></svg> অ্যাডমিন</a>
           <button type="button" class="sync-btn builder-btn" onclick="openMenuBuilder()" title="পেইজ থেকেই মেনু ও সাব-মেনু সাজান"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg> মেনু সাজান</button>
+          <button type="button" class="sync-btn" id="bookmarkFilterBtn" onclick="toggleBookmarkFilter()" aria-pressed="false" title="শুধু বুকমার্ক করা পাঠ দেখুন"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z"/></svg><span id="bookmarkFilterCount">০</span></button>
           <button type="button" class="sync-btn" onclick="toggleAllMenus()" title="সব মেনু খুলুন বা বন্ধ করুন">↕</button>
           <button type="button" class="sync-btn" onclick="syncLessons(true)" title="রিফ্রেশ করুন">↻</button>
         </div>
@@ -1229,6 +1265,7 @@
       <div class="nav-controls">
         <span class="lesson-pct-pill" id="currentLessonPctPill" title="এই পাঠের অগ্রগতি">০%</span>
         <button type="button" class="nav-btn complete-toggle-btn" id="completeLessonBtn" onclick="toggleCurrentLessonCompleted()" title="পাঠটি সম্পন্ন হিসেবে চিহ্নিত করুন"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> সম্পন্ন</button>
+        <button type="button" class="nav-btn bookmark-toggle-btn" id="bookmarkLessonBtn" onclick="toggleCurrentLessonBookmark()" aria-pressed="false" title="পাঠটি বুকমার্ক করুন"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z"/></svg> <span class="hide-mobile">বুকমার্ক</span></button>
         <button type="button" class="nav-btn hide-mobile" id="prevBtn" onclick="navigateLesson(-1)" disabled>← আগেরটি</button>
         <button type="button" class="nav-btn hide-mobile" id="nextBtn" onclick="navigateLesson(1)" disabled>পরবর্তী →</button>
         <a class="nav-btn hide-mobile" id="newTabBtn" href="#" target="_blank" rel="noopener noreferrer" title="নতুন ট্যাবে খুলুন">↗</a>
@@ -1413,6 +1450,86 @@
     let currentIndex = 0;
     let openMenuIds = new Set();
     let LESSON_PROGRESS = {};
+    let BOOKMARKED_IDS = new Set();
+    let showBookmarksOnly = false;
+
+    function getUserStorageSuffix() {
+      return (PORTAL_SESSION && PORTAL_SESSION.username) ? PORTAL_SESSION.username : "guest";
+    }
+    function getLastLessonStorageKey() {
+      return `bdb_last_lesson_v1_${getUserStorageSuffix()}`;
+    }
+    function getBookmarkStorageKey() {
+      return `bdb_bookmarks_v1_${getUserStorageSuffix()}`;
+    }
+    function getLastLessonId(subjectKey) {
+      try {
+        const raw = localStorage.getItem(getLastLessonStorageKey());
+        const map = raw ? JSON.parse(raw) : {};
+        return (map && typeof map === "object" && typeof map[subjectKey] === "string") ? map[subjectKey] : "";
+      } catch (_) {
+        return "";
+      }
+    }
+    function saveLastLessonId(subjectKey, lessonId) {
+      if (!lessonId) return;
+      try {
+        const raw = localStorage.getItem(getLastLessonStorageKey());
+        const map = (raw ? JSON.parse(raw) : {}) || {};
+        map[subjectKey] = lessonId;
+        localStorage.setItem(getLastLessonStorageKey(), JSON.stringify(map));
+      } catch (_) {}
+    }
+    function loadBookmarksFromStorage() {
+      try {
+        const raw = localStorage.getItem(getBookmarkStorageKey());
+        const arr = raw ? JSON.parse(raw) : [];
+        BOOKMARKED_IDS = new Set(Array.isArray(arr) ? arr.filter(Boolean) : []);
+      } catch (_) {
+        BOOKMARKED_IDS = new Set();
+      }
+    }
+    function saveBookmarksToStorage() {
+      try {
+        localStorage.setItem(getBookmarkStorageKey(), JSON.stringify(Array.from(BOOKMARKED_IDS)));
+      } catch (_) {}
+    }
+    function updateBookmarkUI() {
+      const bmBtn = document.getElementById("bookmarkLessonBtn");
+      const cur = FLAT_LESSONS[currentIndex];
+      const isBm = !!(cur && BOOKMARKED_IDS.has(cur.id));
+      if (bmBtn) {
+        bmBtn.classList.toggle("is-bookmarked", isBm);
+        bmBtn.setAttribute("aria-pressed", String(isBm));
+        bmBtn.setAttribute("title", isBm ? "বুকমার্ক সরান" : "পাঠটি বুকমার্ক করুন");
+      }
+      const filterBtn = document.getElementById("bookmarkFilterBtn");
+      const countEl = document.getElementById("bookmarkFilterCount");
+      if (countEl) {
+        countEl.textContent = toBanglaDigits(BOOKMARKED_IDS.size);
+      }
+      if (filterBtn) {
+        filterBtn.classList.toggle("is-active", showBookmarksOnly);
+        filterBtn.setAttribute("aria-pressed", String(showBookmarksOnly));
+      }
+    }
+    function toggleCurrentLessonBookmark() {
+      const cur = FLAT_LESSONS[currentIndex];
+      if (!cur) return;
+      if (BOOKMARKED_IDS.has(cur.id)) {
+        BOOKMARKED_IDS.delete(cur.id);
+      } else {
+        BOOKMARKED_IDS.add(cur.id);
+      }
+      saveBookmarksToStorage();
+      updateBookmarkUI();
+      renderList();
+    }
+    function toggleBookmarkFilter() {
+      showBookmarksOnly = !showBookmarksOnly;
+      updateBookmarkUI();
+      renderList();
+    }
     let progressSyncPromise = Promise.resolve();
     let pendingSaveTimer = null;
     let pendingSaveLessonId = null;
@@ -2170,8 +2287,9 @@
       MENUS = loadSubjectMenusFromCacheOrFallback(nextKey);
       rebuildFlatLessons();
 
-      let targetIdx = preferredLessonId
-        ? FLAT_LESSONS.findIndex(item => item.id === preferredLessonId)
+      const resumeId = preferredLessonId || getLastLessonId(nextKey);
+      let targetIdx = resumeId
+        ? FLAT_LESSONS.findIndex(item => item.id === resumeId)
         : 0;
       if (targetIdx < 0) targetIdx = 0;
 
@@ -2181,7 +2299,7 @@
       }
 
       loadLesson(targetIdx, false);
-      syncLessons(false, preferredLessonId || (FLAT_LESSONS[targetIdx]?.id || ""));
+      syncLessons(false, resumeId || (FLAT_LESSONS[targetIdx]?.id || ""));
     }
 
     async function syncLessons(forceRefresh = false, preferredLessonId = "") {
@@ -2302,6 +2420,7 @@
             })
             .catch(() => {});
         }
+        loadBookmarksFromStorage();
         LESSON_PROGRESS = window.AuthService.getLocalProgressMap(PORTAL_SESSION.username);
         progressSyncPromise = window.AuthService.loadAllLessonProgress(PORTAL_SESSION.username)
           .then((cloudMap) => {
@@ -2341,7 +2460,8 @@
 
       rebuildFlatLessons();
 
-      const foundIdx = FLAT_LESSONS.findIndex(item => item.id === initialHashId);
+      const resumeTargetId = initialHashId || getLastLessonId(initialSubject);
+      const foundIdx = FLAT_LESSONS.findIndex(item => item.id === resumeTargetId);
       const startIdx = foundIdx >= 0 ? foundIdx : 0;
 
       openMenuIds.clear();
@@ -2401,7 +2521,8 @@
         }
       });
 
-      syncLessons(false);
+      updateBookmarkUI();
+      syncLessons(false, resumeTargetId);
     }
 
     function renderList() {
@@ -2415,15 +2536,18 @@
         });
 
         const menuMatches = searchQuery && menu.menuTitle.toLowerCase().includes(searchQuery);
-        const visibleItems = searchQuery && !menuMatches
+        let visibleItems = searchQuery && !menuMatches
           ? itemsWithIdx.filter(item => item.title.toLowerCase().includes(searchQuery))
           : itemsWithIdx;
+        if (showBookmarksOnly) {
+          visibleItems = visibleItems.filter(item => BOOKMARKED_IDS.has(item.id));
+        }
 
         if (visibleItems.length === 0) return "";
         totalMatches += visibleItems.length;
 
         const hasActiveLesson = itemsWithIdx.some(item => item.originalIndex === currentIndex);
-        const isOpen = searchQuery ? true : openMenuIds.has(menu.menuId);
+        const isOpen = (searchQuery || showBookmarksOnly) ? true : openMenuIds.has(menu.menuId);
         const doneInMenu = itemsWithIdx.filter(item => getLessonRecord(item.id).completed).length;
         const menuBadgeText = doneInMenu > 0
           ? `${toBanglaDigits(doneInMenu)}/${toBanglaDigits(visibleItems.length)}`
@@ -2441,6 +2565,7 @@
             <span class="lesson-info">
               <span class="lesson-info-row">
                 <span class="lesson-title">${escapeHTML(item.title)}</span>
+                ${BOOKMARKED_IDS.has(item.id) ? '<span class="lesson-bm-icon" title="বুকমার্ক করা" aria-label="বুকমার্ক করা"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z"/></svg></span>' : ""}
                 <span class="lesson-prog-badge ${badgeClass}">${badgeLabel}</span>
               </span>
             </span>
@@ -2468,7 +2593,7 @@
       }).filter(Boolean);
 
       if (totalMatches === 0) {
-        lessonListEl.innerHTML = `<div style="padding:20px;text-align:center;color:#57483f;font-size:13px;">কোনো পাঠ পাওয়া যায়নি</div>`;
+        lessonListEl.innerHTML = `<div class="u-cell-empty-sm u-fs-13">${showBookmarksOnly ? "কোনো বুকমার্ক করা পাঠ নেই — উপরের বুকমার্ক বাটনে ক্লিক করে সংরক্ষণ করুন।" : "কোনো পাঠ পাওয়া যায়নি"}</div>`;
         return;
       }
 
@@ -2494,6 +2619,8 @@
 
       currentIndex = index;
       const lesson = FLAT_LESSONS[index];
+      saveLastLessonId(activeSubject, lesson.id);
+      updateBookmarkUI();
 
       openMenuIds.add(lesson.menuId);
 
