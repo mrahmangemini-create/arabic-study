@@ -2,7 +2,6 @@
   {
     "menuId": "tadabbur-surah-nas",
     "menuTitle": "সূরা আন-নাস তাদাব্বুর (৭ পর্ব)",
-    "subject": "tadabbur",
     "lessons": [
       {
         "id": "surah-nas-01",
@@ -43,8 +42,7 @@
   },
   {
     "menuId": "tadabbur-surah-kahaf",
-    "menuTitle": "সূরা আল-কাহফ তাদাব্বুর (৩ডি পাঠ)",
-    "subject": "tadabbur",
+    "menuTitle": "সূরা আল-কাহফ তাদাব্বুর ",
     "lessons": [
       {
         "id": "surah-kahaf-01",
