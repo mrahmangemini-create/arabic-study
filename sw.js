@@ -5,7 +5,7 @@
    - Offline / poor network: serves cached shell, lessons, and JSON manifests.
    ========================================================================== */
 
-const CACHE_NAME = "bdb-pwa-v12";
+const CACHE_NAME = "bdb-pwa-v13";
 const CORE_SHELL = [
   "/",
   "/index.html",
@@ -65,8 +65,11 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
+  const isFreshDoc = req.mode === "navigate" || /\.(html|json)$/i.test(url.pathname);
+  const fetchPromise = isFreshDoc ? fetch(req, { cache: "no-cache" }) : fetch(req);
+
   event.respondWith(
-    fetch(req)
+    fetchPromise
       .then((res) => {
         if (res && res.ok && res.type === "basic") {
           const clone = res.clone();

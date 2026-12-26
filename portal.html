@@ -3737,7 +3737,8 @@
       openMenuIds.add(lesson.menuId);
 
       loaderEl.style.display = "flex";
-      viewerEl.src = lesson.file;
+      const sep = lesson.file.includes("?") ? "&" : "?";
+      viewerEl.src = `${lesson.file}${sep}v=${Date.now()}`;
       currentTitleEl.textContent = `${toBanglaDigits(index + 1)}. ${lesson.title}`;
       updateNavControls(index, lesson.file);
 
