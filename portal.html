@@ -863,6 +863,117 @@
       display: block;
     }
 
+    .completion-toast {
+      position: absolute;
+      left: 50%;
+      bottom: 18px;
+      z-index: 8;
+      transform: translate(-50%, 14px);
+      opacity: 0;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      max-width: min(560px, calc(100% - 28px));
+      padding: 11px 14px;
+      border-radius: 14px;
+      background: var(--surface-card);
+      border: 1.5px solid var(--tertiary-border);
+      box-shadow: 0 12px 28px rgba(38, 27, 21, 0.16);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .completion-toast.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(-50%, 0);
+    }
+
+    .completion-toast[hidden] {
+      display: none !important;
+    }
+
+    .completion-toast-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: var(--tertiary-light);
+      color: var(--tertiary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .completion-toast-body {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .completion-toast-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .completion-toast-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+
+    .completion-toast-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .completion-toast-next {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--tertiary);
+      background: var(--tertiary);
+      color: var(--on-solid);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: opacity 0.15s ease, transform 0.12s ease;
+    }
+
+    .completion-toast-next:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .completion-toast-next[hidden] {
+      display: none !important;
+    }
+
+    .completion-toast-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .completion-toast-close:hover {
+      background: var(--surface-mid);
+      color: var(--ink);
+    }
+
     .loader {
       position: absolute;
       inset: 0;
@@ -1423,6 +1534,21 @@
         </div>
       </div>
       <iframe id="studyViewer" title="Interactive Study Content"></iframe>
+      <div class="completion-toast" id="completionToast" role="status" aria-live="polite" hidden>
+        <span class="completion-toast-icon" aria-hidden="true">
+          <svg class="ui-icon ui-icon-md" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+        </span>
+        <div class="completion-toast-body">
+          <div class="completion-toast-title" id="completionToastTitle">মাশাআল্লাহ! পাঠটি সম্পন্ন হয়েছে</div>
+          <div class="completion-toast-sub" id="completionToastSub">এবার পরবর্তী পাঠ শুরু করুন</div>
+        </div>
+        <div class="completion-toast-actions">
+          <button type="button" class="completion-toast-next" id="completionToastNextBtn" onclick="goToNextFromToast()">পরবর্তী পাঠে যান →</button>
+          <button type="button" class="completion-toast-close" onclick="hideCompletionToast()" aria-label="বার্তাটি বন্ধ করুন" title="বন্ধ করুন">
+            <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
     </div>
 
     <nav class="mobile-bottom-bar" aria-label="মোবাইল পাঠ নেভিগেশন">
@@ -2053,11 +2179,57 @@
       }
     }
 
+    let completionToastTimer = null;
+
+    function hideCompletionToast() {
+      if (completionToastTimer) {
+        clearTimeout(completionToastTimer);
+        completionToastTimer = null;
+      }
+      const toast = document.getElementById("completionToast");
+      if (!toast) return;
+      toast.classList.remove("is-visible");
+      toast.hidden = true;
+    }
+
+    function showCompletionToast() {
+      const toast = document.getElementById("completionToast");
+      const titleEl = document.getElementById("completionToastTitle");
+      const subEl = document.getElementById("completionToastSub");
+      const nextBtn = document.getElementById("completionToastNextBtn");
+      if (!toast) return;
+
+      const nextLesson = FLAT_LESSONS[currentIndex + 1];
+      if (titleEl) {
+        titleEl.textContent = "মাশাআল্লাহ! পাঠটি সম্পন্ন হয়েছে";
+      }
+      if (nextLesson) {
+        if (subEl) subEl.textContent = `পরবর্তী: ${nextLesson.title}`;
+        if (nextBtn) nextBtn.hidden = false;
+      } else {
+        if (subEl) subEl.textContent = "অভিনন্দন! এই বিভাগের সব পাঠ সম্পন্ন হয়েছে।";
+        if (nextBtn) nextBtn.hidden = true;
+      }
+
+      if (completionToastTimer) {
+        clearTimeout(completionToastTimer);
+      }
+      toast.hidden = false;
+      requestAnimationFrame(() => toast.classList.add("is-visible"));
+      completionToastTimer = setTimeout(hideCompletionToast, 9000);
+    }
+
+    function goToNextFromToast() {
+      hideCompletionToast();
+      navigateLesson(1);
+    }
+
     function toggleCurrentLessonCompleted() {
       const lesson = FLAT_LESSONS[currentIndex];
       if (!lesson) return;
       const cur = getLessonRecord(lesson.id);
       if (cur.completed) {
+        hideCompletionToast();
         updateLessonProgressState(lesson.id, {
           manualCompleted: false,
           forceIncomplete: true
@@ -2066,6 +2238,7 @@
         updateLessonProgressState(lesson.id, {
           manualCompleted: true
         }, true);
+        showCompletionToast();
       }
     }
 
@@ -2867,6 +3040,7 @@
 
     function loadLesson(index, closeMobileMenu = true) {
       if (index < 0 || index >= FLAT_LESSONS.length) return;
+      hideCompletionToast();
       if (pendingSaveLessonId) {
         flushLessonProgress(pendingSaveLessonId);
       }
