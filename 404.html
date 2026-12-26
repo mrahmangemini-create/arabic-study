@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light" />
   <script>try{var t=localStorage.getItem("bdb-theme");if(t==="dark"||t==="light"){document.documentElement.dataset.theme=t;document.querySelector('meta[name="color-scheme"]').content=t;}}catch(_){}</script>
-  <link rel="stylesheet" href="/tokens.css?v=20261226-1" />
+  <link rel="stylesheet" href="/tokens.css?v=20261226-2" />
   <script src="/theme.js?v=20261226-1" defer></script>
   <title>পৃষ্ঠাটি পাওয়া যায়নি (৪০৪) — বাইয়্যানা ড্রিম বাঙলা</title>
   <meta name="robots" content="noindex, nofollow" />
@@ -30,7 +30,7 @@
 
     body {
       min-height: 100vh;
-      font-family: 'Noto Sans Bengali', sans-serif;
+      font-family: var(--font-bn);
       background:
         radial-gradient(circle at 12% 18%, rgba(184, 74, 36, 0.10), transparent 45%),
         radial-gradient(circle at 88% 82%, rgba(29, 99, 86, 0.10), transparent 45%),
@@ -73,7 +73,7 @@
     }
 
     .brand-name {
-      font-family: 'Noto Serif Bengali', serif;
+      font-family: var(--font-bn-serif);
       font-size: 18px;
       font-weight: 700;
     }
@@ -111,7 +111,7 @@
     }
 
     h1 {
-      font-family: 'Noto Serif Bengali', serif;
+      font-family: var(--font-bn-serif);
       font-size: clamp(24px, 4vw, 32px);
       line-height: 1.32;
       color: var(--ink);
