@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light" />
   <script>try{var t=localStorage.getItem("bdb-theme");if(t==="dark"||t==="light"){document.documentElement.dataset.theme=t;document.querySelector('meta[name="color-scheme"]').content=t;}}catch(_){}</script>
   <link rel="stylesheet" href="tokens.css?v=20261226-7" />
-  <script src="theme.js?v=20261226-1" defer></script>
+  <script src="theme.js?v=20261226-2" defer></script>
   <title>বাইয়্যানা ড্রিম বাঙলা — ইন্টারঅ্যাকটিভ স্টাডি পোর্টাল</title>
   <meta name="description" content="বাইয়্যানা ড্রিম বাঙলা — শিক্ষার্থীদের ইন্টারঅ্যাকটিভ আরবি ব্যাকরণ ও তাদাব্বুরে কুরআন স্টাডি পোর্টাল।" />
   <meta name="robots" content="noindex, nofollow" />
@@ -628,6 +628,22 @@
       box-shadow: 0 4px 14px rgba(38, 27, 21, 0.08);
     }
     .lesson-tabs-bar[hidden] {
+      display: none !important;
+    }
+
+    .pwa-install-btn {
+      border-color: var(--primary-border);
+      background: var(--primary-container-soft);
+      color: var(--primary-ink);
+    }
+
+    .pwa-install-btn:hover {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--primary-ink-strong);
+    }
+
+    .pwa-install-btn[hidden] {
       display: none !important;
     }
     .lesson-tabs-scroller {
@@ -1338,6 +1354,7 @@
         <a class="nav-btn hide-mobile" id="newTabBtn" href="#" target="_blank" rel="noopener noreferrer" title="নতুন ট্যাবে খুলুন">↗</a>
         <button type="button" class="nav-btn hide-mobile" id="printLessonBtn" onclick="printCurrentLesson()" aria-label="পাঠ প্রিন্ট বা PDF সেভ করুন" title="পাঠ প্রিন্ট / PDF সেভ করুন"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></button>
         <button type="button" class="nav-btn hide-mobile" onclick="logoutPortal()" title="লগআউট করুন">লগআউট</button>
+        <button type="button" class="nav-btn pwa-install-btn" data-pwa-install hidden title="ডিভাইসে অ্যাপ হিসেবে ইনস্টল করুন" aria-label="অ্যাপ ইনস্টল করুন"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg> <span class="hide-mobile">অ্যাপ ইনস্টল</span></button>
         <div class="font-scale-group" role="group" aria-label="পাঠের লেখার আকার">
           <button type="button" class="font-scale-btn" data-font-dec aria-label="লেখা ছোট করুন" title="লেখা ছোট করুন">A-</button>
           <button type="button" class="font-scale-label" data-font-reset data-font-label aria-label="স্বাভাবিক আকারে ফেরান" title="স্বাভাবিক আকার (১০০%)">১০০%</button>

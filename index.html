@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light" />
   <script>try{var t=localStorage.getItem("bdb-theme");if(t==="dark"||t==="light"){document.documentElement.dataset.theme=t;document.querySelector('meta[name="color-scheme"]').content=t;}}catch(_){}</script>
   <link rel="stylesheet" href="tokens.css?v=20261226-7" />
-  <script src="theme.js?v=20261226-1" defer></script>
+  <script src="theme.js?v=20261226-2" defer></script>
   <title>বাইয়্যানা ড্রিম বাঙলা — হোম ও স্টুডেন্ট লগইন</title>
   <meta name="description" content="শিক্ষক ছাড়াই সহজ বাংলায় কুরআনের আরবি ব্যাকরণ (ইসম, ফি‘ল, মুসলিমুন ছক, সর্বনাম ও ইদাফা) এবং সূরা আন-নাস (৭ পর্ব) ও সূরা আল-কাহফ তাদাব্বুর (৪ পর্ব) শেখার ইন্টারঅ্যাকটিভ স্ব-শিক্ষণ পোর্টাল।" />
   <meta name="theme-color" content="#b84a24" />
@@ -274,6 +274,25 @@
       background: var(--primary-hover);
       border-color: var(--primary-hover);
       color: var(--on-solid);
+    }
+
+    .pwa-install-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-color: var(--primary-border);
+      background: var(--primary-container-soft);
+      color: var(--primary-ink);
+    }
+
+    .pwa-install-btn:hover {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--primary-ink-strong);
+    }
+
+    .pwa-install-btn[hidden] {
+      display: none !important;
     }
 
     /* ================= HERO BAND ================= */
@@ -1413,6 +1432,10 @@
           <a href="#faq" class="nav-text-link">জিজ্ঞাসা</a>
         </nav>
         <div class="header-actions">
+          <button type="button" class="header-pill pwa-install-btn" data-pwa-install hidden title="ডিভাইসে অ্যাপ হিসেবে ইনস্টল করুন" aria-label="অ্যাপ ইনস্টল করুন">
+            <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+            <span class="hide-sm">অ্যাপ ইনস্টল</span>
+          </button>
           <button type="button" class="theme-toggle-btn" data-theme-toggle aria-pressed="false" aria-label="রাতের থিম চালু করুন" title="রাতের থিম চালু করুন">
             <svg class="ui-icon ui-icon-md icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
             <svg class="ui-icon ui-icon-md icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>

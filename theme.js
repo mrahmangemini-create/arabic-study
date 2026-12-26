@@ -177,12 +177,58 @@
     syncFontControls();
   }
 
+  let deferredInstallPrompt = null;
+
+  function isStandaloneMode() {
+    return (
+      (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+      window.navigator.standalone === true
+    );
+  }
+
+  function syncInstallButtons() {
+    const canInstall = Boolean(deferredInstallPrompt) && !isStandaloneMode();
+    document.querySelectorAll("[data-pwa-install]").forEach((btn) => {
+      btn.hidden = !canInstall;
+    });
+  }
+
+  async function triggerInstallPrompt(btn) {
+    if (!deferredInstallPrompt) return;
+    const promptEvent = deferredInstallPrompt;
+    if (btn) btn.disabled = true;
+    try {
+      await promptEvent.prompt();
+      if (promptEvent.userChoice) {
+        await promptEvent.userChoice.catch(() => null);
+      }
+    } catch {
+      // Ignore user cancellation or browser prompt errors
+    } finally {
+      deferredInstallPrompt = null;
+      if (btn) btn.disabled = false;
+      syncInstallButtons();
+    }
+  }
+
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    syncInstallButtons();
+  });
+
+  window.addEventListener("appinstalled", () => {
+    deferredInstallPrompt = null;
+    syncInstallButtons();
+  });
+
   function init() {
     const theme = readStoredTheme();
     const scale = readStoredScale();
     applyTheme(theme);
     applyFontScale(scale);
     injectStandaloneControlsIfNeeded();
+    syncInstallButtons();
 
     document.querySelectorAll("iframe").forEach((frame) => {
       frame.addEventListener("load", () => syncIframe(frame, readStoredTheme(), readStoredScale()));
@@ -203,6 +249,11 @@
       }
       if (e.target.closest("[data-font-reset]")) {
         setFontScale(1);
+        return;
+      }
+      const installBtn = e.target.closest("[data-pwa-install]");
+      if (installBtn) {
+        triggerInstallPrompt(installBtn);
       }
     });
 
@@ -228,6 +279,8 @@
     syncButtons,
     syncFontControls,
     syncIframes: () => syncAllIframes(),
+    canInstall: () => Boolean(deferredInstallPrompt) && !isStandaloneMode(),
+    promptInstall: () => triggerInstallPrompt(null),
   };
 
   if (document.readyState === "loading") {
