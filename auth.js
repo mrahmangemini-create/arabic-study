@@ -121,37 +121,103 @@
     return /^\d{10,15}$/.test(mobile);
   }
 
+  const PBKDF2_ITERATIONS = 100000;
+  const SESSION_TTL_REMEMBER_MS = 30 * 24 * 60 * 60 * 1000; // 30 days
+  const SESSION_TTL_TEMP_MS = 24 * 60 * 60 * 1000; // 24 hours
+  const LOGIN_GUARD_KEY = "bdb_login_guard_v1";
+  const MAX_LOGIN_FAILS = 5;
+  const LOGIN_COOLDOWN_MS = 30 * 1000;
+
   function generateSalt() {
     if (global.crypto && global.crypto.getRandomValues) {
       const bytes = new Uint8Array(16);
       global.crypto.getRandomValues(bytes);
       return Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
     }
-    let hex = "";
-    for (let i = 0; i < 32; i++) {
-      hex += Math.floor(Math.random() * 16).toString(16);
-    }
-    return hex;
+    throw new Error("নিরাপদ ব্রাউজার এনক্রিপশন (Web Crypto) পাওয়া যায়নি। অনুগ্রহ করে HTTPS বা আধুনিক ব্রাউজার ব্যবহার করুন।");
   }
 
-  async function hashPassword(password, salt) {
+  function bytesToHex(bytes) {
+    return Array.from(new Uint8Array(bytes), (b) => b.toString(16).padStart(2, "0")).join("");
+  }
+
+  function timingSafeEqual(a, b) {
+    const s1 = String(a || "");
+    const s2 = String(b || "");
+    if (s1.length === 0 || s1.length !== s2.length) return false;
+    let diff = 0;
+    for (let i = 0; i < s1.length; i++) {
+      diff |= s1.charCodeAt(i) ^ s2.charCodeAt(i);
+    }
+    return diff === 0;
+  }
+
+  async function hashLegacySha256(password, salt) {
     const payload = `${salt}:${password}`;
     if (global.crypto && global.crypto.subtle && global.TextEncoder) {
       const data = new TextEncoder().encode(payload);
       const digest = await global.crypto.subtle.digest("SHA-256", data);
-      return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("");
+      return bytesToHex(digest);
     }
-    // Fallback only if crypto.subtle is unavailable (insecure file:// context)
-    let h1 = 0xdeadbeef ^ payload.length;
-    let h2 = 0x41c6ce57 ^ payload.length;
-    for (let i = 0; i < payload.length; i++) {
-      const ch = payload.charCodeAt(i);
-      h1 = Math.imul(h1 ^ ch, 2654435761);
-      h2 = Math.imul(h2 ^ ch, 1597334677);
+    return "";
+  }
+
+  async function hashPassword(password, salt) {
+    if (!(global.crypto && global.crypto.subtle && global.TextEncoder)) {
+      throw new Error("নিরাপদ পাসওয়ার্ড এনক্রিপশন (Web Crypto) সাপোর্ট করছে না।");
     }
-    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
-    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
-    return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16).padStart(64, "0");
+    const enc = new TextEncoder();
+    const keyMaterial = await global.crypto.subtle.importKey(
+      "raw",
+      enc.encode(String(password || "")),
+      "PBKDF2",
+      false,
+      ["deriveBits"]
+    );
+    const derivedBits = await global.crypto.subtle.deriveBits(
+      {
+        name: "PBKDF2",
+        salt: enc.encode(String(salt || "")),
+        iterations: PBKDF2_ITERATIONS,
+        hash: "SHA-256"
+      },
+      keyMaterial,
+      256
+    );
+    return bytesToHex(derivedBits);
+  }
+
+  function checkLoginCooldown() {
+    try {
+      const raw = global.sessionStorage.getItem(LOGIN_GUARD_KEY);
+      if (!raw) return;
+      const state = JSON.parse(raw);
+      if (state && state.blockedUntil && Date.now() < state.blockedUntil) {
+        const secs = Math.ceil((state.blockedUntil - Date.now()) / 1000);
+        throw new Error(`অনেকবার ভুল পাসওয়ার্ড দেওয়া হয়েছে। অনুগ্রহ করে ${secs} সেকেন্ড পর আবার চেষ্টা করুন।`);
+      }
+    } catch (err) {
+      if (err && err.message && err.message.includes("সেকেন্ড")) throw err;
+    }
+  }
+
+  function recordLoginFailure() {
+    try {
+      const raw = global.sessionStorage.getItem(LOGIN_GUARD_KEY);
+      const prev = raw ? JSON.parse(raw) : { count: 0, blockedUntil: 0 };
+      const nextCount = (prev && typeof prev.count === "number" ? prev.count : 0) + 1;
+      const blockedUntil = nextCount >= MAX_LOGIN_FAILS ? Date.now() + LOGIN_COOLDOWN_MS : 0;
+      global.sessionStorage.setItem(LOGIN_GUARD_KEY, JSON.stringify({
+        count: blockedUntil ? 0 : nextCount,
+        blockedUntil
+      }));
+    } catch (_) {}
+  }
+
+  function clearLoginFailures() {
+    try {
+      global.sessionStorage.removeItem(LOGIN_GUARD_KEY);
+    } catch (_) {}
   }
 
   async function loadPublicSiteConfig() {
@@ -180,12 +246,15 @@
   }
 
   function saveSession(user, remember) {
+    const now = Date.now();
+    const ttl = remember ? SESSION_TTL_REMEMBER_MS : SESSION_TTL_TEMP_MS;
     const session = {
       userId: user.id,
       fullName: user.fullName,
       username: user.username,
       mobile: user.mobile,
-      loginAt: new Date().toISOString(),
+      loginAt: new Date(now).toISOString(),
+      expiresAt: now + ttl,
       remember: !!remember
     };
     const serialized = JSON.stringify(session);
@@ -207,6 +276,15 @@
       if (!raw) return null;
       const parsed = JSON.parse(raw);
       if (!parsed || !parsed.userId || !parsed.username) return null;
+      const loginTs = parsed.loginAt ? Date.parse(parsed.loginAt) : NaN;
+      const ttl = parsed.remember ? SESSION_TTL_REMEMBER_MS : SESSION_TTL_TEMP_MS;
+      const expiresAt = typeof parsed.expiresAt === "number"
+        ? parsed.expiresAt
+        : (Number.isFinite(loginTs) ? loginTs + ttl : 0);
+      if (!expiresAt || Date.now() > expiresAt) {
+        logout();
+        return null;
+      }
       return parsed;
     } catch (e) {
       return null;
@@ -300,6 +378,7 @@
   }
 
   async function login({ identifier, password, remember = true }) {
+    checkLoginCooldown();
     const rawId = String(identifier || "").trim();
     const rawPassword = String(password || "");
 
@@ -338,6 +417,7 @@
       }
 
       if (!userSnap || !userSnap.exists()) {
+        recordLoginFailure();
         throw new Error("এই Username বা Mobile No-এর কোনো অ্যাকাউন্ট পাওয়া যায়নি।");
       }
 
@@ -346,11 +426,33 @@
         const reason = userData.blockedReason ? ` কারণ: ${userData.blockedReason}` : "";
         throw new Error(`আপনার অ্যাকাউন্টটি সাময়িকভাবে স্থগিত করা হয়েছে।${reason}`);
       }
+
       const computedHash = await hashPassword(rawPassword, userData.salt);
-      if (computedHash !== userData.passwordHash) {
+      let passwordOk = timingSafeEqual(computedHash, userData.passwordHash);
+
+      if (!passwordOk) {
+        const legacyHash = await hashLegacySha256(rawPassword, userData.salt);
+        if (timingSafeEqual(legacyHash, userData.passwordHash)) {
+          passwordOk = true;
+          // Silently upgrade legacy SHA-256 hash to PBKDF2-SHA256 in Firestore
+          try {
+            const newSalt = generateSalt();
+            const newHash = await hashPassword(rawPassword, newSalt);
+            fsMod.updateDoc(userSnap.ref, {
+              salt: newSalt,
+              passwordHash: newHash,
+              updatedAt: new Date().toISOString()
+            }).catch(() => {});
+          } catch (_) {}
+        }
+      }
+
+      if (!passwordOk) {
+        recordLoginFailure();
         throw new Error("পাসওয়ার্ডটি সঠিক নয়। আবার চেষ্টা করুন।");
       }
 
+      clearLoginFailures();
       return saveSession({
         id: userData.id,
         fullName: userData.fullName,
