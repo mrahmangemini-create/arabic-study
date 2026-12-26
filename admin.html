@@ -1044,6 +1044,34 @@
     .empty-menu-note { padding: 10px 12px; font-size: 12.5px; color: var(--ink-muted); }
     .lesson-id-tag { color: var(--ink-muted); font-weight: 400; }
     .builder-move-select { width: auto; max-width: 210px; font-size: 12.5px; padding: 5px 8px; }
+    .faq-editor-list { display: flex; flex-direction: column; gap: 12px; }
+    .faq-editor-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-white);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .faq-editor-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .faq-editor-num {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--primary-ink);
+    }
+    .faq-editor-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
 </style>
 </head>
 <body>
@@ -1462,6 +1490,21 @@
           <label for="cfgMaintenanceMessage">মেইনটেন্যান্স বার্তা</label>
           <textarea class="textarea" id="cfgMaintenanceMessage" maxlength="500" placeholder="যেমন: ওয়েবসাইটে আপডেট চলছে। কিছুক্ষণ পর আবার চেষ্টা করুন।"></textarea>
         </div>
+      </div>
+
+      <div class="panel-card panel-card-spaced" id="faqManagerCard">
+        <div class="panel-head">
+          <div>
+            <h2>সচরাচর জিজ্ঞাসিত প্রশ্ন (FAQ) ম্যানেজার</h2>
+            <p class="panel-desc">হোমপেজের FAQ সেকশনের প্রশ্ন ও উত্তর এখান থেকেই সরাসরি এডিট, নতুন যোগ, ক্রম পরিবর্তন বা মুছে ফেলুন—সেভ করলেই সাথে সাথে লাইভ হবে।</p>
+          </div>
+          <div class="flex-row-gap-8">
+            <button type="button" class="btn btn-sm" onclick="addFaqItem()">+ নতুন প্রশ্ন যোগ করুন</button>
+            <button type="button" class="btn btn-sm" onclick="resetFaqDefaults()">ডিফল্ট লোড</button>
+            <button type="button" class="btn btn-primary btn-sm" id="btnSaveFaqItems" onclick="handleSaveFaqItems()">FAQ সেভ ও লাইভ</button>
+          </div>
+        </div>
+        <div id="faqEditorList" class="faq-editor-list"></div>
       </div>
     </section>
 
@@ -2964,8 +3007,153 @@
           document.getElementById("cfgMaintenanceMessage").value = cfg.maintenanceMessage || "";
           updateSettingsPreview();
           renderSettingsKPI(cfg);
+          state.draftFaqItems = (Array.isArray(cfg.faqItems) && cfg.faqItems.length > 0)
+            ? cfg.faqItems.map((it) => ({ q: String(it.q || ""), a: String(it.a || "") }))
+            : DEFAULT_FAQ_ITEMS.map((it) => ({ ...it }));
+          renderFaqEditor();
         } catch (err) {
           showToast(err.message, "error");
+        }
+      };
+
+      const DEFAULT_FAQ_ITEMS = [
+        {
+          q: "শিক্ষক ছাড়া কীভাবে পড়াশোনা শুরু করব?",
+          a: "প্রথমে “নমুনা পাঠ” থেকে ১ম পাঠটি পড়ে দেখতে পারেন। এরপর একটি ফ্রি অ্যাকাউন্ট খুলে পোর্টালে প্রবেশ করে আরবি ব্যাকরণ (অধ্যায় ১ থেকে ধারাবাহিকভাবে) অথবা তাদাব্বুরে কুরআন (সূরা আন-নাস ও সূরা আল-কাহফ) সহজ বাংলা ব্যাখ্যা ও অনুশীলনীসহ পড়তে পারবেন।"
+        },
+        {
+          q: "অ্যাকাউন্ট খুলতে কি কোনো ফি বা ইমেইল লাগে?",
+          a: "না, এই পোর্টালটি সম্পূর্ণ ফ্রি। অ্যাকাউন্ট খুলতে শুধু আপনার নাম, একটি ইউজারনেম, মোবাইল নম্বর এবং পাসওয়ার্ড লাগে। একবার লগইন করলে আপনার পাঠের অগ্রগতি ও কুইজ ফলাফল ক্লাউডে সংরক্ষিত থাকে।"
+        },
+        {
+          q: "পাসওয়ার্ড ভুলে গেলে কীভাবে রিসেট করব?",
+          a: "উপরের লগইন কার্ডে থাকা “পাসওয়ার্ড ভুলে গেছেন?” বাটনে ক্লিক করে আপনার ইউজারনেম ও নিবন্ধিত মোবাইল নম্বর দিলেই সাথে সাথে নতুন পাসওয়ার্ড সেট করতে পারবেন।"
+        },
+        {
+          q: "মোবাইলে অ্যাপের মতো ইনস্টল ও অফলাইনে পড়া যাবে কি?",
+          a: "হ্যাঁ! Chrome বা Safari ব্রাউজারের মেনু থেকে “Add to Home Screen / Install App” চাপলে ফোনে অ্যাপের মতো আইকন বসে যাবে। আপনি আগে যে পাঠগুলো খুলেছেন, সেগুলো ইন্টারনেট ধীর হলে বা অফলাইনেও পড়া যাবে।"
+        },
+        {
+          q: "রাতের ডার্ক মোড, লেখা বড়-ছোট বা প্রিন্ট করা যায়?",
+          a: "জি! উপরের বারের চাঁদ/সূর্য বাটনে ক্লিক করলে Warm Dark Mode চালু হয়, A- / A+ দিয়ে বাংলা ও আরবি লেখার আকার ছোট-বড় করা যায়, এবং প্রিন্টার বাটনে ক্লিক করে যেকোনো পাঠ পরিষ্কার PDF হিসেবে সেভ বা প্রিন্ট করা যায়।"
+        },
+        {
+          q: "আগের পড়া পাঠ ও পছন্দের পাঠ কি সেভ রাখা যায়?",
+          a: "অবশ্যই! পোর্টালে ঢুকলেই স্বয়ংক্রিয়ভাবে আপনার সর্বশেষ পড়া পাঠ থেকে শুরু হবে। পাশাপাশি প্রতিটি পাঠে বুকমার্ক করে রাখতে পারবেন এবং কীবোর্ডের ← / → বোতাম দিয়ে সহজে পাঠ বদলাতে পারবেন।"
+        }
+      ];
+
+      function syncDraftFaqFromDom() {
+        const listEl = document.getElementById("faqEditorList");
+        if (!listEl) return;
+        const rows = Array.from(listEl.querySelectorAll("[data-faq-idx]"));
+        if (!rows.length && !Array.isArray(state.draftFaqItems)) return;
+        if (!Array.isArray(state.draftFaqItems)) state.draftFaqItems = [];
+        rows.forEach((row) => {
+          const i = Number(row.getAttribute("data-faq-idx"));
+          if (!Number.isFinite(i) || !state.draftFaqItems[i]) return;
+          const qEl = row.querySelector("[data-faq-q]");
+          const aEl = row.querySelector("[data-faq-a]");
+          if (qEl) state.draftFaqItems[i].q = qEl.value;
+          if (aEl) state.draftFaqItems[i].a = aEl.value;
+        });
+      }
+
+      window.renderFaqEditor = function () {
+        const listEl = document.getElementById("faqEditorList");
+        if (!listEl) return;
+        const items = Array.isArray(state.draftFaqItems) ? state.draftFaqItems : [];
+        if (!items.length) {
+          listEl.innerHTML = `<div class="muted-empty">কোনো প্রশ্ন নেই। “+ নতুন প্রশ্ন যোগ করুন” অথবা “ডিফল্ট লোড” বাটনে ক্লিক করুন।</div>`;
+          return;
+        }
+        listEl.innerHTML = items.map((item, idx) => `
+          <div class="faq-editor-item" data-faq-idx="${idx}">
+            <div class="faq-editor-head">
+              <span class="faq-editor-num">প্রশ্ন ${bnDigits(idx + 1)}</span>
+              <div class="faq-editor-actions">
+                <button type="button" class="btn btn-sm" onclick="moveFaqItem(${idx}, -1)" ${idx === 0 ? "disabled" : ""} title="উপরে নিন">↑</button>
+                <button type="button" class="btn btn-sm" onclick="moveFaqItem(${idx}, 1)" ${idx === items.length - 1 ? "disabled" : ""} title="নিচে নিন">↓</button>
+                <button type="button" class="btn btn-sm btn-danger" onclick="removeFaqItem(${idx})">মুছুন</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="faqQ_${idx}">প্রশ্ন</label>
+              <input class="input" id="faqQ_${idx}" data-faq-q maxlength="240" value="${esc(item.q || "")}" placeholder="যেমন: নতুন পাঠ কখন যুক্ত হয়?" />
+            </div>
+            <div class="field">
+              <label for="faqA_${idx}">উত্তর</label>
+              <textarea class="textarea" id="faqA_${idx}" data-faq-a maxlength="1200" placeholder="এখানে সহজ ভাষায় উত্তর লিখুন...">${esc(item.a || "")}</textarea>
+            </div>
+          </div>
+        `).join("");
+      };
+
+      window.addFaqItem = function () {
+        syncDraftFaqFromDom();
+        if (!Array.isArray(state.draftFaqItems)) state.draftFaqItems = [];
+        state.draftFaqItems.push({ q: "", a: "" });
+        renderFaqEditor();
+        const lastInput = document.getElementById(`faqQ_${state.draftFaqItems.length - 1}`);
+        if (lastInput) lastInput.focus();
+      };
+
+      window.moveFaqItem = function (idx, dir) {
+        syncDraftFaqFromDom();
+        const items = state.draftFaqItems || [];
+        const target = idx + dir;
+        if (target < 0 || target >= items.length) return;
+        const temp = items[idx];
+        items[idx] = items[target];
+        items[target] = temp;
+        renderFaqEditor();
+      };
+
+      window.removeFaqItem = function (idx) {
+        syncDraftFaqFromDom();
+        if (!Array.isArray(state.draftFaqItems)) return;
+        state.draftFaqItems.splice(idx, 1);
+        renderFaqEditor();
+      };
+
+      window.resetFaqDefaults = function () {
+        state.draftFaqItems = DEFAULT_FAQ_ITEMS.map((it) => ({ ...it }));
+        renderFaqEditor();
+        showToast("ডিফল্ট FAQ লোড হয়েছে। পরিবর্তন করে 'FAQ সেভ ও লাইভ' চাপুন।");
+      };
+
+      window.handleSaveFaqItems = async function () {
+        syncDraftFaqFromDom();
+        const cleaned = (state.draftFaqItems || [])
+          .map((it) => ({ q: String(it.q || "").trim(), a: String(it.a || "").trim() }))
+          .filter((it) => it.q && it.a);
+        if (!cleaned.length) {
+          showToast("অন্তত একটি সম্পূর্ণ প্রশ্ন ও উত্তর লিখুন।", "error");
+          return;
+        }
+        const btn = document.getElementById("btnSaveFaqItems");
+        btn.disabled = true;
+        try {
+          const saved = await window.AdminService.saveSiteConfig({
+            announcementEnabled: document.getElementById("cfgAnnouncementEnabled").checked,
+            announcementTitle: document.getElementById("cfgAnnouncementTitle").value,
+            announcementType: document.getElementById("cfgAnnouncementType").value,
+            announcementText: document.getElementById("cfgAnnouncementText").value,
+            announcementLink: document.getElementById("cfgAnnouncementLink").value,
+            portalNotice: document.getElementById("cfgPortalNotice").value,
+            registrationOpen: document.getElementById("cfgRegistrationOpen").checked,
+            maintenanceMode: document.getElementById("cfgMaintenanceMode").checked,
+            maintenanceMessage: document.getElementById("cfgMaintenanceMessage").value,
+            faqItems: cleaned
+          });
+          state.siteConfig = saved;
+          state.draftFaqItems = cleaned;
+          renderFaqEditor();
+          showToast(`FAQ (${bnDigits(cleaned.length)}টি প্রশ্ন) সফলভাবে সেভ ও লাইভ হয়েছে!`);
+        } catch (err) {
+          showToast(err.message, "error");
+        } finally {
+          btn.disabled = false;
         }
       };
 

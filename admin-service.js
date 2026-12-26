@@ -487,11 +487,21 @@
         updatedBy: actorEmail
       };
 
-      await fsMod.setDoc(fsMod.doc(db, SITE_CONFIG_COLLECTION, PUBLIC_CONFIG_DOC_ID), payload);
+      if (Array.isArray(config.faqItems)) {
+        payload.faqItems = config.faqItems
+          .map((item) => ({
+            q: String((item && item.q) || "").trim().slice(0, 240),
+            a: String((item && item.a) || "").trim().slice(0, 1200)
+          }))
+          .filter((item) => item.q && item.a)
+          .slice(0, 30);
+      }
+
+      await fsMod.setDoc(fsMod.doc(db, SITE_CONFIG_COLLECTION, PUBLIC_CONFIG_DOC_ID), payload, { merge: true });
       await logAction(
         "SITE_CONFIG_UPDATED",
         "siteConfig/public",
-        `রেজিস্ট্রেশন: ${payload.registrationOpen ? "চালু" : "বন্ধ"}, নোটিশ: ${payload.announcementEnabled ? "চালু" : "বন্ধ"}, মেইনটেন্যান্স: ${payload.maintenanceMode ? "চালু" : "বন্ধ"}`
+        `রেজিস্ট্রেশন: ${payload.registrationOpen ? "চালু" : "বন্ধ"}, নোটিশ: ${payload.announcementEnabled ? "চালু" : "বন্ধ"}, মেইনটেন্যান্স: ${payload.maintenanceMode ? "চালু" : "বন্ধ"}${Array.isArray(payload.faqItems) ? `, FAQ: ${payload.faqItems.length}টি` : ""}`
       );
       return payload;
     } catch (err) {
