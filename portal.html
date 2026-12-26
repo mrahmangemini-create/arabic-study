@@ -863,6 +863,53 @@
       display: block;
     }
 
+    body.focus-mode .sidebar,
+    body.focus-mode .overlay,
+    body.focus-mode .topbar,
+    body.focus-mode .portal-notice-bar,
+    body.focus-mode .mobile-bottom-bar {
+      display: none !important;
+    }
+
+    body.focus-mode .main {
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+    }
+
+    .focus-exit-btn {
+      position: fixed;
+      top: 12px;
+      right: 14px;
+      z-index: 60;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-card);
+      background: color-mix(in srgb, var(--surface-card) 92%, transparent);
+      backdrop-filter: blur(8px);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-md);
+      transition: transform 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .focus-exit-btn:hover {
+      border-color: var(--primary-border);
+      color: var(--primary-ink);
+      transform: translateY(-1px);
+    }
+
+    body.focus-mode .focus-exit-btn {
+      display: inline-flex;
+    }
+
     .completion-toast {
       position: absolute;
       left: 50%;
@@ -1502,6 +1549,7 @@
         <button type="button" class="nav-btn hide-mobile" id="nextBtn" onclick="navigateLesson(1)" title="পরবর্তী পাঠ (কীবোর্ড: →)" disabled>পরবর্তী →</button>
         <a class="nav-btn hide-mobile" id="newTabBtn" href="#" target="_blank" rel="noopener noreferrer" title="নতুন ট্যাবে খুলুন">↗</a>
         <button type="button" class="nav-btn hide-mobile" id="printLessonBtn" onclick="printCurrentLesson()" aria-label="পাঠ প্রিন্ট বা PDF সেভ করুন" title="পাঠ প্রিন্ট / PDF সেভ করুন"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></button>
+        <button type="button" class="nav-btn" id="focusModeBtn" onclick="toggleFocusMode()" aria-pressed="false" aria-label="মনোযোগ মোড চালু করুন" title="মনোযোগ মোড (ফুল-স্ক্রিন পড়া • Esc চেপে বের হোন)"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg> <span class="hide-mobile">মনোযোগ</span></button>
         <button type="button" class="nav-btn hide-mobile" onclick="logoutPortal()" title="লগআউট করুন">লগআউট</button>
         <button type="button" class="nav-btn pwa-install-btn" data-pwa-install hidden title="ডিভাইসে অ্যাপ হিসেবে ইনস্টল করুন" aria-label="অ্যাপ ইনস্টল করুন"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg> <span class="hide-mobile">অ্যাপ ইনস্টল</span></button>
         <div class="font-scale-group" role="group" aria-label="পাঠের লেখার আকার">
@@ -1550,6 +1598,11 @@
         </div>
       </div>
     </div>
+
+    <button type="button" class="focus-exit-btn" id="focusExitBtn" onclick="toggleFocusMode(false)" aria-label="মনোযোগ মোড বন্ধ করুন" title="স্বাভাবিক মোডে ফিরুন (Esc)">
+      <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/></svg>
+      <span>স্বাভাবিক মোড (Esc)</span>
+    </button>
 
     <nav class="mobile-bottom-bar" aria-label="মোবাইল পাঠ নেভিগেশন">
       <button type="button" class="mobile-bar-btn" onclick="toggleSidebar(true)"><svg class="ui-icon ui-icon-md" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg> পাঠসমূহ</button>
@@ -2921,6 +2974,11 @@
         if (target && target.closest && target.closest("input, textarea, select, [contenteditable='true'], [contenteditable='']")) {
           return;
         }
+        if (e.key === "Escape" && document.body.classList.contains("focus-mode")) {
+          e.preventDefault();
+          toggleFocusMode(false);
+          return;
+        }
         if (e.key === "ArrowLeft") {
           if (currentIndex > 0) {
             e.preventDefault();
@@ -3112,6 +3170,19 @@
         overlayEl.classList.toggle("open", shouldOpen);
       } else {
         sidebarEl.classList.toggle("collapsed");
+      }
+    }
+
+    function toggleFocusMode(forceState) {
+      const next = typeof forceState === "boolean" ? forceState : !document.body.classList.contains("focus-mode");
+      document.body.classList.toggle("focus-mode", next);
+      if (next && window.innerWidth <= 768) {
+        sidebarEl.classList.remove("open");
+        overlayEl.classList.remove("open");
+      }
+      const btn = document.getElementById("focusModeBtn");
+      if (btn) {
+        btn.setAttribute("aria-pressed", String(next));
       }
     }
 
