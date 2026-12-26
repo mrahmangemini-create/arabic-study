@@ -1001,6 +1001,37 @@
     .file-name .ui-icon { color: var(--primary-ink); }
     .admin-menu-folder .ui-icon { color: var(--secondary-ink); }
     .theme-toggle-btn { width: 34px; height: 34px; }
+
+    /* Reusable Admin Layout & Typography Helpers */
+    .panel-card-spaced { margin-top: 16px; }
+    .stack-form { display: flex; flex-direction: column; gap: 13px; }
+    .stack-col-12 { margin-top: 12px; display: flex; flex-direction: column; gap: 12px; }
+    .stack-col-7 { display: flex; flex-direction: column; gap: 7px; margin-top: 4px; }
+    .flex-row-gap-8 { display: flex; gap: 8px; }
+    .mt-10 { margin-top: 10px; }
+    .mb-14 { margin-bottom: 14px; }
+    .mb-6 { margin-bottom: 6px; }
+    .justify-between { justify-content: space-between; }
+    .col-span-full { grid-column: 1 / -1; }
+    .block-label { display: block; margin-bottom: 6px; }
+    .section-divider { border: none; border-top: 1px solid var(--border); margin: 4px 0; }
+    .input-readonly-soft { background: var(--surface-low); }
+    .notice-compact { padding: 8px 12px; font-size: 12.5px; }
+    .fs-12-5 { font-size: 12.5px; }
+    .kpi-value-md { font-size: 22px; }
+    .kpi-value-site { font-size: 21px; padding-top: 6px; }
+    .kpi-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .prog-item-head { min-width: 0; flex: 1; }
+    .prog-item-sub { font-size: 11px; color: var(--ink-muted); }
+    .prog-item-pct { min-width: 42px; text-align: right; font-size: 12px; }
+    .meta-sub { font-size: 11.5px; color: var(--ink-muted); font-weight: 500; }
+    .meta-note { font-size: 11.5px; color: var(--ink-muted); }
+    .meta-note-12 { font-size: 12px; color: var(--ink-muted); }
+    .td-muted-12 { font-size: 12px; color: var(--ink-muted); }
+    .td-nowrap { white-space: nowrap; }
+    .empty-menu-note { padding: 10px 12px; font-size: 12.5px; color: var(--ink-muted); }
+    .lesson-id-tag { color: var(--ink-muted); font-weight: 400; }
+    .builder-move-select { width: auto; max-width: 210px; font-size: 12.5px; padding: 5px 8px; }
 </style>
 </head>
 <body>
@@ -1051,14 +1082,14 @@
         <button type="button" class="auth-tab-btn" id="authTabSetup" role="tab" aria-selected="false" onclick="switchAdminGateTab('setup')">প্রথমবার পাসওয়ার্ড সেট</button>
       </div>
 
-      <div class="notice-box" style="font-size:12.5px;">
+      <div class="notice-box fs-12-5">
         <strong>মনে রাখবেন:</strong> এখানে শিক্ষার্থীর ইউজারনেম (যেমন <code>musfeq_ju</code>) নয়—আপনার অ্যাডমিন Gmail (যেমন <code>mrahman.gemini@gmail.com</code>) ব্যবহার করুন।
       </div>
 
       <div class="notice-box error" id="loginErrorBox" hidden role="alert"></div>
       <div class="notice-box success" id="loginSuccessBox" hidden role="status"></div>
 
-      <form id="adminLoginForm" style="display:flex; flex-direction:column; gap:13px;">
+      <form id="adminLoginForm" class="stack-form">
         <div class="field">
           <label for="adminEmailInput">অ্যাডমিন ইমেইল (Gmail)</label>
           <input class="input" type="email" name="admin_email" id="adminEmailInput" required autocomplete="email" placeholder="mrahman.gemini@gmail.com" />
@@ -1074,8 +1105,8 @@
         <button type="button" class="btn" onclick="handleAdminForgotPassword()">পাসওয়ার্ড ভুলে গেছেন? রিসেট লিংক পাঠান</button>
       </form>
 
-      <form id="adminSetupForm" hidden style="display:flex; flex-direction:column; gap:13px;">
-        <div class="notice-box success" style="font-size:12.5px;">
+      <form id="adminSetupForm" class="stack-form" hidden>
+        <div class="notice-box success fs-12-5">
           প্রথমবার হলে এখানে আপনার অনুমোদিত ইমেইল (যেমন <strong>mrahman.gemini@gmail.com</strong>) ও পছন্দের একটি পাসওয়ার্ড দিন। কোনো Firebase সেটআপ বা কোড লাগবে না!
         </div>
         <div class="field">
@@ -1166,7 +1197,7 @@
           </div>
           <div class="kpi-card">
             <span class="kpi-label">সাইট স্ট্যাটাস</span>
-            <span class="kpi-value" id="kpiSiteMode" style="font-size:21px; padding-top:6px;">স্বাভাবিক</span>
+            <span class="kpi-value kpi-value-site" id="kpiSiteMode">স্বাভাবিক</span>
             <span class="kpi-sub" id="kpiRegStatus">নিবন্ধন: চালু</span>
           </div>
         </div>
@@ -1191,7 +1222,7 @@
         </div>
       </div>
 
-      <div class="panel-card" id="lessonAnalyticsCard" style="margin-top:16px;">
+      <div class="panel-card panel-card-spaced" id="lessonAnalyticsCard">
         <div class="panel-head">
           <div>
             <h2>পাঠভিত্তিক সমাপ্তি অ্যানালিটিক্স</h2>
@@ -1207,7 +1238,7 @@
         <div id="lessonAnalyticsBody" class="muted-empty">তথ্য লোড হচ্ছে...</div>
       </div>
 
-      <div class="panel-card" style="margin-top:16px;">
+      <div class="panel-card panel-card-spaced">
         <div class="panel-head">
           <h2>সাম্প্রতিক অ্যাডমিন কার্যক্রম</h2>
           <button type="button" class="btn btn-sm" onclick="loadAuditLogsUI()">↻ রিফ্রেশ</button>
@@ -1275,16 +1306,16 @@
           <button type="button" class="btn btn-sm" onclick="handleVerifyGithubSecret()"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> সংযোগ পরীক্ষা</button>
         </div>
 
-        <details class="setup-details" id="ghConfigDetails" open style="margin-top:10px;">
+        <details class="setup-details mt-10" id="ghConfigDetails" open>
           <summary>ক্লাউড টোকেন সেভ বা পরিবর্তন করুন</summary>
-          <div style="margin-top:12px; display:flex; flex-direction:column; gap:12px;">
+          <div class="stack-col-12">
             <div class="field">
               <label for="ghCloudToken">গোপন প্রকাশনা টোকেন (GitHub Token)</label>
               <input class="input" type="password" id="ghCloudToken" autocomplete="new-password" placeholder="ghp_xxxxxxxxxxxx... (এখানে পেস্ট করুন)" />
             </div>
             <details class="setup-details">
               <summary>উন্নত রিপোজিটরি সেটিংস (আগে থেকেই সেট করা)</summary>
-              <div id="ghConfigBox" class="form-grid" style="margin-top:10px;">
+              <div id="ghConfigBox" class="form-grid mt-10">
                 <div class="field">
                   <label for="ghRepoOwner">Repository Owner</label>
                   <input class="input" id="ghRepoOwner" value="mrahmangemini-create" />
@@ -1309,7 +1340,7 @@
         </details>
       </div>
 
-      <div class="panel-card" style="margin-top:16px;">
+      <div class="panel-card panel-card-spaced">
         <div class="panel-head">
           <div class="sub-switcher" role="group" aria-label="কন্টেন্ট বিভাগ">
             <button type="button" class="sub-tab active" id="subtab-menus" onclick="switchContentSubtab('menus')"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg> মেনু ও অধ্যায় সাজান</button>
@@ -1326,7 +1357,7 @@
 
         <!-- Subpanel: Menu Builder -->
         <div id="contentSubMenus">
-          <div class="toolbar" style="margin-bottom:14px;">
+          <div class="toolbar mb-14">
             <input class="input" id="adminNewMenuTitle" placeholder="নতুন অধ্যায়/মেনুর নাম লিখুন..." />
             <button type="button" class="btn btn-primary btn-sm" onclick="adminAddMenu()">+ নতুন মেনু যোগ করুন</button>
             <button type="button" class="btn btn-tertiary btn-sm" id="btnPublishMenusCloud" onclick="handlePublishMenus()"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg> সেভ ও লাইভ পাবলিশ</button>
@@ -1336,7 +1367,7 @@
 
         <!-- Subpanel: HTML File Manager -->
         <div id="contentSubFiles" hidden>
-          <div class="toolbar" style="margin-bottom:14px; justify-content:space-between;">
+          <div class="toolbar mb-14 justify-between">
             <p class="panel-desc" id="filesFolderHint">এই বিষয়ের সব পাঠের ফাইল এখানে দেখা যাবে।</p>
             <button type="button" class="btn btn-primary btn-sm" onclick="openLessonEditorModal(null)">+ নতুন পাঠ আপলোড করুন</button>
           </div>
@@ -1377,22 +1408,22 @@
               <option value="warning">সতর্কতা (হলুদ)</option>
             </select>
           </div>
-          <div class="field" style="grid-column: 1 / -1;">
+          <div class="field col-span-full">
             <label for="cfgAnnouncementText">ঘোষণার বিস্তারিত বার্তা</label>
             <textarea class="textarea" id="cfgAnnouncementText" maxlength="600" placeholder="শিক্ষার্থীদের জন্য গুরুত্বপূর্ণ তথ্য লিখুন..." oninput="updateSettingsPreview()"></textarea>
           </div>
-          <div class="field" style="grid-column: 1 / -1;">
+          <div class="field col-span-full">
             <label for="cfgAnnouncementLink">ঐচ্ছিক লিংক (যেমন: <code>portal.html</code> বা <code>https://...</code>)</label>
             <input class="input" id="cfgAnnouncementLink" maxlength="300" placeholder="খালি রাখলে কোনো লিংক বাটন থাকবে না" />
           </div>
         </div>
 
         <div>
-          <span class="field-label" style="display:block; margin-bottom:6px;">ব্যানার প্রিভিউ</span>
+          <span class="field-label block-label">ব্যানার প্রিভিউ</span>
           <div class="banner-preview info" id="cfgPreviewBox">ব্যানার বন্ধ রয়েছে বা লেখা খালি আছে।</div>
         </div>
 
-        <hr style="border:none; border-top:1px solid var(--border); margin:4px 0;">
+        <hr class="section-divider">
 
         <div class="field">
           <label for="cfgPortalNotice">পোর্টালের অভ্যন্তরীণ নোটিশ (<code>portal.html</code>)</label>
@@ -1459,7 +1490,7 @@
         </div>
       </div>
 
-      <div class="panel-card" style="margin-top:16px;">
+      <div class="panel-card panel-card-spaced">
         <div class="panel-head">
           <h2>সম্পূর্ণ অডিট লগ</h2>
           <button type="button" class="btn btn-sm" onclick="loadAuditLogsUI()">↻ রিফ্রেশ</button>
@@ -1509,7 +1540,7 @@
       <div class="dialog-body">
         <div class="field">
           <label for="editStuUsername">ইউজারনেম (অপরিবর্তনযোগ্য)</label>
-          <input class="input" id="editStuUsername" readonly style="background:var(--surface-low);" />
+          <input class="input input-readonly-soft" id="editStuUsername" readonly />
         </div>
         <div class="field">
           <label for="editStuFullName">পূর্ণ নাম</label>
@@ -1584,7 +1615,7 @@
           </select>
         </div>
         <div>
-          <span class="field-label" style="display:block; margin-bottom:6px;">অনুমতিসমূহ</span>
+          <span class="field-label block-label">অনুমতিসমূহ</span>
           <div class="perm-grid">
             <label class="perm-check"><input type="checkbox" id="permStudents" /> শিক্ষার্থী পরিচালনা</label>
             <label class="perm-check"><input type="checkbox" id="permContent" /> পাঠ ও মেনু</label>
@@ -1616,7 +1647,7 @@
           <label for="lessonFilePicker">১. আপনার কম্পিউটার বা ফোন থেকে পাঠের ফাইল (<code>.html</code>) বাছুন</label>
           <input class="input" type="file" id="lessonFilePicker" accept=".html,text/html" onchange="handleLessonFilePick(event)" />
           <div class="u-fs-12 u-muted">ফাইল বাছলেই পাঠের নাম ও ফাইলের নাম স্বয়ংক্রিয়ভাবে বসে যাবে—কোনো কোড লিখতে হবে না।</div>
-          <div class="notice-box success" id="pickedFileSummary" hidden style="padding:8px 12px; font-size:12.5px;"></div>
+          <div class="notice-box success notice-compact" id="pickedFileSummary" hidden></div>
         </div>
         <div class="form-grid" id="newLessonMenuAttachRow">
           <div class="field">
@@ -1636,7 +1667,7 @@
         </div>
         <details class="setup-details" id="lessonCodeDetails">
           <summary>উন্নত (ঐচ্ছিক): ফাইলের কোড দেখতে বা হাতে সম্পাদনা করতে চাইলে ক্লিক করুন</summary>
-          <div class="field" style="margin-top:10px;">
+          <div class="field mt-10">
             <label for="lessonHtmlContent">HTML কন্টেন্ট</label>
             <textarea class="textarea code" id="lessonHtmlContent" placeholder="ফাইল নির্বাচন করলে এটি স্বয়ংক্রিয়ভাবে পূর্ণ হয়ে যাবে..."></textarea>
           </div>
@@ -1658,7 +1689,7 @@
       <p id="dlgConfirmMessage"></p>
     </div>
     <div class="dialog-foot">
-      <form method="dialog" style="display:flex; gap:8px;">
+      <form method="dialog" class="flex-row-gap-8">
         <button value="cancel" class="btn" autofocus>বাতিল</button>
         <button value="confirm" class="btn btn-danger-solid" id="dlgConfirmOkBtn">হ্যাঁ, নিশ্চিত করুন</button>
       </form>
@@ -2238,13 +2269,13 @@
             <tr>
               <th>
                 <div>${esc(s.fullName)}</div>
-                <div style="font-size:11.5px; color:var(--ink-muted); font-weight:500;">@${esc(s.username)}</div>
+                <div class="meta-sub">@${esc(s.username)}</div>
               </th>
               <td data-label="মোবাইল">${esc(s.mobile || "—")}</td>
               <td data-label="অবস্থা">
                 <span class="status-chip ${isBlocked ? "blocked" : "active"}">${isBlocked ? "স্থগিত" : "সক্রিয়"}</span>
               </td>
-              <td data-label="নিবন্ধন তারিখ" style="font-size:12px; color:var(--ink-muted);">${esc(fmtDate(s.createdAt))}</td>
+              <td data-label="নিবন্ধন তারিখ" class="td-muted-12">${esc(fmtDate(s.createdAt))}</td>
               <td data-label="অ্যাকশন">
                 <div class="row-actions">
                   <button type="button" class="btn btn-sm" onclick="openStudentProgress('${esc(s.username)}')">অগ্রগতি</button>
@@ -2281,29 +2312,29 @@
             sumPct += finalPct;
             return `
               <div class="prog-item">
-                <div style="min-width:0; flex:1;">
+                <div class="prog-item-head">
                   <div class="u-semibold">${done ? '<svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> ' : ""}${esc(l.title)}</div>
-                  <div style="font-size:11px; color:var(--ink-muted);">${esc(l.subject)}${rec && rec.updatedAt ? " • " + esc(fmtDate(rec.updatedAt)) : ""}</div>
+                  <div class="prog-item-sub">${esc(l.subject)}${rec && rec.updatedAt ? " • " + esc(fmtDate(rec.updatedAt)) : ""}</div>
                 </div>
                 <div class="prog-bar" aria-hidden="true"><span style="width:${finalPct}%"></span></div>
-                <strong style="min-width:42px; text-align:right; font-size:12px;">${bnDigits(finalPct)}%</strong>
+                <strong class="prog-item-pct">${bnDigits(finalPct)}%</strong>
               </div>
             `;
           }).join("");
 
           const avgPct = catalog.length ? Math.round(sumPct / catalog.length) : 0;
           body.innerHTML = `
-            <div class="kpi-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));">
+            <div class="kpi-grid kpi-grid-2">
               <div class="kpi-card">
                 <span class="kpi-label">গড় অগ্রগতি</span>
-                <span class="kpi-value" style="font-size:22px;">${bnDigits(avgPct)}%</span>
+                <span class="kpi-value kpi-value-md">${bnDigits(avgPct)}%</span>
               </div>
               <div class="kpi-card">
                 <span class="kpi-label">সম্পন্ন পাঠ</span>
-                <span class="kpi-value" style="font-size:22px;">${bnDigits(completed)} / ${bnDigits(catalog.length)}</span>
+                <span class="kpi-value kpi-value-md">${bnDigits(completed)} / ${bnDigits(catalog.length)}</span>
               </div>
             </div>
-            <div style="display:flex; flex-direction:column; gap:7px; margin-top:4px;">${itemsHtml}</div>
+            <div class="stack-col-7">${itemsHtml}</div>
           `;
         } catch (err) {
           body.innerHTML = `<div class="notice-box error">${esc(err.message)}</div>`;
@@ -2623,11 +2654,11 @@
             `<option value="${oi}" ${oi === mIdx ? "selected" : ""}>${esc(om.menuTitle)}</option>`
           ).join("");
           const lessonsHtml = (menu.lessons || []).length === 0
-            ? `<div style="padding:10px 12px; font-size:12.5px; color:var(--ink-muted);">এই মেনুতে কোনো পাঠ নেই।</div>`
+            ? `<div class="empty-menu-note">এই মেনুতে কোনো পাঠ নেই।</div>`
             : menu.lessons.map((l, lIdx) => `
                 <div class="builder-lesson-row">
-                  <span class="builder-lesson-name">${esc(l.title)} <small style="color:var(--ink-muted); font-weight:400;">(${esc(l.id)})</small></span>
-                  <select class="select" style="width:auto; max-width:210px; font-size:12.5px; padding:5px 8px;" onchange="adminMoveLesson(${mIdx}, ${lIdx}, this.value)">${opts}</select>
+                  <span class="builder-lesson-name">${esc(l.title)} <small class="lesson-id-tag">(${esc(l.id)})</small></span>
+                  <select class="select builder-move-select" onchange="adminMoveLesson(${mIdx}, ${lIdx}, this.value)">${opts}</select>
                   <button type="button" class="btn btn-sm" onclick="adminReorderLesson(${mIdx}, ${lIdx}, -1)" title="উপরে">↑</button>
                   <button type="button" class="btn btn-sm" onclick="adminReorderLesson(${mIdx}, ${lIdx}, 1)" title="নিচে">↓</button>
                   <button type="button" class="btn btn-sm btn-danger" onclick="adminRemoveLessonFromMenu(${mIdx}, ${lIdx})" title="মেনু থেকে সরান" aria-label="মেনু থেকে সরান"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
@@ -2990,18 +3021,18 @@
               <tr>
                 <th>
                   <div>${esc(r.displayName || r.email)}</div>
-                  <div style="font-size:11.5px; color:var(--ink-muted); font-weight:500;">${esc(r.email)}</div>
+                  <div class="meta-sub">${esc(r.email)}</div>
                 </th>
                 <td data-label="রোল"><span class="role-pill ${esc(r.role)}">${esc(ROLE_LABELS[r.role] || r.role)}</span></td>
-                <td data-label="অনুমতি" style="font-size:12.5px;">${esc(perms.join(", ") || "—")}</td>
+                <td data-label="অনুমতি" class="fs-12-5">${esc(perms.join(", ") || "—")}</td>
                 <td data-label="অবস্থা"><span class="status-chip ${r.active !== false ? "active" : "inactive"}">${r.active !== false ? "সক্রিয়" : "নিষ্ক্রিয়"}</span></td>
                 <td data-label="অ্যাকশন">
                   ${isSuper ? `
                     <div class="row-actions">
                       <button type="button" class="btn btn-sm" onclick="openRoleModal('${esc(r.email)}')">এডিট</button>
-                      ${!isSelf ? `<button type="button" class="btn btn-sm btn-danger" onclick="handleDeleteRole('${esc(r.email)}')">বাতিল</button>` : `<span style="font-size:11.5px; color:var(--ink-muted);">(আপনি)</span>`}
+                      ${!isSelf ? `<button type="button" class="btn btn-sm btn-danger" onclick="handleDeleteRole('${esc(r.email)}')">বাতিল</button>` : `<span class="meta-note">(আপনি)</span>`}
                     </div>
-                  ` : `<span style="font-size:12px; color:var(--ink-muted);">শুধু দেখা যাবে</span>`}
+                  ` : `<span class="meta-note-12">শুধু দেখা যাবে</span>`}
                 </td>
               </tr>
             `;
@@ -3111,13 +3142,13 @@
           }
           ov.className = "";
           ov.innerHTML = state.auditLogs.slice(0, 6).map((l) => `
-            <div class="prog-item" style="margin-bottom:6px;">
+            <div class="prog-item mb-6">
               <div>
                 <strong>${esc(ACTION_LABELS[l.action] || l.action)}</strong>
                 ${l.target ? ` — <code>${esc(l.target)}</code>` : ""}
-                <div style="font-size:11.5px; color:var(--ink-muted);">${esc(l.details || "")} • ${esc(l.actorEmail || "")}</div>
+                <div class="meta-note">${esc(l.details || "")} • ${esc(l.actorEmail || "")}</div>
               </div>
-              <span style="font-size:11.5px; color:var(--ink-muted); white-space:nowrap;">${esc(fmtDate(l.createdAt))}</span>
+              <span class="meta-note td-nowrap">${esc(fmtDate(l.createdAt))}</span>
             </div>
           `).join("");
 
@@ -3127,7 +3158,7 @@
               <td data-label="লক্ষ্য"><code>${esc(l.target || "—")}</code></td>
               <td data-label="বিস্তারিত">${esc(l.details || "—")}</td>
               <td data-label="সম্পাদনকারী" class="u-fs-12">${esc(l.actorEmail || "—")}</td>
-              <td data-label="সময়" style="font-size:12px; color:var(--ink-muted); white-space:nowrap;">${esc(fmtDate(l.createdAt))}</td>
+              <td data-label="সময়" class="td-muted-12 td-nowrap">${esc(fmtDate(l.createdAt))}</td>
             </tr>
           `).join("");
         } catch (err) {
