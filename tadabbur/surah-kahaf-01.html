@@ -814,6 +814,95 @@
       filter: none !important;
     }
   </style>
+
+  <style id="tadabbur-mobile-nav-fix">
+    /* ===== Always-Visible Fixed Bottom Step Navigation (Mobile & Desktop UX) ===== */
+    #bottom-bar,
+    #ui-footer {
+      position: fixed !important;
+      left: 0 !important;
+      right: 0 !important;
+      bottom: 0 !important;
+      width: 100% !important;
+      z-index: 45 !important;
+      padding-bottom: max(10px, env(safe-area-inset-bottom)) !important;
+    }
+
+    html[data-theme="light"] #bottom-bar,
+    html[data-theme="light"] #ui-footer {
+      background: #ffffff !important;
+      border-top: 1px solid #cbd5e1 !important;
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08) !important;
+    }
+
+    html[data-theme="dark"] #bottom-bar,
+    html[data-theme="dark"] #ui-footer {
+      background: #111827 !important;
+      border-top: 1px solid rgba(148, 163, 184, 0.25) !important;
+      box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.45) !important;
+    }
+
+    /* Prevent content or quizzes from being covered by the fixed bottom bar */
+    #slides-viewport,
+    main {
+      padding-bottom: calc(108px + env(safe-area-inset-bottom)) !important;
+    }
+
+    /* Keep Prev/Next buttons crisp and thumb-friendly on mobile */
+    @media (max-width: 640px) {
+      #bottom-bar,
+      #ui-footer {
+        padding: 8px 12px max(10px, env(safe-area-inset-bottom)) !important;
+      }
+
+      #bottom-bar > div,
+      #ui-footer > div {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 10px !important;
+        flex-wrap: nowrap !important;
+      }
+
+      /* Hide dot indicators on narrow phones so Prev & Next get clean 50/50 space */
+      #bottom-bar #dots-container,
+      #bottom-bar .dot-row,
+      #bottom-bar #step-dots,
+      #bottom-bar [aria-label="ধাপ নির্বাচন"],
+      #ui-footer #step-dots,
+      #ui-footer .dot-row,
+      #ui-footer #scene-caption-pill,
+      #bottom-bar #scene-caption-pill {
+        display: none !important;
+      }
+
+      #btn-prev,
+      #btn-next,
+      #btn-next-mobile {
+        flex: 1 1 0% !important;
+        min-width: 0 !important;
+        min-height: 44px !important;
+        padding: 8px 12px !important;
+        font-size: 14px !important;
+        font-weight: 700 !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        white-space: nowrap !important;
+        border-radius: 12px !important;
+      }
+
+      /* Avoid duplicate Next button inside surah-kahaf-01 mobile footer */
+      #ui-footer #btn-next.hidden {
+        display: none !important;
+      }
+
+      #slides-viewport,
+      main {
+        padding-bottom: calc(96px + env(safe-area-inset-bottom)) !important;
+      }
+    }
+  </style>
 </head>
 <body class="bn-text">
   <!-- ৩ডি ব্যাকগ্রাউন্ড ক্যানভাস (Three.js) -->
