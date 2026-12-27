@@ -1,7 +1,7 @@
 /* ==========================================================================
-   আয়াতের গভীরে — Shared Lesson & Tadabbur Warm Dark Mode Layer
-   Loaded by all 33 lesson HTML files (lessons/* and tadabbur/*).
-   Provides shared base rules, unified Tiro Bangla font, font-scaling, and Warm Dark Mode overrides.
+   আয়াতের গভীরে — Shared Lesson & Tadabbur Royal Jewel Theme Layer
+   Loaded by all 29 lesson HTML files (lessons/* and tadabbur/surah-nas-*).
+   Provides unified Tiro Bangla font, font-scaling, and Royal Jewel Light/Dark overrides.
    ========================================================================== */
 
 :root {
@@ -12,6 +12,135 @@
   --font-latin-label: 'Tiro Bangla', serif;
   --font-latin-display: 'Tiro Bangla', serif;
   --font-serif-latin: 'Tiro Bangla', serif;
+
+  /* Royal Jewel — Light Mode (overrides legacy terracotta/parchment inline :root) */
+  color-scheme: light;
+  --background: #f8fafc !important;
+  --surface-low: #f1f5f9 !important;
+  --surface-mid: #e2e8f0 !important;
+  --surface-high: #cbd5e1 !important;
+  --surface-container-low: #f1f5f9 !important;
+  --surface-container: #e2e8f0 !important;
+  --surface-container-high: #cbd5e1 !important;
+  --surface-card: #ffffff !important;
+  --surface-card-elevated: #ffffff !important;
+  --surface-elevated: #ffffff !important;
+  --surface-card-pure: #ffffff !important;
+  --surface-card-white: #ffffff !important;
+  --surface-white: #ffffff !important;
+  --surface-paper: #ffffff !important;
+  --button-ground: #ffffff !important;
+  --button-ground-secondary: #f1f5f9 !important;
+
+  /* Ink — High Contrast */
+  --on-surface: #0f172a !important;
+  --on-surface-variant: #334155 !important;
+  --on-surface-muted: #475569 !important;
+
+  /* Borders */
+  --outline: #64748b !important;
+  --outline-variant: #cbd5e1 !important;
+  --outline-soft: #e2e8f0 !important;
+  --warm-hairline: #cbd5e1 !important;
+  --taupe-border: #cbd5e1 !important;
+  --sand-border: #cbd5e1 !important;
+  --top-index-rule: #94a3b8 !important;
+  --secondary-btn-border: #94a3b8 !important;
+  --secondary-button-border: #94a3b8 !important;
+  --border-btn-secondary: #94a3b8 !important;
+  --border-secondary-btn: #94a3b8 !important;
+  --outline-btn-secondary: #94a3b8 !important;
+  --outline-secondary-btn: #94a3b8 !important;
+  --button-outline: #94a3b8 !important;
+  --button-secondary-border: #94a3b8 !important;
+
+  /* Primary — Royal Blue */
+  --primary: #0369a1 !important;
+  --primary-vivid: #0284c7 !important;
+  --primary-hover: #075985 !important;
+  --on-primary: #ffffff !important;
+  --primary-container: #e0f2fe !important;
+  --on-primary-container: #0c4a6e !important;
+  --primary-border: #7dd3fc !important;
+  --primary-border-soft: #bae6fd !important;
+  --primary-border-warm: #7dd3fc !important;
+  --terracotta-border: #7dd3fc !important;
+  --arch-featured-border: #7dd3fc !important;
+  --border-featured: #7dd3fc !important;
+  --outline-featured: #7dd3fc !important;
+  --featured-border: #7dd3fc !important;
+
+  /* Secondary — Amber Gold */
+  --secondary: #b45309 !important;
+  --on-secondary: #ffffff !important;
+  --secondary-ink: #78350f !important;
+  --secondary-container: #fef3c7 !important;
+  --on-secondary-container: #78350f !important;
+  --secondary-wash: #fffbeb !important;
+  --secondary-border: #fcd34d !important;
+  --brass-border: #fcd34d !important;
+  --outline-brass: #fcd34d !important;
+  --brass-container: #fef3c7 !important;
+  --on-brass-container: #78350f !important;
+  --brass-light: #fffbeb !important;
+  --brass-mid: #fef3c7 !important;
+  --brass-edge: #fcd34d !important;
+  --brass-rule-edge: #fcd34d !important;
+  --brass-rule-mid: #f59e0b !important;
+  --brass-gradient: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%) !important;
+
+  /* Tertiary — Emerald Teal */
+  --tertiary: #047857 !important;
+  --on-tertiary: #ffffff !important;
+  --tertiary-container: #d1fae5 !important;
+  --on-tertiary-container: #065f46 !important;
+  --tertiary-border: #6ee7b7 !important;
+  --tertiary-border-mint: #6ee7b7 !important;
+  --tertiary-border-soft: #a7f3d0 !important;
+  --emerald-border: #6ee7b7 !important;
+  --border-emerald: #6ee7b7 !important;
+  --outline-emerald: #6ee7b7 !important;
+
+  /* Semantic — Rose Crimson, Emerald Positive, Amber Warning */
+  --error: #be123c !important;
+  --danger: #be123c !important;
+  --on-error: #ffffff !important;
+  --error-container: #fff1f2 !important;
+  --danger-bg: #fff1f2 !important;
+  --error-wash: #fff1f2 !important;
+  --on-error-container: #881337 !important;
+  --error-ink: #881337 !important;
+  --error-border: #fda4af !important;
+  --border-error: #fda4af !important;
+  --danger-border: #fda4af !important;
+
+  --positive: #047857 !important;
+  --on-positive: #ffffff !important;
+  --positive-container: #ecfdf5 !important;
+  --on-positive-container: #065f46 !important;
+
+  --warning: #b45309 !important;
+  --warning-container: #fffbeb !important;
+  --on-warning-container: #78350f !important;
+  --warning-border: #fcd34d !important;
+  --border-warning: #fcd34d !important;
+
+  /* Focus & Jewel Data Accents */
+  --focus: #0369a1 !important;
+  --focus-bar: #0369a1 !important;
+  --focus-ring: rgba(3, 105, 161, 0.24) !important;
+  --focus-underline: #0369a1 !important;
+  --focus-yellow: #f59e0b !important;
+  --border-active-node: #0369a1 !important;
+
+  --data-1: #0369a1 !important;
+  --data-2: #047857 !important;
+  --data-3: #b45309 !important;
+  --data-4: #6d28d9 !important;
+  --data-context: #475569 !important;
+
+  accent-color: #0369a1;
+  scrollbar-color: #94a3b8 #f1f5f9;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -31,152 +160,157 @@ header { position: static !important; }
 :root:has(> head > meta[name="color-scheme"][content="dark"]) {
   color-scheme: dark;
 
-  /* Surfaces — Warm Espresso Night Mode */
-  --background: #090d16;
-  --surface-low: #201a16;
-  --surface-mid: #2a221d;
-  --surface-high: #352b24;
-  --surface-container-low: #201a16;
-  --surface-container: #28201b;
-  --surface-container-high: #332922;
-  --surface-card: #221c17;
-  --surface-card-elevated: #2a221c;
-  --surface-elevated: #2a221c;
-  --surface-card-pure: #2c241e;
-  --surface-card-white: #2c241e;
-  --surface-white: #2c241e;
-  --surface-paper: #221c17;
-  --button-ground: #2c241e;
-  --button-ground-secondary: #261f1a;
+  /* Surfaces — Royal Jewel Deep Black */
+  --background: #090d16 !important;
+  --surface-low: #111827 !important;
+  --surface-mid: #1a2438 !important;
+  --surface-high: #243049 !important;
+  --surface-container-low: #111827 !important;
+  --surface-container: #131c2e !important;
+  --surface-container-high: #1a2438 !important;
+  --surface-card: #111827 !important;
+  --surface-card-elevated: #162033 !important;
+  --surface-elevated: #162033 !important;
+  --surface-card-pure: #162033 !important;
+  --surface-card-white: #162033 !important;
+  --surface-white: #162033 !important;
+  --surface-paper: #111827 !important;
+  --button-ground: #162033 !important;
+  --button-ground-secondary: #111827 !important;
 
-  /* Ink */
-  --on-surface: #f4ebe1;
-  --on-surface-variant: #c7b8a8;
-  --on-surface-muted: #c2b2a3;
+  /* Ink — High Contrast */
+  --on-surface: #f8fafc !important;
+  --on-surface-variant: #e2e8f0 !important;
+  --on-surface-muted: #cbd5e1 !important;
 
   /* Borders & Hairlines */
-  --outline: #7a6858;
-  --outline-variant: #3d3129;
-  --outline-soft: #352a23;
-  --warm-hairline: #3d3129;
-  --taupe-border: #4d3f34;
-  --sand-border: #4a3c32;
-  --top-index-rule: #534338;
-  --inset-rule: rgba(244, 235, 225, 0.08);
-  --inset-rule-navy: rgba(244, 235, 225, 0.1);
-  --inset-rule-positive: rgba(73, 184, 152, 0.25);
-  --inset-rule-warning: rgba(229, 173, 77, 0.25);
-  --inset-rule-error: rgba(229, 106, 95, 0.25);
-  --secondary-btn-border: #534338;
-  --secondary-button-border: #534338;
-  --border-btn-secondary: #534338;
-  --border-secondary-btn: #534338;
-  --outline-btn-secondary: #534338;
-  --outline-secondary-btn: #534338;
-  --button-outline: #534338;
-  --button-secondary-border: #534338;
+  --outline: #64748b !important;
+  --outline-variant: rgba(148, 163, 184, 0.24) !important;
+  --outline-soft: rgba(148, 163, 184, 0.16) !important;
+  --warm-hairline: rgba(148, 163, 184, 0.24) !important;
+  --taupe-border: rgba(148, 163, 184, 0.28) !important;
+  --sand-border: rgba(148, 163, 184, 0.28) !important;
+  --top-index-rule: rgba(148, 163, 184, 0.34) !important;
+  --inset-rule: rgba(248, 250, 252, 0.08) !important;
+  --inset-rule-navy: rgba(56, 189, 248, 0.2) !important;
+  --inset-rule-positive: rgba(52, 211, 153, 0.28) !important;
+  --inset-rule-warning: rgba(251, 191, 36, 0.28) !important;
+  --inset-rule-error: rgba(251, 113, 133, 0.28) !important;
+  --secondary-btn-border: rgba(148, 163, 184, 0.34) !important;
+  --secondary-button-border: rgba(148, 163, 184, 0.34) !important;
+  --border-btn-secondary: rgba(148, 163, 184, 0.34) !important;
+  --border-secondary-btn: rgba(148, 163, 184, 0.34) !important;
+  --outline-btn-secondary: rgba(148, 163, 184, 0.34) !important;
+  --outline-secondary-btn: rgba(148, 163, 184, 0.34) !important;
+  --button-outline: rgba(148, 163, 184, 0.34) !important;
+  --button-secondary-border: rgba(148, 163, 184, 0.34) !important;
 
-  /* Brand — Terracotta Primary */
-  --primary: #c95c34;
-  --primary-vivid: #e07a52;
-  --primary-hover: #b44c26;
-  --on-primary: #ffffff;
-  --primary-container: #38231a;
-  --on-primary-container: #f5b99f;
-  --primary-border: #8a5139;
-  --primary-border-soft: #754430;
-  --primary-border-warm: #8a5139;
-  --terracotta-border: #8a5139;
-  --arch-featured-border: #8a5139;
-  --border-featured: #8a5139;
-  --outline-featured: #8a5139;
-  --featured-border: #8a5139;
+  /* Brand — Luminous Royal Blue / Cyan */
+  --primary: #0284c7 !important;
+  --primary-vivid: #38bdf8 !important;
+  --primary-hover: #0369a1 !important;
+  --on-primary: #ffffff !important;
+  --primary-container: rgba(14, 165, 233, 0.18) !important;
+  --on-primary-container: #bae6fd !important;
+  --primary-border: rgba(56, 189, 248, 0.45) !important;
+  --primary-border-soft: rgba(56, 189, 248, 0.3) !important;
+  --primary-border-warm: rgba(56, 189, 248, 0.45) !important;
+  --terracotta-border: rgba(56, 189, 248, 0.45) !important;
+  --arch-featured-border: rgba(56, 189, 248, 0.45) !important;
+  --border-featured: rgba(56, 189, 248, 0.45) !important;
+  --outline-featured: rgba(56, 189, 248, 0.45) !important;
+  --featured-border: rgba(56, 189, 248, 0.45) !important;
 
-  /* Brand — Antique Gold / Brass Secondary */
-  --secondary: #d7ae60;
-  --on-secondary: #090d16;
-  --secondary-ink: #edd095;
-  --secondary-container: #332714;
-  --on-secondary-container: #f3d79e;
-  --secondary-wash: #2e2313;
-  --secondary-border: #6e5428;
-  --brass-border: #6e5428;
-  --outline-brass: #6e5428;
-  --brass-container: #332714;
-  --on-brass-container: #f3d79e;
-  --brass-light: #332714;
-  --brass-mid: #47361b;
-  --brass-edge: #6e5428;
-  --brass-rule-edge: #6e5428;
-  --brass-rule-mid: #876832;
-  --brass-gradient: linear-gradient(135deg, #332714 0%, #2a2010 100%);
+  /* Brand — Luminous Amber Gold */
+  --secondary: #f59e0b !important;
+  --on-secondary: #090d16 !important;
+  --secondary-ink: #fde68a !important;
+  --secondary-container: rgba(245, 158, 11, 0.18) !important;
+  --on-secondary-container: #fde68a !important;
+  --secondary-wash: rgba(245, 158, 11, 0.12) !important;
+  --secondary-border: rgba(251, 191, 36, 0.42) !important;
+  --brass-border: rgba(251, 191, 36, 0.42) !important;
+  --outline-brass: rgba(251, 191, 36, 0.42) !important;
+  --brass-container: rgba(245, 158, 11, 0.18) !important;
+  --on-brass-container: #fde68a !important;
+  --brass-light: rgba(245, 158, 11, 0.14) !important;
+  --brass-mid: rgba(245, 158, 11, 0.24) !important;
+  --brass-edge: rgba(251, 191, 36, 0.42) !important;
+  --brass-rule-edge: rgba(251, 191, 36, 0.42) !important;
+  --brass-rule-mid: rgba(251, 191, 36, 0.58) !important;
+  --brass-gradient: linear-gradient(135deg, rgba(245, 158, 11, 0.22) 0%, rgba(14, 165, 233, 0.12) 100%) !important;
 
-  /* Brand — Emerald Tertiary */
-  --tertiary: #2c8070;
-  --on-tertiary: #ffffff;
-  --tertiary-container: #18302b;
-  --on-tertiary-container: #8dd6c6;
-  --tertiary-border: #2a4f47;
-  --tertiary-border-mint: #356358;
-  --tertiary-border-soft: #3e7064;
-  --emerald-border: #2a4f47;
-  --border-emerald: #2a4f47;
-  --outline-emerald: #2a4f47;
+  /* Brand — Luminous Emerald Teal */
+  --tertiary: #059669 !important;
+  --on-tertiary: #ffffff !important;
+  --tertiary-container: rgba(16, 185, 129, 0.18) !important;
+  --on-tertiary-container: #a7f3d0 !important;
+  --tertiary-border: rgba(52, 211, 153, 0.4) !important;
+  --tertiary-border-mint: rgba(52, 211, 153, 0.48) !important;
+  --tertiary-border-soft: rgba(52, 211, 153, 0.34) !important;
+  --emerald-border: rgba(52, 211, 153, 0.4) !important;
+  --border-emerald: rgba(52, 211, 153, 0.4) !important;
+  --outline-emerald: rgba(52, 211, 153, 0.4) !important;
 
-  /* Semantic — Error, Positive, Warning */
-  --error: #e56a5f;
-  --danger: #e56a5f;
-  --on-error: #ffffff;
-  --error-container: #3b1c19;
-  --danger-bg: #3b1c19;
-  --error-wash: #3b1c19;
-  --on-error-container: #fecac5;
-  --error-ink: #fecac5;
-  --error-border: #7a352e;
-  --border-error: #7a352e;
-  --danger-border: #7a352e;
+  /* Semantic — Rose Crimson, Emerald Positive, Amber Warning */
+  --error: #fb7185 !important;
+  --danger: #fb7185 !important;
+  --on-error: #ffffff !important;
+  --error-container: rgba(190, 18, 60, 0.22) !important;
+  --danger-bg: rgba(190, 18, 60, 0.22) !important;
+  --error-wash: rgba(190, 18, 60, 0.22) !important;
+  --on-error-container: #fecdd3 !important;
+  --error-ink: #fecdd3 !important;
+  --error-border: rgba(251, 113, 133, 0.45) !important;
+  --border-error: rgba(251, 113, 133, 0.45) !important;
+  --danger-border: rgba(251, 113, 133, 0.45) !important;
 
-  --positive: #49b898;
-  --on-positive: #0d211b;
-  --positive-container: #16332b;
-  --on-positive-container: #9fe6cf;
+  --positive: #34d399 !important;
+  --on-positive: #090d16 !important;
+  --positive-container: rgba(16, 185, 129, 0.2) !important;
+  --on-positive-container: #a7f3d0 !important;
 
-  --warning: #e5ad4d;
-  --warning-container: #332611;
-  --on-warning-container: #f5d28e;
-  --warning-border: #6e5220;
-  --border-warning: #6e5220;
+  --warning: #fbbf24 !important;
+  --warning-container: rgba(245, 158, 11, 0.18) !important;
+  --on-warning-container: #fde68a !important;
+  --warning-border: rgba(251, 191, 36, 0.42) !important;
+  --border-warning: rgba(251, 191, 36, 0.42) !important;
 
-  /* Focus & Data Accents */
-  --focus: #e07a52;
-  --focus-bar: #e07a52;
-  --focus-ring: rgba(224, 122, 82, 0.34);
-  --focus-underline: #e07a52;
-  --focus-yellow: #f0b24a;
-  --border-active-node: #e07a52;
+  /* Focus & Jewel Data Accents */
+  --focus: #38bdf8 !important;
+  --focus-bar: #38bdf8 !important;
+  --focus-ring: rgba(56, 189, 248, 0.35) !important;
+  --focus-underline: #38bdf8 !important;
+  --focus-yellow: #fbbf24 !important;
+  --border-active-node: #38bdf8 !important;
 
-  --data-1: #e07a52;
-  --data-2: #6fc2b1;
-  --data-3: #e5c17d;
-  --data-4: #a79af5;
-  --data-context: #c2b2a3;
+  --data-1: #38bdf8 !important;
+  --data-2: #34d399 !important;
+  --data-3: #fbbf24 !important;
+  --data-4: #c084fc !important;
+  --data-context: #cbd5e1 !important;
 
   /* Shadows */
-  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
-  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.38);
-  --shadow-tint: 0 4px 14px rgba(0, 0, 0, 0.32);
-  --shadow-tint-raised: 0 10px 24px rgba(0, 0, 0, 0.42);
-  --soft-shadow: 0 4px 14px rgba(0, 0, 0, 0.32);
-  --soft-shadow-raised: 0 10px 24px rgba(0, 0, 0, 0.42);
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.32) !important;
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.44) !important;
+  --shadow-tint: 0 4px 14px rgba(0, 0, 0, 0.34) !important;
+  --shadow-tint-raised: 0 10px 24px rgba(0, 0, 0, 0.46) !important;
+  --soft-shadow: 0 4px 14px rgba(0, 0, 0, 0.34) !important;
+  --soft-shadow-raised: 0 10px 24px rgba(0, 0, 0, 0.46) !important;
 
   /* Native controls */
-  accent-color: var(--primary);
-  scrollbar-color: #635143 #201a16;
+  accent-color: #38bdf8;
+  scrollbar-color: #475569 #0b1120;
 }
 
-/* Soften SVG diagrams / bright fills if any inside dark lessons */
+/* Soften hero backgrounds for Royal Jewel crisp readability */
+.hero {
+  background: linear-gradient(145deg, #ffffff 0%, #f0f9ff 60%, #ecfdf5 100%) !important;
+  border-color: var(--outline-variant) !important;
+}
+
 :root[data-theme="dark"] .hero {
-  background: linear-gradient(145deg, #221b16 0%, #1a1511 100%) !important;
+  background: linear-gradient(145deg, #111827 0%, #0f172a 60%, #0b1f29 100%) !important;
   border-color: var(--outline-variant) !important;
 }
 
