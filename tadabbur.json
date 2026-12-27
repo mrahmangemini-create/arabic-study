@@ -2,6 +2,7 @@
   {
     "menuId": "tadabbur-surah-nas",
     "menuTitle": "সূরা আন-নাস তাদাব্বুর (৭ পর্ব)",
+    "subject": "tadabbur",
     "lessons": [
       {
         "id": "surah-nas-01",
@@ -42,28 +43,49 @@
   },
   {
     "menuId": "tadabbur-surah-kahaf",
-    "menuTitle": "সূরা আল-কাহফ তাদাব্বুর ",
+    "menuTitle": "সূরা আল-কাহাফ তাদাব্বুর (৮ পর্ব)",
+    "subject": "tadabbur",
     "lessons": [
       {
         "id": "surah-kahaf-01",
-        "title": "নাজিলের প্রেক্ষাপট ও তিনটি কঠিন প্রশ্ন (৩ডি পাঠ)",
+        "title": "পর্ব ১: নাজিলের প্রেক্ষাপট ও তিনটি কঠিন প্রশ্ন",
         "file": "tadabbur/surah-kahaf-01.html"
       },
       {
         "id": "surah-kahaf-02",
-        "title": "সূরা আল-কাহাফ: অবতরণের প্রেক্ষাপট — ৩ডি ইন্টারেক্টিভ পাঠ",
+        "title": "পর্ব ২: অবতরণের প্রেক্ষাপট — ইন্টারেক্টিভ পাঠ",
         "file": "tadabbur/surah-kahaf-02.html"
       },
       {
         "id": "surah-kahaf-03",
-        "title": "সূরা আল-কাহাফ: বৈশিষ্ট্য, ফজিলত ও দাজ্জালের ফিতনা — ৩ডি ইন্টারেক্টিভ পাঠ",
+        "title": "পর্ব ৩: বৈশিষ্ট্য, ফজিলত ও দাজ্জালের ফিতনা",
         "file": "tadabbur/surah-kahaf-03.html"
+      },
+      {
+        "id": "surah-kahaf-04",
+        "title": "পর্ব ৪: আয়াহ, ইতিহাস ও দ্বিমাত্রিক দৃষ্টি",
+        "file": "tadabbur/surah-kahaf-04.html"
+      },
+      {
+        "id": "surah-kahaf-05",
+        "title": "পর্ব ৫: দাজ্জালের বাস্তবতা ও দ্বীন-দুনিয়ার দ্বৈতত্ত্ব",
+        "file": "tadabbur/surah-kahaf-05.html"
+      },
+      {
+        "id": "surah-kahaf-06",
+        "title": "পর্ব ৬: আয়াহ ০১ — আন্তঃপাঠ সম্পর্ক ও ‘আলহামদুলিল্লাহ’-এর ৬টি মাত্রা",
+        "file": "tadabbur/surah-kahaf-06.html"
+      },
+      {
+        "id": "surah-kahaf-07",
+        "title": "পর্ব ৭: আয়াহ ০১ ও পূর্ববর্তী সূরা আল-ইসরার সংযোগ বিশ্লেষণ",
+        "file": "tadabbur/surah-kahaf-07.html"
+      },
+      {
+        "id": "surah-kahaf-08",
+        "title": "পর্ব ৮: আয়াহ ০১ — ‘আলহামদুলিল্লাহ’ শব্দের বিশেষ বিশ্লেষণ",
+        "file": "tadabbur/surah-kahaf-08.html"
       }
     ]
-  },
-  {
-    "menuId": "menu-unassigned",
-    "menuTitle": "নতুন যুক্ত পাঠসমূহ",
-    "lessons": []
   }
 ]
