@@ -3664,9 +3664,9 @@
       let totalMatches = 0;
 
       const htmlParts = MENUS.map(menu => {
-        const itemsWithIdx = (menu.lessons || []).map(item => {
+        const itemsWithIdx = (menu.lessons || []).map((item, menuIdx) => {
           const idx = globalCounter++;
-          return { ...item, originalIndex: idx };
+          return { ...item, originalIndex: idx, menuLessonNum: menuIdx + 1 };
         });
 
         const menuMatches = searchQuery && menu.menuTitle.toLowerCase().includes(searchQuery);
@@ -3698,9 +3698,10 @@
           const badgeClass = rec.completed ? "is-done" : (rec.percent > 0 ? "is-partial" : "");
           const badgeLabel = rec.completed ? '<svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> ১০০%' : `${toBanglaDigits(rec.percent)}%`;
           const isActive = item.originalIndex === currentIndex;
+          const displayNum = activeSubject === "tadabbur" ? item.menuLessonNum : (item.originalIndex + 1);
           return `
           <button type="button" class="lesson-item ${isActive ? 'active' : ''} ${rec.completed ? 'is-completed' : ''}" onclick="loadLesson(${item.originalIndex})" aria-current="${isActive ? 'page' : 'false'}">
-            <span class="lesson-num" aria-hidden="true">${rec.completed ? '<svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>' : toBanglaDigits(item.originalIndex + 1)}</span>
+            <span class="lesson-num" aria-hidden="true">${rec.completed ? '<svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>' : toBanglaDigits(displayNum)}</span>
             <span class="lesson-info">
               <span class="lesson-info-row">
                 <span class="lesson-title">${escapeHTML(item.title)}</span>
@@ -3784,7 +3785,15 @@
       loaderEl.style.display = "flex";
       const sep = lesson.file.includes("?") ? "&" : "?";
       viewerEl.src = `${lesson.file}${sep}v=${Date.now()}`;
-      currentTitleEl.textContent = `${toBanglaDigits(index + 1)}. ${lesson.title}`;
+      let displayTitleNum = index + 1;
+      if (activeSubject === "tadabbur") {
+        const parentMenu = MENUS.find(m => m.menuId === lesson.menuId);
+        if (parentMenu && Array.isArray(parentMenu.lessons)) {
+          const localIdx = parentMenu.lessons.findIndex(l => l.id === lesson.id);
+          if (localIdx >= 0) displayTitleNum = localIdx + 1;
+        }
+      }
+      currentTitleEl.textContent = `${toBanglaDigits(displayTitleNum)}. ${lesson.title}`;
       updateNavControls(index, lesson.file);
 
       // Attach notebookAppApi as early as possible before iframe DOMContentLoaded fires
