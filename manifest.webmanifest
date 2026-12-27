@@ -29,5 +29,21 @@
       "type": "image/svg+xml",
       "purpose": "any"
     }
+  ],
+  "shortcuts": [
+    {
+      "name": "সুপার অ্যাডমিন",
+      "short_name": "অ্যাডমিন",
+      "description": "সুপার অ্যাডমিন ও পাঠ্যক্রম ব্যবস্থাপনা প্যানেল খুলুন",
+      "url": "/admin.html",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "স্টাডি পোর্টাল",
+      "short_name": "পোর্টাল",
+      "description": "পাঠ পড়া শুরু করুন",
+      "url": "/portal.html",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
   ]
 }
