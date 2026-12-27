@@ -1,11 +1,11 @@
 /* ==========================================================================
-   বাইয়্যানা ড্রিম বাঙলা — Service Worker (Network-First + Offline Lesson Cache)
+   আয়াতের গভীরে — Service Worker (Network-First + Offline Lesson Cache)
    - Only handles same-origin GET requests (never intercepts Firebase / GitHub APIs).
    - Online: always fetches fresh content and updates cache in background.
    - Offline / poor network: serves cached shell, lessons, and JSON manifests.
    ========================================================================== */
 
-const CACHE_NAME = "bdb-pwa-v13";
+const CACHE_NAME = "bdb-pwa-v14";
 const CORE_SHELL = [
   "/",
   "/index.html",
