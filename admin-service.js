@@ -1,5 +1,5 @@
 /**
- * Super Admin Service for বাইয়্যানা ড্রিম বাঙলা স্টাডি পোর্টাল
+ * Super Admin Service for আয়াতের গভীরে স্টাডি পোর্টাল
  *
  * Uses Firebase Auth (Email/Password) for server-side verified Super Admin &
  * Staff Admin access backed by Firestore rules (arabic-study-db).

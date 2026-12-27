@@ -1,5 +1,5 @@
 /**
- * Firebase Authentication & Firestore Service for বাইয়্যানা ড্রিম বাংলা স্টাডি পোর্টাল
+ * Firebase Authentication & Firestore Service for আয়াতের গভীরে স্টাডি পোর্টাল
  *
  * Syncs accounts across PC and Mobile using Firebase Auth (Anonymous session)
  * and Cloud Firestore (project: arabic-study-auth, database: arabic-study-db).

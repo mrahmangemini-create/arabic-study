@@ -1,5 +1,5 @@
 /* ==========================================================================
-   বাইয়্যানা ড্রিম বাঙলা — Theme & Reading Font Scale Helper
+   আয়াতের গভীরে — Theme & Reading Font Scale Helper
    - Light / Warm Dark Mode ("bdb-theme")
    - Lesson Font Scale A- / 100% / A+ ("bdb-font-scale")
    Syncs both across same-origin lesson iframes (portal.html / sample.html)
