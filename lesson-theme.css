@@ -32,7 +32,7 @@ header { position: static !important; }
   color-scheme: dark;
 
   /* Surfaces — Warm Espresso Night Mode */
-  --background: #171310;
+  --background: #090d16;
   --surface-low: #201a16;
   --surface-mid: #2a221d;
   --surface-high: #352b24;
@@ -94,7 +94,7 @@ header { position: static !important; }
 
   /* Brand — Antique Gold / Brass Secondary */
   --secondary: #d7ae60;
-  --on-secondary: #171310;
+  --on-secondary: #090d16;
   --secondary-ink: #edd095;
   --secondary-container: #332714;
   --on-secondary-container: #f3d79e;
@@ -207,7 +207,7 @@ header { position: static !important; }
   border-radius: 999px;
   border: 1px solid var(--outline-variant, #dfd0be);
   background: var(--surface-card, #fcf8f3);
-  color: var(--on-surface, #261b15);
+  color: var(--on-surface, #0f172a);
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
   overflow: hidden;
 }
@@ -230,7 +230,7 @@ header { position: static !important; }
 }
 
 .lesson-font-fab button:hover:not(:disabled) {
-  color: var(--primary, #b84a24);
+  color: var(--primary, #0369a1);
 }
 
 .lesson-font-fab button:disabled {
@@ -244,7 +244,7 @@ header { position: static !important; }
   border-radius: 999px;
   border: 1px solid var(--outline-variant, #dfd0be);
   background: var(--surface-card, #fcf8f3);
-  color: var(--on-surface, #261b15);
+  color: var(--on-surface, #0f172a);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -254,7 +254,7 @@ header { position: static !important; }
 }
 
 .lesson-theme-fab:hover {
-  border-color: var(--primary, #b84a24);
+  border-color: var(--primary, #0369a1);
   transform: translateY(-1px);
 }
 
@@ -284,7 +284,7 @@ header { position: static !important; }
   border-radius: 999px;
   border: 1px solid var(--outline-variant, #d6ccc2);
   background: var(--surface-card, #ffffff);
-  color: var(--on-surface, #261b15);
+  color: var(--on-surface, #0f172a);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -307,8 +307,8 @@ body:has(.lesson-floating-controls) .lesson-back-to-top {
 }
 
 .lesson-back-to-top:hover {
-  border-color: var(--primary, #b84a24);
-  color: var(--primary, #b84a24);
+  border-color: var(--primary, #0369a1);
+  color: var(--primary, #0369a1);
 }
 
 .lesson-back-to-top svg {
