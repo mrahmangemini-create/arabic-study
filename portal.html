@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light" />
   <script>try{var t=localStorage.getItem("bdb-theme");if(t==="dark"||t==="light"){document.documentElement.dataset.theme=t;document.querySelector('meta[name="color-scheme"]').content=t;}}catch(_){}</script>
   <link rel="stylesheet" href="tokens.css?v=20261227-royal1" />
-  <script src="theme.js?v=20261226-2" defer></script>
+  <script src="theme.js?v=20261228-1" defer></script>
   <title>আয়াতের গভীরে — ইন্টারঅ্যাকটিভ স্টাডি পোর্টাল</title>
   <meta name="description" content="আয়াতের গভীরে — শিক্ষার্থীদের ইন্টারঅ্যাকটিভ আরবি ব্যাকরণ ও তাদাব্বুরে কুরআন স্টাডি পোর্টাল।" />
   <meta name="robots" content="noindex, nofollow" />
@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
   <script src="auth.js?v=20261226-2"></script>
-  <script src="lesson-nav.js?v=20261226-1"></script>
+  <script src="lesson-nav.js?v=20261228-1"></script>
   <script>
     const PORTAL_SESSION = window.AuthService ? window.AuthService.requireAuth("index.html") : null;
   </script>
@@ -921,6 +921,9 @@
       display: none !important;
     }
 
+    body.is-custom-page-theme [data-theme-toggle] {
+      display: none !important;
+    }
     body.is-tadabbur-lesson .mobile-bottom-bar {
       display: none !important;
     }
@@ -3624,6 +3627,8 @@
         loaderEl.style.display = "none";
         try {
           if (viewerEl.contentDocument) {
+            const usesPortalTheme = Boolean(viewerEl.contentDocument.querySelector('link[href*="lesson-theme.css"]'));
+            document.body.classList.toggle("is-custom-page-theme", !usesPortalTheme);
             viewerEl.contentDocument.addEventListener("keydown", handleLessonKeyboardNav);
           }
         } catch (_) {}
@@ -3765,6 +3770,8 @@
 
       const isTadabburPage = /(^|\/)tadabbur\//i.test(String(lesson.file || ""));
       document.body.classList.toggle("is-tadabbur-lesson", isTadabburPage);
+      const likelyCustomTheme = isTadabburPage && !/surah-nas-/i.test(String(lesson.file || ""));
+      document.body.classList.toggle("is-custom-page-theme", likelyCustomTheme);
       openMenuIds.add(lesson.menuId);
 
       loaderEl.style.display = "flex";

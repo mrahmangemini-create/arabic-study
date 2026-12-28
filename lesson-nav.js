@@ -262,6 +262,10 @@
         return;
       }
       if (!win || !doc || !doc.body) return;
+      if (doc.querySelector('[data-custom-nav="true"]') || doc.documentElement.dataset.customNav === "true") {
+        barEl.hidden = true;
+        return;
+      }
 
       try {
         doc.documentElement.classList.add("in-study-portal");
