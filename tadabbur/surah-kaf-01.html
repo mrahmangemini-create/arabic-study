@@ -223,11 +223,34 @@
             z-index: 100;
             transform: translateY(150%);
             opacity: 0;
+            pointer-events: none;
             transition: transform 0.25s ease, opacity 0.25s ease;
         }
         #toastBox.show {
             transform: translateY(0);
             opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* Restore badge and tint utility classes matching file CSS variables */
+        .badge-gold { background-color: var(--badge-gold-bg); color: var(--badge-gold-text); border-color: var(--border-gold); }
+        .badge-cyan { background-color: var(--badge-cyan-bg); color: var(--badge-cyan-text); border-color: var(--border-cyan); }
+        .badge-emerald { background-color: var(--badge-emerald-bg); color: var(--badge-emerald-text); border-color: var(--border-emerald); }
+        .badge-violet { background-color: var(--badge-violet-bg); color: var(--badge-violet-text); border-color: var(--border-violet); }
+        .badge-rose { background-color: var(--badge-rose-bg); color: var(--badge-rose-text); border-color: var(--border-rose); }
+
+        .tint-gold { background-color: var(--tint-gold); border-color: var(--border-gold); }
+        .tint-cyan { background-color: var(--tint-cyan); border-color: var(--border-cyan); }
+        .tint-emerald { background-color: var(--tint-emerald); border-color: var(--border-emerald); }
+        .tint-violet { background-color: var(--tint-violet); border-color: var(--border-violet); }
+        .tint-rose { background-color: var(--tint-rose); border-color: var(--border-rose); }
+
+        /* Ensure footer nav buttons stay crisp, single-line, and tappable on mobile */
+        #prevBtn, #nextBtn {
+            white-space: nowrap;
+            flex-shrink: 0;
+            min-height: 44px;
+            touch-action: manipulation;
         }
     </style>
 </head>
@@ -659,18 +682,18 @@
 
         <!-- Bottom Navigation Footer -->
         <footer class="w-full panel-solid border-t sticky bottom-0 z-30">
-            <div class="w-full px-4 sm:px-6 lg:px-10 py-3.5 flex items-center justify-between gap-3">
-                <button id="prevBtn" type="button" class="px-4 sm:px-6 py-2.5 rounded-xl border card-solid font-bold text-sm sm:text-base flex items-center gap-2 hover:opacity-85 transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+            <div class="w-full px-3 sm:px-6 lg:px-10 py-2.5 sm:py-3.5 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 sm:gap-3">
+                <button id="prevBtn" type="button" class="px-3 sm:px-6 py-2.5 rounded-xl border card-solid font-bold text-sm sm:text-base flex items-center gap-1.5 sm:gap-2 hover:opacity-85 transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
                     <span>←</span>
                     <span>পূর্ববর্তী ধাপ</span>
                 </button>
 
                 <!-- Dot Indicators -->
-                <div id="dotIndicators" class="flex items-center gap-2 flex-wrap justify-center">
+                <div id="dotIndicators" class="order-first sm:order-none w-full sm:w-auto flex items-center gap-1.5 sm:gap-2 flex-wrap justify-center min-w-0 pb-1 sm:pb-0">
                     <!-- Populated by JS -->
                 </div>
 
-                <button id="nextBtn" type="button" class="px-4 sm:px-6 py-2.5 rounded-xl font-bold text-sm sm:text-base flex items-center gap-2 badge-cyan hover:opacity-90 transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+                <button id="nextBtn" type="button" class="px-3 sm:px-6 py-2.5 rounded-xl border font-bold text-sm sm:text-base flex items-center gap-1.5 sm:gap-2 badge-cyan hover:opacity-90 transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
                     <span>পরবর্তী ধাপ</span>
                     <span>→</span>
                 </button>
