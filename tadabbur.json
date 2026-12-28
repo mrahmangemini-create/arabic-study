@@ -48,13 +48,7 @@
         "id": "surah-kaf-01",
         "title": "পর্ব ১: সূরা ক্বাফের প্রথম ৫ আয়াত — জীবন, ঈমান ও মানবসত্ত্বার ৫টি গভীর অন্তর্দৃষ্টি",
         "file": "tadabbur/surah-kaf-01.html"
-      }
-    ]
-  },
-  {
-    "menuId": "menu-unassigned",
-    "menuTitle": "নতুন যুক্ত পাঠসমূহ",
-    "lessons": [
+      },
       {
         "id": "surah-kaf-02",
         "title": "সূরা ক্বাফের প্রথম ৫ আয়াত: জীবন, ঈমান ও মানবসত্ত্বার ৫টি গভীর অন্তর্দৃষ্টি",
@@ -81,5 +75,10 @@
         "file": "tadabbur/surah-kaf-06.html"
       }
     ]
+  },
+  {
+    "menuId": "menu-unassigned",
+    "menuTitle": "নতুন যুক্ত পাঠসমূহ",
+    "lessons": []
   }
 ]
