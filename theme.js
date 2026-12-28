@@ -54,6 +54,9 @@
     try {
       const doc = iframe.contentDocument || (iframe.contentWindow && iframe.contentWindow.document);
       if (!doc || !doc.documentElement) return;
+      // Leave standalone/custom HTML pages completely untouched so their own theme/design wins.
+      const usesPortalTheme = Boolean(doc.querySelector('link[href*="lesson-theme.css"]'));
+      if (!usesPortalTheme || doc.documentElement.dataset.themeIsolated === "true") return;
       doc.documentElement.dataset.theme = theme;
       doc.documentElement.style.setProperty("--lesson-font-scale", String(scale));
       const meta = doc.querySelector('meta[name="color-scheme"]');
