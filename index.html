@@ -431,27 +431,6 @@
       color: var(--primary-ink);
     }
 
-    .topic-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .topic-pill {
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--ink);
-      background: var(--surface-card);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 5px 11px;
-    }
-
-    .topic-pill:nth-child(4n+1) { color: var(--primary-ink); border-color: var(--primary-border); background: var(--primary-container-soft); }
-    .topic-pill:nth-child(4n+2) { color: var(--tertiary-ink); border-color: var(--tertiary-border); background: var(--tertiary-light-alt); }
-    .topic-pill:nth-child(4n+3) { color: var(--secondary-ink); border-color: var(--secondary-border); background: var(--secondary-bg-soft); }
-    .topic-pill:nth-child(4n+4) { color: var(--jewel-violet); border-color: color-mix(in srgb, var(--jewel-violet) 38%, transparent); background: color-mix(in srgb, var(--jewel-violet) 9%, var(--surface-card)); }
-
     .stats-row {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1298,21 +1277,6 @@
         font-size: 14px;
         padding: 10px 14px;
       }
-      .topic-pills {
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        width: 100%;
-        padding-bottom: 4px;
-        scrollbar-width: none;
-        -webkit-overflow-scrolling: touch;
-      }
-      .topic-pills::-webkit-scrollbar {
-        display: none;
-      }
-      .topic-pill {
-        flex-shrink: 0;
-        font-size: 12px;
-      }
       .stats-row {
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 8px;
@@ -1478,14 +1442,6 @@
           <div class="hero-cta-row">
             <a href="sample.html" class="hero-cta-primary" id="sampleLessonBtn">নমুনা পাঠ দেখুন →</a>
             <a href="#curriculum" class="hero-cta-secondary">শেখার পথ দেখুন</a>
-          </div>
-
-          <div class="topic-pills" id="heroTopicPills" aria-label="প্রধান বিষয়সমূহ">
-            <span class="topic-pill">আরবি ব্যাকরণ: ইসম ও মুসলিমুন ছক</span>
-            <span class="topic-pill">সর্বনাম (দমাইর) ও ইদাফা</span>
-            <span class="topic-pill">সূরা আন-নাস তাদাব্বুর (৭ পর্ব)</span>
-            <span class="topic-pill">সূরা ক্বাফ তাদাব্বুর</span>
-            <span class="topic-pill">অনুশীলনী ও অগ্রগতি সংরক্ষণ</span>
           </div>
 
           <div class="stats-row" aria-label="পাঠ্যক্রম পরিসংখ্যান">
@@ -2388,7 +2344,6 @@
     }
 
     function updateDynamicTopicSummaries(grammarMenus, tadabburMenus) {
-      const grammarCount = grammarMenus.reduce((sum, m) => sum + ((m.lessons && m.lessons.length) || 0), 0);
       const tadabburLabels = tadabburMenus.map(formatTadabburMenuLabel).filter(Boolean);
 
       const heroSummaryEl = document.getElementById("heroTadabburSummary");
@@ -2403,17 +2358,6 @@
           .map((m) => String(m.menuTitle || "").replace(/\s*তাদাব্বুর.*$/g, "").replace(/\s*\([০-৯0-9]+\s*পর্ব\)\s*/g, "").trim())
           .filter(Boolean);
         currSummaryEl.textContent = `তাদাব্বুরে কুরআন (${formatBanglaList(shortNames)})`;
-      }
-
-      const pillsEl = document.getElementById("heroTopicPills");
-      if (pillsEl) {
-        const pills = [
-          grammarCount > 0 ? `আরবি ব্যাকরণ (${toBanglaDigits(grammarCount)}টি পাঠ)` : "আরবি ব্যাকরণ: ইসম ও মুসলিমুন ছক",
-          "সর্বনাম (দমাইর) ও ইদাফা",
-          ...tadabburLabels,
-          "অনুশীলনী ও অগ্রগতি সংরক্ষণ"
-        ];
-        pillsEl.innerHTML = pills.map((p) => `<span class="topic-pill">${escapeHTML(p)}</span>`).join("");
       }
     }
 
