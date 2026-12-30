@@ -167,19 +167,24 @@
         margin: 24px auto 28px;
         padding: 14px 16px;
         max-width: 1060px;
-        background: linear-gradient(135deg, #fbf0e5 0%, #f6efe4 52%, #e6f3ee 100%);
-        border: 1.5px solid #d5bfa8;
+        background: linear-gradient(135deg, #f0f9ff 0%, #f5f3ff 52%, #ecfdf5 100%);
+        border: 1.5px solid #cbd5e1;
         border-radius: 16px;
-        box-shadow: 0 6px 20px rgba(38, 27, 21, 0.08);
-        font-family: 'Noto Sans Bengali', system-ui, sans-serif;
+        box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+        font-family: 'Tiro Bangla', system-ui, sans-serif;
+      }
+      :root[data-theme="dark"] .portal-panel-pager {
+        background: linear-gradient(135deg, #0f172a 0%, #131c2e 55%, #0d2229 100%);
+        border-color: rgba(148, 163, 184, 0.28);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
       }
       .portal-pager-btn {
         min-height: 42px;
         padding: 8px 16px;
         border-radius: 999px;
-        border: 1.5px solid #9ec9bc;
+        border: 1.5px solid #6ee7b7;
         background: #ffffff;
-        color: #13473d;
+        color: #065f46;
         font-family: inherit;
         font-size: 13.5px;
         font-weight: 700;
@@ -187,22 +192,27 @@
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        box-shadow: 0 2px 6px rgba(29, 99, 86, 0.12);
+        box-shadow: 0 2px 6px rgba(4, 120, 87, 0.14);
+      }
+      :root[data-theme="dark"] .portal-pager-btn {
+        background: #1a2438;
+        border-color: rgba(52, 211, 153, 0.45);
+        color: #a7f3d0;
       }
       .portal-pager-btn:hover:not(:disabled) {
-        background: #1d6356;
-        border-color: #1d6356;
+        background: #047857;
+        border-color: #047857;
         color: #ffffff;
       }
       .portal-pager-btn.is-primary {
-        background: linear-gradient(135deg, #c75127 0%, #8f3214 100%);
-        border-color: #9c3818;
+        background: linear-gradient(135deg, #0369a1 0%, #1d4ed8 100%);
+        border-color: #0369a1;
         color: #ffffff;
-        box-shadow: 0 4px 12px rgba(184, 74, 36, 0.28);
+        box-shadow: 0 4px 12px rgba(3, 105, 161, 0.3);
       }
       .portal-pager-btn.is-primary:hover:not(:disabled) {
-        background: linear-gradient(135deg, #a83f1a 0%, #74260c 100%);
-        border-color: #74260c;
+        background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
+        border-color: #0284c7;
         color: #ffffff;
       }
       .portal-pager-btn:disabled {
@@ -212,11 +222,16 @@
       .portal-pager-meta {
         font-size: 13px;
         font-weight: 700;
-        color: #7d2e12;
-        background: #fff7f2;
-        border: 1px solid #d9a087;
+        color: #0c4a6e;
+        background: #e0f2fe;
+        border: 1px solid #bae6fd;
         padding: 4px 12px;
         border-radius: 999px;
+      }
+      :root[data-theme="dark"] .portal-pager-meta {
+        color: #bae6fd;
+        background: rgba(14, 165, 233, 0.2);
+        border-color: rgba(56, 189, 248, 0.4);
       }
       @media (max-width: 640px) {
         .portal-panel-pager {
@@ -250,7 +265,7 @@
       if (barEl) barEl.hidden = true;
     }
 
-    function attach({ iframe, barEl, scrollerEl, modeBtnEl }) {
+    function attach({ iframe, barEl, scrollerEl, modeBtnEl, prevTabBtnEl, nextTabBtnEl }) {
       reset(barEl);
       if (!iframe || !barEl || !scrollerEl) return;
 
@@ -369,6 +384,8 @@
           btn.classList.toggle("is-active", isMatch);
           btn.setAttribute("aria-selected", String(isMatch));
         });
+        if (prevTabBtnEl) prevTabBtnEl.disabled = idx <= 0;
+        if (nextTabBtnEl) nextTabBtnEl.disabled = idx >= sections.length - 1;
         if (shouldScrollTab && tabButtons[idx]) {
           try {
             tabButtons[idx].scrollIntoView({
@@ -511,6 +528,20 @@
       if (modeBtnEl) {
         modeBtnEl.onclick = onModeToggle;
       }
+      if (prevTabBtnEl) {
+        prevTabBtnEl.onclick = () => {
+          if (activeIdx <= 0) return;
+          if (mode === "tabbed") activateTab(activeIdx - 1, true);
+          else scrollToSectionInScrollMode(activeIdx - 1);
+        };
+      }
+      if (nextTabBtnEl) {
+        nextTabBtnEl.onclick = () => {
+          if (activeIdx >= sections.length - 1) return;
+          if (mode === "tabbed") activateTab(activeIdx + 1, true);
+          else scrollToSectionInScrollMode(activeIdx + 1);
+        };
+      }
 
       // Scrollspy only updates active tab automatically when in vertical scroll mode
       let spyRaf = null;
@@ -555,6 +586,8 @@
         try { doc.removeEventListener("click", onDocAnchorClick); } catch (e) {}
         try { scrollerEl.removeEventListener("keydown", onTabKeydown); } catch (e) {}
         if (modeBtnEl) modeBtnEl.onclick = null;
+        if (prevTabBtnEl) prevTabBtnEl.onclick = null;
+        if (nextTabBtnEl) nextTabBtnEl.onclick = null;
         if (fadeCleanup) fadeCleanup();
       };
     }

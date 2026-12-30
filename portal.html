@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
   <script src="auth.js?v=20261226-2"></script>
-  <script src="lesson-nav.js?v=20261228-1"></script>
+  <script src="lesson-nav.js?v=20261229-1"></script>
   <script>
     const PORTAL_SESSION = window.AuthService ? window.AuthService.requireAuth("index.html") : null;
   </script>
@@ -815,6 +815,35 @@
       background: var(--tertiary);
       border-color: var(--tertiary);
       color: var(--surface-white);
+    }
+    .lesson-tab-step-btn {
+      flex-shrink: 0;
+      min-width: 34px;
+      min-height: 34px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1.5px solid var(--primary-border-soft);
+      background: var(--surface-white);
+      color: var(--primary-ink-strong);
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 1px 4px rgba(3, 105, 161, 0.14);
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .lesson-tab-step-btn:hover:not(:disabled) {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--surface-white);
+    }
+    .lesson-tab-step-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
     }
     @media (max-width: 768px) {
       .lesson-tabs-bar { padding: 5px 8px; gap: 6px; }
@@ -1667,7 +1696,8 @@
       .modal-close,
       .completion-toast-close,
       .lesson-sec-tab,
-      .lesson-mode-btn {
+      .lesson-mode-btn,
+      .lesson-tab-step-btn {
         min-height: 40px;
         min-width: 40px;
         display: inline-flex;
@@ -1924,7 +1954,9 @@
     </header>
     <div class="portal-notice-bar" id="portalNoticeBar" role="status" hidden></div>
     <nav class="lesson-tabs-bar" id="lessonSectionsBar" aria-label="পাঠের বিভাগসমূহ" hidden>
+      <button type="button" class="lesson-tab-step-btn" id="lessonTabPrevBtn" aria-label="আগের ট্যাব" title="আগের ট্যাব" disabled>‹</button>
       <div class="lesson-tabs-scroller" id="lessonSectionsScroller"></div>
+      <button type="button" class="lesson-tab-step-btn" id="lessonTabNextBtn" aria-label="পরবর্তী ট্যাব" title="পরবর্তী ট্যাব" disabled>›</button>
       <button type="button" class="lesson-mode-btn" id="lessonTabModeBtn">⊞ একপৃষ্ঠা</button>
     </nav>
 
@@ -2452,6 +2484,8 @@
     const syncTextEl = document.getElementById("syncText");
     const sectionNavBarEl = document.getElementById("lessonSectionsBar");
     const sectionNavScrollerEl = document.getElementById("lessonSectionsScroller");
+    const sectionNavPrevBtnEl = document.getElementById("lessonTabPrevBtn");
+    const sectionNavNextBtnEl = document.getElementById("lessonTabNextBtn");
     const sectionNavModeBtnEl = document.getElementById("lessonTabModeBtn");
     const sectionNavCtrl = window.LessonSectionNav ? window.LessonSectionNav.createController() : null;
 
@@ -3641,7 +3675,9 @@
             iframe: viewerEl,
             barEl: sectionNavBarEl,
             scrollerEl: sectionNavScrollerEl,
-            modeBtnEl: sectionNavModeBtnEl
+            modeBtnEl: sectionNavModeBtnEl,
+            prevTabBtnEl: sectionNavPrevBtnEl,
+            nextTabBtnEl: sectionNavNextBtnEl
           });
         }
       });
