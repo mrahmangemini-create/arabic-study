@@ -1379,6 +1379,76 @@
       text-decoration: underline;
       color: var(--primary-ink);
     }
+    .subject-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 22px 0 24px;
+    }
+    @media (max-width: 640px) {
+      .subject-summary-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .subject-summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--primary);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .subject-summary-card.tadabbur {
+      border-top-color: var(--tertiary);
+    }
+    .subject-summary-badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--primary-container);
+      color: var(--primary-ink);
+      margin-bottom: 6px;
+    }
+    .subject-summary-card.tadabbur .subject-summary-badge {
+      background: var(--tertiary-light);
+      color: var(--tertiary-ink);
+    }
+    .subject-summary-card h3 {
+      margin: 0 0 4px;
+      font-size: 16px;
+      color: var(--ink);
+    }
+    .subject-summary-card p {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--ink-muted);
+    }
+    .login-info-note {
+      margin: 14px 0 0;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      line-height: 1.6;
+    }
+    .session-secondary-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--primary-border);
+      background: var(--primary-container);
+      color: var(--primary-ink);
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .session-secondary-link:hover {
+      border-color: var(--primary);
+    }
   </style>
 </head>
 <body>
@@ -1395,11 +1465,9 @@
         </div>
       </a>
       <div class="header-nav">
-        <nav class="nav-links" aria-label="সেকশন নেভিগেশন">
+        <nav class="nav-links" aria-label="মূল নেভিগেশন">
           <a href="sample.html" class="nav-text-link">নমুনা পাঠ</a>
-          <a href="#curriculum" class="nav-text-link">শেখার পথ</a>
-          <a href="#features" class="nav-text-link">সুবিধাসমূহ</a>
-          <a href="#faq" class="nav-text-link">জিজ্ঞাসা</a>
+          <a href="features.html" class="nav-text-link" id="navFeaturesLink" hidden>ফিচার ও গাইড</a>
         </nav>
         <div class="header-actions">
           <button type="button" class="header-pill pwa-install-btn" data-pwa-install hidden title="ডিভাইসে অ্যাপ হিসেবে ইনস্টল করুন" aria-label="অ্যাপ ইনস্টল করুন">
@@ -1439,10 +1507,24 @@
             যারা শিক্ষক ছাড়াই একদম গোড়া থেকে বাংলায় আরবি ব্যাকরণ ও কুরআনের তাফসির-তাদাব্বুর বুঝতে চান, তাদের জন্য এই স্ব-শিক্ষণ পোর্টাল। ইসম, ফি‘ল, মুসলিমুন ছক, সর্বনাম ও ইদাফার পাশাপাশি রয়েছে <span id="heroTadabburSummary"><strong>সূরা আন-নাস (৭ পর্ব)</strong> ও <strong>সূরা ক্বাফ তাদাব্বুর</strong></span>—সহজ বাংলা ব্যাখ্যা ও অনুশীলনীসহ।
           </p>
 
+          <div class="subject-summary-grid" aria-label="মূল বিষয়ের সারসংক্ষেপ">
+            <article class="subject-summary-card">
+              <span class="subject-summary-badge">বিষয় ১ • আরবি ব্যাকরণ</span>
+              <h3>কুরআনের আরবি ভাষা শিক্ষা</h3>
+              <p>ইসম, ফি‘ল ও হরফ, মুসলিমুন ছক, সর্বনাম এবং ইদাফা—সহজ বাংলা ব্যাখ্যা ও অনুশীলনীসহ।</p>
+            </article>
+            <article class="subject-summary-card tadabbur">
+              <span class="subject-summary-badge">বিষয় ২ • তাদাব্বুরে কুরআন</span>
+              <h3>সূরা ভিত্তিক গভীর অনুধাবন</h3>
+              <p>সূরা আন-নাস ও সূরা ক্বাফের শব্দার্থ, প্রেক্ষাপট ও জীবনঘনিষ্ঠ আত্মিক শিক্ষা।</p>
+            </article>
+          </div>
+
           <div class="hero-cta-row">
             <a href="sample.html" class="hero-cta-primary" id="sampleLessonBtn">নমুনা পাঠ দেখুন →</a>
-            <a href="#curriculum" class="hero-cta-secondary">শেখার পথ দেখুন</a>
+            <button type="button" class="hero-cta-secondary" onclick="focusAuthForm('login')">লগইন করুন</button>
           </div>
+          <p class="login-info-note">লগইন করার পর পোর্টালের সকল অধ্যায়, নোটপ্যাড, বুকমার্ক ও বিস্তারিত ফিচার গাইড দেখতে পাবেন।</p>
 
           <div class="stats-row" aria-label="পাঠ্যক্রম পরিসংখ্যান">
             <div class="stat-chip">
@@ -1486,6 +1568,9 @@
             <div class="session-actions-stack">
               <a href="portal.html" class="submit-btn" id="continuePortalLink" style="text-align:center;text-decoration:none;">
                 স্টাডি পোর্টালে প্রবেশ করুন →
+              </a>
+              <a href="features.html" class="session-secondary-link">
+                পোর্টালের ফিচার ও গাইড দেখুন →
               </a>
               <button type="button" class="secondary-btn" onclick="handleLogout()">
                 লগআউট করে অন্য অ্যাকাউন্টে প্রবেশ করুন
@@ -1825,178 +1910,6 @@
       </div>
     </section>
 
-    <!-- Full-Width Features Band -->
-    <section class="section-band surface-alt" id="features" aria-labelledby="featuresHeading">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <span class="section-kicker">শেখার অভিজ্ঞতা</span>
-            <h2 class="section-title" id="featuresHeading">কেন এই স্টাডি পোর্টাল ব্যবহার করবেন?</h2>
-          </div>
-          <p class="section-desc">
-            শিক্ষক ছাড়াই নিজের গতিতে আরবি ব্যাকরণ আয়ত্ত করার জন্য প্রতিটি পাঠ ও অনুশীলনী সাজানো হয়েছে।
-          </p>
-        </div>
-
-        <div class="features-grid">
-          <article class="feature-card">
-            <div class="feature-icon-box" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
-              </svg>
-            </div>
-            <h3>ধাপে ধাপে সাজানো পাঠ্যক্রম</h3>
-            <p>অধ্যায়ভিত্তিক মেনু, স্পষ্ট বাংলা ব্যাখ্যা এবং কুরআনের উদাহরণের মাধ্যমে কঠিন ব্যাকরণও সহজে বুঝে নেওয়া যায়।</p>
-          </article>
-
-          <article class="feature-card">
-            <div class="feature-icon-box emerald" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M9 11l3 3L22 4"/>
-                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
-              </svg>
-            </div>
-            <h3>ইন্টারঅ্যাকটিভ ছক ও অনুশীলনী</h3>
-            <p>প্রতিটি অধ্যায়ের সাথে রয়েছে মুসলিমুন ছক, সর্বনাম চর্চা এবং তাৎক্ষণিক ফলাফল দেখার অনুশীলনী।</p>
-          </article>
-
-          <article class="feature-card">
-            <div class="feature-icon-box brass" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
-                <polyline points="17 21 17 13 7 13 7 21"/>
-                <polyline points="7 3 7 8 15 8"/>
-              </svg>
-            </div>
-            <h3>অগ্রগতি স্বয়ংক্রিয়ভাবে সংরক্ষিত</h3>
-            <p id="progressFeatureDesc">লগইন করা অবস্থায় প্রতিটি পাঠের অগ্রগতি (%) ও অনুশীলনীর উত্তর ব্রাউজার ক্যাশের পাশাপাশি Firebase ক্লাউডে সংরক্ষিত হয়—ফলে PC ও মোবাইল উভয় ডিভাইসেই একই অ্যাকাউন্ট থেকে পড়া চালিয়ে যেতে পারবেন।</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Full-Width Curriculum Preview Band -->
-    <section class="section-band surface-warm" id="curriculum" aria-labelledby="curriculumHeading">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <span class="section-kicker">শেখার পথ ও পাঠ্যক্রম</span>
-            <h2 class="section-title" id="curriculumHeading">ধাপে ধাপে পাঠ্যক্রম সূচি</h2>
-          </div>
-          <p class="section-desc">
-            পোর্টালে ২টি আলাদা বিষয় রয়েছে—<strong>আরবি ব্যাকরণ</strong> ও <strong id="curriculumTadabburSummary">তাদাব্বুরে কুরআন (সূরা আন-নাস ও সূরা ক্বাফ)</strong>। প্রতিটির ১ম পাঠ লগইন ছাড়াই নমুনা হিসেবে দেখতে পারবেন; সব পাঠ ও অগ্রগতি সেভ করতে অ্যাকাউন্টে প্রবেশ করুন।
-          </p>
-        </div>
-
-        <div class="curriculum-grid" id="curriculumPreviewGrid" aria-busy="true" aria-label="পাঠ্যক্রম লোড হচ্ছে">
-          <article class="chapter-card" aria-hidden="true">
-            <span class="skeleton skeleton-line w-40"></span>
-            <span class="skeleton skeleton-line lg w-80" style="margin-top:12px;"></span>
-            <span class="skeleton skeleton-line w-100" style="margin-top:16px;"></span>
-            <span class="skeleton skeleton-line w-80"></span>
-            <span class="skeleton skeleton-line w-60"></span>
-          </article>
-          <article class="chapter-card" aria-hidden="true">
-            <span class="skeleton skeleton-line w-40"></span>
-            <span class="skeleton skeleton-line lg w-80" style="margin-top:12px;"></span>
-            <span class="skeleton skeleton-line w-100" style="margin-top:16px;"></span>
-            <span class="skeleton skeleton-line w-80"></span>
-            <span class="skeleton skeleton-line w-60"></span>
-          </article>
-          <article class="chapter-card" aria-hidden="true">
-            <span class="skeleton skeleton-line w-40"></span>
-            <span class="skeleton skeleton-line lg w-80" style="margin-top:12px;"></span>
-            <span class="skeleton skeleton-line w-100" style="margin-top:16px;"></span>
-            <span class="skeleton skeleton-line w-80"></span>
-            <span class="skeleton skeleton-line w-60"></span>
-          </article>
-          <article class="chapter-card" aria-hidden="true">
-            <span class="skeleton skeleton-line w-40"></span>
-            <span class="skeleton skeleton-line lg w-80" style="margin-top:12px;"></span>
-            <span class="skeleton skeleton-line w-100" style="margin-top:16px;"></span>
-            <span class="skeleton skeleton-line w-80"></span>
-            <span class="skeleton skeleton-line w-60"></span>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Full-Width FAQ Band -->
-    <section class="section-band surface-alt" id="faq" aria-labelledby="faqHeading">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <span class="section-kicker">সাধারণ প্রশ্নোত্তর</span>
-            <h2 class="section-title" id="faqHeading">সচরাচর জিজ্ঞাসিত প্রশ্ন (FAQ)</h2>
-          </div>
-          <p class="section-desc">
-            পোর্টালে পড়াশোনা শুরু করা, অ্যাকাউন্ট, অফলাইন ব্যবহার এবং ফন্ট/ডার্ক মোড সম্পর্কে প্রয়োজনীয় তথ্য।
-          </p>
-        </div>
-
-        <div class="faq-list" id="faqList">
-          <details class="faq-item" open>
-            <summary class="faq-summary">
-              <span>শিক্ষক ছাড়া কীভাবে পড়াশোনা শুরু করব?</span>
-              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-            </summary>
-            <div class="faq-answer">
-              প্রথমে <strong>“নমুনা পাঠ”</strong> থেকে ১ম পাঠটি পড়ে দেখতে পারেন। এরপর একটি ফ্রি অ্যাকাউন্ট খুলে পোর্টালে প্রবেশ করে <strong>আরবি ব্যাকরণ</strong> (অধ্যায় ১ থেকে ধারাবাহিকভাবে) অথবা <strong>তাদাব্বুরে কুরআন</strong> (সূরা আন-নাস ও সূরা ক্বাফ) সহজ বাংলা ব্যাখ্যা ও অনুশীলনীসহ পড়তে পারবেন।
-            </div>
-          </details>
-
-          <details class="faq-item">
-            <summary class="faq-summary">
-              <span>অ্যাকাউন্ট খুলতে কি কোনো ফি বা ইমেইল লাগে?</span>
-              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-            </summary>
-            <div class="faq-answer">
-              না, এই পোর্টালটি সম্পূর্ণ ফ্রি। অ্যাকাউন্ট খুলতে শুধু আপনার নাম, একটি ইউজারনেম, মোবাইল নম্বর এবং পাসওয়ার্ড লাগে। একবার লগইন করলে আপনার পাঠের অগ্রগতি ও কুইজ ফলাফল ক্লাউডে সংরক্ষিত থাকে।
-            </div>
-          </details>
-
-          <details class="faq-item">
-            <summary class="faq-summary">
-              <span>পাসওয়ার্ড ভুলে গেলে কীভাবে রিসেট করব?</span>
-              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-            </summary>
-            <div class="faq-answer">
-              উপরের লগইন কার্ডে থাকা <strong>“পাসওয়ার্ড ভুলে গেছেন?”</strong> বাটনে ক্লিক করে আপনার ইউজারনেম ও নিবন্ধিত মোবাইল নম্বর দিলেই সাথে সাথে নতুন পাসওয়ার্ড সেট করতে পারবেন।
-            </div>
-          </details>
-
-          <details class="faq-item">
-            <summary class="faq-summary">
-              <span>মোবাইলে অ্যাপের মতো ইনস্টল ও অফলাইনে পড়া যাবে কি?</span>
-              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-            </summary>
-            <div class="faq-answer">
-              হ্যাঁ! Chrome বা Safari ব্রাউজারের মেনু থেকে <strong>“Add to Home Screen / Install App”</strong> চাপলে ফোনে অ্যাপের মতো আইকন বসে যাবে। আপনি আগে যে পাঠগুলো খুলেছেন, সেগুলো ইন্টারনেট ধীর হলে বা অফলাইনেও পড়া যাবে।
-            </div>
-          </details>
-
-          <details class="faq-item">
-            <summary class="faq-summary">
-              <span>রাতের ডার্ক মোড, লেখা বড়-ছোট বা প্রিন্ট করা যায়?</span>
-              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-            </summary>
-            <div class="faq-answer">
-              জি! উপরের বারের চাঁদ/সূর্য বাটনে ক্লিক করলে <strong>Warm Dark Mode</strong> চালু হয়, <strong>A- / A+</strong> দিয়ে বাংলা ও আরবি লেখার আকার ছোট-বড় করা যায়, এবং প্রিন্টার বাটনে ক্লিক করে যেকোনো পাঠ পরিষ্কার PDF হিসেবে সেভ বা প্রিন্ট করা যায়।
-            </div>
-          </details>
-
-          <details class="faq-item">
-            <summary class="faq-summary">
-              <span>আগের পড়া পাঠ ও পছন্দের পাঠ কি সেভ রাখা যায়?</span>
-              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-            </summary>
-            <div class="faq-answer">
-              অবশ্যই! পোর্টালে ঢুকলেই স্বয়ংক্রিয়ভাবে আপনার সর্বশেষ পড়া পাঠ থেকে শুরু হবে। পাশাপাশি প্রতিটি পাঠে <strong>বুকমার্ক</strong> করে রাখতে পারবেন এবং কীবোর্ডের <strong>← / →</strong> বোতাম দিয়ে সহজে পাঠ বদলাতে পারবেন।
-            </div>
-          </details>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer class="site-footer">
@@ -2152,6 +2065,8 @@
         sessionView.classList.add("active");
         formsWrapper.hidden = true;
         if (navAuthBtn) navAuthBtn.hidden = true;
+        const navFeaturesLink = document.getElementById("navFeaturesLink");
+        if (navFeaturesLink) navFeaturesLink.hidden = false;
         navPortalBtn.hidden = false;
         navLogoutBtn.hidden = false;
 
@@ -2172,6 +2087,8 @@
         sessionView.classList.remove("active");
         formsWrapper.hidden = false;
         if (navAuthBtn) navAuthBtn.hidden = false;
+        const navFeaturesLink = document.getElementById("navFeaturesLink");
+        if (navFeaturesLink) navFeaturesLink.hidden = true;
         navPortalBtn.hidden = true;
         navLogoutBtn.hidden = true;
       }
@@ -2401,7 +2318,7 @@
           menusEl.textContent = `${toBanglaDigits(combinedMenus.length)}টি`;
         }
         updateDynamicTopicSummaries(grammarMenus, tadabburMenus);
-        renderCurriculumPreview(combinedMenus);
+        if (document.getElementById("curriculumPreviewGrid")) renderCurriculumPreview(combinedMenus);
         const curSession = window.AuthService && window.AuthService.getSession();
         if (curSession) {
           updateHomeProgressCard(window.AuthService.getLocalProgressMap(curSession.username));

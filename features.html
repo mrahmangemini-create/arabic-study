@@ -1,0 +1,1938 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <script>try{var t=localStorage.getItem("bdb-theme");if(t==="dark"||t==="light"){document.documentElement.dataset.theme=t;document.querySelector('meta[name="color-scheme"]').content=t;}}catch(_){}</script>
+  <link rel="stylesheet" href="tokens.css?v=20261227-royal1" />
+  <script src="theme.js?v=20261228-1" defer></script>
+  <title>পোর্টালের ফিচার ও গাইড — আয়াতের গভীরে</title>
+  <meta name="description" content="আয়াতের গভীরে — লগইনকৃত শিক্ষার্থীদের জন্য পোর্টালের সকল ফিচার, ধাপে ধাপে পাঠ্যক্রম সূচি এবং সাধারণ প্রশ্নোত্তর।" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0369a1" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
+  <script src="auth.js?v=20261226-2"></script>
+  <script>
+    const FEATURES_SESSION = window.AuthService ? window.AuthService.requireAuth("index.html") : null;
+  </script>
+  <style>
+    :root {
+      --container-max: 1440px;
+      --gutter: clamp(20px, 4vw, 56px);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+
+    body {
+      font-family: var(--font-bn);
+      background-color: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    a { color: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 10px;
+      background: var(--primary);
+      color: var(--on-solid);
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+      z-index: 100;
+    }
+
+    .skip-link:focus {
+      left: 14px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+
+    /* ================= HEADER ================= */
+    .site-header {
+      background: var(--surface-card);
+      background: color-mix(in srgb, var(--surface-card) 92%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .header-inner {
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      text-decoration: none;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(140deg, var(--primary) 0%, var(--primary-deep) 100%);
+      color: var(--on-solid);
+      display: grid;
+      place-items: center;
+      font-family: 'Amiri', serif;
+      font-size: 24px;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(3, 105, 161, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-family: var(--font-bn-serif);
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-text-link {
+      position: relative;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      text-decoration: none;
+      padding: 4px 0;
+      transition: color 0.15s ease;
+    }
+
+    .nav-text-link:hover {
+      color: var(--primary);
+    }
+
+    .nav-text-link.is-active {
+      color: var(--primary-ink);
+      font-weight: 700;
+    }
+
+    .nav-text-link.is-active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 2px;
+      border-radius: 999px;
+      background: var(--primary);
+    }
+
+    #features, #curriculum, #faq {
+      scroll-margin-top: 76px;
+    }
+
+    .back-to-top-btn {
+      position: fixed;
+      right: 20px;
+      bottom: 22px;
+      z-index: 90;
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-card);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.2s ease, transform 0.2s ease, border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .back-to-top-btn.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .back-to-top-btn:hover {
+      border-color: var(--primary-border);
+      background: var(--surface-low);
+      color: var(--primary-ink);
+    }
+
+    .back-to-top-btn svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header-pill {
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-card);
+      color: var(--ink);
+      text-decoration: none;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .header-pill:hover {
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+
+    .header-pill.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-solid);
+      box-shadow: 0 3px 10px rgba(3, 105, 161, 0.2);
+    }
+
+    .header-pill.primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+      color: var(--on-solid);
+    }
+
+    .pwa-install-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-color: var(--primary-border);
+      background: var(--primary-container-soft);
+      color: var(--primary-ink);
+    }
+
+    .pwa-install-btn:hover {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--primary-ink-strong);
+    }
+
+    .pwa-install-btn[hidden] {
+      display: none !important;
+    }
+
+    /* ================= HERO BAND ================= */
+    .hero-band {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 8% 18%, rgba(3, 105, 161, 0.10), transparent 44%),
+        radial-gradient(circle at 92% 78%, rgba(29, 99, 86, 0.10), transparent 45%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg) 100%);
+      padding-block: clamp(36px, 5vw, 68px);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(360px, 460px);
+      gap: clamp(28px, 4.5vw, 68px);
+      align-items: center;
+    }
+
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 18px;
+    }
+
+    .hero-top-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary-ink);
+      background: var(--primary-container);
+      border: 1px solid var(--primary-border);
+      padding: 5px 14px;
+      border-radius: 999px;
+    }
+
+    .arabic-bismillah {
+      font-family: 'Amiri', serif;
+      font-size: 23px;
+      line-height: 1.4;
+      color: var(--tertiary);
+      padding-left: 14px;
+      border-left: 2px solid var(--tertiary-border);
+    }
+
+    .hero-title {
+      font-family: var(--font-bn-serif);
+      font-size: clamp(30px, 3.4vw, 48px);
+      font-weight: 700;
+      line-height: 1.24;
+      color: var(--ink);
+      max-width: 19ch;
+    }
+
+    .hero-title em {
+      font-style: normal;
+      color: var(--primary-ink);
+      background: linear-gradient(92deg, var(--jewel-cyan) 0%, var(--jewel-emerald) 52%, var(--jewel-violet) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-decoration: none;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(15px, 1.15vw, 17px);
+      color: var(--ink-muted);
+      max-width: 60ch;
+      line-height: 1.75;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 2px;
+    }
+
+    .hero-cta-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 11px 22px;
+      border-radius: 12px;
+      background: var(--primary);
+      border: 1px solid var(--primary);
+      color: var(--on-solid);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 6px 18px rgba(3, 105, 161, 0.24);
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .hero-cta-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .hero-cta-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 46px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      background: var(--surface-card);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .hero-cta-secondary:hover {
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+      color: var(--primary-ink);
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      width: 100%;
+      max-width: 580px;
+      margin-top: 4px;
+    }
+
+    .stat-chip {
+      background: var(--surface-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-value {
+      font-family: var(--font-bn-serif);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--primary-ink);
+      line-height: 1.15;
+    }
+
+    .stat-label {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    /* ================= AUTH CARD ================= */
+    .auth-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 20px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--surface-low);
+      border-bottom: 1px solid var(--border);
+      padding: 6px;
+      gap: 6px;
+    }
+
+    .auth-tab {
+      border: 1px solid transparent;
+      background: transparent;
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .auth-tab:hover {
+      color: var(--ink);
+    }
+
+    .auth-tab[aria-selected="true"] {
+      background: var(--surface-card);
+      border-color: var(--border);
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .auth-body {
+      padding: 26px 26px 28px;
+    }
+
+    .auth-heading {
+      font-family: var(--font-bn-serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .auth-subtext {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      margin-bottom: 18px;
+    }
+
+    .feedback-banner {
+      display: none;
+      padding: 11px 13px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      border: 1px solid transparent;
+    }
+
+    .feedback-banner.visible {
+      display: block;
+    }
+
+    .feedback-banner.error {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+
+    .feedback-banner.success {
+      background: var(--tertiary-light);
+      border-color: var(--tertiary-border);
+      color: var(--tertiary);
+    }
+
+    .form-panel[hidden] {
+      display: none;
+    }
+
+    .field-group {
+      margin-bottom: 15px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      background: var(--surface-white);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14.5px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .text-input.with-toggle {
+      padding-right: 44px;
+    }
+
+    .text-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: var(--focus-ring);
+    }
+
+    /* Keep Edge/Chrome autofill warm and harmonious */
+    .text-input:-webkit-autofill,
+    .text-input:-webkit-autofill:hover,
+    .text-input:-webkit-autofill:focus {
+      -webkit-box-shadow: 0 0 0 1000px var(--surface-autofill) inset;
+      -webkit-text-fill-color: var(--ink);
+      transition: background-color 5000s ease-in-out 0s;
+    }
+
+    .toggle-pw-btn {
+      position: absolute;
+      right: 8px;
+      background: transparent;
+      border: none;
+      border-radius: 7px;
+      padding: 6px;
+      cursor: pointer;
+      color: var(--ink-muted);
+      display: grid;
+      place-items: center;
+    }
+
+    .toggle-pw-btn:hover {
+      background: var(--surface-low);
+      color: var(--ink);
+    }
+
+    .toggle-pw-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .pw-strength {
+      margin-top: 7px;
+    }
+    .pw-strength[hidden] {
+      display: none;
+    }
+    .pw-strength-bars {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 5px;
+      margin-bottom: 5px;
+    }
+    .pw-seg {
+      height: 5px;
+      border-radius: 999px;
+      background: var(--border);
+      transition: background-color 0.2s ease;
+    }
+    .pw-strength[data-level="1"] .pw-seg:nth-child(1) { background: var(--danger); }
+    .pw-strength[data-level="2"] .pw-seg:nth-child(-n+2) { background: var(--warn); }
+    .pw-strength[data-level="3"] .pw-seg:nth-child(-n+3) { background: var(--secondary); }
+    .pw-strength[data-level="4"] .pw-seg { background: var(--tertiary); }
+    .pw-strength-text {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+    .pw-strength[data-level="1"] .pw-strength-text { color: var(--danger); }
+    .pw-strength[data-level="2"] .pw-strength-text { color: var(--warn); }
+    .pw-strength[data-level="3"] .pw-strength-text { color: var(--secondary-ink); }
+    .pw-strength[data-level="4"] .pw-strength-text { color: var(--tertiary); }
+
+    .pw-match-hint {
+      margin-top: 6px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .pw-match-hint[hidden] { display: none; }
+    .pw-match-hint.ok { color: var(--tertiary); }
+    .pw-match-hint.mismatch { color: var(--danger); }
+
+    .field-hint {
+      display: block;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    .form-options {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 4px 0 18px;
+      font-size: 13px;
+    }
+
+    .checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      color: var(--ink-muted);
+      user-select: none;
+    }
+
+    .checkbox-label input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .submit-btn {
+      width: 100%;
+      border: none;
+      border-radius: 10px;
+      padding: 13px 18px;
+      background: var(--primary);
+      color: var(--on-solid);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+      box-shadow: 0 4px 14px rgba(3, 105, 161, 0.22);
+    }
+
+    .submit-btn:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .submit-btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    .switch-hint {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .text-link-btn {
+      background: none;
+      border: none;
+      color: var(--primary-ink);
+      font-family: inherit;
+      font-size: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline;
+      padding: 2px 3px;
+    }
+
+    /* Logged-in Summary State */
+    .session-card-view {
+      display: none;
+      padding: 28px 26px;
+    }
+
+    .session-card-view.active {
+      display: block;
+    }
+
+    .session-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--tertiary-light);
+      border: 1px solid var(--tertiary-border);
+      color: var(--tertiary);
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .session-user-box {
+      background: var(--surface-low);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin: 14px 0 20px;
+      font-size: 14px;
+    }
+
+    .session-user-box div + div {
+      margin-top: 6px;
+    }
+
+    .session-progress-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+    }
+
+    .session-progress-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 7px;
+      color: var(--ink);
+    }
+
+    .session-progress-pct {
+      color: var(--tertiary);
+    }
+
+    .session-progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-mid);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .session-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--tertiary));
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .session-progress-sub {
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .session-actions-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .secondary-btn {
+      width: 100%;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 11px 16px;
+      background: var(--surface-low);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .secondary-btn:hover {
+      background: var(--surface-mid);
+    }
+
+    /* ================= FULL-WIDTH SECTIONS ================= */
+    .section-band {
+      padding-block: clamp(40px, 5vw, 64px);
+      border-top: 1px solid var(--border);
+    }
+
+    .section-band.surface-alt {
+      background: var(--surface-card);
+    }
+
+    .section-band.surface-warm {
+      background: var(--surface-low);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .section-kicker {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--tertiary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-family: var(--font-bn-serif);
+      font-size: clamp(22px, 2.3vw, 30px);
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .section-desc {
+      font-size: 14.5px;
+      color: var(--ink-muted);
+      max-width: 52ch;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .feature-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .feature-icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--primary-container);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      margin-bottom: 14px;
+    }
+
+    .feature-icon-box.emerald {
+      background: var(--tertiary-light);
+      border-color: var(--tertiary-border);
+      color: var(--tertiary);
+    }
+
+    .feature-icon-box.brass {
+      background: var(--secondary-bg);
+      border-color: var(--secondary-border);
+      color: var(--secondary-ink);
+    }
+
+    .feature-icon-box svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .feature-card h3 {
+      font-family: var(--font-bn-serif);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .feature-card p {
+      font-size: 14px;
+      color: var(--ink-muted);
+      line-height: 1.65;
+    }
+
+    /* Curriculum Preview Grid */
+    .curriculum-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+    }
+
+    .chapter-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .chapter-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .chapter-card-top h3 {
+      font-family: var(--font-bn-serif);
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .chapter-count-badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--primary-container);
+      border: 1px solid var(--primary-border);
+      color: var(--primary-ink);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .chapter-step-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--tertiary-light);
+      border: 1px solid var(--tertiary-border);
+      color: var(--tertiary);
+      margin-bottom: 10px;
+    }
+
+    .chapter-step-pill.tadabbur-pill {
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+      color: var(--primary-ink);
+    }
+
+    .chapter-lesson-preview {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .chapter-lesson-preview li {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      line-height: 1.48;
+    }
+
+    .chapter-lesson-num {
+      font-weight: 700;
+      color: var(--primary-ink);
+      flex-shrink: 0;
+      min-width: 22px;
+    }
+
+    .lesson-sample-pill {
+      display: inline-block;
+      margin-left: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--tertiary-light);
+      border: 1px solid var(--tertiary-border);
+      color: var(--tertiary);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .lesson-sample-pill:hover {
+      background: var(--tertiary);
+      color: var(--on-solid);
+    }
+
+    .chapter-expand-btn {
+      margin-top: 10px;
+      background: var(--surface-low);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .chapter-expand-btn:hover {
+      border-color: var(--primary-border);
+      background: var(--primary-container);
+      color: var(--primary-ink);
+    }
+
+    .chapter-card-footer {
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+    }
+
+    .chapter-cta {
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary-ink);
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .chapter-cta:hover {
+      text-decoration: underline;
+    }
+
+    /* ================= FAQ ACCORDION ================= */
+    .faq-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      align-items: start;
+    }
+
+    .faq-item {
+      background: var(--surface-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .faq-item[open] {
+      border-color: var(--primary-border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .faq-summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 15.5px;
+      color: var(--ink);
+      user-select: none;
+    }
+
+    .faq-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-summary:hover {
+      color: var(--primary-ink);
+    }
+
+    .faq-chevron {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      color: var(--ink-muted);
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    .faq-item[open] .faq-chevron {
+      transform: rotate(180deg);
+      color: var(--primary-ink);
+    }
+
+    .faq-answer {
+      padding: 0 18px 16px;
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--ink-muted);
+      border-top: 1px solid var(--border-subtle, var(--border));
+      padding-top: 12px;
+    }
+
+    @media (max-width: 820px) {
+      .faq-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ================= FOOTER ================= */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface-card);
+      padding-block: 22px;
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-top: auto;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    @media (max-width: 1040px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .auth-card {
+        max-width: 520px;
+      }
+      .features-grid,
+      .curriculum-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      .header-inner {
+        height: 60px;
+        gap: 10px;
+      }
+      .brand {
+        gap: 10px;
+      }
+      .brand-mark {
+        width: 36px;
+        height: 36px;
+        font-size: 20px;
+        border-radius: 10px;
+      }
+      .brand-text h1 {
+        font-size: 15.5px;
+      }
+      .brand-text span {
+        font-size: 11px;
+      }
+      .header-pill {
+        padding: 7px 12px;
+        font-size: 12.5px;
+      }
+      .nav-links,
+      .header-actions .hide-sm {
+        display: none;
+      }
+      .hero-band {
+        padding-block: 18px 28px;
+      }
+      .hero-grid {
+        gap: 20px;
+      }
+      .hero-content {
+        gap: 12px;
+      }
+      .hero-top-meta {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+      .arabic-bismillah {
+        border-left: none;
+        padding-left: 0;
+        font-size: 20px;
+      }
+      .hero-title {
+        font-size: clamp(23px, 6.4vw, 30px);
+      }
+      .hero-subtitle {
+        font-size: 14.5px;
+        line-height: 1.65;
+      }
+      .hero-cta-row {
+        width: 100%;
+      }
+      .hero-cta-primary,
+      .hero-cta-secondary {
+        flex: 1 1 auto;
+        min-height: 44px;
+        font-size: 14px;
+        padding: 10px 14px;
+      }
+      .stats-row {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .stat-chip {
+        padding: 10px 8px;
+        text-align: center;
+        border-radius: 12px;
+      }
+      .stat-value {
+        font-size: 18px;
+      }
+      .stat-label {
+        font-size: 11px;
+      }
+      .auth-card {
+        max-width: 100%;
+        border-radius: 16px;
+      }
+      .auth-body,
+      .session-card-view {
+        padding: 20px 16px 22px;
+      }
+      .auth-tab,
+      .submit-btn,
+      .secondary-btn {
+        min-height: 44px;
+      }
+      .text-input {
+        font-size: 16px;
+      }
+      .toggle-pw-btn {
+        min-width: 40px;
+        min-height: 40px;
+      }
+      .form-options {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .features-grid,
+      .curriculum-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+      }
+      .feature-card,
+      .chapter-card {
+        padding: 18px;
+      }
+      .chapter-card-footer {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+    }
+    .site-notice-bar {
+      padding: 10px clamp(16px, 4vw, 56px);
+      font-size: 13.5px;
+      border-bottom: 1px solid var(--primary-border);
+      background: var(--primary-container);
+      color: var(--ink);
+    }
+    .site-notice-bar.success {
+      background: var(--tertiary-light);
+      border-color: var(--tertiary-border);
+      color: var(--ink);
+    }
+    .site-notice-bar.warning {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: var(--warn-ink);
+    }
+    .site-notice-inner {
+      max-width: var(--container-max);
+      margin-inline: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .site-notice-link {
+      font-weight: 700;
+      text-decoration: underline;
+      white-space: nowrap;
+      color: var(--primary-ink);
+    }
+    .footer-admin-link {
+      color: var(--ink-muted);
+      text-decoration: none;
+      font-weight: 600;
+      opacity: 0.78;
+      margin-inline-start: 10px;
+    }
+    .footer-admin-link:hover {
+      opacity: 1;
+      text-decoration: underline;
+      color: var(--primary-ink);
+    }
+  
+    .features-hero-band {
+      padding: clamp(28px, 4vw, 48px) 0 clamp(22px, 3vw, 34px);
+      background:
+        radial-gradient(circle at 12% 18%, var(--primary-soft), transparent 44%),
+        radial-gradient(circle at 88% 82%, var(--tertiary-soft), transparent 44%),
+        var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .features-hero-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .features-hero-copy {
+      max-width: 720px;
+    }
+    .features-hero-title {
+      margin: 10px 0 10px;
+      font-size: clamp(26px, 3.6vw, 38px);
+      line-height: 1.28;
+      color: var(--ink);
+    }
+    .features-hero-title em {
+      font-style: normal;
+      background: linear-gradient(135deg, var(--primary-ink), var(--tertiary-ink));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .features-hero-sub {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.75;
+      color: var(--ink-muted);
+    }
+    .features-hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .feature-icon-box.violet {
+      background: var(--violet-light, rgba(109, 40, 217, 0.12));
+      color: var(--violet-ink, #6d28d9);
+      border-color: var(--violet-border, rgba(109, 40, 217, 0.25));
+    }
+    .feature-icon-box.rose {
+      background: var(--rose-light, rgba(190, 18, 60, 0.12));
+      color: var(--rose-ink, #be123c);
+      border-color: var(--rose-border, rgba(190, 18, 60, 0.25));
+    }
+    .feature-icon-box.cyan {
+      background: var(--primary-container);
+      color: var(--primary-ink);
+      border-color: var(--primary-border);
+    }
+  </style>
+</head>
+<body>
+
+  <a href="#mainContent" class="skip-link">মূল বিষয়বস্তুতে যান</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="portal.html" class="brand">
+        <div class="brand-mark" aria-hidden="true">ع</div>
+        <div class="brand-text">
+          <h1>আয়াতের গভীরে</h1>
+          <span>পোর্টালের ফিচার ও ব্যবহার নির্দেশিকা</span>
+        </div>
+      </a>
+      <div class="header-nav">
+        <nav class="nav-links" aria-label="সেকশন নেভিগেশন">
+          <a href="#features" class="nav-text-link">সুবিধাসমূহ</a>
+          <a href="#curriculum" class="nav-text-link">পাঠ্যক্রম সূচি</a>
+          <a href="#faq" class="nav-text-link">জিজ্ঞাসা</a>
+        </nav>
+        <div class="header-actions">
+          <button type="button" class="header-pill pwa-install-btn" data-pwa-install hidden title="ডিভাইসে অ্যাপ হিসেবে ইনস্টল করুন" aria-label="অ্যাপ ইনস্টল করুন">
+            <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+            <span class="hide-sm">অ্যাপ ইনস্টল</span>
+          </button>
+          <button type="button" class="theme-toggle-btn" data-theme-toggle aria-pressed="false" aria-label="রাতের থিম চালু করুন" title="রাতের থিম চালু করুন">
+            <svg class="ui-icon ui-icon-md icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="ui-icon ui-icon-md icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          </button>
+          <a href="portal.html" class="header-pill primary">পোর্টালে ফিরুন →</a>
+          <button type="button" class="header-pill hide-sm" onclick="handleLogout()">লগআউট</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="mainContent">
+    <section class="features-hero-band" aria-labelledby="featuresHeroHeading">
+      <div class="container features-hero-inner">
+        <div class="features-hero-copy">
+          <span class="hero-kicker">স্বাগতম, <span id="featuresUserName">শিক্ষার্থী</span></span>
+          <h2 class="features-hero-title" id="featuresHeroHeading">
+            পোর্টালের <em>সকল ফিচার, পাঠ্যক্রম</em> ও ব্যবহার নির্দেশিকা
+          </h2>
+          <p class="features-hero-sub">
+            লগইন করার পর আপনি এখানে স্টাডি পোর্টালের সব সুবিধা, সম্পূর্ণ অধ্যায়ভিত্তিক পাঠ্যক্রম সূচি এবং সাধারণ প্রশ্নোত্তর একসাথে দেখতে পারবেন।
+          </p>
+        </div>
+        <div class="features-hero-actions">
+          <a href="portal.html" class="hero-cta-primary">পড়া শুরু করুন →</a>
+          <a href="#curriculum" class="hero-cta-secondary">পাঠ্যক্রম দেখুন</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full-Width Features Band -->
+    <section class="section-band surface-alt" id="features" aria-labelledby="featuresHeading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">শেখার অভিজ্ঞতা ও সুবিধাসমূহ</span>
+            <h2 class="section-title" id="featuresHeading">পোর্টালে যে সকল ফিচার পাচ্ছেন</h2>
+          </div>
+          <p class="section-desc">
+            শিক্ষক ছাড়াই নিজের গতিতে আরবি ব্যাকরণ ও তাদাব্বুর আয়ত্ত করার জন্য প্রতিটি পাঠ ও টুল সাজানো হয়েছে।
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+              </svg>
+            </div>
+            <h3>ধাপে ধাপে সাজানো পাঠ্যক্রম</h3>
+            <p>অধ্যায়ভিত্তিক মেনু, স্পষ্ট বাংলা ব্যাখ্যা এবং কুরআনের উদাহরণের মাধ্যমে কঠিন ব্যাকরণও সহজে বুঝে নেওয়া যায়।</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon-box emerald" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 11l3 3L22 4"/>
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+              </svg>
+            </div>
+            <h3>ইন্টারঅ্যাকটিভ ছক ও অনুশীলনী</h3>
+            <p>প্রতিটি অধ্যায়ের সাথে রয়েছে মুসলিমুন ছক, সর্বনাম চর্চা এবং তাৎক্ষণিক ফলাফল দেখার অনুশীলনী।</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon-box brass" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+                <polyline points="17 21 17 13 7 13 7 21"/>
+                <polyline points="7 3 7 8 15 8"/>
+              </svg>
+            </div>
+            <h3>অগ্রগতি স্বয়ংক্রিয়ভাবে সংরক্ষিত</h3>
+            <p id="progressFeatureDesc">লগইন করা অবস্থায় প্রতিটি পাঠের অগ্রগতি (%) ও অনুশীলনীর উত্তর ব্রাউজার ক্যাশের পাশাপাশি Firebase ক্লাউডে সংরক্ষিত হয়—তাই PC ও মোবাইল উভয় ডিভাইসেই একই অ্যাকাউন্ট থেকে পড়া চালিয়ে যেতে পারবেন।</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon-box violet" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20h9"/>
+                <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+              </svg>
+            </div>
+            <h3>ব্যক্তিগত নোটপ্যাড ও বুকমার্ক</h3>
+            <p>যেকোনো পাঠের গুরুত্বপূর্ণ পয়েন্ট নোটপ্যাডে লিখে রাখতে পারবেন এবং প্রিয় পাঠগুলো বুকমার্ক করে দ্রুত খুঁজে পাবেন।</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon-box cyan" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/>
+              </svg>
+            </div>
+            <h3>লাইট/ডার্ক মোড ও ফন্ট নিয়ন্ত্রণ</h3>
+            <p>চোখের আরামের জন্য Royal Jewel লাইট ও ডার্ক থিম, লেখা ছোট-বড় করার জন্য A- / A+ এবং মনোযোগ মোড (Focus Mode) রয়েছে।</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon-box rose" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
+                <line x1="12" y1="18" x2="12.01" y2="18"/>
+              </svg>
+            </div>
+            <h3>অফলাইন PWA ও প্রতিদিনের ধারাবাহিকতা</h3>
+            <p>ফোনে অ্যাপ হিসেবে ইনস্টল করে আগে খোলা পাঠগুলো অফলাইনেও পড়া যায় এবং প্রতিদিনের স্টাডি স্ট্রিক ট্র্যাক করা যায়।</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full-Width Curriculum Preview Band -->
+    <section class="section-band surface-warm" id="curriculum" aria-labelledby="curriculumHeading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">শেখার পথ ও পাঠ্যক্রম</span>
+            <h2 class="section-title" id="curriculumHeading">ধাপে ধাপে পাঠ্যক্রম সূচি</h2>
+          </div>
+          <p class="section-desc">
+            পোর্টালে ২টি আলাদা বিষয় রয়েছে—<strong>আরবি ব্যাকরণ</strong> ও <strong id="curriculumTadabburSummary">তাদাব্বুরে কুরআন (সূরা আন-নাস ও সূরা ক্বাফ)</strong>। নিচের যেকোনো অধ্যায় থেকে সরাসরি পোর্টালে পড়া শুরু করতে পারবেন।
+          </p>
+        </div>
+
+        <div class="curriculum-grid" id="curriculumPreviewGrid" aria-busy="true" aria-label="পাঠ্যক্রম লোড হচ্ছে">
+          <article class="chapter-card" aria-hidden="true">
+            <span class="skeleton skeleton-line w-40"></span>
+            <span class="skeleton skeleton-line lg w-80" style="margin-top:12px;"></span>
+            <span class="skeleton skeleton-line w-100" style="margin-top:16px;"></span>
+            <span class="skeleton skeleton-line w-80"></span>
+            <span class="skeleton skeleton-line w-60"></span>
+          </article>
+          <article class="chapter-card" aria-hidden="true">
+            <span class="skeleton skeleton-line w-40"></span>
+            <span class="skeleton skeleton-line lg w-80" style="margin-top:12px;"></span>
+            <span class="skeleton skeleton-line w-100" style="margin-top:16px;"></span>
+            <span class="skeleton skeleton-line w-80"></span>
+            <span class="skeleton skeleton-line w-60"></span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full-Width FAQ Band -->
+    <section class="section-band surface-alt" id="faq" aria-labelledby="faqHeading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">সাধারণ প্রশ্নোত্তর</span>
+            <h2 class="section-title" id="faqHeading">সচরাচর জিজ্ঞাসিত প্রশ্ন (FAQ)</h2>
+          </div>
+          <p class="section-desc">
+            পোর্টালে পড়াশোনা, অ্যাকাউন্ট, অফলাইন ব্যবহার এবং ফন্ট/ডার্ক মোড সম্পর্কে প্রয়োজনীয় তথ্য।
+          </p>
+        </div>
+
+        <div class="faq-list" id="faqList">
+          <details class="faq-item" open>
+            <summary class="faq-summary">
+              <span>শিক্ষক ছাড়া কীভাবে পড়াশোনা শুরু করব?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <div class="faq-answer">
+              পোর্টালে প্রবেশ করে <strong>আরবি ব্যাকরণ</strong> (অধ্যায় ১ থেকে ধারাবাহিকভাবে) অথবা <strong>তাদাব্বুরে কুরআন</strong> (সূরা আন-নাস ও সূরা ক্বাফ) সহজ বাংলা ব্যাখ্যা ও অনুশীলনীসহ পড়তে পারবেন।
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">
+              <span>অ্যাকাউন্ট খুলতে কি কোনো ফি বা ইমেইল লাগে?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <div class="faq-answer">
+              না, এই পোর্টালটি সম্পূর্ণ ফ্রি। অ্যাকাউন্ট খুলতে শুধু আপনার নাম, একটি ইউজারনেম, মোবাইল নম্বর এবং পাসওয়ার্ড লাগে। একবার লগইন করলে আপনার পাঠের অগ্রগতি ও কুইজ ফলাফল ক্লাউডে সংরক্ষিত থাকে।
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">
+              <span>পাসওয়ার্ড ভুলে গেলে কীভাবে রিসেট করব?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <div class="faq-answer">
+              হোম পেইজের লগইন কার্ডে থাকা <strong>“পাসওয়ার্ড ভুলে গেছেন?”</strong> বাটনে ক্লিক করে আপনার ইউজারনেম ও নিবন্ধিত মোবাইল নম্বর দিলেই সাথে সাথে নতুন পাসওয়ার্ড সেট করতে পারবেন।
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">
+              <span>মোবাইলে অ্যাপের মতো ইনস্টল ও অফলাইনে পড়া যাবে কি?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <div class="faq-answer">
+              হ্যাঁ! Chrome বা Safari ব্রাউজারের মেনু থেকে <strong>“Add to Home Screen / Install App”</strong> চাপলে ফোনে অ্যাপের মতো আইকন বসে যাবে। আপনি আগে যে পাঠগুলো খুলেছেন, সেগুলো ইন্টারনেট ধীর হলে বা অফলাইনেও পড়া যাবে।
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">
+              <span>রাতের ডার্ক মোড, লেখা বড়-ছোট বা প্রিন্ট করা যায়?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <div class="faq-answer">
+              জি! উপরের বারের চাঁদ/সূর্য বাটনে ক্লিক করলে <strong>Royal Jewel Dark Mode</strong> চালু হয়, <strong>A- / A+</strong> দিয়ে বাংলা ও আরবি লেখার আকার ছোট-বড় করা যায়, এবং প্রিন্টার বাটনে ক্লিক করে যেকোনো পাঠ পরিষ্কার PDF হিসেবে সেভ বা প্রিন্ট করা যায়।
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">
+              <span>আগের পড়া পাঠ ও পছন্দের পাঠ কি সেভ রাখা যায়?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <div class="faq-answer">
+              অবশ্যই! পোর্টালে ঢুকলেই স্বয়ংক্রিয়ভাবে আপনার সর্বশেষ পড়া পাঠ থেকে শুরু হবে। পাশাপাশি প্রতিটি পাঠে <strong>বুকমার্ক</strong> করে রাখতে পারবেন এবং কীবোর্ডের <strong>← / →</strong> বোতাম দিয়ে সহজে পাঠ বদলাতে পারবেন।
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© আয়াতের গভীরে — আরবি ব্যাকরণ ও তাদাব্বুরে কুরআন পোর্টাল</span>
+      <span id="authStorageModeNote">study.deepayah.com • সব ডিভাইসে নিরাপদ লগইন</span>
+      <nav aria-label="ফুটার লিংক" style="display:flex; gap:14px; flex-wrap:wrap;">
+        <a href="portal.html" class="footer-admin-link">স্টাডি পোর্টাল</a>
+        <a href="index.html" class="footer-admin-link">হোম</a>
+        <a href="sample.html" class="footer-admin-link">নমুনা পাঠ</a>
+        <a href="privacy.html" class="footer-admin-link">গোপনীয়তা নীতি</a>
+        <a href="admin.html" class="footer-admin-link">অ্যাডমিন প্যানেল</a>
+      </nav>
+    </div>
+  </footer>
+
+  <button type="button" class="back-to-top-btn" id="backToTopBtn" aria-label="পৃষ্ঠার উপরে যান" title="উপরে যান">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+  </button>
+
+  <script>
+    function toBanglaDigits(n) {
+      const digits = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
+      return String(n).replace(/\d/g, (d) => digits[Number(d)]);
+    }
+
+    function escapeHTML(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function handleLogout() {
+      if (window.AuthService) {
+        window.AuthService.logout();
+      }
+      window.location.href = "index.html";
+    }
+
+    if (FEATURES_SESSION) {
+      const nameEl = document.getElementById("featuresUserName");
+      if (nameEl) {
+        nameEl.textContent = FEATURES_SESSION.fullName || FEATURES_SESSION.username || "শিক্ষার্থী";
+      }
+    }
+
+    function mergeMenusForPreview(lessons, customMenus) {
+      const list = Array.isArray(lessons) ? lessons : [];
+      const lessonByFile = new Map();
+      list.forEach((l) => {
+        if (l && l.file) lessonByFile.set(decodeURIComponent(l.file), l);
+      });
+      if (!Array.isArray(customMenus) || customMenus.length === 0) {
+        return [{ menuId: "menu-1", menuTitle: "সকল পাঠসমূহ", lessons: list }];
+      }
+      const hasLiveLessons = list.length > 0;
+      const used = new Set();
+      const result = [];
+      customMenus.forEach((cm) => {
+        const resolved = [];
+        (cm.lessons || []).forEach((item) => {
+          if (!item || !item.file) return;
+          const key = decodeURIComponent(item.file);
+          const live = lessonByFile.get(key);
+          if (!hasLiveLessons || live) {
+            const finalItem = live ? { ...live, ...item, title: item.title || live.title } : item;
+            resolved.push(finalItem);
+            used.add(key);
+          }
+        });
+        if (resolved.length > 0) result.push({ ...cm, lessons: resolved });
+      });
+      const unassigned = list.filter((l) => l && l.file && !used.has(decodeURIComponent(l.file)));
+      if (unassigned.length > 0) {
+        result.push({ menuId: "unassigned-auto", menuTitle: "নতুন যোগ করা পাঠসমূহ", lessons: unassigned });
+      }
+      return result;
+    }
+
+    const EXPANDED_CHAPTER_IDS = new Set();
+    let LAST_COMBINED_MENUS = [];
+
+    function toggleChapterLessons(menuId) {
+      if (EXPANDED_CHAPTER_IDS.has(menuId)) EXPANDED_CHAPTER_IDS.delete(menuId);
+      else EXPANDED_CHAPTER_IDS.add(menuId);
+      renderCurriculumPreview(LAST_COMBINED_MENUS);
+    }
+
+    function renderCurriculumPreview(menus) {
+      LAST_COMBINED_MENUS = Array.isArray(menus) ? menus : [];
+      const gridEl = document.getElementById("curriculumPreviewGrid");
+      if (!gridEl) return;
+      gridEl.removeAttribute("aria-busy");
+      if (!menus || menus.length === 0) {
+        gridEl.innerHTML = `<div class="chapter-card"><h3>পাঠ্যক্রম লোড করা যায়নি</h3><p class="section-desc">পোর্টালে প্রবেশ করলে সম্পূর্ণ পাঠ্যক্রম দেখতে পাবেন।</p></div>`;
+        return;
+      }
+      const subjectCounters = {};
+      gridEl.innerHTML = menus.map((menu, mIdx) => {
+        const subjectKey = menu.subjectKey || "grammar";
+        if (!subjectCounters[subjectKey]) subjectCounters[subjectKey] = 0;
+        const items = menu.lessons || [];
+        const numberedItems = items.map((l) => {
+          subjectCounters[subjectKey] += 1;
+          return { ...l, seqNum: subjectCounters[subjectKey] };
+        });
+        const isExpanded = EXPANDED_CHAPTER_IDS.has(menu.menuId);
+        const visibleItems = isExpanded ? numberedItems : numberedItems.slice(0, 5);
+        const remaining = numberedItems.length - 5;
+        const previewItems = visibleItems.map((l) => `<li><span class="chapter-lesson-num">${toBanglaDigits(l.seqNum)}.</span><span>${escapeHTML(l.title)}</span></li>`).join("");
+        const expandBtnHtml = remaining > 0
+          ? `<button type="button" class="chapter-expand-btn" aria-expanded="${isExpanded}" onclick="toggleChapterLessons('${escapeHTML(menu.menuId)}')">${isExpanded ? "সংক্ষিপ্ত করুন" : `এই অধ্যায়ের বাকি ${toBanglaDigits(remaining)}টি পাঠ দেখুন`}</button>`
+          : "";
+        const stepLabel = menu.subjectBadge || `ধাপ ${toBanglaDigits(mIdx + 1)}`;
+        const pillClass = subjectKey === "tadabbur" ? "chapter-step-pill tadabbur-pill" : "chapter-step-pill";
+        const nextSameSubject = menus.slice(mIdx + 1).find((m) => (m.subjectKey || "grammar") === subjectKey);
+        const footerHint = menu.footerHint || (nextSameSubject ? `পরবর্তী ধাপ: ${escapeHTML(nextSameSubject.menuTitle)}` : `এই বিষয়ের সম্পূর্ণ সিরিজ`);
+        const actionEl = `<a class="chapter-cta" href="portal.html#${escapeHTML(items[0]?.id || "")}">পোর্টালে পড়ুন →</a>`;
+        return `
+          <article class="chapter-card">
+            <div>
+              <span class="${pillClass}">${escapeHTML(stepLabel)}</span>
+              <div class="chapter-card-top">
+                <h3>${escapeHTML(menu.menuTitle)}</h3>
+                <span class="chapter-count-badge">${toBanglaDigits(items.length)}টি পাঠ</span>
+              </div>
+              <ol class="chapter-lesson-preview" style="margin-top: 14px;">${previewItems}</ol>
+              ${expandBtnHtml}
+            </div>
+            <div class="chapter-card-footer">
+              <span>${footerHint}</span>
+              ${actionEl}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function formatBanglaList(items) {
+      if (!items || items.length === 0) return "";
+      if (items.length === 1) return items[0];
+      if (items.length === 2) return `${items[0]} ও ${items[1]}`;
+      return `${items.slice(0, -1).join(", ")} ও ${items[items.length - 1]}`;
+    }
+
+    async function loadCurriculumPreview() {
+      try {
+        const [lessonsRes, menusRes, tadLessonsRes, tadabburRes] = await Promise.all([
+          fetch(`lessons.json?t=${Date.now()}`, { cache: "no-store" }),
+          fetch(`menus.json?t=${Date.now()}`, { cache: "no-store" }),
+          fetch(`tadabbur-lessons.json?t=${Date.now()}`, { cache: "no-store" }),
+          fetch(`tadabbur.json?t=${Date.now()}`, { cache: "no-store" })
+        ]);
+        const lessons = lessonsRes.ok ? await lessonsRes.json() : [];
+        const customMenus = menusRes.ok ? await menusRes.json() : [];
+        const tadLessons = tadLessonsRes.ok ? await tadLessonsRes.json() : [];
+        const tadabburMenusRaw = tadabburRes.ok ? await tadabburRes.json() : [];
+
+        const grammarMenus = mergeMenusForPreview(lessons, customMenus).map((m, idx) => ({
+          ...m,
+          subjectKey: "grammar",
+          subjectBadge: idx === 0 ? "বিষয় ১ • আরবি ব্যাকরণ (শুরু)" : "বিষয় ১ • আরবি ব্যাকরণ"
+        }));
+        const tadabburMenus = mergeMenusForPreview(tadLessons, tadabburMenusRaw).map((m) => ({
+          ...m,
+          subjectKey: "tadabbur",
+          subjectBadge: "বিষয় ২ • তাদাব্বুরে কুরআন"
+        }));
+        const currSummaryEl = document.getElementById("curriculumTadabburSummary");
+        if (currSummaryEl && tadabburMenus.length > 0) {
+          const shortNames = tadabburMenus
+            .map((m) => String(m.menuTitle || "").replace(/\s*তাদাব্বুর.*$/g, "").replace(/\s*\([০-৯0-9]+\s*পর্ব\)\s*/g, "").trim())
+            .filter(Boolean);
+          currSummaryEl.textContent = `তাদাব্বুরে কুরআন (${formatBanglaList(shortNames)})`;
+        }
+        renderCurriculumPreview([...grammarMenus, ...tadabburMenus]);
+      } catch (e) {
+        renderCurriculumPreview([]);
+      }
+    }
+
+    (function setupScrollSpyAndBackToTop() {
+      const topBtn = document.getElementById("backToTopBtn");
+      const navLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
+      const sections = navLinks.map((a) => document.getElementById(a.getAttribute("href").slice(1))).filter(Boolean);
+
+      function setActiveLink(id) {
+        navLinks.forEach((a) => {
+          const match = id && a.getAttribute("href") === `#${id}`;
+          a.classList.toggle("is-active", !!match);
+          if (match) a.setAttribute("aria-current", "location");
+          else a.removeAttribute("aria-current");
+        });
+      }
+
+      if (topBtn) {
+        topBtn.addEventListener("click", () => {
+          const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+        });
+      }
+
+      function onScroll() {
+        const y = window.scrollY || window.pageYOffset || 0;
+        if (topBtn) topBtn.classList.toggle("is-visible", y > 360);
+        if (y < 200) setActiveLink("");
+      }
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+
+      if ("IntersectionObserver" in window && sections.length > 0) {
+        const observer = new IntersectionObserver((entries) => {
+          const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+          if (visible.length > 0 && (window.scrollY || 0) >= 200) {
+            setActiveLink(visible[0].target.id);
+          }
+        }, { rootMargin: "-20% 0px -55% 0px", threshold: [0.1, 0.35, 0.6] });
+        sections.forEach((sec) => observer.observe(sec));
+      }
+    })();
+
+    loadCurriculumPreview();
+
+    const cloudEnabled = Boolean(window.AuthService && window.AuthService.isCloudEnabled());
+    const progressFeatureDescEl = document.getElementById("progressFeatureDesc");
+    if (progressFeatureDescEl) {
+      progressFeatureDescEl.textContent = cloudEnabled
+        ? "লগইন করা অবস্থায় প্রতিটি পাঠের অগ্রগতি (%) ও অনুশীলনীর উত্তর ব্রাউজার ক্যাশের পাশাপাশি Firebase ক্লাউডে সংরক্ষিত হয়—তাই PC ও মোবাইল উভয় ডিভাইসেই একই অ্যাকাউন্ট থেকে পড়া চালিয়ে যেতে পারবেন।"
+        : "লগইন করা অবস্থায় আপনার পাঠের অগ্রগতি (%) ও অনুশীলনীর উত্তর এই ব্রাউজারে সংরক্ষিত থাকে।";
+    }
+
+    (async function applyPublicFaqConfig() {
+      if (!window.AuthService || !window.AuthService.loadPublicSiteConfig) return;
+      try {
+        const cfg = await window.AuthService.loadPublicSiteConfig();
+        if (!cfg) return;
+        if (Array.isArray(cfg.faqItems) && cfg.faqItems.length > 0) {
+          const faqListEl = document.getElementById("faqList");
+          const validFaqs = cfg.faqItems.filter((it) => it && String(it.q || "").trim() && String(it.a || "").trim());
+          if (faqListEl && validFaqs.length > 0) {
+            faqListEl.innerHTML = validFaqs.map((item, idx) => {
+              const safeQ = escapeHTML(String(item.q).trim());
+              const safeA = escapeHTML(String(item.a).trim()).replace(/\n/g, "<br>");
+              return `
+                <details class="faq-item"${idx === 0 ? " open" : ""}>
+                  <summary class="faq-summary">
+                    <span>${safeQ}</span>
+                    <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                  </summary>
+                  <div class="faq-answer">${safeA}</div>
+                </details>
+              `;
+            }).join("");
+          }
+        }
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>
