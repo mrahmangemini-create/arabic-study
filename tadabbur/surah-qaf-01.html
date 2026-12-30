@@ -1,0 +1,1651 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme-bw');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var mode = saved === 'dark' || saved === 'light' ? saved : 'light dark';
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        if (meta) meta.content = mode;
+        if (saved === 'dark' || (!saved && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        }
+        if (window.self !== window.top) {
+          document.documentElement.classList.add('in-study-portal');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <title>সূরা ক্বাফ — কুরআনের আলোয় ঈমানের পুনর্জাগরণ</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Tiro Bangla for Bengali & Amiri for Arabic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            bn: ['"Tiro Bangla"', 'serif'],
+            ar: ['"Amiri"', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg-canvas: #ffffff;
+      --fg-base: #000000;
+      --scrollbar-track: #ffffff;
+      --scrollbar-thumb: #000000;
+      scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="dark"]),
+    html.dark {
+      color-scheme: dark;
+      --bg-canvas: #000000;
+      --fg-base: #ffffff;
+      --scrollbar-track: #000000;
+      --scrollbar-thumb: #ffffff;
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="light"]) {
+      color-scheme: light;
+    }
+
+    @supports not (scrollbar-color: auto) {
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--scrollbar-track);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--scrollbar-thumb);
+        border-radius: 9999px;
+      }
+    }
+
+    body {
+      font-family: 'Tiro Bangla', serif;
+      background-color: var(--bg-canvas);
+      color: var(--fg-base);
+      line-height: 1.85;
+      text-align: start;
+      font-size-adjust: from-font;
+    }
+
+    @supports not (font-size-adjust: from-font) {
+      body {
+        line-height: 1.9;
+      }
+      .arabic-text {
+        font-size: 1.05em;
+      }
+    }
+
+    main {
+      overflow-wrap: break-word;
+    }
+
+    h1, h2, h3, h4, th {
+      text-wrap: balance;
+    }
+
+    p, blockquote, li {
+      text-wrap: pretty;
+    }
+
+    .arabic-text {
+      font-family: 'Amiri', serif;
+      direction: rtl;
+      unicode-bidi: isolate;
+      line-height: 2.1;
+    }
+
+    /* ফোকাস ইনডিকেটর (প্রবেশগম্যতা) */
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid #2563eb;
+      outline-offset: 2px;
+    }
+    html.dark a:focus-visible,
+    html.dark button:focus-visible {
+      outline-color: #60a5fa;
+    }
+
+    /* অ্যাক্টিভ মেনু আইটেম হাইলাইট: সাদা-কালো ব্যাকগ্রাউন্ডে উজ্জ্বল রঙিন টেক্সট */
+    .nav-link {
+      border-left: 3px solid transparent;
+    }
+    .nav-link.active {
+      background-color: #000000;
+      border-left-color: currentColor;
+      border-radius: 0.75rem;
+      box-shadow: 0 1px 4px rgb(0 0 0 / 0.18);
+    }
+    html.dark .nav-link.active {
+      background-color: #ffffff;
+      box-shadow: 0 1px 6px rgb(255 255 255 / 0.16);
+    }
+
+    /* সাইডবার অ্যাক্টিভ অবস্থায় পর্যাপ্ত কনট্রাস্ট নিশ্চিত করা */
+    .nav-link.active[href="#sec-intro"]      { color: #fda4af; }
+    .nav-link.active[href="#sec-preface"]    { color: #fcd34d; }
+    .nav-link.active[href="#sec-ch1"]        { color: #6ee7b7; }
+    .nav-link.active[href="#sec-ch2"]        { color: #7dd3fc; }
+    .nav-link.active[href="#sec-ch3"]        { color: #a5b4fc; }
+    .nav-link.active[href="#sec-ch4"]        { color: #d8b4fe; }
+    .nav-link.active[href="#sec-ch5"]        { color: #f0abfc; }
+    .nav-link.active[href="#sec-ch6"]        { color: #5eead4; }
+    .nav-link.active[href="#sec-ch7"]        { color: #fdba74; }
+    .nav-link.active[href="#sec-ch8"]        { color: #67e8f9; }
+    .nav-link.active[href="#sec-ch9"]        { color: #f9a8d4; }
+    .nav-link.active[href="#sec-ch10"]       { color: #bef264; }
+    .nav-link.active[href="#sec-ch11"]       { color: #c4b5fd; }
+    .nav-link.active[href="#sec-conclusion"] { color: #fca5a5; }
+    .nav-link.active[href="#sec-editorial"]  { color: #93c5fd; }
+
+    html.dark .nav-link.active[href="#sec-intro"]      { color: #be123c; }
+    html.dark .nav-link.active[href="#sec-preface"]    { color: #b45309; }
+    html.dark .nav-link.active[href="#sec-ch1"]        { color: #047857; }
+    html.dark .nav-link.active[href="#sec-ch2"]        { color: #0369a1; }
+    html.dark .nav-link.active[href="#sec-ch3"]        { color: #4338ca; }
+    html.dark .nav-link.active[href="#sec-ch4"]        { color: #7e22ce; }
+    html.dark .nav-link.active[href="#sec-ch5"]        { color: #a21caf; }
+    html.dark .nav-link.active[href="#sec-ch6"]        { color: #0f766e; }
+    html.dark .nav-link.active[href="#sec-ch7"]        { color: #c2410c; }
+    html.dark .nav-link.active[href="#sec-ch8"]        { color: #0e7490; }
+    html.dark .nav-link.active[href="#sec-ch9"]        { color: #be185d; }
+    html.dark .nav-link.active[href="#sec-ch10"]       { color: #4d7c0f; }
+    html.dark .nav-link.active[href="#sec-ch11"]       { color: #6d28d9; }
+    html.dark .nav-link.active[href="#sec-conclusion"] { color: #b91c1c; }
+    html.dark .nav-link.active[href="#sec-editorial"]  { color: #1d4ed8; }
+
+    /* =====================================================================
+       পিওর সাদা (#ffffff) ও কালো (#000000) ব্যাকগ্রাউন্ডে কালারফুল টেক্সট প্যালেট
+       প্রতিটি অধ্যায়ের শিরোনাম, প্যারাগ্রাফ, আরবি আয়াত, তালিকা ও ব্যাজে রঙের বিন্যাস
+       (WCAG AA >= 4.5:1 কনট্রাস্ট বজায় রেখে)
+       ===================================================================== */
+
+    /* ১. সূচনা (#sec-intro): রোজ-ক্রিমসন ও কোরাল-গোল্ড */
+    #sec-intro .intro-card p { color: #881337; }
+    html.dark #sec-intro .intro-card p { color: #fecdd3; }
+    #sec-intro .hero-banner h3 { color: #fde047; }
+    #sec-intro .hero-banner h1 { color: #fb7185; }
+    #sec-intro .hero-banner p  { color: #a5f3fc; }
+    html.dark #sec-intro .hero-banner h3 { color: #b45309; }
+    html.dark #sec-intro .hero-banner h1 { color: #be123c; }
+    html.dark #sec-intro .hero-banner p  { color: #0e7490; }
+
+    /* ২. ভূমিকা (#sec-preface): অ্যাম্বার-ব্রোঞ্জ ও এমারেল্ড */
+    #sec-preface h2 { color: #b45309; }
+    #sec-preface p { color: #78350f; }
+    #sec-preface li { color: #92400e; }
+    #sec-preface ul li::marker { color: #b45309; }
+    #sec-preface .arabic-text { color: #047857; }
+    #sec-preface blockquote { color: #be123c; }
+    #sec-preface .section-badge { color: #fcd34d; }
+    html.dark #sec-preface h2 { color: #fbbf24; }
+    html.dark #sec-preface p { color: #fde68a; }
+    html.dark #sec-preface li { color: #fcd34d; }
+    html.dark #sec-preface ul li::marker { color: #f59e0b; }
+    html.dark #sec-preface .arabic-text { color: #6ee7b7; }
+    html.dark #sec-preface blockquote { color: #fda4af; }
+    html.dark #sec-preface .section-badge { color: #b45309; }
+
+    /* ৩. প্রথম অধ্যায় (#sec-ch1): এমারেল্ড ও স্যাফায়ার */
+    #sec-ch1 h2, #sec-ch1 h3 { color: #047857; }
+    #sec-ch1 p { color: #064e3b; }
+    #sec-ch1 .arabic-text { color: #1d4ed8; }
+    #sec-ch1 .ayah-label { color: #b45309; }
+    #sec-ch1 .section-badge { color: #6ee7b7; }
+    html.dark #sec-ch1 h2, html.dark #sec-ch1 h3 { color: #34d399; }
+    html.dark #sec-ch1 p { color: #a7f3d0; }
+    html.dark #sec-ch1 .arabic-text { color: #93c5fd; }
+    html.dark #sec-ch1 .ayah-label { color: #fbbf24; }
+    html.dark #sec-ch1 .section-badge { color: #047857; }
+
+    /* ৪. দ্বিতীয় অধ্যায় (#sec-ch2): স্কাই-ব্লু ও টেরাকোটা */
+    #sec-ch2 h2, #sec-ch2 h3 { color: #0369a1; }
+    #sec-ch2 p, #sec-ch2 li { color: #0c4a6e; }
+    #sec-ch2 strong { color: #be123c; }
+    #sec-ch2 ol li::marker { color: #0369a1; font-weight: 700; }
+    #sec-ch2 .section-badge { color: #7dd3fc; }
+    html.dark #sec-ch2 h2, html.dark #sec-ch2 h3 { color: #38bdf8; }
+    html.dark #sec-ch2 p, html.dark #sec-ch2 li { color: #bae6fd; }
+    html.dark #sec-ch2 strong { color: #fda4af; }
+    html.dark #sec-ch2 ol li::marker { color: #38bdf8; }
+    html.dark #sec-ch2 .section-badge { color: #0369a1; }
+
+    /* ৫. তৃতীয় অধ্যায় (#sec-ch3): ইন্ডিগো ও ভায়োলেট-রোজ */
+    #sec-ch3 h2, #sec-ch3 h3, #sec-ch3 h4 { color: #4338ca; }
+    #sec-ch3 p, #sec-ch3 li { color: #1e1b4b; }
+    #sec-ch3 ul li::marker { color: #4f46e5; }
+    #sec-ch3 .card-kicker { color: #be185d; }
+    #sec-ch3 .section-badge { color: #a5b4fc; }
+    html.dark #sec-ch3 h2, html.dark #sec-ch3 h3, html.dark #sec-ch3 h4 { color: #818cf8; }
+    html.dark #sec-ch3 p, html.dark #sec-ch3 li { color: #e0e7ff; }
+    html.dark #sec-ch3 ul li::marker { color: #818cf8; }
+    html.dark #sec-ch3 .card-kicker { color: #f472b6; }
+    html.dark #sec-ch3 .section-badge { color: #4338ca; }
+
+    /* ৬. চতুর্থ অধ্যায় (#sec-ch4): রয়্যাল পার্পল ও গোল্ড-টিল */
+    #sec-ch4 h2, #sec-ch4 h3 { color: #7e22ce; }
+    #sec-ch4 p { color: #581c87; }
+    #sec-ch4 .arabic-text { color: #0f766e; }
+    #sec-ch4 .ayah-label { color: #c2410c; }
+    #sec-ch4 thead th { color: #e9d5ff; }
+    #sec-ch4 td:first-child { color: #7e22ce; }
+    #sec-ch4 td:last-child { color: #0f766e; }
+    #sec-ch4 .section-badge { color: #d8b4fe; }
+    html.dark #sec-ch4 h2, html.dark #sec-ch4 h3 { color: #c084fc; }
+    html.dark #sec-ch4 p { color: #f3e8ff; }
+    html.dark #sec-ch4 .arabic-text { color: #5eead4; }
+    html.dark #sec-ch4 .ayah-label { color: #fdba74; }
+    html.dark #sec-ch4 thead th { color: #6b21a8; }
+    html.dark #sec-ch4 td:first-child { color: #d8b4fe; }
+    html.dark #sec-ch4 td:last-child { color: #99f6e4; }
+    html.dark #sec-ch4 .section-badge { color: #7e22ce; }
+
+    /* ৭. পঞ্চম অধ্যায় (#sec-ch5): ফুক্সিয়া-প্লাম ও ইন্ডিগো */
+    #sec-ch5 h2, #sec-ch5 h3 { color: #a21caf; }
+    #sec-ch5 p { color: #701a75; }
+    #sec-ch5 li { color: #86198f; }
+    #sec-ch5 ul li::marker { color: #c026d3; }
+    #sec-ch5 .section-badge { color: #f0abfc; }
+    html.dark #sec-ch5 h2, html.dark #sec-ch5 h3 { color: #e879f9; }
+    html.dark #sec-ch5 p { color: #fae8ff; }
+    html.dark #sec-ch5 li { color: #f5d0fe; }
+    html.dark #sec-ch5 ul li::marker { color: #e879f9; }
+    html.dark #sec-ch5 .section-badge { color: #a21caf; }
+
+    /* ৮. ষষ্ঠ অধ্যায় (#sec-ch6): টিল-সি-গ্রিন ও অ্যাম্বার-রোজ */
+    #sec-ch6 h2, #sec-ch6 h3, #sec-ch6 h4 { color: #0f766e; }
+    #sec-ch6 p, #sec-ch6 li { color: #134e4a; }
+    #sec-ch6 .arabic-text { color: #b45309; }
+    #sec-ch6 .ayah-label { color: #be123c; }
+    #sec-ch6 .card-kicker { color: #0369a1; }
+    #sec-ch6 ul li::marker, #sec-ch6 ol li::marker { color: #0f766e; font-weight: 700; }
+    #sec-ch6 thead th { color: #99f6e4; }
+    #sec-ch6 td:nth-child(1) { color: #0f766e; }
+    #sec-ch6 td:nth-child(2) { color: #b45309; }
+    #sec-ch6 td:nth-child(3) { color: #4338ca; }
+    #sec-ch6 .section-badge { color: #5eead4; }
+    html.dark #sec-ch6 h2, html.dark #sec-ch6 h3, html.dark #sec-ch6 h4 { color: #2dd4bf; }
+    html.dark #sec-ch6 p, html.dark #sec-ch6 li { color: #ccfbf1; }
+    html.dark #sec-ch6 .arabic-text { color: #fcd34d; }
+    html.dark #sec-ch6 .ayah-label { color: #fda4af; }
+    html.dark #sec-ch6 .card-kicker { color: #7dd3fc; }
+    html.dark #sec-ch6 ul li::marker, html.dark #sec-ch6 ol li::marker { color: #2dd4bf; }
+    html.dark #sec-ch6 thead th { color: #115e59; }
+    html.dark #sec-ch6 td:nth-child(1) { color: #5eead4; }
+    html.dark #sec-ch6 td:nth-child(2) { color: #fde68a; }
+    html.dark #sec-ch6 td:nth-child(3) { color: #a5b4fc; }
+    html.dark #sec-ch6 .section-badge { color: #0f766e; }
+
+    /* ৯. সপ্তম অধ্যায় (#sec-ch7): বার্নট অরেঞ্জ ও স্যাফায়ার */
+    #sec-ch7 h2, #sec-ch7 h3 { color: #c2410c; }
+    #sec-ch7 p, #sec-ch7 li { color: #7c2d12; }
+    #sec-ch7 ul li::marker { color: #c2410c; }
+    #sec-ch7 .arabic-text { color: #047857; }
+    #sec-ch7 .ayah-label { color: #1d4ed8; }
+    #sec-ch7 .section-badge { color: #fdba74; }
+    html.dark #sec-ch7 h2, html.dark #sec-ch7 h3 { color: #fb923c; }
+    html.dark #sec-ch7 p, html.dark #sec-ch7 li { color: #ffedd5; }
+    html.dark #sec-ch7 ul li::marker { color: #fb923c; }
+    html.dark #sec-ch7 .arabic-text { color: #6ee7b7; }
+    html.dark #sec-ch7 .ayah-label { color: #93c5fd; }
+    html.dark #sec-ch7 .section-badge { color: #c2410c; }
+
+    /* ১০. অষ্টম অধ্যায় (#sec-ch8): ওশান সায়ান ও ক্রিমসন */
+    #sec-ch8 h2, #sec-ch8 h3 { color: #0e7490; }
+    #sec-ch8 p { color: #164e63; }
+    #sec-ch8 .arabic-text { color: #7e22ce; }
+    #sec-ch8 .ayah-label { color: #be123c; }
+    #sec-ch8 .section-badge { color: #67e8f9; }
+    html.dark #sec-ch8 h2, html.dark #sec-ch8 h3 { color: #22d3ee; }
+    html.dark #sec-ch8 p { color: #cffafe; }
+    html.dark #sec-ch8 .arabic-text { color: #d8b4fe; }
+    html.dark #sec-ch8 .ayah-label { color: #fda4af; }
+    html.dark #sec-ch8 .section-badge { color: #0e7490; }
+
+    /* ১১. নবম অধ্যায় (#sec-ch9): ম্যাজেন্টা-পিংক ও এমারেল্ড */
+    #sec-ch9 h2 { color: #be185d; }
+    #sec-ch9 p { color: #831843; }
+    #sec-ch9 thead th { color: #fbcfe8; }
+    #sec-ch9 td:nth-child(1) { color: #be185d; }
+    #sec-ch9 td:nth-child(2) { color: #1d4ed8; }
+    #sec-ch9 td:nth-child(3) { color: #047857; }
+    #sec-ch9 .section-badge { color: #f9a8d4; }
+    html.dark #sec-ch9 h2 { color: #f472b6; }
+    html.dark #sec-ch9 p { color: #fce7f3; }
+    html.dark #sec-ch9 thead th { color: #9d174d; }
+    html.dark #sec-ch9 td:nth-child(1) { color: #f472b6; }
+    html.dark #sec-ch9 td:nth-child(2) { color: #93c5fd; }
+    html.dark #sec-ch9 td:nth-child(3) { color: #6ee7b7; }
+    html.dark #sec-ch9 .section-badge { color: #be185d; }
+
+    /* ১২. দশম অধ্যায় (#sec-ch10): অলিভ-গ্রিন ও কোবাল্ট */
+    #sec-ch10 h2, #sec-ch10 h3 { color: #3f6212; }
+    #sec-ch10 p, #sec-ch10 li { color: #365314; }
+    #sec-ch10 ul li::marker { color: #4d7c0f; }
+    #sec-ch10 .flow-dark-title { color: #bef264; }
+    #sec-ch10 .flow-dark-sub { color: #a5f3fc; }
+    #sec-ch10 .flow-light-title { color: #4338ca; }
+    #sec-ch10 .flow-light-sub { color: #0f766e; }
+    #sec-ch10 .flow-arrow { color: #be185d; }
+    #sec-ch10 .section-badge { color: #bef264; }
+    html.dark #sec-ch10 h2, html.dark #sec-ch10 h3 { color: #a3e635; }
+    html.dark #sec-ch10 p, html.dark #sec-ch10 li { color: #ecfccb; }
+    html.dark #sec-ch10 ul li::marker { color: #a3e635; }
+    html.dark #sec-ch10 .flow-dark-title { color: #3f6212; }
+    html.dark #sec-ch10 .flow-dark-sub { color: #0e7490; }
+    html.dark #sec-ch10 .flow-light-title { color: #a5b4fc; }
+    html.dark #sec-ch10 .flow-light-sub { color: #5eead4; }
+    html.dark #sec-ch10 .flow-arrow { color: #f472b6; }
+    html.dark #sec-ch10 .section-badge { color: #3f6212; }
+
+    /* ১৩. একাদশ অধ্যায় (#sec-ch11): ডিপ ভায়োলেট ও অ্যাম্বার */
+    #sec-ch11 h2, #sec-ch11 h3 { color: #6d28d9; }
+    #sec-ch11 p { color: #4c1d95; }
+    #sec-ch11 .arabic-text { color: #b45309; }
+    #sec-ch11 .ayah-label { color: #047857; }
+    #sec-ch11 .section-badge { color: #c4b5fd; }
+    html.dark #sec-ch11 h2, html.dark #sec-ch11 h3 { color: #a78bfa; }
+    html.dark #sec-ch11 p { color: #ede9fe; }
+    html.dark #sec-ch11 .arabic-text { color: #fcd34d; }
+    html.dark #sec-ch11 .ayah-label { color: #6ee7b7; }
+    html.dark #sec-ch11 .section-badge { color: #6d28d9; }
+
+    /* ১৪. উপসংহার (#sec-conclusion): ক্রিমসন রেড ও ইন্ডিগো */
+    #sec-conclusion h2, #sec-conclusion .ameen-line { color: #b91c1c; }
+    #sec-conclusion p, #sec-conclusion li { color: #7f1d1d; }
+    #sec-conclusion ul li::marker { color: #dc2626; }
+    #sec-conclusion .arabic-text { color: #4338ca; }
+    #sec-conclusion .section-badge { color: #fca5a5; }
+    html.dark #sec-conclusion h2, html.dark #sec-conclusion .ameen-line { color: #f87171; }
+    html.dark #sec-conclusion p, html.dark #sec-conclusion li { color: #fee2e2; }
+    html.dark #sec-conclusion ul li::marker { color: #f87171; }
+    html.dark #sec-conclusion .arabic-text { color: #a5b4fc; }
+    html.dark #sec-conclusion .section-badge { color: #b91c1c; }
+
+    /* ১৫. সম্পাদনা (#sec-editorial): কোবাল্ট ব্লু ও টিল */
+    #sec-editorial h2, #sec-editorial h3, #sec-editorial h4 { color: #1d4ed8; }
+    #sec-editorial p, #sec-editorial li { color: #1e3a8a; }
+    #sec-editorial ol li::marker { color: #2563eb; font-weight: 700; }
+    #sec-editorial .book-meta { color: #0f766e; }
+    #sec-editorial .editorial-note { color: #7e22ce; }
+    #sec-editorial .section-badge { color: #93c5fd; }
+    html.dark #sec-editorial h2, html.dark #sec-editorial h3, html.dark #sec-editorial h4 { color: #60a5fa; }
+    html.dark #sec-editorial p, html.dark #sec-editorial li { color: #dbeafe; }
+    html.dark #sec-editorial ol li::marker { color: #60a5fa; }
+    html.dark #sec-editorial .book-meta { color: #5eead4; }
+    html.dark #sec-editorial .editorial-note { color: #d8b4fe; }
+    html.dark #sec-editorial .section-badge { color: #1d4ed8; }
+
+    /* পোর্টালের ভেতরে (iframe) ডুপ্লিকেট সাইডবার ও ফিক্সড বার লুকানো */
+    html.in-study-portal #sidebar,
+    html.in-study-portal #drawerOverlay,
+    html.in-study-portal #mobileMenuBtn,
+    html.in-study-portal .fixed.top-0 {
+      display: none !important;
+    }
+    html.in-study-portal header.sticky {
+      display: flex !important;
+      position: static !important;
+    }
+
+    /* Windows Forced Colors (High Contrast) সহায়তা */
+    @media (forced-colors: active) {
+      .nav-link.active {
+        border: 2px solid Highlight;
+        color: HighlightText;
+      }
+    }
+  </style>
+</head>
+<body class="bg-white text-black dark:bg-black dark:text-white transition-colors duration-300 antialiased overflow-x-hidden">
+
+  <!-- রিডিং প্রগ্রেস বার (ব্ল্যাক ও সাদা ব্যাকগ্রাউন্ড) -->
+  <div class="fixed top-0 left-0 w-full h-1 z-50 bg-white dark:bg-black border-b border-black/20 dark:border-white/20">
+    <div id="readingProgress" class="h-full bg-black dark:bg-white transition-all duration-150" style="width: 0%"></div>
+  </div>
+
+  <!-- মোবাইল হেডার -->
+  <header class="lg:hidden sticky top-0 z-40 bg-white dark:bg-black border-b-2 border-black dark:border-white px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <button id="mobileMenuBtn" aria-label="মেনু খুলুন" aria-expanded="false" aria-controls="sidebar" class="p-2 rounded-xl border border-black dark:border-white text-rose-700 dark:text-rose-300 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+      <span class="font-bold text-base tracking-tight text-indigo-700 dark:text-indigo-300">সূরা ক্বাফ</span>
+    </div>
+    <button id="themeToggleMobile" aria-label="থিম পরিবর্তন" class="px-3 py-1.5 text-xs font-semibold rounded-xl border border-black dark:border-white text-amber-700 dark:text-amber-300 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors">
+      ডার্ক / লাইট
+    </button>
+  </header>
+
+  <!-- মোবাইল ড্রয়ার ওভারলে -->
+  <div id="drawerOverlay" class="fixed inset-0 bg-black/70 z-40 hidden lg:hidden"></div>
+
+  <!-- মূল লেআউট -->
+  <div class="max-w-7xl mx-auto flex flex-col lg:flex-row min-h-screen">
+
+    <!-- সাইডবার মেনু (পিওর সাদা ও কালো ব্যাকগ্রাউন্ড, রঙিন টেক্সট) -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 lg:z-30 h-screen w-72 sm:w-80 lg:w-80 shrink-0 bg-white dark:bg-black border-r-2 border-black dark:border-white transform -translate-x-full lg:translate-x-0 transition-transform duration-300 flex flex-col">
+
+      <!-- সাইডবার হেডার -->
+      <div class="p-5 border-b border-black/20 dark:border-white/20 flex items-center justify-between">
+        <div>
+          <h2 class="text-lg font-bold tracking-tight text-indigo-700 dark:text-indigo-300">সূচিপত্র</h2>
+          <p class="text-xs text-teal-700 dark:text-teal-300">সূরা ক্বাফ • পূর্ণাঙ্গ গ্রন্থ</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="themeToggleDesktop" title="ব্ল্যাক / হোয়াইট মোড পরিবর্তন" class="hidden lg:inline-flex items-center justify-center px-3 py-1.5 text-xs font-semibold rounded-xl border border-black dark:border-white text-amber-700 dark:text-amber-300 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors">
+            থিম
+          </button>
+          <button id="closeDrawerBtn" aria-label="মেনু বন্ধ করুন" class="lg:hidden p-2 rounded-xl border border-black dark:border-white text-rose-700 dark:text-rose-300">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- রঙিন টেক্সট সমৃদ্ধ মেনু তালিকা -->
+      <nav id="chapterNav" class="flex-1 overflow-y-auto p-3 space-y-1 text-sm font-semibold">
+        <a href="#sec-intro" class="nav-link block px-3.5 py-2.5 rounded-xl transition-colors border border-transparent hover:border-black/30 dark:hover:border-white/30 text-rose-700 dark:text-rose-400">
+          সূচনা : সূরা ক্বাফ
+        </a>
+        <a href="#sec-preface" class="nav-link block px-3.5 py-2.5 rounded-xl transition-colors border border-transparent hover:border-black/30 dark:hover:border-white/30 text-amber-700 dark:text-amber-400">
+          ভূমিকা : কুরআন শুধু জানার জন্য নয়
+        </a>
+        <a href="#sec-ch1" class="nav-link block px-3.5 py-2.5 rounded-xl transition-colors border border-transparent hover:border-black/30 dark:hover:border-white/30 text-emerald-700 dark:text-emerald-400">
+          প্রথম অধ্যায় : স্মরণ করিয়ে দেওয়ার জন্য কুরআন
+        </a>
+        <a href="#sec-ch2" class="nav-link block px-3.5 py-2.5 rounded-xl transition-colors border border-transparent hover:border-black/30 dark:hover:border-white/30 text-sky-700 dark:text-sky-400">
+          দ্বিতীয় অধ্যায় : তথ্য থেকে রূপান্তর
+        </a>
+        <a href="#sec-ch3" class="nav-link block px-3.5 py-2.5 rounded-xl transition-colors border border-transparent hover:border-black/30 dark:hover:border-white/30 text-indigo-700 dark:text-indigo-400">
+          তৃতীয় অধ্যায় : ঈমানের মৌলিক তিনটি ভিত্তি
+        </a>
+        <a href="#sec-ch4" class="nav-link block px-3.5 py-2.5 rounded-xl transition-colors border border-transparent hover:border-black/30 dark:hover:border-white/30 text-purple-700 dark:text-purple-400">
+          চতুর্থ অধ্যায় : তিনটি কিতাব
+        </a>
+        <a href="#sec-ch5" class="nav-link block px-3.5 py-2.5 rounded-xl transition-colors border border-transparent hover:border-black/30 dark:hover:border-white/30 text-fuchsia-700 dark:text-fuchsia-400">
+          পঞ্চম অধ্যায় : মাক্কি কুরআনের মূল বিষয়বস্তু
+        </a>
+        <a href="#sec-ch6" class="nav-link block px-3.5 py-2.5 rounded-xl transition-colors border border-transparent hover:border-black/30 dark:hover:border-white/30 text-teal-700 dark:text-teal-400">
+          ষষ্ঠ অধ্যায় : ঈমানের পক্ষে তিন ধরনের যুক্তি
+        </a>
+        <a href="#sec-ch7" class="nav-link block px-3.5 py-2.5 rounded-xl transition-colors border border-transparent hover:border-black/30 dark:hover:border-white/30 text-orange-700 dark:text-orange-400">
+          সপ্তম অধ্যায় : বুদ্ধি ও হৃদয়
+        </a>
+        <a href="#sec-ch8" class="nav-link block px-3.5 py-2.5 rounded-xl transition-colors border border-transparent hover:border-black/30 dark:hover:border-white/30 text-cyan-700 dark:text-cyan-400">
+          অষ্টম অধ্যায় : সূরা ক্বাফের প্রথম পাঁচ আয়াত
+        </a>
+        <a href="#sec-ch9" class="nav-link block px-3.5 py-2.5 rounded-xl transition-colors border border-transparent hover:border-black/30 dark:hover:border-white/30 text-pink-700 dark:text-pink-400">
+          নবম অধ্যায় : সমন্বিত শিক্ষা
+        </a>
+        <a href="#sec-ch10" class="nav-link block px-3.5 py-2.5 rounded-xl transition-colors border border-transparent hover:border-black/30 dark:hover:border-white/30 text-lime-700 dark:text-lime-400">
+          দশম অধ্যায় : কুরআনের সঙ্গে সম্পর্ক
+        </a>
+        <a href="#sec-ch11" class="nav-link block px-3.5 py-2.5 rounded-xl transition-colors border border-transparent hover:border-black/30 dark:hover:border-white/30 text-violet-700 dark:text-violet-400">
+          একাদশ অধ্যায় : ঈমানের ওপর অবিচল থাকা
+        </a>
+        <a href="#sec-conclusion" class="nav-link block px-3.5 py-2.5 rounded-xl transition-colors border border-transparent hover:border-black/30 dark:hover:border-white/30 text-red-700 dark:text-red-400">
+          উপসংহার : নিজেকে পরিবর্তন করার আহ্বান
+        </a>
+        <a href="#sec-editorial" class="nav-link block px-3.5 py-2.5 rounded-xl transition-colors border border-transparent hover:border-black/30 dark:hover:border-white/30 text-blue-700 dark:text-blue-400">
+          গ্রন্থ সম্পাদনা ও গুরুত্বপূর্ণ নির্দেশনা
+        </a>
+      </nav>
+
+      <!-- সাইডবার ফুটার -->
+      <div class="p-4 border-t border-black/20 dark:border-white/20 flex items-center justify-between text-xs">
+        <span class="font-semibold text-purple-700 dark:text-purple-300">ফন্ট সাইজ:</span>
+        <div class="flex gap-1.5">
+          <button id="fontMinus" class="min-w-[2.25rem] px-2.5 py-1 rounded-lg border border-black dark:border-white font-bold text-rose-700 dark:text-rose-300 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors">A-</button>
+          <button id="fontReset" class="min-w-[2.25rem] px-2.5 py-1 rounded-lg border border-black dark:border-white font-bold text-emerald-700 dark:text-emerald-300 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors">A</button>
+          <button id="fontPlus" class="min-w-[2.25rem] px-2.5 py-1 rounded-lg border border-black dark:border-white font-bold text-blue-700 dark:text-blue-300 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors">A+</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- মূল কন্টেন্ট এরিয়া (সম্পূর্ণ সাদা-কালো ব্যাকগ্রাউন্ড, রঙিন টেক্সট) -->
+    <main id="contentArea" class="flex-1 px-5 sm:px-8 md:px-14 py-10 md:py-16 max-w-4xl mx-auto w-full text-[1.0625rem] leading-[1.9] space-y-14">
+
+      <!-- গ্রন্থের শুরুর পরিচিতি ও সূচনা -->
+      <section id="sec-intro" class="space-y-6 pb-10 border-b-2 border-black dark:border-white scroll-mt-20">
+        <div class="intro-card border-2 border-black dark:border-white rounded-3xl p-6 sm:p-8 space-y-4 bg-white dark:bg-black">
+          <p>আপনার দেওয়া সম্পূর্ণ লেকচারটিকে আমি একটি পূর্ণাঙ্গ ইসলামিক গ্রন্থের রূপ দিতে চাই। এখানে শুধু কথ্য ভাষাকে লিখিত ভাষায় রূপান্তর করা হবে না; বরং বক্তার মূল বক্তব্য, যুক্তি, উদাহরণ, ধারাবাহিকতা ও গভীরতা অক্ষুণ্ণ রেখে বিষয়গুলোকে বইয়ের অধ্যায় ও উপ-অধ্যায়ে সাজানো হবে।</p>
+          <p>গ্রন্থটির মূল উদ্দেশ্য হবে—সূরা ক্বাফের আলোকে ঈমানের মৌলিক ভিত্তি বোঝা, কুরআনের আয়াত নিয়ে চিন্তা করা এবং জ্ঞানকে জীবনের পরিবর্তনে রূপান্তরিত করা।</p>
+        </div>
+
+        <div class="hero-banner bg-black text-white dark:bg-white dark:text-black rounded-3xl p-8 sm:p-12 text-center space-y-4 shadow-sm border-2 border-black dark:border-white">
+          <h3 class="text-sm uppercase tracking-[0.2em] font-medium">সূচনা : সূরা ক্বাফ</h3>
+          <h1 class="text-2xl sm:text-4xl font-bold leading-snug">ঈমানের মৌলিক ভিত্তি, কুরআনের রূপান্তরকারী শিক্ষা এবং আখিরাতের স্মরণ</h1>
+          <p class="text-base sm:text-lg">একটি গভীর কুরআন অধ্যয়ন ও আত্মিক উপলব্ধির যাত্রা</p>
+        </div>
+      </section>
+
+      <!-- ভূমিকা -->
+      <section id="sec-preface" class="space-y-6 pb-10 border-b border-black/25 dark:border-white/25 scroll-mt-20">
+        <div class="space-y-2">
+          <span class="section-badge inline-block px-3 py-1 rounded-full bg-black dark:bg-white text-xs font-bold">ভূমিকা</span>
+          <h2 class="text-2xl sm:text-3xl font-bold">কুরআন শুধু জানার জন্য নয়, নিজেকে পরিবর্তন করার জন্য</h2>
+        </div>
+
+        <p>আসসালামু আলাইকুম ওয়া রাহমাতুল্লাহি ওয়া বারাকাতুহ।</p>
+
+        <div class="border-l-4 border-black dark:border-white pl-5 py-3 bg-white dark:bg-black border border-black/20 dark:border-white/20 rounded-r-2xl space-y-3">
+          <p class="arabic-text text-2xl sm:text-3xl text-right">الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ، وَالصَّلَاةُ وَالسَّلَامُ عَلَىٰ أَشْرَفِ الْأَنْبِيَاءِ وَالْمُرْسَلِينَ، نَبِيِّنَا مُحَمَّدٍ وَعَلَىٰ آلِهِ وَصَحْبِهِ أَجْمَعِينَ।</p>
+          <p>অর্থ: সমস্ত প্রশংসা বিশ্বজগতের প্রতিপালক আল্লাহর জন্য। দরুদ ও সালাম বর্ষিত হোক সর্বশ্রেষ্ঠ নবী ও রাসূল, আমাদের নবী মুহাম্মদ ﷺ, তাঁর পরিবারবর্গ এবং তাঁর সকল সাহাবির ওপর।</p>
+        </div>
+
+        <div class="border-l-4 border-black dark:border-white pl-5 py-3 bg-white dark:bg-black border border-black/20 dark:border-white/20 rounded-r-2xl space-y-3">
+          <p class="arabic-text text-2xl sm:text-3xl text-right">رَبِّ اشْرَحْ لِي صَدْرِي ۝ وَيَسِّرْ لِي أَمْرِي ۝ وَاحْلُلْ عُقْدَةً مِنْ لِسَانِي ۝ يَفْقَهُوا قَوْلِي</p>
+          <p>অর্থ: হে আমার রব! আমার বক্ষ প্রশস্ত করে দিন, আমার কাজ সহজ করে দিন, আমার জিহ্বার জড়তা দূর করে দিন, যাতে তারা আমার কথা বুঝতে পারে।</p>
+          <p class="text-sm font-semibold">—সূরা ত্ব-হা, ২০:২৫–২৮</p>
+        </div>
+
+        <p>আলহামদুলিল্লাহ। দীর্ঘ বিরতির পর আজ আমরা কুরআন অধ্যয়নের একটি নতুন অধ্যায় শুরু করতে যাচ্ছি। এর আগে সূরা আল-হাদিদের আলোচনা সম্পন্ন হয়েছে। এবার আমাদের আলোচনার কেন্দ্রবিন্দু হবে পবিত্র কুরআনের পঞ্চাশতম সূরা—সূরা ক্বাফ।</p>
+        <p>এটি একটি মাক্কি সূরা। এই সূরাকে কেন্দ্র করে আমরা মাক্কি সূরাগুলোর একটি বিশেষ ধারাবাহিক অধ্যয়ন শুরু করব, ইনশাআল্লাহ। বিশেষ করে সূরা ৫০ থেকে ৫৭ পর্যন্ত একটি ধারাবাহিক বিষয়বস্তু রয়েছে, যেখানে কুরআন, ঈমান, আখিরাত এবং মানুষের আত্মিক জাগরণের বিষয়গুলো বিশেষভাবে আলোচিত হয়েছে।</p>
+        <p>এই সূরাগুলোর মধ্যে একটি গুরুত্বপূর্ণ বৈশিষ্ট্য লক্ষণীয়। এখানে কেবল বিচ্ছিন্ন কিছু ঘটনা বা বিধিবিধান আলোচনা করা হয়নি; বরং ধারাবাহিকভাবে একটি বিশেষ বার্তা মানুষের সামনে তুলে ধরা হয়েছে। সেই বার্তার কেন্দ্রীয় উদ্দেশ্য হলো মানুষের মধ্যে ঈমানকে জাগ্রত করা এবং তাকে আল্লাহর দিকে ফিরিয়ে আনা।</p>
+
+        <p class="font-semibold">সূরা ক্বাফের প্রধান আলোচ্য বিষয়গুলো হলো:</p>
+        <ul class="list-disc pl-6 space-y-2">
+          <li>আখিরাত ও কিয়ামত।</li>
+          <li>মৃত্যুর পর পুনরুত্থান।</li>
+          <li>মানুষের আমল ও হিসাব-নিকাশ।</li>
+          <li>আল্লাহর অসীম ক্ষমতা ও জ্ঞান।</li>
+          <li>জান্নাত ও জাহান্নামের বাস্তবতা।</li>
+          <li>কুরআনের মাধ্যমে মানুষকে স্মরণ করিয়ে দেওয়া।</li>
+        </ul>
+
+        <p>কিন্তু এই সূরার আলোচনা শুরু করার আগে আমাদের একটি গুরুত্বপূর্ণ প্রশ্নের উত্তর বুঝতে হবে:</p>
+        <blockquote class="border-2 border-black dark:border-white rounded-2xl p-5 font-semibold text-lg bg-white dark:bg-black">
+          কুরআন কি কেবল আমাদের তথ্য ও জ্ঞান দেওয়ার জন্য এসেছে, নাকি আমাদের চিন্তা, বিশ্বাস, অনুভূতি ও জীবনকে পরিবর্তন করার জন্য এসেছে?
+        </blockquote>
+        <p>এই প্রশ্নের উত্তর বুঝতে পারলে সূরা ক্বাফের আলোচনা আমাদের সামনে সম্পূর্ণ নতুন একটি দৃষ্টিভঙ্গি উন্মোচন করবে।</p>
+      </section>
+
+      <!-- প্রথম অধ্যায় -->
+      <section id="sec-ch1" class="space-y-6 pb-10 border-b border-black/25 dark:border-white/25 scroll-mt-20">
+        <div class="space-y-2">
+          <span class="section-badge inline-block px-3 py-1 rounded-full bg-black dark:bg-white text-xs font-bold">প্রথম অধ্যায়</span>
+          <h2 class="text-2xl sm:text-3xl font-bold">স্মরণ করিয়ে দেওয়ার জন্য কুরআন</h2>
+        </div>
+
+        <h3 class="text-xl font-bold pt-2">১. রাসূলুল্লাহ ﷺ-এর তিলাওয়াতে সূরা ক্বাফের বিশেষ স্থান</h3>
+        <p>সূরা ক্বাফ এমন একটি সূরা, যা রাসূলুল্লাহ ﷺ বিভিন্ন গুরুত্বপূর্ণ সমাবেশে বারবার তিলাওয়াত করতেন।</p>
+        <p>সহিহ মুসলিমে উম্মু হিশাম বিনতে হারিসা (রা.)-এর একটি বর্ণনা রয়েছে। তিনি জানান, তিনি রাসূলুল্লাহ ﷺ-এর প্রতিবেশী ছিলেন। রাসূলুল্লাহ ﷺ-এর জুমার খুতবায় নিয়মিত সূরা ক্বাফ তিলাওয়াত শুনতে শুনতে একসময় তাঁর এই সূরাটি মুখস্থ হয়ে যায়।</p>
+        <p>এই বর্ণনা আমাদের সামনে একটি গুরুত্বপূর্ণ শিক্ষা তুলে ধরে। রাসূলুল্লাহ ﷺ মানুষের সামনে এমন একটি সূরা বারবার পাঠ করতেন, যার আলোচনার কেন্দ্রবিন্দু ছিল মৃত্যু, পুনরুত্থান, কিয়ামত, হিসাব এবং পরকালের বাস্তবতা।</p>
+        <p>এখানে প্রশ্ন আসতে পারে, একই সূরা বারবার পড়ার প্রয়োজন কী?</p>
+        <p>এর উত্তর হলো—মানুষের ঈমানকে জাগ্রত রাখা এবং আখিরাতের কথা বারবার স্মরণ করিয়ে দেওয়া।</p>
+        <p>মানুষ অনেক কিছু জানে, কিন্তু সবসময় সেই জ্ঞান অনুযায়ী জীবন পরিচালনা করে না। সে মৃত্যুর কথা জানে, কিন্তু মৃত্যুর জন্য প্রস্তুতি নেয় না। সে জানে আল্লাহ তাকে দেখছেন, কিন্তু অনেক সময় এমন কাজ করে যেন কেউ তাকে দেখছে না।</p>
+        <p>তাই মানুষের শুধু তথ্য জানাই যথেষ্ট নয়; প্রয়োজন নিয়মিত স্মরণ, আত্মসমালোচনা এবং বিশ্বাসের পুনর্জাগরণ।</p>
+
+        <h3 class="text-xl font-bold pt-4">২. কুরআনের একটি গুরুত্বপূর্ণ নির্দেশনা: فَذَكِّرْ</h3>
+        <p>কুরআনের বিভিন্ন সূরায় একটি বিশেষ নির্দেশনা বারবার এসেছে। শব্দটি হলো:</p>
+        <div class="border-2 border-black dark:border-white rounded-2xl p-5 text-center space-y-1 bg-white dark:bg-black">
+          <p class="arabic-text text-4xl font-bold">فَذَكِّرْ</p>
+          <p class="font-semibold">উচ্চারণ: ফাযাক্কির।</p>
+          <p>অর্থ: অতএব স্মরণ করিয়ে দাও, উপদেশ দাও।</p>
+        </div>
+
+        <p>সূরা ক্বাফের শেষ আয়াতে আল্লাহ বলেন:</p>
+        <div class="border border-black dark:border-white rounded-2xl p-5 space-y-2 bg-white dark:bg-black">
+          <p class="ayah-label text-xs font-bold uppercase">সূরা ক্বাফ, ৫০:৪৫</p>
+          <p class="arabic-text text-2xl sm:text-3xl text-right">فَذَكِّرْ بِالْقُرْآنِ مَنْ يَخَافُ وَعِيدِ</p>
+          <p>বাংলা অর্থ: অতএব, যে আমার শাস্তির সতর্কবাণীকে ভয় করে, তাকে কুরআনের মাধ্যমে উপদেশ দাও।</p>
+        </div>
+        <p>এখানে আল্লাহ রাসূলুল্লাহ ﷺ-কে নির্দেশ দিচ্ছেন, কুরআনের মাধ্যমে মানুষকে স্মরণ করিয়ে দিতে।</p>
+        <p>একই ধরনের নির্দেশনা আমরা আরও কয়েকটি সূরায় দেখতে পাই।</p>
+
+        <div class="border border-black dark:border-white rounded-2xl p-5 space-y-2 bg-white dark:bg-black">
+          <p class="ayah-label text-xs font-bold uppercase">সূরা আত-তূর, ৫২:২৯</p>
+          <p class="arabic-text text-2xl sm:text-3xl text-right">فَذَكِّرْ فَمَا أَنْتَ بِنِعْمَتِ رَبِّكَ بِكَاهِنٍ وَلَا مَجْنُونٍ</p>
+          <p>বাংলা অর্থ: অতএব, উপদেশ দিতে থাকুন। আপনার রবের অনুগ্রহে আপনি কোনো গণক নন এবং উন্মাদও নন।</p>
+        </div>
+
+        <div class="border border-black dark:border-white rounded-2xl p-5 space-y-2 bg-white dark:bg-black">
+          <p class="ayah-label text-xs font-bold uppercase">সূরা আল-আ'লা, ৮৭:৯</p>
+          <p class="arabic-text text-2xl sm:text-3xl text-right">فَذَكِّرْ إِنْ نَفَعَتِ الذِّكْرَىٰ</p>
+          <p>বাংলা অর্থ: অতএব, উপদেশ দিতে থাকুন, যদি উপদেশ উপকারে আসে।</p>
+        </div>
+
+        <div class="border border-black dark:border-white rounded-2xl p-5 space-y-2 bg-white dark:bg-black">
+          <p class="ayah-label text-xs font-bold uppercase">সূরা আল-গাশিয়াহ, ৮৮:২১</p>
+          <p class="arabic-text text-2xl sm:text-3xl text-right">فَذَكِّرْ إِنَّمَا أَنْتَ مُذَكِّرٌ</p>
+          <p>বাংলা অর্থ: অতএব, আপনি উপদেশ দিতে থাকুন। আপনি তো কেবল একজন উপদেশদাতা।</p>
+        </div>
+
+        <p>এই আয়াতগুলো পাশাপাশি পড়লে একটি গুরুত্বপূর্ণ বিষয় পরিষ্কার হয়। কুরআনের শিক্ষা কেবল নতুন তথ্য প্রদান করা নয়; বরং মানুষকে তার জানা সত্যগুলো আবার স্মরণ করিয়ে দেওয়া।</p>
+        <p>মানুষ ভুলে যায়। দুনিয়ার ব্যস্ততা তাকে আচ্ছন্ন করে ফেলে। পার্থিব অর্জন, সম্পদ, সামাজিক মর্যাদা এবং ব্যক্তিগত আকাঙ্ক্ষা অনেক সময় তাকে তার প্রকৃত গন্তব্য থেকে দূরে সরিয়ে দেয়।</p>
+        <p>এজন্য কুরআন বারবার মানুষকে স্মরণ করিয়ে দেয়—তোমার একজন স্রষ্টা আছেন, তোমার জীবনের একটি উদ্দেশ্য আছে এবং তোমাকে একদিন তাঁর কাছেই ফিরে যেতে হবে।</p>
+
+        <h3 class="text-xl font-bold pt-4">৩. বড় সমাবেশে ঈমানের স্মরণ কেন গুরুত্বপূর্ণ?</h3>
+        <p>জুমার সালাত, ঈদের সালাত কিংবা বড় কোনো ধর্মীয় সমাবেশে মানুষের সামনে কুরআনের এমন বিষয়গুলো তুলে ধরা অত্যন্ত গুরুত্বপূর্ণ, যা তাদের ঈমানকে জাগ্রত করে।</p>
+        <p>এসব সমাবেশে মানুষের হৃদয়ে আল্লাহর পরিচয়, আখিরাতের বাস্তবতা, মৃত্যুর অনিবার্যতা এবং জবাবদিহির অনুভূতি জাগিয়ে তোলা প্রয়োজন।</p>
+        <p>এখানে শুধু জটিল তাত্ত্বিক আলোচনা বা বিস্তারিত ফিকহি বিতর্কই যথেষ্ট নয়। মানুষের এমন উপদেশ প্রয়োজন, যা তাকে নিজের জীবন নিয়ে নতুন করে ভাবতে উদ্বুদ্ধ করবে।</p>
+        <p>কুরআনের আয়াত আরবিতে তিলাওয়াত করার পাশাপাশি তার অর্থও মানুষের কাছে পৌঁছে দেওয়া অত্যন্ত গুরুত্বপূর্ণ। কারণ, শ্রোতা যদি আয়াতের অর্থই না বোঝে, তাহলে সেই আয়াতের শিক্ষা তার চিন্তা ও জীবনে কীভাবে প্রভাব ফেলবে?</p>
+        <p>কুরআনের পুনরাবৃত্তি কোনো দুর্বলতা নয়। বরং মানুষের মন ও বিশ্বাসকে পরিশুদ্ধ করার একটি গুরুত্বপূর্ণ শিক্ষাপদ্ধতি।</p>
+      </section>
+
+      <!-- দ্বিতীয় অধ্যায় -->
+      <section id="sec-ch2" class="space-y-6 pb-10 border-b border-black/25 dark:border-white/25 scroll-mt-20">
+        <div class="space-y-2">
+          <span class="section-badge inline-block px-3 py-1 rounded-full bg-black dark:bg-white text-xs font-bold">দ্বিতীয় অধ্যায়</span>
+          <h2 class="text-2xl sm:text-3xl font-bold">তথ্য থেকে রূপান্তর: কুরআনের প্রকৃত শিক্ষাপদ্ধতি</h2>
+        </div>
+
+        <h3 class="text-xl font-bold pt-2">১. তথ্যভিত্তিক শিক্ষা ও রূপান্তরমূলক শিক্ষার পার্থক্য</h3>
+        <p>আমরা যখন কুরআন শিখি, কুরআনের অর্থ বোঝার চেষ্টা করি, কোনো জুমার খুতবা শুনি কিংবা ইসলামিক কোনো শিক্ষামূলক আলোচনায় অংশগ্রহণ করি, তখন আমাদের সামনে বিভিন্ন ধরনের তথ্য উপস্থাপন করা হয়।</p>
+        <p>আমরা কুরআন থেকে তথ্য পাই। সহিহ হাদিস থেকে তথ্য পাই। ইসলামি শিক্ষাব্যবস্থা এবং সাধারণ শিক্ষাব্যবস্থা—উভয় ক্ষেত্রেই আমরা প্রচুর জ্ঞান অর্জন করি।</p>
+        <p>কিন্তু একটি গুরুত্বপূর্ণ বিষয় হলো, তথ্য অর্জন করলেই কি মানুষের জীবনে পরিবর্তন আসে?</p>
+        <p>ধরা যাক, একজন চিকিৎসক ধূমপান করছেন। তিনি ভালো করেই জানেন, ধূমপান স্বাস্থ্যের জন্য ক্ষতিকর। তিনি প্রতিদিন ধূমপানের কারণে অসুস্থ হয়ে পড়া রোগীদের চিকিৎসা করেন। অথচ নিজেই এমন একটি অভ্যাস চালিয়ে যাচ্ছেন, যা তাঁর স্বাস্থ্যের ক্ষতি করছে।</p>
+        <p>এখানে সমস্যাটি কোথায়?</p>
+        <p>সমস্যাটি তথ্যের অভাবে নয়। তিনি জানেন ধূমপান ক্ষতিকর। তাঁর কাছে প্রয়োজনীয় তথ্য রয়েছে। কিন্তু সেই তথ্য তাঁর আচরণ পরিবর্তন করতে পারেনি।</p>
+        <p>অর্থাৎ তাঁর মধ্যে Information আছে, কিন্তু Transformation হয়নি।</p>
+        <p>এখানেই আমাদের শিক্ষাব্যবস্থার একটি গুরুত্বপূর্ণ দিক বোঝা প্রয়োজন।</p>
+        <p>শিক্ষার দুটি স্তর রয়েছে:</p>
+        <ol class="list-decimal pl-6 space-y-2">
+          <li><strong>Informative Education:</strong> যে শিক্ষা মানুষকে তথ্য, জ্ঞান ও প্রয়োজনীয় বিষয় সম্পর্কে অবহিত করে।</li>
+          <li><strong>Transformative Education:</strong> যে শিক্ষা মানুষের চিন্তা, বিশ্বাস, দৃষ্টিভঙ্গি, অনুভূতি ও আচরণে পরিবর্তন নিয়ে আসে।</li>
+        </ol>
+        <p>কুরআনের শিক্ষার উদ্দেশ্য শুধু মানুষকে তথ্য জানানো নয়; বরং তার মধ্যে এমন পরিবর্তন সৃষ্টি করা, যাতে সে আল্লাহকে চিনতে পারে, নিজের জীবনের উদ্দেশ্য বুঝতে পারে এবং আখিরাতের জন্য প্রস্তুত হতে পারে।</p>
+
+        <h3 class="text-xl font-bold pt-4">২. কুরআনে পুনরাবৃত্তির উদ্দেশ্য</h3>
+        <p>আমরা কুরআন পড়লে একটি বিষয় লক্ষ করি—অনেক গুরুত্বপূর্ণ শিক্ষা বিভিন্ন সূরায় বারবার এসেছে।</p>
+        <p>কখনো আল্লাহর পরিচয় দেওয়া হচ্ছে, কখনো তাঁর সৃষ্টি সম্পর্কে চিন্তা করতে বলা হচ্ছে, কখনো মৃত্যুর কথা স্মরণ করিয়ে দেওয়া হচ্ছে, কখনো জান্নাত ও জাহান্নামের বর্ণনা দেওয়া হচ্ছে।</p>
+        <p>প্রশ্ন হলো, একই বিষয় বারবার বলার প্রয়োজন কী?</p>
+        <p>কারণ, মানুষ শুধু তথ্য গ্রহণের মাধ্যমে পরিবর্তিত হয় না। একটি সত্যকে বারবার শুনতে হয়, তা নিয়ে চিন্তা করতে হয়, নিজের জীবনের সঙ্গে মিলিয়ে দেখতে হয় এবং ধীরে ধীরে সেটিকে নিজের বিশ্বাস ও আচরণের অংশে পরিণত করতে হয়।</p>
+        <p>একটি উদাহরণ দেওয়া যেতে পারে।</p>
+        <p>আমরা সবাই জানি, একদিন আমাদের মৃত্যু হবে। কিন্তু প্রতিদিনের জীবনে আমরা এমনভাবে চলি, যেন আমাদের সামনে অসীম সময় পড়ে আছে।</p>
+        <p>আমরা জানি, একদিন আল্লাহর সামনে দাঁড়াতে হবে। কিন্তু প্রতিদিনের সিদ্ধান্ত নেওয়ার সময় সেই জবাবদিহির কথা কতবার মনে রাখি?</p>
+        <p>আমরা জানি, সম্পদ, ক্ষমতা ও সামাজিক মর্যাদা স্থায়ী নয়। কিন্তু এগুলোর পেছনেই অনেক সময় আমাদের জীবনের অধিকাংশ সময় ব্যয় হয়ে যায়।</p>
+        <p>সুতরাং আমাদের শুধু জানা প্রয়োজন নয়; প্রয়োজন সেই জ্ঞানকে জীবনের বাস্তবতায় রূপান্তরিত করা।</p>
+        <p>কুরআন বারবার একই সত্যের দিকে আমাদের ফিরিয়ে আনে, যাতে সেই সত্য আমাদের হৃদয়ে গভীরভাবে প্রতিষ্ঠিত হয়।</p>
+
+        <h3 class="text-xl font-bold pt-4">৩. কুরআনের মূল লক্ষ্য: মানুষের পরিবর্তন</h3>
+        <p>কুরআন এমন একটি গ্রন্থ, যা মানুষের চিন্তা ও হৃদয়—উভয়কে সম্বোধন করে।</p>
+        <p>এটি মানুষকে যুক্তি দেয়, চিন্তা করতে বলে, সৃষ্টি পর্যবেক্ষণ করতে বলে। আবার একই সঙ্গে মৃত্যু, জান্নাত, জাহান্নাম, আল্লাহর রহমত ও শাস্তির কথা স্মরণ করিয়ে তার হৃদয়কেও নাড়া দেয়।</p>
+        <p>এই কারণে কুরআনকে শুধু তথ্যের বই হিসেবে পড়লে এর শিক্ষার একটি বড় অংশ আমাদের কাছে অপ্রকাশিত থেকে যায়।</p>
+        <p>আমরা কুরআন থেকে জানতে পারি, আখিরাত আছে। কিন্তু সেই আখিরাতের বাস্তবতা যেন আমাদের দৈনন্দিন সিদ্ধান্তকে প্রভাবিত করে—এটাই প্রয়োজন।</p>
+        <p>আমরা জানতে পারি, আল্লাহ আমাদের সবকিছু দেখছেন। কিন্তু সেই উপলব্ধি যেন আমাদের গোপন ও প্রকাশ্য উভয় কাজকে নিয়ন্ত্রণ করে—এটাই প্রকৃত পরিবর্তন।</p>
+        <p>জ্ঞান তখনই জীবন্ত হয়, যখন তা মানুষের চিন্তা ও আচরণকে পরিবর্তিত করে।</p>
+      </section>
+
+      <!-- তৃতীয় অধ্যায় -->
+      <section id="sec-ch3" class="space-y-6 pb-10 border-b border-black/25 dark:border-white/25 scroll-mt-20">
+        <div class="space-y-2">
+          <span class="section-badge inline-block px-3 py-1 rounded-full bg-black dark:bg-white text-xs font-bold">তৃতীয় অধ্যায়</span>
+          <h2 class="text-2xl sm:text-3xl font-bold">ঈমানের মৌলিক তিনটি ভিত্তি</h2>
+        </div>
+
+        <h3 class="text-xl font-bold pt-2">১. ঈমানের পরিচিত ছয়টি বিষয়</h3>
+        <p>আমাদের প্রচলিত ইসলামি শিক্ষাব্যবস্থায় ঈমানের ছয়টি মৌলিক বিষয় শেখানো হয়।</p>
+        <ul class="list-disc pl-6 space-y-1.5">
+          <li>আল্লাহর প্রতি ঈমান।</li>
+          <li>ফেরেশতাদের প্রতি ঈমান।</li>
+          <li>আল্লাহর কিতাবসমূহের প্রতি ঈমান।</li>
+          <li>রাসূলগণের প্রতি ঈমান।</li>
+          <li>আখিরাতের প্রতি ঈমান।</li>
+          <li>তাকদিরের ভালো-মন্দের প্রতি ঈমান।</li>
+        </ul>
+        <p>এগুলো ঈমানের অত্যন্ত গুরুত্বপূর্ণ ভিত্তি।</p>
+        <p>তবে কুরআনের বিভিন্ন সূরায় ঈমানের বিষয়গুলোকে আরও বিস্তৃত একটি কাঠামোর মধ্যে পর্যবেক্ষণ করলে তিনটি বৃহৎ বিষয় সামনে আসে।</p>
+        <p>সেগুলো হলো:</p>
+
+        <div class="grid sm:grid-cols-3 gap-4">
+          <div class="border-2 border-black dark:border-white rounded-2xl p-5 space-y-2 bg-white dark:bg-black">
+            <p class="card-kicker text-xs font-bold uppercase tracking-wider">প্রথম ভিত্তি</p>
+            <h4 class="text-lg font-bold">আল্লাহর প্রতি ঈমান</h4>
+            <p class="text-sm">আল্লাহর অস্তিত্ব, একত্ব, নাম ও গুণাবলি, তাঁর ক্ষমতা, সৃষ্টি এবং প্রতিপালন সম্পর্কে বিশ্বাস।</p>
+          </div>
+          <div class="border-2 border-black dark:border-white rounded-2xl p-5 space-y-2 bg-white dark:bg-black">
+            <p class="card-kicker text-xs font-bold uppercase tracking-wider">দ্বিতীয় ভিত্তি</p>
+            <h4 class="text-lg font-bold">আখিরাতের প্রতি ঈমান</h4>
+            <p class="text-sm">মৃত্যু, কবর, পুনরুত্থান, বিচার, হিসাব, জান্নাত ও জাহান্নামের প্রতি বিশ্বাস।</p>
+          </div>
+          <div class="border-2 border-black dark:border-white rounded-2xl p-5 space-y-2 bg-white dark:bg-black">
+            <p class="card-kicker text-xs font-bold uppercase tracking-wider">তৃতীয় ভিত্তি</p>
+            <h4 class="text-lg font-bold">ওহির প্রতি ঈমান</h4>
+            <p class="text-sm">আল্লাহর পক্ষ থেকে নাজিলকৃত বাণী, কিতাব, রাসূল এবং ওহি পৌঁছে দেওয়ার সঙ্গে সংশ্লিষ্ট ফেরেশতাদের প্রতি বিশ্বাস।</p>
+          </div>
+        </div>
+
+        <p>এই তিনটি বিষয় পরস্পর থেকে বিচ্ছিন্ন নয়। বরং কুরআনের বিভিন্ন সূরায় এগুলো একে অপরের সঙ্গে গভীরভাবে সম্পর্কিত।</p>
+
+        <h3 class="text-xl font-bold pt-4">২. প্রথম ভিত্তি: আল্লাহর প্রতি বিশ্বাস</h3>
+        <p>আল্লাহর প্রতি বিশ্বাস শুধু এটুকু স্বীকার করা নয় যে, একজন স্রষ্টা আছেন।</p>
+        <p>এর মধ্যে আরও অনেক গুরুত্বপূর্ণ বিষয় অন্তর্ভুক্ত।</p>
+        <p>যেমন:</p>
+        <ul class="list-disc pl-6 space-y-1.5">
+          <li>আল্লাহ এক ও অদ্বিতীয়।</li>
+          <li>তিনি সবকিছুর স্রষ্টা।</li>
+          <li>তিনি সমগ্র সৃষ্টিজগতের প্রতিপালক।</li>
+          <li>তাঁর সুন্দর সুন্দর নাম ও পরিপূর্ণ গুণাবলি রয়েছে।</li>
+          <li>তিনি সবকিছু জানেন এবং সবকিছুর ওপর ক্ষমতাবান।</li>
+          <li>তিনি কী পছন্দ করেন এবং কী অপছন্দ করেন, তা আমাদের জানিয়ে দিয়েছেন।</li>
+          <li>তাঁর নির্ধারিত নিয়ম ও প্রজ্ঞা অনুযায়ী সমগ্র সৃষ্টিজগৎ পরিচালিত হচ্ছে।</li>
+        </ul>
+        <p>আল্লাহকে আমরা চোখে দেখতে পাই না। কিন্তু তাঁর সৃষ্টি, ক্ষমতা, নিদর্শন ও প্রকাশিত বাণীর মাধ্যমে আমরা তাঁকে চিনতে পারি।</p>
+        <p>কুরআন মানুষকে বারবার এই পরিচয়ের দিকে ফিরিয়ে নিয়ে যায়।</p>
+
+        <h3 class="text-xl font-bold pt-4">৩. দ্বিতীয় ভিত্তি: আখিরাতের প্রতি বিশ্বাস</h3>
+        <p>আখিরাতের প্রতি বিশ্বাস আমাদের ঈমানের একটি অত্যন্ত গুরুত্বপূর্ণ ভিত্তি।</p>
+        <p>এটি মৃত্যুর পরবর্তী জীবনের সঙ্গে সম্পর্কিত। মানুষের মৃত্যু থেকে শুরু করে চূড়ান্ত বিচার ও প্রতিদান পর্যন্ত যা কিছু ঘটবে, সবকিছুই এই বিশ্বাসের অন্তর্ভুক্ত।</p>
+        <p>এর মধ্যে রয়েছে:</p>
+        <ul class="list-disc pl-6 space-y-1.5">
+          <li>মৃত্যুর সময়ের অবস্থা।</li>
+          <li>ফেরেশতাদের আগমন।</li>
+          <li>বারযাখ ও কবরের জীবন।</li>
+          <li>কিয়ামতের সংঘটন।</li>
+          <li>পুনরুত্থান।</li>
+          <li>হাশরের ময়দানে সমবেত হওয়া।</li>
+          <li>আমলনামা প্রদান।</li>
+          <li>হিসাব ও বিচার।</li>
+          <li>জান্নাত ও জাহান্নাম।</li>
+        </ul>
+        <p>আমরা এখনো এসব বিষয় প্রত্যক্ষ করিনি। এগুলো আমাদের দুনিয়ার অভিজ্ঞতার বাইরে। কিন্তু আল্লাহর সংবাদ ও রাসূলুল্লাহ ﷺ-এর সত্য বাণীর ভিত্তিতে এগুলোর প্রতি বিশ্বাস স্থাপন করা ঈমানের অপরিহার্য অংশ।</p>
+        <p>আখিরাতের বিশ্বাস মানুষের জীবনকে একটি নতুন দৃষ্টিভঙ্গি দেয়।</p>
+        <p>যে ব্যক্তি জানে, তার প্রতিটি কাজের হিসাব দিতে হবে, তার কাছে অন্যায়, প্রতারণা, জুলুম ও দায়িত্বহীনতার অর্থ বদলে যায়।</p>
+        <p>সে বুঝতে পারে, দুনিয়ার জীবনই চূড়ান্ত জীবন নয়।</p>
+
+        <h3 class="text-xl font-bold pt-4">৪. তৃতীয় ভিত্তি: ওহির প্রতি বিশ্বাস</h3>
+        <p>ওহি বলতে আল্লাহর পক্ষ থেকে তাঁর মনোনীত রাসূলদের কাছে প্রেরিত নির্দেশনা ও বাণীকে বোঝায়।</p>
+        <p>এই বিশ্বাসের মধ্যে কয়েকটি গুরুত্বপূর্ণ বিষয় রয়েছে।</p>
+        <p>প্রথমত, ওহির বাহক ফেরেশতাগণ।</p>
+        <p>ফেরেশতাদের মধ্যে জিবরাইল (আ.) বিশেষভাবে ওহি পৌঁছে দেওয়ার দায়িত্ব পালন করেছেন। আল্লাহর নির্দেশে তিনি নবী-রাসূলদের কাছে ওহি পৌঁছে দিয়েছেন।</p>
+        <p>দ্বিতীয়ত, ওহি গ্রহণকারী রাসূলগণ।</p>
+        <p>আল্লাহ মানুষের মধ্য থেকে রাসূল নির্বাচন করেছেন, যাঁদের মাধ্যমে তাঁর নির্দেশনা মানুষের কাছে পৌঁছেছে।</p>
+        <p>তৃতীয়ত, আল্লাহর নাজিলকৃত কিতাব।</p>
+        <p>আল্লাহ তাঁর রাসূলদের ওপর বিভিন্ন কিতাব ও সহিফা নাজিল করেছেন। সর্বশেষ আসমানি কিতাব হলো পবিত্র কুরআন, যা মুহাম্মদ ﷺ-এর ওপর নাজিল হয়েছে।</p>
+        <p>এখানে একটি গুরুত্বপূর্ণ বিষয় বুঝতে হবে—ওহি শুধু একটি বইয়ের বিষয় নয়। এর সঙ্গে ওহির প্রেরক, বাহক, গ্রহণকারী এবং প্রেরিত বার্তা—সবকিছু সম্পর্কিত।</p>
+      </section>
+
+      <!-- চতুর্থ অধ্যায় -->
+      <section id="sec-ch4" class="space-y-6 pb-10 border-b border-black/25 dark:border-white/25 scroll-mt-20">
+        <div class="space-y-2">
+          <span class="section-badge inline-block px-3 py-1 rounded-full bg-black dark:bg-white text-xs font-bold">চতুর্থ অধ্যায়</span>
+          <h2 class="text-2xl sm:text-3xl font-bold">তিনটি কিতাব: আল্লাহর কিতাব, আমলনামা ও তাকদিরের লিখিত বিধান</h2>
+        </div>
+
+        <p>কুরআনের বিভিন্ন জায়গায় কিতাব বা লিখিত সংরক্ষণের বিষয়টি এসেছে। গভীরভাবে পর্যবেক্ষণ করলে আমরা তিন ধরনের লিখিত সংরক্ষণের বিষয় বুঝতে পারি।</p>
+
+        <h3 class="text-xl font-bold pt-2">১. আল্লাহর কিতাব: Book of Allah</h3>
+        <p>এটি হলো আল্লাহর পক্ষ থেকে নাজিলকৃত কিতাব, যেখানে মানুষের জন্য হিদায়াত ও জীবন পরিচালনার নির্দেশনা রয়েছে।</p>
+        <p>আল্লাহ বলেন:</p>
+        <div class="border border-black dark:border-white rounded-2xl p-5 space-y-2 bg-white dark:bg-black">
+          <p class="ayah-label text-xs font-bold uppercase">সূরা আল-হিজর, ১৫:৯</p>
+          <p class="arabic-text text-2xl sm:text-3xl text-right">إِنَّا نَحْنُ نَزَّلْنَا الذِّكْرَ وَإِنَّا لَهُ لَحَافِظُونَ</p>
+          <p>বাংলা অর্থ: নিশ্চয়ই আমিই এই স্মরণিকা (কুরআন) নাজিল করেছি এবং আমিই এর সংরক্ষক।</p>
+        </div>
+        <p>এই আয়াতে আল্লাহ নিজেই কুরআন নাজিল করার এবং সংরক্ষণ করার দায়িত্ব গ্রহণের কথা ঘোষণা করেছেন।</p>
+        <p>কুরআন আমাদের জানায় আল্লাহ কে, মানুষের জীবনের উদ্দেশ্য কী, কোন কাজ আল্লাহ পছন্দ করেন এবং কোন কাজ থেকে বিরত থাকতে হবে।</p>
+
+        <h3 class="text-xl font-bold pt-4">২. আমলনামা: Book of Deeds</h3>
+        <p>দ্বিতীয় ধরনের কিতাব হলো মানুষের নিজের কাজের লিখিত বিবরণ।</p>
+        <p>মানুষের জীবনে যা কিছু ঘটে, তার প্রতিটি কাজ আল্লাহর জ্ঞানের মধ্যে রয়েছে। আল্লাহর নিযুক্ত ফেরেশতারা মানুষের আমল লিপিবদ্ধ করেন।</p>
+        <p>আল্লাহ বলেন:</p>
+        <div class="border border-black dark:border-white rounded-2xl p-5 space-y-2 bg-white dark:bg-black">
+          <p class="ayah-label text-xs font-bold uppercase">সূরা আল-ইনফিতার, ৮২:১০–১২</p>
+          <p class="arabic-text text-2xl sm:text-3xl text-right">وَإِنَّ عَلَيْكُمْ لَحَافِظِينَ ۝ كِرَامًا كَاتِبِينَ ۝ يَعْلَمُونَ مَا تَفْعَلُونَ</p>
+          <p>বাংলা অর্থ: নিশ্চয়ই তোমাদের ওপর নিযুক্ত রয়েছে তত্ত্বাবধায়কগণ, সম্মানিত লেখকগণ। তোমরা যা করো, তারা তা জানে।</p>
+        </div>
+        <p>অর্থাৎ মানুষের জীবন শুধু তার নিজের স্মৃতিতে সীমাবদ্ধ নয়। তার কাজের হিসাব সংরক্ষিত হচ্ছে এবং একদিন তাকে তার কাজের মুখোমুখি হতে হবে।</p>
+        <p>এই বিষয়টি বোঝানোর জন্য একটি সুন্দর তুলনা করা যায়।</p>
+        <p>আল্লাহর কিতাব হলো Textbook, আর মানুষের আমলনামা হলো Workbook।</p>
+        <p>টেক্সটবুক আমাদের জানিয়ে দেয় কী করা উচিত এবং কী করা উচিত নয়। আর ওয়ার্কবুক হলো সেই নির্দেশনা অনুসারে আমরা বাস্তবে কী করছি তার বিবরণ।</p>
+        <p>আল্লাহর কিতাবে আমাদের জন্য নির্দেশনা রয়েছে। আমরা সেই নির্দেশনা অনুযায়ী জীবন পরিচালনা করছি কি না, তার প্রতিফলন পাওয়া যাবে আমাদের আমলনামায়।</p>
+
+        <h3 class="text-xl font-bold pt-4">৩. তাকদির ও ঘটনাবলির লিখিত সংরক্ষণ: Book of Measurements and Events</h3>
+        <p>তৃতীয় বিষয়টি আরও গভীর।</p>
+        <p>পৃথিবীতে যা কিছু ঘটে, মানুষের জীবনে যে বিপদ-আপদ আসে এবং সৃষ্টিজগতের ঘটনাপ্রবাহ—সবকিছু আল্লাহর জ্ঞান ও নির্ধারণের অধীন।</p>
+        <p>আল্লাহ বলেন:</p>
+        <div class="border border-black dark:border-white rounded-2xl p-5 space-y-2 bg-white dark:bg-black">
+          <p class="ayah-label text-xs font-bold uppercase">সূরা আল-হাদিদ, ৫৭:২২</p>
+          <p class="arabic-text text-2xl sm:text-3xl text-right">مَا أَصَابَ مِنْ مُصِيبَةٍ فِي الْأَرْضِ وَلَا فِي أَنْفُسِكُمْ إِلَّا فِي كِتَابٍ مِنْ قَبْلِ أَنْ نَبْرَأَهَا ۚ إِنَّ ذَٰلِكَ عَلَى اللَّهِ يَسِيرٌ</p>
+          <p>বাংলা অর্থ: পৃথিবীতে কিংবা তোমাদের নিজেদের ওপর যে বিপদই আসুক না কেন, তা সংঘটিত করার আগেই তা একটি কিতাবে লিপিবদ্ধ রয়েছে। নিশ্চয়ই এটি আল্লাহর পক্ষে অত্যন্ত সহজ।</p>
+        </div>
+        <p>এই আয়াত তাকদিরের প্রতি ঈমানের একটি গুরুত্বপূর্ণ ভিত্তি তুলে ধরে।</p>
+        <p>আমরা অনেক সময় জীবনের কোনো ঘটনা ঘটার পর বুঝতে পারি না কেন সেটি ঘটল। কিন্তু আল্লাহর জ্ঞান সীমাহীন। অতীত, বর্তমান ও ভবিষ্যৎ—সবকিছুই তাঁর জ্ঞানের অন্তর্ভুক্ত।</p>
+        <p>এখানে তিনটি কিতাবের বিষয়কে পাশাপাশি রাখলে একটি সুন্দর সম্পর্ক পাওয়া যায়:</p>
+
+        <div class="overflow-x-auto border-2 border-black dark:border-white rounded-2xl bg-white dark:bg-black">
+          <table class="w-full text-left border-collapse text-sm sm:text-base">
+            <thead class="bg-black dark:bg-white">
+              <tr>
+                <th class="p-4 border-b border-black dark:border-white">কিতাব</th>
+                <th class="p-4 border-b border-black dark:border-white">মূল বিষয়</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-black/20 dark:divide-white/20">
+              <tr>
+                <td class="p-4 font-semibold">আল্লাহর কিতাব</td>
+                <td class="p-4">মানুষের জন্য হিদায়াত ও নির্দেশনা</td>
+              </tr>
+              <tr>
+                <td class="p-4 font-semibold">আমলনামা</td>
+                <td class="p-4">মানুষ বাস্তবে কী কাজ করছে</td>
+              </tr>
+              <tr>
+                <td class="p-4 font-semibold">তাকদিরের লিখিত বিধান</td>
+                <td class="p-4">সৃষ্টিজগতের ঘটনাপ্রবাহ ও আল্লাহর নির্ধারণ</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="text-xl font-bold pt-4">৪. লাইলাতুল কদর ও ফেরেশতাদের অবতরণ</h3>
+        <p>লাইলাতুল কদরের আলোচনায় ফেরেশতাদের অবতরণের বিষয়টি এসেছে।</p>
+        <p>আল্লাহ বলেন:</p>
+        <div class="border border-black dark:border-white rounded-2xl p-5 space-y-2 bg-white dark:bg-black">
+          <p class="ayah-label text-xs font-bold uppercase">সূরা আল-কদর, ৯৭:৪</p>
+          <p class="arabic-text text-2xl sm:text-3xl text-right">تَنَزَّلُ الْمَلَائِكَةُ وَالرُّوحُ فِيهَا بِإِذْنِ رَبِّهِمْ مِنْ كُلِّ أَمْرٍ</p>
+          <p>বাংলা অর্থ: সে রাতে ফেরেশতাগণ ও রূহ (জিবরাইল) তাদের রবের অনুমতিক্রমে প্রত্যেক কাজের নির্দেশ নিয়ে অবতরণ করেন।</p>
+        </div>
+        <p>এখানে একটি গুরুত্বপূর্ণ বিষয় হলো, ফেরেশতাদের অবতরণ আল্লাহর নির্দেশ ও অনুমতির অধীন।</p>
+        <p>তবে এই আয়াতকে কেবল এক বছরের সমস্ত ঘটনাবলির পূর্ণ তালিকা নাজিল হওয়ার বক্তব্য হিসেবে সীমাবদ্ধ করা ঠিক হবে না। এর ব্যাখ্যায় মুফাসসিরদের আলোচনা রয়েছে।</p>
+        <p>সুতরাং তাকদির, লাওহে মাহফুজ, ফেরেশতাদের দায়িত্ব এবং লাইলাতুল কদরের বিষয়গুলোকে একসঙ্গে বুঝতে হলে কুরআনের অন্যান্য আয়াত ও নির্ভরযোগ্য তাফসিরও অধ্যয়ন করতে হবে।</p>
+
+        <h3 class="text-xl font-bold pt-4">৫. সূরা ইয়াসিন ও সূরা ক্বাফে দুই কিতাবের সম্পর্ক</h3>
+        <p>আল্লাহর কিতাব এবং মানুষের কাজের লিখিত সংরক্ষণ—এই দুটি বিষয় কুরআনের বিভিন্ন জায়গায় পাশাপাশি এসেছে।</p>
+        <p>সূরা ইয়াসিনের দ্বিতীয় আয়াতে আল্লাহ বলেন:</p>
+        <div class="border border-black dark:border-white rounded-2xl p-5 space-y-2 bg-white dark:bg-black">
+          <p class="ayah-label text-xs font-bold uppercase">সূরা ইয়াসিন, ৩৬:২</p>
+          <p class="arabic-text text-2xl sm:text-3xl text-right">وَالْقُرْآنِ الْحَكِيمِ</p>
+          <p>বাংলা অর্থ: প্রজ্ঞাপূর্ণ কুরআনের শপথ।</p>
+        </div>
+        <p>এরপর একই সূরার ১২ নম্বর আয়াতে বলেন:</p>
+        <div class="border border-black dark:border-white rounded-2xl p-5 space-y-2 bg-white dark:bg-black">
+          <p class="ayah-label text-xs font-bold uppercase">সূরা ইয়াসিন, ৩৬:১২</p>
+          <p class="arabic-text text-2xl sm:text-3xl text-right">إِنَّا نَحْنُ نُحْيِي الْمَوْتَىٰ وَنَكْتُبُ مَا قَدَّمُوا وَآثَارَهُمْ ۚ وَكُلَّ شَيْءٍ أَحْصَيْنَاهُ فِي إِمَامٍ مُبِينٍ</p>
+          <p>বাংলা অর্থ: নিশ্চয়ই আমিই মৃতদের জীবিত করি এবং তারা আগে যা পাঠিয়েছে ও তাদের রেখে যাওয়া প্রভাবসমূহ লিখে রাখি। আর প্রতিটি বিষয়ই আমি সুস্পষ্ট কিতাবে সংরক্ষণ করেছি।</p>
+        </div>
+        <p>একই ধরনের বিষয় আমরা সূরা ক্বাফের শুরুতেও দেখতে পাই।</p>
+        <p>আল্লাহ বলেন:</p>
+        <div class="border border-black dark:border-white rounded-2xl p-5 space-y-2 bg-white dark:bg-black">
+          <p class="ayah-label text-xs font-bold uppercase">সূরা ক্বাফ, ৫০:১</p>
+          <p class="arabic-text text-2xl sm:text-3xl text-right">ق ۚ وَالْقُرْآنِ الْمَجِيدِ</p>
+          <p>বাংলা অর্থ: ক্বাফ। শপথ মহিমান্বিত কুরআনের।</p>
+        </div>
+        <p>এরপর চতুর্থ আয়াতে বলেন:</p>
+        <div class="border border-black dark:border-white rounded-2xl p-5 space-y-2 bg-white dark:bg-black">
+          <p class="ayah-label text-xs font-bold uppercase">সূরা ক্বাফ, ৫০:৪</p>
+          <p class="arabic-text text-2xl sm:text-3xl text-right">قَدْ عَلِمْنَا مَا تَنْقُصُ الْأَرْضُ مِنْهُمْ ۖ وَعِنْدَنَا كِتَابٌ حَفِيظٌ</p>
+          <p>বাংলা অর্থ: তাদের দেহ থেকে পৃথিবী কতটুকু ক্ষয় করে, তা আমি অবশ্যই জানি। আর আমার কাছে রয়েছে সংরক্ষিত কিতাব।</p>
+        </div>
+        <p>এখানে একটি গুরুত্বপূর্ণ শিক্ষা পাওয়া যায়।</p>
+        <p>মানুষের কাছে আল্লাহর কিতাব রয়েছে, যা তাকে সঠিক পথ দেখায়। আবার তার প্রতিটি কাজ আল্লাহর জ্ঞানের মধ্যে রয়েছে এবং সংরক্ষিত হচ্ছে।</p>
+        <p>এই দুটি বাস্তবতা আমাদের জীবনের সঙ্গে গভীরভাবে সম্পর্কিত।</p>
+        <p>একদিকে আমরা জানি, কী করা উচিত। অন্যদিকে আমরা যা করছি, তার হিসাবও সংরক্ষিত হচ্ছে।</p>
+        <p>এই উপলব্ধি মানুষের মধ্যে দায়িত্ববোধ ও জবাবদিহির অনুভূতি সৃষ্টি করে।</p>
+      </section>
+
+      <!-- পঞ্চম অধ্যায় -->
+      <section id="sec-ch5" class="space-y-6 pb-10 border-b border-black/25 dark:border-white/25 scroll-mt-20">
+        <div class="space-y-2">
+          <span class="section-badge inline-block px-3 py-1 rounded-full bg-black dark:bg-white text-xs font-bold">পঞ্চম অধ্যায়</span>
+          <h2 class="text-2xl sm:text-3xl font-bold">মাক্কি কুরআনের মূল বিষয়বস্তু: ঈমানের তিনটি ভিত্তির পারস্পরিক সম্পর্ক</h2>
+        </div>
+
+        <p>মাক্কি সূরাগুলো গভীরভাবে অধ্যয়ন করলে দেখা যায়, সেখানে মানুষের ঈমান প্রতিষ্ঠার বিষয়টি বিশেষ গুরুত্ব পেয়েছে।</p>
+        <p>মাক্কি জীবনে নাজিল হওয়া কুরআনের বড় একটি অংশে আল্লাহর পরিচয়, তাঁর সৃষ্টি, আখিরাত, পুনরুত্থান, বিচার এবং ওহির সত্যতা নিয়ে আলোচনা করা হয়েছে।</p>
+        <p>এখানে তিনটি বিষয় একে অপরের সঙ্গে এমনভাবে সম্পর্কিত যে, একটি বিষয় অন্যটির দিকে মানুষকে নিয়ে যায়।</p>
+        <p>যেমন:</p>
+        <ul class="list-disc pl-6 space-y-2">
+          <li>আল্লাহর সৃষ্টি সম্পর্কে চিন্তা করলে স্রষ্টার পরিচয় সামনে আসে।</li>
+          <li>স্রষ্টার পরিচয় বুঝতে পারলে তাঁর প্রতিশ্রুত আখিরাতের প্রতি বিশ্বাস তৈরি হয়।</li>
+          <li>আল্লাহর পরিচয় ও আখিরাতের বাস্তবতা বুঝতে পারলে তাঁর নাজিলকৃত কিতাবের গুরুত্ব উপলব্ধি করা যায়।</li>
+          <li>আবার কুরআন অধ্যয়ন করলে আল্লাহ ও আখিরাত সম্পর্কে বিশ্বাস আরও শক্তিশালী হয়।</li>
+        </ul>
+        <p>অর্থাৎ এই তিনটি বিষয় একটি পারস্পরিক সম্পর্কের মধ্যে আবর্তিত হয়।</p>
+
+        <h3 class="text-xl font-bold pt-4">সূরা ক্বাফে এই কাঠামোর প্রয়োগ</h3>
+        <p>সূরা ক্বাফের প্রধান আলোচ্য বিষয় আখিরাত। অর্থাৎ এখানে দ্বিতীয় ভিত্তিটি বিশেষভাবে গুরুত্ব পেয়েছে।</p>
+        <p>কিন্তু আখিরাতের আলোচনা করতে গিয়ে আল্লাহর পরিচয়, তাঁর অসীম ক্ষমতা, সৃষ্টি এবং কিতাবের বিষয়ও এসেছে।</p>
+        <p>এভাবে একটি বিষয়কে কেন্দ্র করে অন্য বিষয়গুলোও সামনে চলে আসে।</p>
+        <p>এটাই কুরআনের একটি অসাধারণ বৈশিষ্ট্য। কুরআনের সূরাগুলোকে শুধু বিচ্ছিন্ন আয়াতের সমষ্টি হিসেবে না দেখে, সামগ্রিক বিষয়বস্তু ও পারস্পরিক সম্পর্কের আলোকে অধ্যয়ন করলে এর গভীরতা আরও স্পষ্ট হয়।</p>
+      </section>
+
+      <!-- ষষ্ঠ অধ্যায় -->
+      <section id="sec-ch6" class="space-y-6 pb-10 border-b border-black/25 dark:border-white/25 scroll-mt-20">
+        <div class="space-y-2">
+          <span class="section-badge inline-block px-3 py-1 rounded-full bg-black dark:bg-white text-xs font-bold">ষষ্ঠ অধ্যায়</span>
+          <h2 class="text-2xl sm:text-3xl font-bold">ঈমানের পক্ষে তিন ধরনের যুক্তি</h2>
+        </div>
+
+        <p>আমরা ঈমানের যে তিনটি মৌলিক ভিত্তির কথা আলোচনা করলাম, সেগুলো মূলত এমন কিছু বাস্তবতার সঙ্গে সম্পর্কিত, যেগুলো আমরা সাধারণ দুনিয়াবি অভিজ্ঞতার মাধ্যমে সম্পূর্ণভাবে প্রত্যক্ষ করতে পারি না।</p>
+        <p>আমরা আল্লাহকে চোখে দেখিনি। আখিরাতের জীবন প্রত্যক্ষ করিনি। ওহির প্রকৃত উৎস ও অবতরণের সবকিছু আমাদের ইন্দ্রিয়গ্রাহ্য অভিজ্ঞতার মধ্যে নেই।</p>
+        <p>তাহলে প্রশ্ন হলো, মানুষ কীভাবে এসব বিষয়ে বিশ্বাস স্থাপন করবে?</p>
+        <p>এখানে তিন ধরনের যুক্তি বা প্রমাণের বিষয় সামনে আসে।</p>
+
+        <div class="grid sm:grid-cols-3 gap-4">
+          <div class="border-2 border-black dark:border-white rounded-2xl p-5 space-y-1.5 bg-white dark:bg-black">
+            <h4 class="font-bold text-lg">1. Human Nature — ফিতরাহ</h4>
+            <p class="card-kicker text-xs font-semibold uppercase tracking-wide">Evidence inside yourself</p>
+            <p class="text-sm">মানুষের অভ্যন্তরীণ স্বভাব ও জন্মগত প্রবণতা।</p>
+          </div>
+          <div class="border-2 border-black dark:border-white rounded-2xl p-5 space-y-1.5 bg-white dark:bg-black">
+            <h4 class="font-bold text-lg">2. Observe Reality — বাস্তবতা পর্যবেক্ষণ</h4>
+            <p class="card-kicker text-xs font-semibold uppercase tracking-wide">Evidence outside yourself</p>
+            <p class="text-sm">সৃষ্টি, প্রকৃতি এবং ইতিহাস পর্যবেক্ষণের মাধ্যমে পাওয়া প্রমাণ।</p>
+          </div>
+          <div class="border-2 border-black dark:border-white rounded-2xl p-5 space-y-1.5 bg-white dark:bg-black">
+            <h4 class="font-bold text-lg">3. Revelation Itself — ওহি নিজেই</h4>
+            <p class="card-kicker text-xs font-semibold uppercase tracking-wide">Evidence through revelation</p>
+            <p class="text-sm">আল্লাহর নাজিলকৃত কিতাব ও তার বাণীর মাধ্যমে পাওয়া প্রমাণ।</p>
+          </div>
+        </div>
+
+        <p>এই তিনটি বিষয়কে আমরা পর্যায়ক্রমে বুঝব।</p>
+
+        <h3 class="text-xl font-bold pt-4">১. Human Nature: মানুষের ফিতরাহ</h3>
+        <p>ফিতরাহ মানুষের জন্মগত স্বভাব বা সৃষ্টিগত প্রকৃতির সঙ্গে সম্পর্কিত।</p>
+        <p>আল্লাহ বলেন:</p>
+        <div class="border border-black dark:border-white rounded-2xl p-5 space-y-2 bg-white dark:bg-black">
+          <p class="ayah-label text-xs font-bold uppercase">সূরা আর-রূম, ৩০:৩০</p>
+          <p class="arabic-text text-2xl sm:text-3xl text-right">فَأَقِمْ وَجْهَكَ لِلدِّينِ حَنِيفًا ۚ فِطْرَتَ اللَّهِ الَّتِي فَطَرَ النَّاسَ عَلَيْهَا ۚ لَا تَبْدِيلَ لِخَلْقِ اللَّهِ ۚ ذَٰلِكَ الدِّينُ الْقَيِّمُ وَلَٰكِنَّ أَكْثَرَ النَّاسِ لَا يَعْلَمُونَ</p>
+          <p>বাংলা অর্থ: অতএব তুমি একনিষ্ঠভাবে নিজেকে দ্বীনের ওপর প্রতিষ্ঠিত রাখো। আল্লাহর সেই ফিতরাহর অনুসরণ করো, যার ওপর তিনি মানুষকে সৃষ্টি করেছেন। আল্লাহর সৃষ্টির কোনো পরিবর্তন নেই। এটাই সুপ্রতিষ্ঠিত দ্বীন; কিন্তু অধিকাংশ মানুষ জানে না।</p>
+        </div>
+
+        <p>রাসূলুল্লাহ ﷺ বলেছেন:</p>
+        <div class="border-l-4 border-black dark:border-white pl-5 py-3 bg-white dark:bg-black border border-black/20 dark:border-white/20 rounded-r-2xl space-y-2">
+          <p class="arabic-text text-2xl text-right">مَا مِنْ مَوْلُودٍ إِلَّا يُولَدُ عَلَى الْفِطْرَةِ</p>
+          <p>অর্থ: প্রত্যেক নবজাতক ফিতরাতের ওপর জন্মগ্রহণ করে।</p>
+          <p class="text-sm font-semibold">—সহিহ বুখারি ও সহিহ মুসলিমে বর্ণিত হাদিস।</p>
+        </div>
+
+        <p>এখানে ফিতরাহ বলতে মানুষের এমন একটি সৃষ্টিগত প্রকৃতিকে বোঝানো হচ্ছে, যার মধ্যে সত্যকে উপলব্ধি করার এবং আল্লাহর দিকে ফিরে যাওয়ার মৌলিক প্রবণতা রয়েছে।</p>
+        <p>মানুষের মধ্যে কিছু স্বাভাবিক বৈশিষ্ট্য দেখা যায়, যা তাকে নৈতিকতা, সৌন্দর্য, ন্যায়বিচার এবং জীবনের উদ্দেশ্য সম্পর্কে চিন্তা করতে উদ্বুদ্ধ করে।</p>
+
+        <h4 class="text-lg font-bold pt-2">ক. ন্যায়বিচারের অনুভূতি ও ভারসাম্যের প্রতি আকর্ষণ</h4>
+        <p>মানুষের মধ্যে ন্যায়বিচার পাওয়ার একটি স্বাভাবিক আকাঙ্ক্ষা রয়েছে।</p>
+        <p>ধরা যাক, একটি পরিবারে দুটি ছোট শিশু রয়েছে। তাদের দুজনকে কেক দেওয়া হলো। একজনকে বড় টুকরা এবং অন্যজনকে ছোট টুকরা দেওয়া হলো।</p>
+        <p>যে শিশু ছোট টুকরাটি পেল, সে সঙ্গে সঙ্গে প্রতিবাদ করতে পারে—আমাকে ছোট দেওয়া হলো কেন?</p>
+        <p>এই প্রতিবাদের পেছনে রয়েছে ন্যায়বিচার ও সমতার একটি প্রাথমিক অনুভূতি।</p>
+        <p>অর্থাৎ ন্যায়বিচারের ধারণা মানুষের কাছে শুধু শিক্ষাপ্রতিষ্ঠান থেকে শেখা কোনো বিষয় নয়। মানুষের স্বাভাবিক উপলব্ধির মধ্যেও এর ভিত্তি রয়েছে।</p>
+
+        <h4 class="text-lg font-bold pt-2">খ. কৃতজ্ঞতাবোধ: Sense of Gratitude</h4>
+        <p>মানুষ যখন কারও কাছ থেকে উপকার পায়, তখন তার মধ্যে কৃতজ্ঞতা প্রকাশের একটি স্বাভাবিক প্রবণতা তৈরি হয়।</p>
+        <p>কেউ তাকে সাহায্য করলে সে ধন্যবাদ জানাতে চায়। কেউ তার বিপদে পাশে দাঁড়ালে সে তার প্রতি কৃতজ্ঞতা অনুভব করে।</p>
+        <p>এখানে একটি গুরুত্বপূর্ণ প্রশ্ন সামনে আসে:</p>
+        <p>মানুষ যখন তার উপকারকারীর প্রতি কৃতজ্ঞতা প্রকাশ করতে চায়, তখন তার অস্তিত্ব, জীবন, বুদ্ধি, সামর্থ্য এবং অসংখ্য নিয়ামতের জন্য সর্বশ্রেষ্ঠ উপকারকারী আল্লাহর প্রতি কৃতজ্ঞ হওয়া কি তার স্বাভাবিক দায়িত্ব নয়?</p>
+        <p>কুরআন এই উপলব্ধিকে আরও গভীর করে।</p>
+
+        <h4 class="text-lg font-bold pt-2">গ. ভালোবাসা ও সৌন্দর্যের প্রতি আকর্ষণ</h4>
+        <p>মানুষ সুন্দর জিনিস পছন্দ করে। সুন্দর দৃশ্য, সুন্দর আচরণ, সুন্দর কথা এবং সুন্দর পরিবেশ মানুষের হৃদয়ে আনন্দ সৃষ্টি করে।</p>
+        <p>এমনকি কেউ যখন কোনো সুন্দর সৃষ্টি দেখে, তখন তার মধ্যে বিস্ময় ও মুগ্ধতা তৈরি হয়।</p>
+        <p>এই সৌন্দর্যবোধ মানুষকে সৃষ্টিজগতের পেছনে থাকা স্রষ্টার প্রজ্ঞা ও মহিমা নিয়ে চিন্তা করতে উদ্বুদ্ধ করতে পারে।</p>
+
+        <h4 class="text-lg font-bold pt-2">ঘ. লজ্জাবোধ: Shyness and Modesty</h4>
+        <p>মানুষের মধ্যে লজ্জাবোধও একটি গুরুত্বপূর্ণ স্বাভাবিক বৈশিষ্ট্য।</p>
+        <p>কিছু কাজ মানুষ স্বাভাবিকভাবেই অশোভন মনে করে। অন্যের সামনে অনৈতিক কাজ করতে সে সংকোচ অনুভব করে।</p>
+        <p>ইসলাম এই স্বাভাবিক লজ্জাবোধকে সুন্দর চরিত্র ও তাকওয়ার সঙ্গে সম্পর্কিত করে।</p>
+
+        <h4 class="text-lg font-bold pt-2">ঙ. জীবনের উদ্দেশ্য: Purpose and Desire to Accomplish</h4>
+        <p>মানুষ স্বাভাবিকভাবে কোনো উদ্দেশ্য নিয়ে বাঁচতে চায়।</p>
+        <p>সে কিছু অর্জন করতে চায়, নিজের জীবনে অর্থ খুঁজতে চায়, কোনো দায়িত্ব পালন করতে চায়।</p>
+        <p>একজন মানুষ যখন দীর্ঘদিন কোনো অর্থবহ কাজ বা দায়িত্ব থেকে বিচ্ছিন্ন থাকে, তখন তার মধ্যে শূন্যতা তৈরি হতে পারে।</p>
+        <p>এখান থেকে একটি গুরুত্বপূর্ণ প্রশ্ন আসে:</p>
+        <p>মানুষের জীবন কি উদ্দেশ্যহীন? আমাদের অস্তিত্বের পেছনে কি কোনো মহান উদ্দেশ্য নেই?</p>
+        <p>কুরআন এই প্রশ্নের উত্তর দেয় এবং মানুষকে তার সৃষ্টির উদ্দেশ্য সম্পর্কে সচেতন করে।</p>
+        <p>এই সমস্ত বিষয়কে বলা যায় মানুষের অভ্যন্তরীণ উপলব্ধি বা Evidence Inside Yourself।</p>
+        <p>তবে মনে রাখতে হবে, ফিতরাহর এই বৈশিষ্ট্যগুলো প্রত্যেক মানুষের মধ্যে একই মাত্রায় প্রকাশ পায় না। পরিবেশ, শিক্ষা, অভ্যাস ও প্রবৃত্তির প্রভাবেও মানুষের স্বাভাবিক উপলব্ধি আচ্ছন্ন হতে পারে।</p>
+
+        <h3 class="text-xl font-bold pt-4">২. Observe Reality: নিজের বাইরের বাস্তবতা পর্যবেক্ষণ</h3>
+        <p>ঈমানের পক্ষে দ্বিতীয় ধরনের যুক্তি আসে মানুষের বাইরের জগৎ থেকে।</p>
+        <p>এই পৃথিবী, আকাশ, মহাকাশ, প্রাণিজগৎ, প্রকৃতির নিয়ম, জীবন ও মৃত্যু—সবকিছু মানুষের চিন্তার সামনে অসংখ্য প্রশ্ন তুলে ধরে।</p>
+        <p>এখানে মূলত তিনটি বিষয় বিশেষভাবে গুরুত্বপূর্ণ:</p>
+        <ul class="list-disc pl-6 space-y-1.5">
+          <li>Creation — সৃষ্টি।</li>
+          <li>Nature — প্রকৃতি।</li>
+          <li>History — ইতিহাস।</li>
+        </ul>
+        <p>মানুষ নিজের অভ্যন্তরীণ স্বভাব থেকে যেমন বিভিন্ন বিষয় উপলব্ধি করে, তেমনি বাইরের জগৎ পর্যবেক্ষণ করেও বহু সত্যের সন্ধান পায়।</p>
+        <p>আল্লাহর সৃষ্টি সম্পর্কে চিন্তা করলে স্রষ্টার অস্তিত্ব, তাঁর ক্ষমতা ও প্রজ্ঞা সম্পর্কে উপলব্ধি তৈরি হয়।</p>
+        <p>আবার ইতিহাস পর্যবেক্ষণ করলে দেখা যায়, বিভিন্ন জাতি ও সভ্যতা উত্থান-পতনের মধ্য দিয়ে গেছে। অন্যায়, অহংকার ও সীমালঙ্ঘনের পরিণতি সম্পর্কে ইতিহাস মানুষকে শিক্ষা দেয়।</p>
+        <p>এভাবে সৃষ্টি ও ইতিহাস মানুষের সামনে ঈমানের পক্ষে চিন্তা করার উপকরণ তুলে ধরে।</p>
+
+        <h4 class="text-lg font-bold pt-2">ক. প্রকৃতির ভারসাম্য ও মানুষের দায়িত্ব</h4>
+        <p>সূরা আর-রহমানে আল্লাহ বলেন:</p>
+        <div class="border border-black dark:border-white rounded-2xl p-5 space-y-2 bg-white dark:bg-black">
+          <p class="ayah-label text-xs font-bold uppercase">সূরা আর-রহমান, ৫৫:৭–৯</p>
+          <p class="arabic-text text-2xl sm:text-3xl text-right">وَالسَّمَاءَ رَفَعَهَا وَوَضَعَ الْمِيزَانَ ۝ أَلَّا تَطْغَوْا فِي الْمِيزَانِ ۝ وَأَقِيمُوا الْوَزْنَ بِالْقِسْطِ وَلَا تُخْسِرُوا الْمِيزَانَ</p>
+          <p>বাংলা অর্থ: আর তিনি আকাশকে সমুন্নত করেছেন এবং স্থাপন করেছেন ভারসাম্য; যাতে তোমরা ভারসাম্যের সীমা লঙ্ঘন না করো। তোমরা ন্যায়সংগতভাবে ওজন প্রতিষ্ঠা করো এবং ওজনে কম দিও না।</p>
+        </div>
+        <p>এই আয়াতগুলোতে আল্লাহ সৃষ্টি ও মানুষের নৈতিক দায়িত্বের মধ্যে একটি গভীর সম্পর্ক তুলে ধরেছেন।</p>
+        <p>আকাশের বিশাল ব্যবস্থা, প্রকৃতির নিয়ম, সূর্য ও চাঁদের নির্ধারিত গতিপথ—এসব আমাদের সামনে আল্লাহর সৃষ্টির শৃঙ্খলা ও ভারসাম্যের নিদর্শন তুলে ধরে।</p>
+        <p>অন্যদিকে মানুষের দায়িত্ব হলো নিজের জীবন ও সমাজে ন্যায়বিচার এবং ভারসাম্য প্রতিষ্ঠা করা।</p>
+        <p>যে ব্যক্তি ওজনে কম দেয়, অন্যের অধিকার নষ্ট করে কিংবা সমাজে অন্যায় প্রতিষ্ঠা করে, সে এই নৈতিক ভারসাম্য নষ্ট করে।</p>
+        <p>অতএব সৃষ্টি পর্যবেক্ষণ এবং মানুষের নৈতিক দায়িত্ব—দুটি বিষয় এখানে একে অপরের সঙ্গে যুক্ত।</p>
+
+        <h4 class="text-lg font-bold pt-2">খ. নিজের ভেতর ও বাইরের জগতে আল্লাহর নিদর্শন</h4>
+        <p>আল্লাহ বলেন:</p>
+        <div class="border border-black dark:border-white rounded-2xl p-5 space-y-2 bg-white dark:bg-black">
+          <p class="ayah-label text-xs font-bold uppercase">সূরা ফুসসিলাত, ৪১:৫৩</p>
+          <p class="arabic-text text-2xl sm:text-3xl text-right">سَنُرِيهِمْ آيَاتِنَا فِي الْآفَاقِ وَفِي أَنْفُسِهِمْ حَتَّىٰ يَتَبَيَّنَ لَهُمْ أَنَّهُ الْحَقُّ ۗ أَوَلَمْ يَكْفِ بِرَبِّكَ أَنَّهُ عَلَىٰ كُلِّ شَيْءٍ شَهِيدٌ</p>
+          <p>বাংলা অর্থ: অচিরেই আমি তাদের আমার নিদর্শনাবলি দেখাব দিগন্তে এবং তাদের নিজেদের মধ্যেও, যতক্ষণ না তাদের কাছে স্পষ্ট হয়ে যায় যে, এটিই সত্য। তোমার রব যে সবকিছুর ওপর সাক্ষী, তা কি যথেষ্ট নয়?</p>
+        </div>
+        <p>এই আয়াতে দুটি গুরুত্বপূর্ণ বিষয় এসেছে:</p>
+        <ol class="list-decimal pl-6 space-y-1.5">
+          <li><span class="arabic-text text-xl">فِي الْآفَاقِ</span> — দিগন্তে বা বাইরের জগতে।</li>
+          <li><span class="arabic-text text-xl">وَفِي أَنْفُسِهِمْ</span> — তাদের নিজেদের মধ্যে।</li>
+        </ol>
+        <p>অর্থাৎ মানুষের বাইরের জগৎ এবং নিজের অস্তিত্ব—উভয় জায়গাতেই আল্লাহর নিদর্শন রয়েছে।</p>
+        <p>এটি আমাদের আগের দুটি যুক্তির সঙ্গে মিলে যায়।</p>
+        <ul class="list-disc pl-6 space-y-1.5">
+          <li>মানুষের ফিতরাহ হলো নিজের ভেতরের উপলব্ধি।</li>
+          <li>সৃষ্টি ও ইতিহাস হলো নিজের বাইরের বাস্তবতা।</li>
+        </ul>
+        <p>আল্লাহ মানুষকে এই দুই জগতের নিদর্শন পর্যবেক্ষণ করতে উদ্বুদ্ধ করছেন।</p>
+
+        <h3 class="text-xl font-bold pt-4">৩. Revelation Itself: ওহি নিজেই একটি প্রমাণ</h3>
+        <p>ঈমানের পক্ষে তৃতীয় যুক্তিটি হলো আল্লাহর নাজিলকৃত ওহি।</p>
+        <p>যে ব্যক্তি আল্লাহর অস্তিত্ব ও সৃষ্টিজগতের নিদর্শন সম্পর্কে চিন্তা করে, তার কাছে আল্লাহর বাণী একটি অত্যন্ত গুরুত্বপূর্ণ প্রমাণ হিসেবে সামনে আসে।</p>
+        <p>কুরআন শুধু একটি পাঠ্যবই নয়; এটি আল্লাহর পক্ষ থেকে মানুষের জন্য নাজিলকৃত হিদায়াত।</p>
+        <p>মানুষ যখন কুরআন বুঝে পড়ে, তখন তার সামনে আল্লাহর পরিচয়, সৃষ্টির উদ্দেশ্য, আখিরাতের বাস্তবতা, নৈতিকতা এবং জীবন পরিচালনার নির্দেশনা স্পষ্ট হয়ে ওঠে।</p>
+        <p>এভাবে কুরআনের অধ্যয়ন মানুষের ঈমানকে আরও শক্তিশালী করে।</p>
+        <p>এখানে তিনটি যুক্তি একসঙ্গে কাজ করে:</p>
+
+        <div class="overflow-x-auto border-2 border-black dark:border-white rounded-2xl bg-white dark:bg-black">
+          <table class="w-full text-left border-collapse text-sm sm:text-base">
+            <thead class="bg-black dark:bg-white">
+              <tr>
+                <th class="p-4 border-b border-black dark:border-white">যুক্তি</th>
+                <th class="p-4 border-b border-black dark:border-white">উৎস</th>
+                <th class="p-4 border-b border-black dark:border-white">মানুষকে কী নিয়ে চিন্তা করায়</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-black/20 dark:divide-white/20">
+              <tr>
+                <td class="p-4 font-semibold">ফিতরাহ</td>
+                <td class="p-4">নিজের অভ্যন্তরীণ প্রকৃতি</td>
+                <td class="p-4">সত্য, ন্যায়বিচার, কৃতজ্ঞতা ও উদ্দেশ্য</td>
+              </tr>
+              <tr>
+                <td class="p-4 font-semibold">বাস্তবতা পর্যবেক্ষণ</td>
+                <td class="p-4">সৃষ্টি, প্রকৃতি ও ইতিহাস</td>
+                <td class="p-4">স্রষ্টা, ক্ষমতা, প্রজ্ঞা ও জবাবদিহি</td>
+              </tr>
+              <tr>
+                <td class="p-4 font-semibold">ওহি</td>
+                <td class="p-4">আল্লাহর নাজিলকৃত বাণী</td>
+                <td class="p-4">স্রষ্টার পরিচয়, হিদায়াত ও আখিরাত</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>এই তিনটি বিষয় পরস্পরকে শক্তিশালী করে।</p>
+      </section>
+
+      <!-- সপ্তম অধ্যায় -->
+      <section id="sec-ch7" class="space-y-6 pb-10 border-b border-black/25 dark:border-white/25 scroll-mt-20">
+        <div class="space-y-2">
+          <span class="section-badge inline-block px-3 py-1 rounded-full bg-black dark:bg-white text-xs font-bold">সপ্তম অধ্যায়</span>
+          <h2 class="text-2xl sm:text-3xl font-bold">ঈমানের যুক্তির দুটি দিক: বুদ্ধি ও হৃদয়</h2>
+        </div>
+
+        <p>এখানে আরও একটি গভীর বিষয় রয়েছে।</p>
+        <p>ঈমানের পক্ষে যে তিন ধরনের যুক্তির কথা আমরা আলোচনা করলাম, প্রতিটির দুটি দিক রয়েছে।</p>
+        <p>একটি হলো Intellectual Dimension, অর্থাৎ বুদ্ধিবৃত্তিক দিক।</p>
+        <p>অন্যটি হলো Spiritual Dimension, অর্থাৎ আত্মিক ও হৃদয়গত দিক।</p>
+        <p>একটি মুদ্রার যেমন দুটি পিঠ থাকে, তেমনি মানুষের উপলব্ধিরও দুটি গুরুত্বপূর্ণ দিক রয়েছে।</p>
+
+        <h3 class="text-xl font-bold pt-2">১. বুদ্ধিবৃত্তিক উপলব্ধি</h3>
+        <p>মানুষ যখন কোনো বিষয় বিশ্লেষণ করে, যুক্তি প্রয়োগ করে এবং বিভিন্ন তথ্যের মধ্যে সম্পর্ক খুঁজে বের করে, তখন তার বুদ্ধিবৃত্তিক উপলব্ধি তৈরি হয়।</p>
+        <p>যেমন কেউ যখন মহাকাশ, গ্যালাক্সি, পৃথিবীর গঠন এবং প্রকৃতির নিয়ম সম্পর্কে অধ্যয়ন করে, তখন সে বুঝতে পারে যে সৃষ্টিজগতের মধ্যে অসাধারণ শৃঙ্খলা ও নিয়ম রয়েছে।</p>
+        <p>সে প্রশ্ন করে:</p>
+        <ul class="list-disc pl-6 space-y-1.5">
+          <li>এই বিশাল মহাবিশ্ব কীভাবে সৃষ্টি হলো?</li>
+          <li>প্রকৃতির নিয়মগুলো এত সুসংবদ্ধ কেন?</li>
+          <li>জীবনের জটিল ব্যবস্থা কীভাবে তৈরি হলো?</li>
+          <li>এই সৃষ্টির পেছনে কি কোনো প্রজ্ঞাময় স্রষ্টা নেই?</li>
+        </ul>
+        <p>এগুলো বুদ্ধিবৃত্তিক চিন্তার বিষয়।</p>
+
+        <h3 class="text-xl font-bold pt-4">২. হৃদয়গত ও আত্মিক উপলব্ধি</h3>
+        <p>একই সৃষ্টি পর্যবেক্ষণ করে মানুষের হৃদয়ে বিস্ময়, শ্রদ্ধা, ভালোবাসা এবং স্রষ্টার মহিমা উপলব্ধির অনুভূতি তৈরি হতে পারে।</p>
+        <p>কেউ যখন রাতের আকাশের দিকে তাকায়, অসংখ্য নক্ষত্র দেখে এবং মহাবিশ্বের বিশালতা অনুভব করে, তখন তার মনে প্রশ্ন জাগে—এত বিশাল সৃষ্টি কে সৃষ্টি করেছেন?</p>
+        <p>এই উপলব্ধি শুধু বুদ্ধির মধ্যে সীমাবদ্ধ থাকে না। এটি হৃদয়কে প্রভাবিত করে।</p>
+        <p>সে নিজের ক্ষুদ্রতা উপলব্ধি করে। স্রষ্টার মহিমার সামনে নিজের অসহায়ত্ব বুঝতে পারে।</p>
+        <p>এভাবেই একই সৃষ্টি মানুষের বুদ্ধি ও হৃদয়—উভয়কে সম্বোধন করে।</p>
+
+        <h3 class="text-xl font-bold pt-4">৩. মানুষের পরিবর্তনে বুদ্ধি ও হৃদয়ের সমন্বয়</h3>
+        <p>এখানে আগের চিকিৎসকের উদাহরণটি আবার স্মরণ করা যেতে পারে।</p>
+        <p>একজন হৃদরোগ বিশেষজ্ঞ জানেন, ধূমপান হৃদযন্ত্রের জন্য ক্ষতিকর। তাঁর কাছে বৈজ্ঞানিক তথ্য রয়েছে। কিন্তু তিনি নিজেই ধূমপান করেন।</p>
+        <p>কেন?</p>
+        <p>কারণ, মানুষের আচরণ শুধু তথ্য ও যুক্তি দিয়ে নিয়ন্ত্রিত হয় না। তার পছন্দ, আকর্ষণ, অভ্যাস, আবেগ ও প্রবৃত্তিও আচরণকে প্রভাবিত করে।</p>
+        <p>অর্থাৎ বুদ্ধি কোনো বিষয়কে সঠিক বলে বুঝলেও হৃদয়ের আকর্ষণ ও অভ্যাসের কারণে মানুষ অনেক সময় সেই অনুযায়ী কাজ করতে পারে না।</p>
+        <p>এখান থেকে আমরা বুঝতে পারি, মানুষের পরিবর্তনের জন্য বুদ্ধিবৃত্তিক উপলব্ধির পাশাপাশি হৃদয়ের পরিবর্তনও প্রয়োজন।</p>
+        <p>কুরআন এই দুই দিককেই সম্বোধন করে।</p>
+        <p>একদিকে আল্লাহ সৃষ্টি সম্পর্কে চিন্তা করতে বলেন:</p>
+
+        <div class="border border-black dark:border-white rounded-2xl p-5 space-y-2 bg-white dark:bg-black">
+          <p class="ayah-label text-xs font-bold uppercase">সূরা আল-মুলক, ৬৭:৩–৪</p>
+          <p class="arabic-text text-2xl sm:text-3xl text-right">الَّذِي خَلَقَ سَبْعَ سَمَاوَاتٍ طِبَاقًا ۖ مَا تَرَىٰ فِي خَلْقِ الرَّحْمَٰنِ مِنْ تَفَاوُتٍ ۖ فَارْجِعِ الْبَصَرَ هَلْ تَرَىٰ مِنْ فُطُورٍ</p>
+          <p>বাংলা অর্থ: যিনি স্তরে স্তরে সাত আসমান সৃষ্টি করেছেন। দয়াময়ের সৃষ্টিতে তুমি কোনো অসামঞ্জস্য দেখতে পাবে না। আবার দৃষ্টি ফেরাও, কোনো ত্রুটি দেখতে পাও কি?</p>
+        </div>
+
+        <p>অন্যদিকে আল্লাহ জান্নাত ও জাহান্নামের বর্ণনা দিয়ে মানুষের আশা ও ভয়কে জাগ্রত করেন।</p>
+        <p>এভাবে কুরআন মানুষের বুদ্ধিকে চিন্তা করতে শেখায় এবং হৃদয়কে আল্লাহর দিকে ফিরিয়ে আনে।</p>
+        <p>ঈমানের পূর্ণ উপলব্ধির জন্য চিন্তা ও আত্মিক অনুভূতির সমন্বয় প্রয়োজন।</p>
+      </section>
+
+      <!-- অষ্টম অধ্যায় -->
+      <section id="sec-ch8" class="space-y-6 pb-10 border-b border-black/25 dark:border-white/25 scroll-mt-20">
+        <div class="space-y-2">
+          <span class="section-badge inline-block px-3 py-1 rounded-full bg-black dark:bg-white text-xs font-bold">অষ্টম অধ্যায়</span>
+          <h2 class="text-2xl sm:text-3xl font-bold">সূরা ক্বাফের প্রথম পাঁচ আয়াত: ঈমান, পুনরুত্থান ও মানুষের অন্তর্দ্বন্দ্ব</h2>
+        </div>
+
+        <p>এতক্ষণ আমরা ঈমানের তিনটি ভিত্তি এবং সেই বিশ্বাসে উপনীত হওয়ার তিন ধরনের যুক্তি সম্পর্কে আলোচনা করেছি।</p>
+        <p>এবার আমরা এই কাঠামো সামনে রেখে সূরা ক্বাফের প্রথম পাঁচটি আয়াত অধ্যয়ন করব।</p>
+        <p>এখানে লক্ষণীয় বিষয় হলো, সূরার শুরুতেই আল্লাহ মানুষের সামনে কুরআনের মহিমা, রাসূলের আগমন, মৃত্যুর পর পুনরুত্থান এবং সত্য প্রত্যাখ্যানকারীদের মানসিক অবস্থার বিষয় তুলে ধরেছেন।</p>
+
+        <h3 class="text-xl font-bold pt-2">প্রথম আয়াত: মহিমান্বিত কুরআনের শপথ</h3>
+        <div class="border border-black dark:border-white rounded-2xl p-5 space-y-2 bg-white dark:bg-black">
+          <p class="ayah-label text-xs font-bold uppercase">সূরা ক্বাফ, ৫০:১</p>
+          <p class="arabic-text text-2xl sm:text-3xl text-right">ق ۚ وَالْقُرْآنِ الْمَجِيدِ</p>
+          <p class="text-sm font-semibold">বাংলা অর্থ</p>
+          <p>ক্বাফ। শপথ মহিমান্বিত কুরআনের।</p>
+        </div>
+        <p>সূরার প্রথমেই আল্লাহ একটি বিচ্ছিন্ন আরবি হরফ 'ক্বাফ' উল্লেখ করেছেন। এরপর মহিমান্বিত কুরআনের শপথ করেছেন।</p>
+        <p>এখানে আল্লাহ কুরআনের মর্যাদা ও মহিমার প্রতি আমাদের দৃষ্টি আকর্ষণ করছেন।</p>
+        <p>আমরা যে কিতাব পড়ছি, এটি সাধারণ কোনো বই নয়। এটি আল্লাহর পক্ষ থেকে নাজিলকৃত মহিমান্বিত বাণী।</p>
+        <p>এই আয়াত আমাদের তৃতীয় বিশ্বাসের ভিত্তি—ওহির প্রতি ঈমানের কথা স্মরণ করিয়ে দেয়।</p>
+        <p>কুরআনকে শুধু তিলাওয়াতের জন্য নয়, বরং এর বক্তব্য, উদ্দেশ্য ও নির্দেশনা বোঝার জন্যও আমাদের কাছে ফিরে যেতে হবে।</p>
+
+        <h3 class="text-xl font-bold pt-4">দ্বিতীয় আয়াত: মানুষের মধ্য থেকে রাসূল আসায় বিস্ময়</h3>
+        <div class="border border-black dark:border-white rounded-2xl p-5 space-y-2 bg-white dark:bg-black">
+          <p class="ayah-label text-xs font-bold uppercase">সূরা ক্বাফ, ৫০:২</p>
+          <p class="arabic-text text-2xl sm:text-3xl text-right">بَلْ عَجِبُوا أَنْ جَاءَهُمْ مُنْذِرٌ مِنْهُمْ فَقَالَ الْكَافِرُونَ هَٰذَا شَيْءٌ عَجِيبٌ</p>
+          <p class="text-sm font-semibold">বাংলা অর্থ</p>
+          <p>বরং তারা বিস্মিত হয়েছে যে, তাদেরই মধ্য থেকে একজন সতর্ককারী তাদের কাছে এসেছেন। অতঃপর অবিশ্বাসীরা বলেছে, এটি তো এক বিস্ময়কর ব্যাপার!</p>
+        </div>
+        <p>এখানে আল্লাহ একটি বিশেষ মানসিকতার কথা প্রকাশ করেছেন।</p>
+        <p>রাসূলুল্লাহ ﷺ তাদেরই সমাজের একজন মানুষ ছিলেন। তিনি তাদের ভাষায় কথা বলতেন, তাদের সঙ্গে বসবাস করতেন এবং তাদের জীবনযাত্রা সম্পর্কে জানতেন।</p>
+        <p>কিন্তু যখন সেই পরিচিত সমাজের মধ্য থেকেই একজন মানুষ আল্লাহর পক্ষ থেকে সতর্ককারী হিসেবে এলেন, তখন তারা বিস্ময় প্রকাশ করল।</p>
+        <p>কেন?</p>
+        <p>মানুষের মধ্যে অনেক সময় এমন একটি প্রবণতা দেখা যায় যে, সে অন্য কারও কর্তৃত্ব বা নির্দেশনা সহজে গ্রহণ করতে চায় না। বিশেষত সেই ব্যক্তি যদি তার পরিচিত সমাজেরই কেউ হন, তাহলে তার নির্দেশনা গ্রহণের ক্ষেত্রে অহংকার বা বিরোধিতা তৈরি হতে পারে।</p>
+        <p>তবে আয়াতের বক্তব্য শুধু সাধারণ মানবিক প্রতিক্রিয়া নয়; এখানে অবিশ্বাসীদের রাসূলের নবুয়ত অস্বীকার করার মনোভাবও প্রকাশ পেয়েছে।</p>
+        <p>এটি আমাদের শেখায়, সত্যকে গ্রহণ করার পথে মানুষের অহংকার, সামাজিক অবস্থান ও পূর্বধারণা বাধা হয়ে দাঁড়াতে পারে।</p>
+
+        <h3 class="text-xl font-bold pt-4">তৃতীয় আয়াত: মাটিতে মিশে যাওয়ার পর কি আবার জীবিত হওয়া সম্ভব?</h3>
+        <div class="border border-black dark:border-white rounded-2xl p-5 space-y-2 bg-white dark:bg-black">
+          <p class="ayah-label text-xs font-bold uppercase">সূরা ক্বাফ, ৫০:৩</p>
+          <p class="arabic-text text-2xl sm:text-3xl text-right">أَئِذَا مِتْنَا وَكُنَّا تُرَابًا ۚ ذَٰلِكَ رَجْعٌ بَعِيدٌ</p>
+          <p class="text-sm font-semibold">বাংলা অর্থ</p>
+          <p>আমরা যখন মারা যাব এবং মাটিতে পরিণত হব, তখনও কি (পুনরুত্থিত হব)? এ তো অনেক দূরের প্রত্যাবর্তন!</p>
+        </div>
+        <p>এখানে অবিশ্বাসীরা মৃত্যুর পর পুনরুত্থানের বিষয়টি নিয়ে প্রশ্ন তুলছে।</p>
+        <p>তাদের যুক্তি হলো, মানুষ মারা যাওয়ার পর তার দেহ মাটির সঙ্গে মিশে যায়। সময়ের সঙ্গে সঙ্গে দেহের আকৃতি ও পরিচিত বৈশিষ্ট্য হারিয়ে যায়। তাহলে সেই মানুষকে আবার কীভাবে জীবিত করা সম্ভব?</p>
+        <p>এটি মূলত আখিরাতের প্রতি ঈমানের বিরুদ্ধে তাদের আপত্তি।</p>
+        <p>তাদের কাছে পুনরুত্থান একটি অসম্ভব বা অবিশ্বাস্য বিষয় বলে মনে হচ্ছে।</p>
+        <p>কিন্তু এখানে একটি মৌলিক বিষয় চিন্তা করা প্রয়োজন।</p>
+        <p>যিনি প্রথমবার মানুষকে অস্তিত্বহীন অবস্থা থেকে সৃষ্টি করেছেন, তাঁর জন্য দ্বিতীয়বার সৃষ্টি করা কি অসম্ভব?</p>
+        <p>মানুষ নিজের সীমিত জ্ঞান ও অভিজ্ঞতার ভিত্তিতে কোনো বিষয়কে অসম্ভব মনে করতে পারে। কিন্তু আল্লাহর ক্ষমতা মানুষের সীমাবদ্ধতার মধ্যে আবদ্ধ নয়।</p>
+        <p>এখানেই মানুষের বুদ্ধিবৃত্তিক সীমাবদ্ধতা এবং আল্লাহর অসীম ক্ষমতার মধ্যে পার্থক্য রয়েছে।</p>
+
+        <h3 class="text-xl font-bold pt-4">চতুর্থ আয়াত: আল্লাহ সবকিছু জানেন এবং সংরক্ষণ করেন</h3>
+        <div class="border border-black dark:border-white rounded-2xl p-5 space-y-2 bg-white dark:bg-black">
+          <p class="ayah-label text-xs font-bold uppercase">সূরা ক্বাফ, ৫০:৪</p>
+          <p class="arabic-text text-2xl sm:text-3xl text-right">قَدْ عَلِمْنَا مَا تَنْقُصُ الْأَرْضُ مِنْهُمْ ۖ وَعِنْدَنَا كِتَابٌ حَفِيظٌ</p>
+          <p class="text-sm font-semibold">বাংলা অর্থ</p>
+          <p>তাদের দেহ থেকে পৃথিবী যা কিছু ক্ষয় করে, তা আমি অবশ্যই জানি। আর আমার কাছে রয়েছে সংরক্ষিত কিতাব।</p>
+        </div>
+        <p>এখানে আল্লাহ অবিশ্বাসীদের প্রশ্নের জবাব দিচ্ছেন।</p>
+        <p>মানুষের দেহ মাটির সঙ্গে মিশে যায়। পৃথিবী তার দেহের বিভিন্ন অংশ ক্ষয় করে ফেলে। মানুষের চোখে মনে হতে পারে, সেই ব্যক্তির অস্তিত্বের আর কোনো চিহ্ন অবশিষ্ট নেই।</p>
+        <p>কিন্তু আল্লাহর জ্ঞান থেকে কোনো কিছু হারিয়ে যায় না।</p>
+        <p>মানুষের দেহের কোন অংশ কোথায় গেল, পৃথিবী কী পরিমাণ ক্ষয় করল এবং মানুষের পরিচয় ও অস্তিত্বের সঙ্গে সম্পর্কিত সবকিছুই আল্লাহর জ্ঞানের মধ্যে রয়েছে।</p>
+        <p>আল্লাহর কাছে রয়েছে সংরক্ষিত কিতাব।</p>
+        <p>এখানে আগের অধ্যায়ে আলোচনা করা বিষয়টি আবার সামনে আসে—আল্লাহর জ্ঞান, সংরক্ষণ এবং মানুষের পুনরুত্থান।</p>
+        <p>মানুষের কাছে কোনো কিছু হারিয়ে যাওয়া মানেই আল্লাহর কাছে তা হারিয়ে যাওয়া নয়।</p>
+        <p>আমাদের জ্ঞান সীমিত; কিন্তু আল্লাহর জ্ঞান সীমাহীন।</p>
+        <p>এই আয়াতের ব্যাখ্যায় মানুষের শরীরের একটি বিশেষ হাড় কখনো ক্ষয় হয় না—এমন একটি বৈজ্ঞানিক দাবি অনেকে উল্লেখ করেন। এ প্রসঙ্গে একটি সতর্কতা প্রয়োজন: পুনরুত্থানসংক্রান্ত সহিহ হাদিসে 'আজবুয-যানাব' বা মেরুদণ্ডের শেষ প্রান্তের হাড়ের উল্লেখ রয়েছে। কিন্তু আধুনিক বিজ্ঞানে সেটি সব পরিস্থিতিতে কখনোই ক্ষয় হয় না—এমন সার্বজনীন দাবি প্রতিষ্ঠিত ধরে নেওয়া ঠিক নয়।</p>
+        <p>কুরআনের বক্তব্য বোঝার জন্য অনিশ্চিত বৈজ্ঞানিক দাবির ওপর নির্ভর করার প্রয়োজন নেই। আল্লাহর অসীম জ্ঞান ও ক্ষমতাই এখানে মূল বিষয়।</p>
+
+        <h3 class="text-xl font-bold pt-4">পঞ্চম আয়াত: সত্য প্রত্যাখ্যান এবং সংশয়ের মধ্যে বসবাস</h3>
+        <div class="border border-black dark:border-white rounded-2xl p-5 space-y-2 bg-white dark:bg-black">
+          <p class="ayah-label text-xs font-bold uppercase">সূরা ক্বাফ, ৫০:৫</p>
+          <p class="arabic-text text-2xl sm:text-3xl text-right">بَلْ كَذَّبُوا بِالْحَقِّ لَمَّا جَاءَهُمْ فَهُمْ فِي أَمْرٍ مَرِيجٍ</p>
+          <p class="text-sm font-semibold">বাংলা অর্থ</p>
+          <p>বরং তাদের কাছে সত্য আসার পর তারা তা প্রত্যাখ্যান করেছে। ফলে তারা বিভ্রান্তিকর ও অস্থির অবস্থায় রয়েছে।</p>
+        </div>
+        <p>এখানে আল্লাহ তাদের প্রকৃত অবস্থার কথা প্রকাশ করেছেন।</p>
+        <p>তাদের সামনে সত্য এসেছে। কিন্তু তারা সেটিকে গ্রহণ করেনি। তারা রাসূলের বার্তা প্রত্যাখ্যান করেছে এবং পুনরুত্থানের বিষয়টি অস্বীকার করেছে।</p>
+        <p>কিন্তু সত্য প্রত্যাখ্যান করলেই সত্য মিথ্যা হয়ে যায় না।</p>
+        <p>মানুষ অনেক সময় নিজের প্রবৃত্তি, অহংকার, সামাজিক অবস্থান কিংবা পূর্বধারণার কারণে সত্যকে গ্রহণ করতে চায় না।</p>
+        <p>এখানে তাদের অবস্থাকে <span class="arabic-text text-xl">فَهُمْ فِي أَمْرٍ مَرِيجٍ</span> বলে বর্ণনা করা হয়েছে। অর্থাৎ তারা একটি অস্থির, বিভ্রান্তিকর ও জটিল অবস্থার মধ্যে রয়েছে।</p>
+        <p>এই আয়াত আমাদের নিজের জীবন সম্পর্কেও একটি গুরুত্বপূর্ণ প্রশ্ন করতে শেখায়:</p>
+        <p class="font-semibold">আমি কি সত্যকে সত্য হিসেবে গ্রহণ করছি, নাকি নিজের পছন্দ ও প্রবৃত্তির কারণে কোনো সত্যকে এড়িয়ে যাচ্ছি?</p>
+        <p>কখনো কখনো মানুষ নিজের ভেতরে সত্যের উপলব্ধি থাকা সত্ত্বেও তা অনুসরণ করে না। তার জানা এবং তার কাজের মধ্যে একটি বিরোধ তৈরি হয়।</p>
+        <p>এখানেই ফিতরাহ, বুদ্ধিবৃত্তিক উপলব্ধি এবং আত্মিক অবস্থার বিষয়গুলো সামনে আসে।</p>
+      </section>
+
+      <!-- নবম অধ্যায় -->
+      <section id="sec-ch9" class="space-y-6 pb-10 border-b border-black/25 dark:border-white/25 scroll-mt-20">
+        <div class="space-y-2">
+          <span class="section-badge inline-block px-3 py-1 rounded-full bg-black dark:bg-white text-xs font-bold">নবম অধ্যায়</span>
+          <h2 class="text-2xl sm:text-3xl font-bold">সূরা ক্বাফের প্রথম পাঁচ আয়াতের সমন্বিত শিক্ষা</h2>
+        </div>
+
+        <p>প্রথম পাঁচটি আয়াত একসঙ্গে পড়লে আমরা একটি ধারাবাহিক বক্তব্য দেখতে পাই।</p>
+
+        <div class="overflow-x-auto border-2 border-black dark:border-white rounded-2xl bg-white dark:bg-black">
+          <table class="w-full text-left border-collapse text-sm sm:text-base">
+            <thead class="bg-black dark:bg-white">
+              <tr>
+                <th class="p-4 border-b border-black dark:border-white">আয়াত</th>
+                <th class="p-4 border-b border-black dark:border-white">মূল বিষয়</th>
+                <th class="p-4 border-b border-black dark:border-white">ঈমানের সঙ্গে সম্পর্ক</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-black/20 dark:divide-white/20">
+              <tr>
+                <td class="p-4 font-bold">১</td>
+                <td class="p-4">মহিমান্বিত কুরআন</td>
+                <td class="p-4">ওহির প্রতি ঈমান</td>
+              </tr>
+              <tr>
+                <td class="p-4 font-bold">২</td>
+                <td class="p-4">রাসূলের আগমন ও মানুষের আপত্তি</td>
+                <td class="p-4">রাসূল ও ওহির সত্যতা</td>
+              </tr>
+              <tr>
+                <td class="p-4 font-bold">৩</td>
+                <td class="p-4">মৃত্যুর পর পুনরুত্থান নিয়ে আপত্তি</td>
+                <td class="p-4">আখিরাতের প্রতি ঈমান</td>
+              </tr>
+              <tr>
+                <td class="p-4 font-bold">৪</td>
+                <td class="p-4">আল্লাহর জ্ঞান ও সংরক্ষণ</td>
+                <td class="p-4">আল্লাহর ক্ষমতা ও জ্ঞান</td>
+              </tr>
+              <tr>
+                <td class="p-4 font-bold">৫</td>
+                <td class="p-4">সত্য প্রত্যাখ্যান</td>
+                <td class="p-4">মানুষের বিশ্বাস ও অন্তর্দ্বন্দ্ব</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>এখানে সূরার শুরুতেই ঈমানের তিনটি ভিত্তি বিভিন্নভাবে সামনে চলে এসেছে।</p>
+        <p>প্রথম আয়াতে কুরআন, দ্বিতীয় আয়াতে রাসূল এবং তৃতীয় আয়াতে আখিরাতের বিষয় এসেছে। চতুর্থ আয়াতে আল্লাহর জ্ঞান ও ক্ষমতার বিষয় এসেছে। পঞ্চম আয়াতে সত্য প্রত্যাখ্যানকারী মানুষের অবস্থার কথা এসেছে।</p>
+        <p>এভাবে সূরা ক্বাফ আমাদের সামনে একটি পূর্ণাঙ্গ চিন্তার কাঠামো তৈরি করছে।</p>
+        <p>এটি শুধু কয়েকটি আয়াতের অনুবাদ নয়; বরং মানুষের বিশ্বাস, যুক্তি, উপলব্ধি এবং আত্মিক অবস্থাকে একসঙ্গে সম্বোধন করছে।</p>
+      </section>
+
+      <!-- দশম অধ্যায় -->
+      <section id="sec-ch10" class="space-y-6 pb-10 border-b border-black/25 dark:border-white/25 scroll-mt-20">
+        <div class="space-y-2">
+          <span class="section-badge inline-block px-3 py-1 rounded-full bg-black dark:bg-white text-xs font-bold">দশম অধ্যায়</span>
+          <h2 class="text-2xl sm:text-3xl font-bold">কুরআনের সঙ্গে সম্পর্ক: তথ্য থেকে ঈমানের রূপান্তর</h2>
+        </div>
+
+        <p>আমরা এতক্ষণ যে বিষয়গুলো আলোচনা করেছি, সেগুলোকে আবার এক জায়গায় নিয়ে আসা প্রয়োজন।</p>
+        <p>আমাদের বিশ্বাসের তিনটি মৌলিক ভিত্তি:</p>
+        <ul class="list-disc pl-6 space-y-1.5">
+          <li>আল্লাহর প্রতি ঈমান।</li>
+          <li>আখিরাতের প্রতি ঈমান।</li>
+          <li>ওহির প্রতি ঈমান।</li>
+        </ul>
+
+        <p>এই তিনটি বিশ্বাসকে উপলব্ধি ও শক্তিশালী করার তিনটি প্রধান যুক্তি:</p>
+        <ul class="list-disc pl-6 space-y-1.5">
+          <li>মানুষের ফিতরাহ বা অভ্যন্তরীণ প্রকৃতি।</li>
+          <li>সৃষ্টি, প্রকৃতি ও ইতিহাসের বাস্তবতা।</li>
+          <li>আল্লাহর নাজিলকৃত ওহি।</li>
+        </ul>
+
+        <p>আবার প্রতিটি যুক্তির দুটি দিক রয়েছে:</p>
+        <ul class="list-disc pl-6 space-y-1.5">
+          <li>বুদ্ধিবৃত্তিক উপলব্ধি।</li>
+          <li>আত্মিক ও হৃদয়গত উপলব্ধি।</li>
+        </ul>
+
+        <p>এগুলো একত্রে মানুষের মধ্যে ঈমানের উপলব্ধি তৈরি করে এবং সেই ঈমানকে শক্তিশালী করতে সহায়তা করে।</p>
+
+        <h3 class="text-xl font-bold pt-4">ঈমানের উপলব্ধির কাঠামো</h3>
+        <div class="border-2 border-black dark:border-white rounded-3xl p-6 sm:p-8 text-center space-y-4 bg-white dark:bg-black">
+          <div class="bg-black dark:bg-white rounded-2xl p-4">
+            <p class="flow-dark-title font-bold text-lg">তিনটি মৌলিক বিশ্বাস</p>
+            <p class="flow-dark-sub text-sm">আল্লাহ · আখিরাত · ওহি</p>
+          </div>
+          <div class="flow-arrow font-bold text-xl">↓</div>
+          <div class="border-2 border-black dark:border-white rounded-2xl p-4 bg-white dark:bg-black">
+            <p class="flow-light-title font-bold text-lg">তিন ধরনের যুক্তি</p>
+            <p class="flow-light-sub text-sm">ফিতরাহ · বাস্তবতা · ওহি</p>
+          </div>
+          <div class="flow-arrow font-bold text-xl">↓</div>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div class="border border-black dark:border-white rounded-2xl p-4 bg-white dark:bg-black">
+              <p class="flow-light-title font-bold">বুদ্ধি</p>
+              <p class="flow-light-sub text-sm">চিন্তা, বিশ্লেষণ ও উপলব্ধি</p>
+            </div>
+            <div class="border border-black dark:border-white rounded-2xl p-4 bg-white dark:bg-black">
+              <p class="flow-light-title font-bold">হৃদয়</p>
+              <p class="flow-light-sub text-sm">ভালোবাসা, ভয়, আশা ও বিনয়</p>
+            </div>
+          </div>
+          <div class="flow-arrow font-bold text-xl">↓</div>
+          <div class="bg-black dark:bg-white rounded-2xl p-4">
+            <p class="flow-dark-title font-bold text-lg">ঈমানের দৃঢ়তা ও জীবনের পরিবর্তন</p>
+          </div>
+        </div>
+
+        <p>এই কাঠামো সামনে রেখে সূরা ক্বাফের পরবর্তী আয়াতগুলো অধ্যয়ন করলে আমরা বুঝতে পারব, কীভাবে আল্লাহ মানুষের সামনে সৃষ্টি, মৃত্যু, পুনরুত্থান, হিসাব এবং নিজের ক্ষমতার নিদর্শন তুলে ধরছেন।</p>
+
+        <h3 class="text-xl font-bold pt-4">১. শুধু জানা যথেষ্ট নয়</h3>
+        <p>আমরা জানি আল্লাহ এক ও অদ্বিতীয়। আমরা জানি মৃত্যুর পর আমাদের পুনরুত্থান হবে। আমরা জানি জান্নাত ও জাহান্নাম রয়েছে।</p>
+        <p>কিন্তু প্রশ্ন হলো, এই জ্ঞান আমাদের জীবনকে কতটুকু পরিবর্তন করেছে?</p>
+        <p>যদি কেউ জানে যে আখিরাত আছে, কিন্তু তার জীবনে আখিরাতের কোনো প্রস্তুতি নেই, তাহলে তার জ্ঞান ও আচরণের মধ্যে একটি বড় ব্যবধান রয়েছে।</p>
+        <p>যদি কেউ জানে আল্লাহ সবকিছু দেখছেন, কিন্তু গোপনে অন্যায় করতে দ্বিধা করে না, তাহলে তার বিশ্বাসের উপলব্ধিতে দুর্বলতা রয়েছে।</p>
+        <p>তাই কুরআন বোঝার উদ্দেশ্য শুধু তথ্য সংগ্রহ নয়। বরং নিজের জীবনকে সেই তথ্যের আলোকে পরিচালিত করা।</p>
+
+        <h3 class="text-xl font-bold pt-4">২. কুরআন বুঝে পড়ার কোনো বিকল্প নেই</h3>
+        <p>ঈমানকে শক্তিশালী করার জন্য কুরআনের সঙ্গে নিয়মিত সম্পর্ক রাখা প্রয়োজন।</p>
+        <p>এই সম্পর্ক শুধু তিলাওয়াতের মধ্যে সীমাবদ্ধ থাকা উচিত নয়। বরং আয়াতের অর্থ বোঝা, তার বক্তব্য নিয়ে চিন্তা করা, নিজের জীবনের সঙ্গে মিলিয়ে দেখা এবং সেই অনুযায়ী কাজ করার চেষ্টা করা প্রয়োজন।</p>
+        <p>কুরআনের প্রতিটি শিক্ষা আমাদের জীবনের কোনো না কোনো বাস্তবতার সঙ্গে সম্পর্কিত।</p>
+        <p>তাই কুরআন অধ্যয়নের সময় আমাদের নিজেদের প্রশ্ন করা উচিত:</p>
+        <ul class="list-disc pl-6 space-y-2">
+          <li>এই আয়াতে আল্লাহ আমাকে কী জানাচ্ছেন?</li>
+          <li>এই আয়াত আমার কোন বিশ্বাসকে শক্তিশালী করছে?</li>
+          <li>এই আয়াত আমার কোন ভুল ধারণাকে সংশোধন করছে?</li>
+          <li>আমার জীবনের কোন আচরণ পরিবর্তন করা প্রয়োজন?</li>
+          <li>আখিরাতের প্রস্তুতিতে এই আয়াত আমাকে কীভাবে সাহায্য করছে?</li>
+        </ul>
+        <p>এই প্রশ্নগুলোর মাধ্যমে কুরআন অধ্যয়ন একটি জীবন্ত আত্মিক অনুশীলনে পরিণত হয়।</p>
+      </section>
+
+      <!-- একাদশ অধ্যায় -->
+      <section id="sec-ch11" class="space-y-6 pb-10 border-b border-black/25 dark:border-white/25 scroll-mt-20">
+        <div class="space-y-2">
+          <span class="section-badge inline-block px-3 py-1 rounded-full bg-black dark:bg-white text-xs font-bold">একাদশ অধ্যায়</span>
+          <h2 class="text-2xl sm:text-3xl font-bold">ঈমানের ওপর অবিচল থাকা: জীবনের চূড়ান্ত লক্ষ্য</h2>
+        </div>
+
+        <p>আমাদের জীবনের সবচেয়ে গুরুত্বপূর্ণ দায়িত্বগুলোর একটি হলো শেষ মুহূর্ত পর্যন্ত ঈমানের ওপর অবিচল থাকা।</p>
+        <p>জীবনের বিভিন্ন পর্যায়ে মানুষ নানা ধরনের পরীক্ষার সম্মুখীন হয়। কখনো সম্পদ, কখনো ক্ষমতা, কখনো সামাজিক মর্যাদা, কখনো ব্যক্তিগত আকাঙ্ক্ষা এবং কখনো বিপদ-আপদ তার ঈমানকে দুর্বল করে দিতে পারে।</p>
+        <p>তাই শুধু ঈমান গ্রহণ করাই যথেষ্ট নয়; বরং সেই ঈমানের ওপর অবিচল থাকা প্রয়োজন।</p>
+        <p>আল্লাহ বলেন:</p>
+
+        <div class="border border-black dark:border-white rounded-2xl p-5 space-y-2 bg-white dark:bg-black">
+          <p class="ayah-label text-xs font-bold uppercase">সূরা ফুসসিলাত, ৪১:৩০</p>
+          <p class="arabic-text text-2xl sm:text-3xl text-right">إِنَّ الَّذِينَ قَالُوا رَبُّنَا اللَّهُ ثُمَّ اسْتَقَامُوا تَتَنَزَّلُ عَلَيْهِمُ الْمَلَائِكَةُ أَلَّا تَخَافُوا وَلَا تَحْزَنُوا وَأَبْشِرُوا بِالْجَنَّةِ الَّتِي كُنْتُمْ تُوعَدُونَ</p>
+          <p>বাংলা অর্থ: নিশ্চয়ই যারা বলে, ‘আমাদের রব আল্লাহ’, অতঃপর তার ওপর অবিচল থাকে, তাদের কাছে ফেরেশতারা অবতরণ করে এবং বলে, ‘তোমরা ভয় পেয়ো না, দুঃখিত হয়ো না এবং তোমাদের যে জান্নাতের প্রতিশ্রুতি দেওয়া হয়েছিল, তার সুসংবাদ গ্রহণ করো।’</p>
+        </div>
+
+        <p>এই আয়াত আমাদের সামনে ঈমানের একটি অত্যন্ত গুরুত্বপূর্ণ পরিণতি তুলে ধরে।</p>
+        <p>যারা আল্লাহকে রব হিসেবে গ্রহণ করে এবং সেই বিশ্বাসের ওপর অবিচল থাকে, তাদের জন্য আল্লাহর পক্ষ থেকে বিশেষ সুসংবাদ রয়েছে।</p>
+        <p>এখানে শুধু বিশ্বাসের ঘোষণা নয়, বরং বিশ্বাসের ওপর অবিচল থাকার বিষয়টিও গুরুত্বপূর্ণ।</p>
+
+        <h3 class="text-xl font-bold pt-4">১. ঈমানকে জীবনের অংশ করে তোলা</h3>
+        <p>ঈমানকে শুধু একটি তাত্ত্বিক ধারণা হিসেবে রেখে দিলে চলবে না।</p>
+        <p>আল্লাহর প্রতি বিশ্বাস যেন আমাদের সিদ্ধান্তে প্রকাশ পায়। আখিরাতের বিশ্বাস যেন আমাদের কাজের মধ্যে প্রতিফলিত হয়। কুরআনের শিক্ষা যেন আমাদের চরিত্র ও আচরণকে পরিবর্তন করে।</p>
+        <p>আমরা যদি বুঝতে পারি যে একদিন আল্লাহর সামনে দাঁড়াতে হবে, তাহলে আমাদের প্রতিটি সিদ্ধান্তে সেই জবাবদিহির কথা বিবেচনা করা উচিত।</p>
+        <p>আমরা যদি বিশ্বাস করি যে আমাদের প্রতিটি কাজ সংরক্ষিত হচ্ছে, তাহলে গোপন ও প্রকাশ্য উভয় অবস্থায় আল্লাহকে ভয় করা উচিত।</p>
+        <p>আর যদি বিশ্বাস করি যে কুরআন আল্লাহর পক্ষ থেকে নাজিলকৃত হিদায়াত, তাহলে আমাদের উচিত নিয়মিত কুরআন অধ্যয়ন করা এবং তার নির্দেশনা অনুযায়ী জীবন পরিচালনা করা।</p>
+
+        <h3 class="text-xl font-bold pt-4">২. কুরআনের সঙ্গে সম্পর্কই ঈমানের পরিচর্যার একটি গুরুত্বপূর্ণ মাধ্যম</h3>
+        <p>একটি বাগানের গাছকে যেমন নিয়মিত পানি, পরিচর্যা ও যত্ন দিতে হয়, তেমনি ঈমানকেও নিয়মিত পরিচর্যা করতে হয়।</p>
+        <p>কুরআন সেই পরিচর্যার অন্যতম প্রধান মাধ্যম।</p>
+        <p>কুরআন আমাদের আল্লাহর পরিচয় দেয়। আখিরাতের কথা স্মরণ করিয়ে দেয়। আমাদের ভুলগুলো চিহ্নিত করে। আমাদের চিন্তা ও হৃদয়কে সংশোধনের পথে পরিচালিত করে।</p>
+        <p>তাই কুরআনের সঙ্গে সম্পর্ক শুধু রমাদান মাসে সীমাবদ্ধ থাকা উচিত নয়।</p>
+        <p>প্রতিদিন কুরআন পড়া, অর্থ বোঝা, আয়াত নিয়ে চিন্তা করা এবং নিজের জীবনে প্রয়োগ করার চেষ্টা করা প্রয়োজন।</p>
+      </section>
+
+      <!-- উপসংহার -->
+      <section id="sec-conclusion" class="space-y-6 pb-10 border-b border-black/25 dark:border-white/25 scroll-mt-20">
+        <div class="space-y-2">
+          <span class="section-badge inline-block px-3 py-1 rounded-full bg-black dark:bg-white text-xs font-bold">উপসংহার</span>
+          <h2 class="text-2xl sm:text-3xl font-bold">কুরআনের আলোয় নিজেকে পরিবর্তন করার আহ্বান</h2>
+        </div>
+
+        <p>আলহামদুলিল্লাহ। আজ আমরা সূরা ক্বাফের আলোচনা শুরু করলাম।</p>
+        <p>এই আলোচনার মাধ্যমে আমরা একটি গুরুত্বপূর্ণ কাঠামো বোঝার চেষ্টা করেছি।</p>
+
+        <p>প্রথমত, ঈমানের তিনটি মৌলিক ভিত্তি রয়েছে:</p>
+        <ul class="list-disc pl-6 space-y-1.5">
+          <li>আল্লাহর প্রতি বিশ্বাস।</li>
+          <li>আখিরাতের প্রতি বিশ্বাস।</li>
+          <li>ওহির প্রতি বিশ্বাস।</li>
+        </ul>
+
+        <p>দ্বিতীয়ত, এই বিশ্বাসের পক্ষে তিন ধরনের যুক্তি রয়েছে:</p>
+        <ul class="list-disc pl-6 space-y-1.5">
+          <li>মানুষের অভ্যন্তরীণ প্রকৃতি বা ফিতরাহ।</li>
+          <li>বাইরের বাস্তবতা—সৃষ্টি, প্রকৃতি ও ইতিহাস।</li>
+          <li>আল্লাহর নাজিলকৃত ওহি।</li>
+        </ul>
+
+        <p>তৃতীয়ত, এই যুক্তিগুলো মানুষের বুদ্ধি ও হৃদয়—উভয়কে সম্বোধন করে।</p>
+        <p>এই কাঠামো বুঝতে পারলে আমরা কুরআনের বিভিন্ন সূরাকে আরও গভীরভাবে অধ্যয়ন করতে পারব।</p>
+        <p>আমরা দেখতে পাব, একই বিষয় কীভাবে বিভিন্ন সূরায় বিভিন্নভাবে এসেছে। কখনো আল্লাহ তাঁর সৃষ্টি সম্পর্কে বলছেন, কখনো মানুষের জন্ম ও মৃত্যু নিয়ে আলোচনা করছেন, কখনো আখিরাতের ভয়াবহতা তুলে ধরছেন, আবার কখনো জান্নাতের সুসংবাদ দিচ্ছেন।</p>
+        <p>এসব আলোচনার মূল উদ্দেশ্য মানুষের মধ্যে ঈমানের উপলব্ধি তৈরি করা এবং সেই ঈমানকে জীবনের বাস্তবতায় প্রতিষ্ঠিত করা।</p>
+        <p>আগামী কয়েক সপ্তাহ ধরে আমরা সূরা ক্বাফের বিভিন্ন আয়াত অধ্যয়ন করব। চেষ্টা করব, এই সূরার প্রতিটি আয়াতের মধ্যে আলোচিত বিষয়গুলোকে আগের কাঠামোর সঙ্গে সম্পর্কিত করে বুঝতে।</p>
+        <p>একই সঙ্গে আমরা দেখব, কীভাবে এই কাঠামো অন্যান্য মাক্কি সূরার মধ্যেও উপস্থিত রয়েছে।</p>
+        <p>বিশেষ করে ত্রিশতম ও ঊনত্রিশতম পারার মাক্কি সূরাগুলো অধ্যয়ন করলে আমরা এই বিষয়গুলোর পুনরাবৃত্তি ও পারস্পরিক সম্পর্ক আরও ভালোভাবে উপলব্ধি করতে পারব।</p>
+        <p>আমাদের লক্ষ্য শুধু কুরআন সম্পর্কে তথ্য অর্জন করা নয়; বরং কুরআনের মাধ্যমে নিজেদের পরিবর্তন করা।</p>
+        <p>আমাদের ঈমান যেন শুধু মুখের স্বীকারোক্তিতে সীমাবদ্ধ না থাকে। বরং তা যেন আমাদের চিন্তা, অনুভূতি, সিদ্ধান্ত, চরিত্র এবং জীবনযাপনের প্রতিটি ক্ষেত্রে প্রতিফলিত হয়।</p>
+        <p>কারণ, জীবনের শেষ মুহূর্ত পর্যন্ত আমাদের ঈমানের ওপর অবিচল থাকতে হবে।</p>
+        <p>আল্লাহ আমাদের সবাইকে কুরআন বুঝে পড়ার, কুরআনের শিক্ষা জীবনে ধারণ করার এবং মৃত্যুর আগ পর্যন্ত ঈমানের ওপর অবিচল থাকার তাওফিক দান করুন।</p>
+        <p class="ameen-line font-bold">আমিন, ইয়া রব্বাল আলামিন।</p>
+
+        <div class="border-l-4 border-black dark:border-white pl-5 py-3 bg-white dark:bg-black border border-black/20 dark:border-white/20 rounded-r-2xl space-y-2">
+          <p class="arabic-text text-2xl sm:text-3xl text-right">سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا أَنْتَ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ.</p>
+          <p>অর্থ: হে আল্লাহ! আপনি পবিত্র, আপনার প্রশংসাসহ আপনার পবিত্রতা ঘোষণা করছি। আমি সাক্ষ্য দিচ্ছি, আপনি ছাড়া কোনো সত্য উপাস্য নেই। আমি আপনার কাছে ক্ষমা প্রার্থনা করছি এবং আপনার কাছে তওবা করছি।</p>
+        </div>
+
+        <p>ওয়াসসালামু আলাইকুম ওয়া রাহমাতুল্লাহি ওয়া বারাকাতুহ।</p>
+      </section>
+
+      <!-- গ্রন্থ সম্পাদনা ও কুরআনের আয়াত ব্যবহারের গুরুত্বপূর্ণ নির্দেশনা -->
+      <section id="sec-editorial" class="space-y-6 scroll-mt-20">
+        <div class="space-y-2">
+          <span class="section-badge inline-block px-3 py-1 rounded-full bg-black dark:bg-white text-xs font-bold">সম্পাদনা</span>
+          <h2 class="text-2xl sm:text-3xl font-bold">গ্রন্থ সম্পাদনা ও কুরআনের আয়াত ব্যবহারের গুরুত্বপূর্ণ নির্দেশনা</h2>
+        </div>
+
+        <p>এই লেখাটিকে বইয়ের পাণ্ডুলিপি হিসেবে ব্যবহারের আগে কয়েকটি বিষয় বিবেচনা করা প্রয়োজন।</p>
+        <ol class="list-decimal pl-6 space-y-2">
+          <li>আরবি আয়াত: এখানে আলোচনায় ব্যবহৃত প্রধান আয়াতগুলো আরবিসহ সংযুক্ত করা হয়েছে। প্রকাশের আগে মুসহাফের সঙ্গে প্রতিটি হরকত, শব্দ ও আয়াতের নম্বর পুনরায় মিলিয়ে নেওয়া উচিত।</li>
+          <li>বাংলা অনুবাদ: আয়াতগুলোর বাংলা অর্থ সহজবোধ্য ভাষায় দেওয়া হয়েছে। এগুলোকে কোনো নির্দিষ্ট প্রকাশিত অনুবাদকের হুবহু অনুবাদ হিসেবে উপস্থাপন করা হয়নি।</li>
+          <li>হাদিস: উম্মু হিশাম (রা.)-এর বর্ণনা এবং ফিতরাহসংক্রান্ত হাদিসের মূল সূত্র ও নম্বর প্রকাশের আগে নির্ভরযোগ্য হাদিস সংস্করণের সঙ্গে মিলিয়ে নেওয়া উচিত।</li>
+          <li>বৈজ্ঞানিক বক্তব্য: মানুষের শরীরের শেষ প্রান্তের হাড় সম্পর্কে বক্তার আলোচনায় থাকা বক্তব্যটিকে নিশ্চিত বৈজ্ঞানিক সত্য হিসেবে উপস্থাপন করা হয়নি।</li>
+          <li>তাফসির ও ব্যাখ্যা: বক্তার নিজস্ব বিশ্লেষণ, কুরআনের সরাসরি বক্তব্য এবং ব্যাখ্যামূলক উদাহরণকে পৃথকভাবে বিবেচনা করতে হবে। বিশেষ করে তাকদির ও লাইলাতুল কদরের ব্যাখ্যায় স্বীকৃত তাফসিরের আলোকে আরও গবেষণা প্রয়োজন।</li>
+          <li>বক্তার বক্তব্যের সংরক্ষণ: মূল লেকচারের কিছু পুনরাবৃত্তি, কথ্য ভাষা ও ইংরেজি-বাংলা মিশ্র বাক্যকে বইয়ের উপযোগী করে সম্পাদনা করা হয়েছে। তবে মূল আলোচনার কেন্দ্রীয় যুক্তি ও শিক্ষাগুলো সংরক্ষিত রাখা হয়েছে।</li>
+        </ol>
+
+        <div class="pt-4 space-y-4">
+          <p class="font-bold">প্রস্তাবিত বইয়ের নাম:</p>
+          <div class="border-2 border-black dark:border-white rounded-3xl p-4 sm:p-6 flex flex-col sm:flex-row items-center gap-6 bg-white dark:bg-black">
+            <img
+              src="https://images.openai.com/static-rsc-4/XKgb9frCCYYiznemc0b5B2N6is3ulh4BEPbmDsGID_flpMEOm6ZujuS66_sSScryh1thS28N5iNouZOEemgbVyK8l-QGoqcSwHcE2jzP8ybMQS-wFf8X5T27RxGP5J3sOGbqUeL6FiEMiCbD3S58VLFFWJby3Jxfhz78On49jsLA3_M02ivyqoPfOHEd3Qcj?purpose=fullsize"
+              alt="Desain Tanpa Judul - 20250601 - 193744 - 0000 | PDF"
+              onerror="this.onerror=null;this.src='https://placehold.co/240x340/111111/ffffff?text=Surah+Qaf';"
+              class="w-40 h-auto rounded-2xl border border-black dark:border-white object-cover grayscale"
+            />
+            <div class="space-y-2 text-center sm:text-left">
+              <h3 class="text-2xl font-bold">কুরআনের আলোয় ঈমানের পুনর্জাগরণ</h3>
+              <h4 class="text-lg font-semibold">সূরা ক্বাফ: ঈমান, আখিরাত ও রূপান্তরমূলক শিক্ষা</h4>
+              <p class="book-meta text-sm">কুরআন অধ্যয়ন · ঈমানের ভিত্তি · আত্মিক পরিবর্তন</p>
+            </div>
+          </div>
+        </div>
+
+        <p class="editorial-note border-l-4 border-black dark:border-white pl-4 py-2 bg-white dark:bg-black">
+          আমার সম্পাদকীয় পরামর্শ: এই লেখাটি একটি স্বতন্ত্র বইয়ের প্রথম খণ্ড বা সূরা ক্বাফের প্রথম পাঠ হিসেবে রাখা যেতে পারে। পরবর্তী লেকচারগুলো একই বইয়ে যুক্ত হলে প্রতিটি অধ্যায়ে আরবি আয়াত, শব্দার্থ, বাংলা অনুবাদ, তাফসির, বক্তার বিশ্লেষণ এবং আত্মসমালোচনার অংশ রাখা যাবে। এতে এটি শুধু লেকচারের সংকলন না হয়ে একটি পূর্ণাঙ্গ কুরআন অধ্যয়নগ্রন্থে পরিণত হবে।
+        </p>
+      </section>
+
+      <!-- উপরে ফিরে যাওয়ার বাটন -->
+      <div class="pt-6 text-center">
+        <a href="#sec-intro" class="inline-flex items-center gap-2 px-6 py-3 rounded-2xl border-2 border-black dark:border-white font-bold text-indigo-700 dark:text-indigo-300 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors">
+          ↑ শুরুতে ফিরে যান
+        </a>
+      </div>
+    </main>
+  </div>
+
+  <!-- ইন্টারঅ্যাক্টিভ জাভাস্ক্রিপ্ট -->
+  <script>
+    (function () {
+      const html = document.documentElement;
+      const metaColorScheme = document.querySelector('meta[name="color-scheme"]');
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('drawerOverlay');
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+      const themeToggleMobile = document.getElementById('themeToggleMobile');
+      const themeToggleDesktop = document.getElementById('themeToggleDesktop');
+      const progressBar = document.getElementById('readingProgress');
+      const navLinks = document.querySelectorAll('.nav-link');
+      const sections = document.querySelectorAll('main section[id]');
+      const contentArea = document.getElementById('contentArea');
+
+      // মোবাইল ড্রয়ার ওপেন/ক্লোজ
+      function openDrawer() {
+        sidebar.classList.remove('-translate-x-full');
+        overlay.classList.remove('hidden');
+        if (mobileMenuBtn) mobileMenuBtn.setAttribute('aria-expanded', 'true');
+      }
+      function closeDrawer() {
+        sidebar.classList.add('-translate-x-full');
+        overlay.classList.add('hidden');
+        if (mobileMenuBtn) mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', openDrawer);
+      if (closeDrawerBtn) closeDrawerBtn.addEventListener('click', closeDrawer);
+      if (overlay) overlay.addEventListener('click', closeDrawer);
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && sidebar && !sidebar.classList.contains('-translate-x-full') && window.innerWidth < 1024) {
+          closeDrawer();
+          if (mobileMenuBtn) mobileMenuBtn.focus();
+        }
+      });
+
+      navLinks.forEach((link) => {
+        link.addEventListener('click', () => {
+          if (window.innerWidth < 1024) closeDrawer();
+        });
+      });
+
+      // ডার্ক / লাইট (ব্ল্যাক ও সাদা) থিম টগল
+      const mediaQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+      function applyScheme(mode) {
+        const isDark = mode === 'dark' || (mode === 'light dark' && mediaQuery && mediaQuery.matches);
+        html.classList.toggle('dark', isDark);
+        if (metaColorScheme) metaColorScheme.content = mode;
+      }
+
+      function toggleTheme() {
+        const currentlyDark = html.classList.contains('dark');
+        const target = currentlyDark ? 'light' : 'dark';
+        const sysDark = mediaQuery ? mediaQuery.matches : false;
+        const targetMatchesSystem = (target === 'dark') === sysDark;
+
+        try {
+          if (targetMatchesSystem) {
+            localStorage.removeItem('theme-bw');
+            applyScheme('light dark');
+          } else {
+            localStorage.setItem('theme-bw', target);
+            applyScheme(target);
+          }
+        } catch (e) {
+          applyScheme(target);
+        }
+      }
+
+      if (mediaQuery) {
+        mediaQuery.addEventListener('change', () => {
+          try {
+            const saved = localStorage.getItem('theme-bw');
+            if (saved !== 'dark' && saved !== 'light') {
+              applyScheme('light dark');
+            }
+          } catch (e) {}
+        });
+      }
+
+      window.addEventListener('storage', (e) => {
+        if (e.key === 'theme-bw') {
+          const val = e.newValue === 'dark' || e.newValue === 'light' ? e.newValue : 'light dark';
+          applyScheme(val);
+        }
+      });
+
+      if (themeToggleMobile) themeToggleMobile.addEventListener('click', toggleTheme);
+      if (themeToggleDesktop) themeToggleDesktop.addEventListener('click', toggleTheme);
+
+      // ফন্ট সাইজ পরিবর্তন (rem এককে)
+      let fontRem = 1.0625;
+      function applyFontSize() {
+        contentArea.style.fontSize = fontRem.toFixed(4) + 'rem';
+      }
+      document.getElementById('fontPlus').addEventListener('click', () => {
+        if (fontRem < 1.625) { fontRem += 0.0625; applyFontSize(); }
+      });
+      document.getElementById('fontMinus').addEventListener('click', () => {
+        if (fontRem > 0.875) { fontRem -= 0.0625; applyFontSize(); }
+      });
+      document.getElementById('fontReset').addEventListener('click', () => {
+        fontRem = 1.0625; applyFontSize();
+      });
+
+      // রিডিং প্রগ্রেস বার ও অ্যাক্টিভ মেনু হাইলাইট
+      function onScroll() {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const percent = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        progressBar.style.width = percent + '%';
+
+        let currentId = '';
+        sections.forEach((sec) => {
+          const top = sec.offsetTop - 120;
+          if (scrollTop >= top) {
+            currentId = sec.getAttribute('id');
+          }
+        });
+
+        navLinks.forEach((link) => {
+          if (link.getAttribute('href') === '#' + currentId) {
+            link.classList.add('active');
+          } else {
+            link.classList.remove('active');
+          }
+        });
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('load', onScroll);
+      onScroll();
+    })();
+  </script>
+</body>
+</html>

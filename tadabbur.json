@@ -82,6 +82,18 @@
     ]
   },
   {
+    "menuId": "tadabbur-surah-qaf",
+    "menuTitle": "সূরা ক্বাফ তাদাব্বুর (পূর্ণাঙ্গ গ্রন্থ)",
+    "subject": "tadabbur",
+    "lessons": [
+      {
+        "id": "surah-qaf-01",
+        "title": "সূরা ক্বাফ — কুরআনের আলোয় ঈমানের পুনর্জাগরণ",
+        "file": "tadabbur/surah-qaf-01.html"
+      }
+    ]
+  },
+  {
     "menuId": "menu-unassigned",
     "menuTitle": "নতুন যুক্ত পাঠসমূহ",
     "lessons": []
