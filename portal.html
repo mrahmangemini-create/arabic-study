@@ -463,6 +463,15 @@
       background: var(--secondary-bg);
       border-color: var(--secondary);
     }
+    .nav-btn.reset-lesson-btn {
+      border-color: var(--danger-border, rgba(190, 18, 60, 0.3));
+      background: var(--surface-card);
+      color: var(--danger, #be123c);
+    }
+    .nav-btn.reset-lesson-btn:hover {
+      background: var(--danger-light, rgba(190, 18, 60, 0.1));
+      border-color: var(--danger, #be123c);
+    }
     .nav-btn.bookmark-toggle-btn.is-bookmarked {
       background: var(--secondary-bg);
       border-color: var(--secondary);
@@ -1087,6 +1096,24 @@
 
     .completion-toast-next[hidden] {
       display: none !important;
+    }
+    .completion-toast-reset {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-low);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .completion-toast-reset:hover {
+      background: var(--danger-light, rgba(190, 18, 60, 0.1));
+      border-color: var(--danger, #be123c);
+      color: var(--danger, #be123c);
     }
 
     .completion-toast-close {
@@ -1932,6 +1959,7 @@
       <div class="nav-controls">
         <span class="lesson-pct-pill" id="currentLessonPctPill" title="এই পাঠের অগ্রগতি">০%</span>
         <button type="button" class="nav-btn complete-toggle-btn" id="completeLessonBtn" onclick="toggleCurrentLessonCompleted()" title="পাঠটি সম্পন্ন হিসেবে চিহ্নিত করুন"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> সম্পন্ন</button>
+        <button type="button" class="nav-btn reset-lesson-btn" id="resetLessonBtn" onclick="resetCurrentLesson()" title="পাঠের অগ্রগতি রিসেট করে প্রথম থেকে শুরু করুন"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg> <span class="hide-mobile">রিসেট</span></button>
         <button type="button" class="nav-btn bookmark-toggle-btn" id="bookmarkLessonBtn" onclick="toggleCurrentLessonBookmark()" aria-pressed="false" title="পাঠটি বুকমার্ক করুন"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z"/></svg> <span class="hide-mobile">বুকমার্ক</span></button>
         <button type="button" class="nav-btn quick-notes-btn" id="quickNotesBtn" onclick="toggleQuickNotes()" aria-expanded="false" aria-controls="quickNotesDrawer" title="পাঠের ব্যক্তিগত নোট লিখুন"><svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg> <span class="hide-mobile">নোট</span><span class="quick-notes-dot" aria-hidden="true"></span></button>
         <button type="button" class="nav-btn hide-mobile" id="prevBtn" onclick="navigateLesson(-1)" title="আগের পাঠ (কীবোর্ড: ←)" disabled>← আগেরটি</button>
@@ -1985,6 +2013,7 @@
           <div class="completion-toast-sub" id="completionToastSub">এবার পরবর্তী পাঠ শুরু করুন</div>
         </div>
         <div class="completion-toast-actions">
+          <button type="button" class="completion-toast-reset" id="completionToastResetBtn" onclick="resetCurrentLesson()">↺ আবার শুরু করুন</button>
           <button type="button" class="completion-toast-next" id="completionToastNextBtn" onclick="goToNextFromToast()">পরবর্তী পাঠে যান →</button>
           <button type="button" class="completion-toast-close" onclick="hideCompletionToast()" aria-label="বার্তাটি বন্ধ করুন" title="বন্ধ করুন">
             <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
@@ -2794,7 +2823,7 @@
 
     function updateLessonProgressState(lessonId, patch, immediate = false) {
       const prev = getLessonRecord(lessonId);
-      const nextScroll = Math.max(prev.scrollPercent || 0, Math.round(Number(patch.scrollPercent) || 0));
+      const nextScroll = patch.resetAll ? 0 : Math.max(prev.scrollPercent || 0, Math.round(Number(patch.scrollPercent) || 0));
       const nextAppState = patch.appState !== undefined ? patch.appState : prev.appState;
       const nextManual = patch.manualCompleted !== undefined ? Boolean(patch.manualCompleted) : Boolean(prev.manualCompleted);
       const internalPct = patch.internalPercent !== undefined ? Math.round(Number(patch.internalPercent) || 0) : 0;
@@ -2802,7 +2831,10 @@
       let nextCompleted = false;
       let nextPercent = 0;
 
-      if (patch.forceIncomplete) {
+      if (patch.resetAll) {
+        nextCompleted = false;
+        nextPercent = 0;
+      } else if (patch.forceIncomplete) {
         nextCompleted = false;
         nextPercent = Math.max(internalPct, Math.min(nextScroll, 90));
       } else {
@@ -2903,6 +2935,59 @@
         }, true);
         showCompletionToast();
       }
+    }
+
+    function clearLessonIframeStorage(doc, lessonId) {
+      try {
+        localStorage.removeItem(`study_progress_${lessonId}`);
+      } catch (e) {}
+      if (!doc) return;
+      try {
+        const scripts = Array.from(doc.querySelectorAll("script"));
+        const prefixes = new Set();
+        scripts.forEach((sc) => {
+          const txt = sc.textContent || "";
+          const m = txt.match(/STORAGE_PREFIX\s*=\s*['"]([^'"]+)['"]/);
+          if (m && m[1]) prefixes.add(m[1]);
+        });
+        if (prefixes.size > 0) {
+          const toRemove = [];
+          for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i);
+            if (!k) continue;
+            for (const pref of prefixes) {
+              if (k.startsWith(pref) && !k.endsWith("theme")) {
+                toRemove.push(k);
+              }
+            }
+          }
+          toRemove.forEach((k) => {
+            try { localStorage.removeItem(k); } catch (e) {}
+          });
+        }
+      } catch (e) {}
+    }
+
+    function resetCurrentLesson() {
+      const lesson = FLAT_LESSONS[currentIndex];
+      if (!lesson) return;
+      hideCompletionToast();
+      if (pendingSaveTimer) {
+        clearTimeout(pendingSaveTimer);
+        pendingSaveTimer = null;
+      }
+      clearLessonIframeStorage(viewerEl.contentDocument, lesson.id);
+      updateLessonProgressState(lesson.id, {
+        resetAll: true,
+        manualCompleted: false,
+        scrollPercent: 0,
+        internalPercent: 0,
+        appState: null
+      }, true);
+      loaderEl.style.display = "flex";
+      const sep = lesson.file.includes("?") ? "&" : "?";
+      viewerEl.src = `${lesson.file}${sep}v=${Date.now()}`;
+      showPortalToast("পাঠটি রিসেট করা হয়েছে — প্রথম থেকে শুরু করতে পারেন।", "info");
     }
 
     function fromBanglaDigits(str) {
