@@ -1,0 +1,1697 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>সূরা ক্বাফ-এর কাঠামোগত বিশ্লেষণ — প্রতিসম বলয় ও অন্তর্নিহিত ছন্দ</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Tiro Bangla (বাংলা) এবং Amiri (আরবি) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================
+       ১. মূল ফন্ট ও দ্বৈত থিম ভেরিয়েবল (Light & Dark)
+       কোনো blur বা ঝাপসা text-shadow ব্যবহার করা হয়নি
+       ============================================ */
+    :root {
+      --font-bn: 'Tiro Bangla', Georgia, serif;
+      --font-ar: 'Amiri', 'Traditional Arabic', serif;
+    }
+
+    /* সাদা থিম (Light Mode) */
+    html[data-theme="light"] {
+      --bg-page: #f8fafc;
+      --bg-panel: #ffffff;
+      --bg-bar: #ffffff;
+      --bg-card: #f8fafc;
+      --bg-input: #ffffff;
+      --border-color: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #334155;
+
+      /* Gold / Amber */
+      --g-gold: linear-gradient(135deg, #78350f 0%, #b45309 52%, #c2410c 100%);
+      --badge-gold-bg: #fef3c7;
+      --badge-gold-text: #78350f;
+      --tint-gold: #fffbeb;
+      --border-gold: #fcd34d;
+
+      /* Cyan / Blue */
+      --g-cyan: linear-gradient(135deg, #0c4a6e 0%, #0369a1 52%, #3730a3 100%);
+      --badge-cyan-bg: #e0f2fe;
+      --badge-cyan-text: #0c4a6e;
+      --tint-cyan: #f0f9ff;
+      --border-cyan: #7dd3fc;
+
+      /* Emerald / Teal */
+      --g-emerald: linear-gradient(135deg, #064e3b 0%, #047857 52%, #0f766e 100%);
+      --badge-emerald-bg: #d1fae5;
+      --badge-emerald-text: #064e3b;
+      --tint-emerald: #ecfdf5;
+      --border-emerald: #6ee7b7;
+
+      /* Violet / Purple */
+      --g-violet: linear-gradient(135deg, #581c87 0%, #7e22ce 52%, #4338ca 100%);
+      --badge-violet-bg: #ede9fe;
+      --badge-violet-text: #4c1d95;
+      --tint-violet: #f5f3ff;
+      --border-violet: #c4b5fd;
+
+      /* Rose / Crimson */
+      --g-rose: linear-gradient(135deg, #881337 0%, #be123c 52%, #b45309 100%);
+      --badge-rose-bg: #ffe4e6;
+      --badge-rose-text: #881337;
+      --tint-rose: #fff1f2;
+      --border-rose: #fda4af;
+
+      --progress-track: #e2e8f0;
+      --dot-inactive: #cbd5e1;
+      --dot-active: #0369a1;
+      --shadow-card: 0 2px 10px rgba(15, 23, 42, 0.05);
+      --overlay-bg: rgba(15, 23, 42, 0.55);
+
+      /* SVG সহায়ক রঙ */
+      --svg-arc-outer: #b45309;
+      --svg-arc-inner: #047857;
+      --svg-node-bg: #f1f5f9;
+      --svg-gold-bg: #fef3c7;
+      --svg-emerald-bg: #d1fae5;
+      --svg-cyan-bg: #e0f2fe;
+      --svg-line: #cbd5e1;
+    }
+
+    /* কালো থিম (Dark Mode) */
+    html[data-theme="dark"] {
+      --bg-page: #0b1120;
+      --bg-panel: #131c2e;
+      --bg-bar: #111827;
+      --bg-card: #1a2438;
+      --bg-input: #0f172a;
+      --border-color: rgba(148, 163, 184, 0.24);
+      --text-main: #f1f5f9;
+      --text-muted: #cbd5e1;
+
+      /* Gold / Amber */
+      --g-gold: linear-gradient(135deg, #fde68a 0%, #fbbf24 52%, #fb923c 100%);
+      --badge-gold-bg: rgba(245, 158, 11, 0.22);
+      --badge-gold-text: #fde68a;
+      --tint-gold: rgba(245, 158, 11, 0.10);
+      --border-gold: rgba(251, 191, 36, 0.35);
+
+      /* Cyan / Blue */
+      --g-cyan: linear-gradient(135deg, #bae6fd 0%, #38bdf8 52%, #a5b4fc 100%);
+      --badge-cyan-bg: rgba(14, 165, 233, 0.22);
+      --badge-cyan-text: #bae6fd;
+      --tint-cyan: rgba(14, 165, 233, 0.10);
+      --border-cyan: rgba(56, 189, 248, 0.35);
+
+      /* Emerald / Teal */
+      --g-emerald: linear-gradient(135deg, #a7f3d0 0%, #34d399 52%, #5eead4 100%);
+      --badge-emerald-bg: rgba(16, 185, 129, 0.22);
+      --badge-emerald-text: #a7f3d0;
+      --tint-emerald: rgba(16, 185, 129, 0.10);
+      --border-emerald: rgba(52, 211, 153, 0.35);
+
+      /* Violet / Purple */
+      --g-violet: linear-gradient(135deg, #e9d5ff 0%, #c084fc 52%, #93c5fd 100%);
+      --badge-violet-bg: rgba(168, 85, 247, 0.24);
+      --badge-violet-text: #e9d5ff;
+      --tint-violet: rgba(168, 85, 247, 0.11);
+      --border-violet: rgba(192, 132, 252, 0.35);
+
+      /* Rose / Crimson */
+      --g-rose: linear-gradient(135deg, #fecdd3 0%, #fb7185 52%, #fcd34d 100%);
+      --badge-rose-bg: rgba(244, 63, 94, 0.22);
+      --badge-rose-text: #fecdd3;
+      --tint-rose: rgba(244, 63, 94, 0.10);
+      --border-rose: rgba(251, 113, 133, 0.35);
+
+      --progress-track: #1e293b;
+      --dot-inactive: #334155;
+      --dot-active: #38bdf8;
+      --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.28);
+      --overlay-bg: rgba(2, 6, 23, 0.72);
+
+      /* SVG সহায়ক রঙ */
+      --svg-arc-outer: #fbbf24;
+      --svg-arc-inner: #34d399;
+      --svg-node-bg: #1e293b;
+      --svg-gold-bg: rgba(245, 158, 11, 0.2);
+      --svg-emerald-bg: rgba(16, 185, 129, 0.2);
+      --svg-cyan-bg: rgba(14, 165, 233, 0.2);
+      --svg-line: #334155;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-bn);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.75;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-arabic {
+      font-family: var(--font-ar);
+      direction: rtl;
+      unicode-bidi: isolate;
+      line-height: 2.15;
+    }
+
+    /* ============================================
+       ২. স্লাইড আচরণ (বাধ্যতামূলক)
+       একবারে কেবল একটি ধাপ দৃশ্যমান থাকবে
+       ============================================ */
+    .step-slide { display: none; }
+    .step-slide.active {
+      display: flex;
+      flex-direction: column;
+      animation: slideFadeIn 0.25s ease-out;
+    }
+
+    @keyframes slideFadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ============================================
+       ৩. বাংলা ই-কার, ঈ-কার, উ-কার ও ঋ-কার ফিক্স
+       গ্র্যাডিয়েন্ট টেক্সটে মাত্রা যেন কখনো না কাটে
+       ============================================ */
+    .grad-text-gold,
+    .grad-text-cyan,
+    .grad-text-emerald,
+    .grad-text-violet,
+    .grad-text-rose {
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+      display: inline-block;
+      padding-top: 0.3em;
+      padding-bottom: 0.16em;
+      margin-top: -0.3em;
+      margin-bottom: -0.16em;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+    }
+
+    .grad-text-gold { background-image: var(--g-gold); }
+    .grad-text-cyan { background-image: var(--g-cyan); }
+    .grad-text-emerald { background-image: var(--g-emerald); }
+    .grad-text-violet { background-image: var(--g-violet); }
+    .grad-text-rose { background-image: var(--g-rose); }
+
+    /* সলিড প্যানেল ও কার্ড */
+    .surface-bar { background-color: var(--bg-bar); border-color: var(--border-color); }
+    .surface-panel { background-color: var(--bg-panel); border: 1px solid var(--border-color); box-shadow: var(--shadow-card); }
+    .surface-card { background-color: var(--bg-card); border: 1px solid var(--border-color); }
+    .surface-input { background-color: var(--bg-input); border: 1px solid var(--border-color); color: var(--text-main); }
+    .surface-input:focus { outline: 2px solid var(--dot-active); outline-offset: 1px; }
+
+    /* টিন্ট কার্ড */
+    .tint-gold { background-color: var(--tint-gold); border: 1px solid var(--border-gold); }
+    .tint-cyan { background-color: var(--tint-cyan); border: 1px solid var(--border-cyan); }
+    .tint-emerald { background-color: var(--tint-emerald); border: 1px solid var(--border-emerald); }
+    .tint-violet { background-color: var(--tint-violet); border: 1px solid var(--border-violet); }
+    .tint-rose { background-color: var(--tint-rose); border: 1px solid var(--border-rose); }
+
+    /* ব্যাজ */
+    .badge-gold { background-color: var(--badge-gold-bg); color: var(--badge-gold-text); }
+    .badge-cyan { background-color: var(--badge-cyan-bg); color: var(--badge-cyan-text); }
+    .badge-emerald { background-color: var(--badge-emerald-bg); color: var(--badge-emerald-text); }
+    .badge-violet { background-color: var(--badge-violet-bg); color: var(--badge-violet-text); }
+    .badge-rose { background-color: var(--badge-rose-bg); color: var(--badge-rose-text); }
+
+    /* বর্ডার-লেফট হাইলাইট */
+    .accent-left-gold { border-left: 5px solid #b45309; }
+    .accent-left-cyan { border-left: 5px solid #0369a1; }
+    .accent-left-emerald { border-left: 5px solid #047857; }
+    .accent-left-violet { border-left: 5px solid #7e22ce; }
+    .accent-left-rose { border-left: 5px solid #be123c; }
+
+    html[data-theme="dark"] .accent-left-gold { border-left-color: #fbbf24; }
+    html[data-theme="dark"] .accent-left-cyan { border-left-color: #38bdf8; }
+    html[data-theme="dark"] .accent-left-emerald { border-left-color: #34d399; }
+    html[data-theme="dark"] .accent-left-violet { border-left-color: #c084fc; }
+    html[data-theme="dark"] .accent-left-rose { border-left-color: #fb7185; }
+
+    /* আরবি/উচ্চারণ হাইলাইট ট্যাগ */
+    .phrase-gold {
+      background-color: var(--badge-gold-bg);
+      color: var(--badge-gold-text);
+      padding: 0.1rem 0.45rem;
+      border-radius: 0.4rem;
+      font-weight: 700;
+      display: inline-block;
+    }
+    .phrase-emerald {
+      background-color: var(--badge-emerald-bg);
+      color: var(--badge-emerald-text);
+      padding: 0.1rem 0.45rem;
+      border-radius: 0.4rem;
+      font-weight: 700;
+      display: inline-block;
+    }
+
+    /* প্রগ্রেস বার */
+    .progress-track { background-color: var(--progress-track); }
+    .progress-fill {
+      background: linear-gradient(90deg, #0369a1, #047857, #b45309, #be123c);
+      transition: width 0.3s ease;
+    }
+
+    /* ডট ইন্ডিকেটর */
+    .nav-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 9999px;
+      background-color: var(--dot-inactive);
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .nav-dot.active { width: 26px; background-color: var(--dot-active); }
+
+    .drawer-overlay { background-color: var(--overlay-bg); }
+    .toc-item.active {
+      background-color: var(--badge-cyan-bg);
+      color: var(--badge-cyan-text);
+      border-color: var(--border-cyan);
+      font-weight: 700;
+    }
+
+    .roadmap-card { transition: transform 0.15s ease; }
+    .roadmap-card:hover { transform: translateY(-2px); }
+
+    /* ইন্টারেক্টিভ বাটন ও স্টেট */
+    .ctrl-btn {
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      transition: all 0.15s ease;
+    }
+    .ctrl-btn:hover { opacity: 0.92; }
+    .ctrl-btn.is-active,
+    .ctrl-btn[aria-pressed="true"] {
+      background-color: var(--badge-cyan-bg);
+      color: var(--badge-cyan-text);
+      border-color: var(--border-cyan);
+      font-weight: 700;
+    }
+    .ctrl-btn-emerald.is-active,
+    .ctrl-btn-emerald[aria-pressed="true"] {
+      background-color: var(--badge-emerald-bg);
+      color: var(--badge-emerald-text);
+      border-color: var(--border-emerald);
+      font-weight: 700;
+    }
+    .ctrl-btn-gold.is-active,
+    .ctrl-btn-gold[aria-pressed="true"] {
+      background-color: var(--badge-gold-bg);
+      color: var(--badge-gold-text);
+      border-color: var(--border-gold);
+      font-weight: 700;
+    }
+
+    /* তুলনামূলক সারণি */
+    table.compare-table { width: 100%; border-collapse: collapse; }
+    table.compare-table th,
+    table.compare-table td {
+      border: 1px solid var(--border-color);
+      padding: 0.85rem 1rem;
+      vertical-align: top;
+      text-align: left;
+    }
+    table.compare-table thead th {
+      background-color: var(--bg-card);
+      font-weight: 700;
+    }
+
+    /* কুইজ অপশন */
+    .quiz-opt {
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      transition: all 0.15s ease;
+    }
+    .quiz-opt:hover { transform: translateX(2px); }
+    .quiz-opt.is-correct {
+      background-color: var(--badge-emerald-bg);
+      color: var(--badge-emerald-text);
+      border-color: var(--border-emerald);
+      font-weight: 700;
+    }
+    .quiz-opt.is-wrong {
+      background-color: var(--badge-rose-bg);
+      color: var(--badge-rose-text);
+      border-color: var(--border-rose);
+      font-weight: 700;
+    }
+
+    /* Accordion / Details */
+    details.solid-accordion { background-color: var(--bg-input); border: 1px solid var(--border-color); }
+    details.solid-accordion summary { cursor: pointer; list-style: none; }
+    details.solid-accordion summary::-webkit-details-marker { display: none; }
+    details.solid-accordion[open] summary .chev { transform: rotate(180deg); }
+
+    /* SVG নোড হোভার */
+    .ring-node { cursor: pointer; transition: opacity 0.2s ease; }
+    .ring-node:hover { opacity: 0.92; }
+
+    /* টোস্ট নোটিফিকেশন */
+    #toast-box { transition: opacity 0.25s ease, transform 0.25s ease; }
+    #toast-box.hidden-toast { opacity: 0; pointer-events: none; transform: translate(-50%, 16px); }
+    #toast-box.show-toast { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); }
+  </style>
+</head>
+<body class="min-h-[100dvh] flex flex-col">
+
+  <!-- মূল কন্টেইনার (পোর্টালের স্বয়ংক্রিয় ট্যাব-হাইজ্যাক প্রতিরোধে data-custom-nav="true") -->
+  <div id="lesson-app" data-custom-nav="true" class="w-full min-h-[100dvh] flex flex-col">
+
+    <!-- ============================================
+         STICKY HEADER: ধাপ ব্যাজ, শিরোনাম, সূচিপত্র, থিম টগল ও প্রগ্রেস বার
+         ============================================ -->
+    <header class="sticky top-0 z-30 w-full surface-bar border-b">
+      <div class="w-full px-4 sm:px-6 lg:px-10 py-3 flex items-center justify-between gap-3">
+        <!-- বাম অংশ: সূচিপত্র বাটন ও শিরোনাম -->
+        <div class="flex items-center gap-3 min-w-0">
+          <button
+            id="toc-open-btn"
+            type="button"
+            aria-label="সূচিপত্র খুলুন"
+            class="shrink-0 inline-flex items-center gap-2 px-3 py-2 rounded-xl surface-card hover:opacity-90 text-sm font-semibold cursor-pointer"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10" />
+            </svg>
+            <span class="hidden sm:inline">সূচিপত্র</span>
+          </button>
+
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span id="step-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold badge-gold whitespace-nowrap">
+                ধাপ ১ / ৭
+              </span>
+              <span class="hidden md:inline text-xs font-medium" style="color: var(--text-muted);">
+                সূরা ক্বাফ • ৪৫ আয়াত • কাঠামোগত পাঠ
+              </span>
+            </div>
+            <p class="text-sm sm:text-base font-bold truncate leading-snug mt-0.5">
+              সূরা ক্বাফ-এর প্রতিসম বলয় ও অন্তর্নিহিত ছন্দ
+            </p>
+          </div>
+        </div>
+
+        <!-- ডান অংশ: থিম টগল -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            id="theme-toggle-btn"
+            type="button"
+            aria-label="লাইট বা ডার্ক থিম পরিবর্তন করুন"
+            class="inline-flex items-center gap-2 px-3 py-2 rounded-xl surface-card text-sm font-semibold cursor-pointer"
+          >
+            <svg id="icon-sun" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
+            </svg>
+            <svg id="icon-moon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+            </svg>
+            <span id="theme-label" class="hidden sm:inline">ডার্ক মোড</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- রঙিন প্রগ্রেস বার (পোর্টাল অটো-অগ্রগতি সিঙ্কসহ) -->
+      <div class="w-full h-1.5 progress-track">
+        <div
+          id="lesson-progress-bar"
+          class="h-full progress-fill"
+          role="progressbar"
+          aria-label="পাঠের অগ্রগতি"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="14"
+          style="width: 14%;"
+        ></div>
+      </div>
+    </header>
+
+    <!-- ============================================
+         MAIN CONTENT AREA: ফুল-স্ক্রিন স্লাইডসমূহ
+         (<section> ট্যাগ ব্যবহার করা হয়নি)
+         ============================================ -->
+    <main class="flex-1 w-full px-4 sm:px-6 lg:px-12 py-6 sm:py-8 flex flex-col">
+
+      <!-- ========================================
+           ধাপ ১: ভূমিকা ও রোডম্যাপ
+           ======================================== -->
+      <div class="step-slide active w-full flex-1 gap-6" data-step="1" data-title="ভূমিকা: প্রতিসম বলয় ও পরিসংখ্যান">
+        <div class="surface-panel rounded-2xl p-6 sm:p-8 lg:p-10 w-full">
+          <div class="flex flex-wrap items-center gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full text-xs sm:text-sm font-bold badge-emerald">ধাপ ১ • ভূমিকা</span>
+            <span class="px-3 py-1 rounded-full text-xs sm:text-sm font-bold badge-gold">সূরা ক্বাফ • ৪৫ আয়াত</span>
+            <span class="px-3 py-1 rounded-full text-xs sm:text-sm font-bold badge-cyan">Ring Structure</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold leading-[1.35] py-1 mb-5">
+            <span class="grad-text-cyan">সূরা ক্বাফ-এর</span>
+            <span class="grad-text-gold">প্রতিসম কাঠামো</span>
+            <span class="grad-text-emerald">ও অন্তর্নিহিত ছন্দ</span>
+          </h1>
+
+          <p class="text-lg sm:text-xl leading-[1.85] max-w-5xl mb-6" style="color: var(--text-muted);">
+            সূরা ক্বাফের ৪৫টি আয়াত কোনো বিচ্ছিন্ন বক্তব্যের সমষ্টি নয়—বরং পাঁচটি স্তরে সাজানো এক সুবিন্যস্ত আয়না-কাঠামো। প্রথম অংশ এসে মিলেছে পঞ্চম অংশে, দ্বিতীয় অংশ প্রতিফলিত হয়েছে চতুর্থ অংশে, আর ঠিক মাঝখানের অংশে দাঁড়িয়ে আছে এই সূরার কেন্দ্রীয় বার্তা—আমলনামা, মৃত্যু, পুনরুত্থান ও বিচার।
+          </p>
+
+          <!-- ৪টি মূল পরিসংখ্যান কার্ড -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+            <div class="tint-cyan rounded-2xl p-5 space-y-1">
+              <span class="badge-cyan px-2.5 py-0.5 rounded-full text-xs font-bold">মোট আয়াত সংখ্যা</span>
+              <p class="text-3xl font-bold pt-2"><span class="grad-text-cyan">৪৫ আয়াত</span></p>
+              <p class="text-sm" style="color: var(--text-muted);">একক সুতোয় গাঁথা পূর্ণাঙ্গ বার্তা</p>
+            </div>
+            <div class="tint-emerald rounded-2xl p-5 space-y-1">
+              <span class="badge-emerald px-2.5 py-0.5 rounded-full text-xs font-bold">কাঠামোগত বিভাজন</span>
+              <p class="text-3xl font-bold pt-2"><span class="grad-text-emerald">৫টি সেকশন</span></p>
+              <p class="text-sm" style="color: var(--text-muted);">বাইরের স্তর থেকে ভেতরের প্রতিফলন</p>
+            </div>
+            <div class="tint-gold rounded-2xl p-5 space-y-1">
+              <span class="badge-gold px-2.5 py-0.5 rounded-full text-xs font-bold">সূরার কেন্দ্রীয় হৃদয়</span>
+              <p class="text-3xl font-bold pt-2"><span class="grad-text-gold">আয়াত ১৬–৩৫</span></p>
+              <p class="text-sm" style="color: var(--text-muted);">পুনরুত্থান, বিচার ও জান্নাত-জাহান্নাম</p>
+            </div>
+            <div class="tint-violet rounded-2xl p-5 space-y-1">
+              <span class="badge-violet px-2.5 py-0.5 rounded-full text-xs font-bold">ইতিহাসের দৃষ্টান্ত</span>
+              <p class="text-3xl font-bold pt-2"><span class="grad-text-violet">৮টি জাতি</span></p>
+              <p class="text-sm" style="color: var(--text-muted);">রাসূলদের প্রত্যাখ্যানের অভিন্ন পরিণতি</p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onclick="goToStep(2)"
+            class="py-3 px-6 rounded-xl font-bold text-base text-white cursor-pointer"
+            style="background: linear-gradient(135deg, #0369a1, #b45309);"
+          >
+            সামগ্রিক মানচিত্র দেখুন →
+          </button>
+        </div>
+
+        <!-- দ্রুত যাওয়ার রোডম্যাপ -->
+        <div class="surface-panel rounded-2xl p-5 sm:p-7 w-full">
+          <h2 class="text-xl sm:text-2xl font-bold mb-4 py-1 leading-snug">
+            <span class="grad-text-cyan">পাঠের রোডম্যাপ (যেকোনো ধাপে সরাসরি যান)</span>
+          </h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4" id="roadmap-grid"></div>
+        </div>
+      </div>
+
+      <!-- ========================================
+           ধাপ ২: প্রথম অধ্যায় · সামগ্রিক মানচিত্র (SVG Ring Structure)
+           ======================================== -->
+      <div class="step-slide w-full flex-1 gap-6" data-step="2" data-title="প্রথম অধ্যায়: সামগ্রিক বলয় মানচিত্র">
+        <div class="surface-panel rounded-2xl p-6 sm:p-8 lg:p-10 w-full flex-1 flex flex-col gap-6">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-full text-xs sm:text-sm font-bold badge-gold">ধাপ ২ • প্রথম অধ্যায় · সামগ্রিক মানচিত্র</span>
+            <span class="px-3 py-1 rounded-full text-xs sm:text-sm font-bold badge-emerald">১ ↔ ৫ ও ২ ↔ ৪ প্রতিসাম্য</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl font-bold leading-[1.35] py-1">
+            <span class="grad-text-gold">পাঁচটি স্তর কীভাবে একে অপরকে</span>
+            <span class="grad-text-cyan">আয়নার মতো প্রতিফলিত করে</span>
+          </h1>
+
+          <p class="text-base sm:text-lg leading-[1.88]" style="color: var(--text-muted);">
+            কুরআনের বহু সূরার মতো সূরা ক্বাফও রৈখিক নয়, বরং বলয়াকার প্রতিসম (Ring Structure) বিন্যাসে রচিত। নিচের নকশায় যেকোনো সেকশন বা প্রতিসম জোড়ায় ক্লিক করে দেখুন—কীভাবে বাইরের স্তরগুলো ভেতরের মূল সত্যকে ঘিরে রেখেছে।
+          </p>
+
+          <div class="flex flex-wrap gap-2" role="group" aria-label="কাঠামোর স্তর নির্বাচন করুন">
+            <button type="button" class="ctrl-btn ctrl-btn-gold is-active px-4 py-2 rounded-full text-xs sm:text-sm cursor-pointer" id="ring-btn-15" aria-pressed="true" onclick="selectRingPair('15')">বাইরের জোড়া: ১ ↔ ৫</button>
+            <button type="button" class="ctrl-btn ctrl-btn-emerald px-4 py-2 rounded-full text-xs sm:text-sm cursor-pointer" id="ring-btn-24" aria-pressed="false" onclick="selectRingPair('24')">যুক্তির জোড়া: ২ ↔ ৪</button>
+            <button type="button" class="ctrl-btn px-4 py-2 rounded-full text-xs sm:text-sm cursor-pointer" id="ring-btn-3" aria-pressed="false" onclick="selectRingPair('3')">কেন্দ্রীয় হৃদয়: ৩ (১৬–৩৫)</button>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <!-- SVG Ring Architecture -->
+            <div class="lg:col-span-7 surface-card rounded-2xl p-5 sm:p-6 space-y-3">
+              <div class="w-full flex items-center justify-center">
+                <svg class="w-full h-auto max-w-[560px] block" viewBox="0 0 520 310" font-family="var(--font-bn)" role="img" aria-label="সূরা ক্বাফের ৫টি সেকশনের প্রতিসম বলয় নকশা">
+                  <!-- Outer Mirror Arc (1 <-> 5) -->
+                  <path id="arc-15" d="M 52 210 C 52 42, 468 42, 468 210" fill="none" stroke="var(--svg-arc-outer)" stroke-width="3.5" opacity="1" />
+                  <text x="260" y="34" text-anchor="middle" fill="var(--svg-arc-outer)" font-size="12.5" font-weight="700">বহিরঙ্গ সংযোগ (১ ↔ ৫): কুরআন ও আপত্তি বনাম ধৈর্য, সালাত ও কুরআন</text>
+
+                  <!-- Inner Mirror Arc (2 <-> 4) -->
+                  <path id="arc-24" d="M 152 210 C 152 104, 368 104, 368 210" fill="none" stroke="var(--svg-arc-inner)" stroke-width="2" stroke-dasharray="6 4" opacity="0.45" />
+                  <text x="260" y="102" text-anchor="middle" fill="var(--svg-arc-inner)" font-size="11.5" font-weight="700">যুক্তির প্রতিফলন (২ ↔ ৪): প্রকৃতি–ইতিহাস–প্রশ্ন ↔ ইতিহাস–প্রকৃতি–উত্তর</text>
+
+                  <!-- Baseline -->
+                  <line x1="16" y1="242" x2="504" y2="242" stroke="var(--svg-line)" stroke-width="1.5" />
+
+                  <!-- Node 1 -->
+                  <g class="ring-node" id="node-1" tabindex="0" role="button" aria-label="সেকশন ১: কুরআন ও কাফেরদের বক্তব্য" onclick="selectRingPair('15')">
+                    <rect x="8" y="210" width="88" height="64" rx="10" fill="var(--svg-gold-bg)" stroke="var(--svg-arc-outer)" stroke-width="2.5" />
+                    <text x="52" y="236" text-anchor="middle" fill="var(--text-main)" font-size="13.5" font-weight="700">সেকশন ১</text>
+                    <text x="52" y="256" text-anchor="middle" fill="var(--text-muted)" font-size="10.5" font-weight="600">কুরআন ও আপত্তি</text>
+                  </g>
+
+                  <!-- Node 2 -->
+                  <g class="ring-node" id="node-2" tabindex="0" role="button" aria-label="সেকশন ২: প্রকৃতি, ইতিহাস ও প্রশ্ন" onclick="selectRingPair('24')">
+                    <rect x="108" y="210" width="88" height="64" rx="10" fill="var(--svg-emerald-bg)" stroke="var(--svg-arc-inner)" stroke-width="1.8" />
+                    <text x="152" y="236" text-anchor="middle" fill="var(--text-main)" font-size="13.5" font-weight="700">সেকশন ২</text>
+                    <text x="152" y="256" text-anchor="middle" fill="var(--text-muted)" font-size="10.5" font-weight="600">প্রকৃতি ও প্রশ্ন</text>
+                  </g>
+
+                  <!-- Node 3 (Center) -->
+                  <g class="ring-node" id="node-3" tabindex="0" role="button" aria-label="সেকশন ৩: কেন্দ্র - আয়াত ১৬ থেকে ৩৫" onclick="selectRingPair('3')">
+                    <rect x="208" y="196" width="104" height="82" rx="12" fill="var(--svg-cyan-bg)" stroke="#0369a1" stroke-width="2.2" />
+                    <text x="260" y="224" text-anchor="middle" fill="var(--text-main)" font-size="15" font-weight="700">সেকশন ৩</text>
+                    <text x="260" y="244" text-anchor="middle" fill="var(--text-main)" font-size="11.5" font-weight="700">আয়াত ১৬–৩৫</text>
+                    <text x="260" y="262" text-anchor="middle" fill="var(--text-muted)" font-size="10.5" font-weight="600">পুনরুত্থান ও বিচার</text>
+                  </g>
+
+                  <!-- Node 4 -->
+                  <g class="ring-node" id="node-4" tabindex="0" role="button" aria-label="সেকশন ৪: ইতিহাস, প্রকৃতি ও উত্তর" onclick="selectRingPair('24')">
+                    <rect x="324" y="210" width="88" height="64" rx="10" fill="var(--svg-emerald-bg)" stroke="var(--svg-arc-inner)" stroke-width="1.8" />
+                    <text x="368" y="236" text-anchor="middle" fill="var(--text-main)" font-size="13.5" font-weight="700">সেকশন ৪</text>
+                    <text x="368" y="256" text-anchor="middle" fill="var(--text-muted)" font-size="10.5" font-weight="600">ইতিহাস ও উত্তর</text>
+                  </g>
+
+                  <!-- Node 5 -->
+                  <g class="ring-node" id="node-5" tabindex="0" role="button" aria-label="সেকশন ৫: প্রত্যুত্তর ও সমাপ্তি" onclick="selectRingPair('15')">
+                    <rect x="424" y="210" width="88" height="64" rx="10" fill="var(--svg-gold-bg)" stroke="var(--svg-arc-outer)" stroke-width="2.5" />
+                    <text x="468" y="236" text-anchor="middle" fill="var(--text-main)" font-size="13.5" font-weight="700">সেকশন ৫</text>
+                    <text x="468" y="256" text-anchor="middle" fill="var(--text-muted)" font-size="10.5" font-weight="600">ধৈর্য ও কুরআন</text>
+                  </g>
+                </svg>
+              </div>
+              <p class="text-xs sm:text-sm text-center" style="color: var(--text-muted);">
+                নকশার যেকোনো সেকশনে ক্লিক করলে পাশের প্যানেলে তার বিপরীত অংশের সাথে সংযোগ ও মূল বিষয়বস্তু দেখা যাবে।
+              </p>
+            </div>
+
+            <!-- ডান পাশের ডিটেইল প্যানেল -->
+            <div id="ring-detail-panel" class="lg:col-span-5 surface-card rounded-2xl p-5 sm:p-6 space-y-4" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========================================
+           ধাপ ৩: দ্বিতীয় অধ্যায় · প্রথম ও পঞ্চম অংশের আয়না
+           ======================================== -->
+      <div class="step-slide w-full flex-1 gap-6" data-step="3" data-title="দ্বিতীয় অধ্যায়: সেকশন ১ ↔ ৫ আয়না">
+        <div class="surface-panel rounded-2xl p-6 sm:p-8 lg:p-10 w-full flex-1 flex flex-col gap-6">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-full text-xs sm:text-sm font-bold badge-rose">ধাপ ৩ • দ্বিতীয় অধ্যায় · প্রথম ও পঞ্চম অংশের আয়না</span>
+            <span class="px-3 py-1 rounded-full text-xs sm:text-sm font-bold badge-cyan">আপত্তি বনাম প্রত্যুত্তর</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl font-bold leading-[1.35] py-1">
+            <span class="grad-text-rose">প্রথম অংশের প্রতিটি সংশয়ের জবাব</span>
+            <span class="grad-text-cyan">রয়েছে পঞ্চম অংশের পরতে পরতে</span>
+          </h1>
+
+          <p class="text-base sm:text-lg leading-[1.88]" style="color: var(--text-muted);">
+            প্রথম অংশ শুরু হয়েছে <span class="phrase-gold">ওয়াল কুরআনিল মাজিদ</span> (মর্যাদাপূর্ণ কুরআনের শপথ) দিয়ে; এরপর এসেছে কাফেরদের মনোভাব ও আপত্তি। বিপরীতক্রমে পঞ্চম অংশে এসেছে নবী ﷺ-এর প্রতি প্রত্যুত্তর ও করণীয়, এবং সূরাটি শেষ হয়েছে <span class="phrase-emerald">ফাজাক্কির বিল কুরআন</span> দিয়ে।
+          </p>
+
+          <div class="flex flex-wrap gap-2" role="group" aria-label="সমান্তরাল জোড়া ফিল্টার করুন">
+            <button type="button" class="ctrl-btn is-active px-4 py-2 rounded-full text-xs sm:text-sm cursor-pointer" id="filter-all" aria-pressed="true" onclick="filterMirrors('all')">সব ৬টি সমান্তরাল জোড়া</button>
+            <button type="button" class="ctrl-btn ctrl-btn-gold px-4 py-2 rounded-full text-xs sm:text-sm cursor-pointer" id="filter-word" aria-pressed="false" onclick="filterMirrors('word')">শব্দ-বৈপরীত্য (জাব্বার, বাঈদ–কারিব)</button>
+            <button type="button" class="ctrl-btn ctrl-btn-emerald px-4 py-2 rounded-full text-xs sm:text-sm cursor-pointer" id="filter-action" aria-pressed="false" onclick="filterMirrors('action')">কুরআন, প্রত্যাখ্যান ও সালাত</button>
+          </div>
+
+          <div class="grid gap-4" id="mirror-list"></div>
+
+          <!-- সূক্ষ্ম কাঠামোগত প্যাটার্ন: বাল -->
+          <div class="tint-gold accent-left-gold rounded-2xl p-5 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="badge-gold px-2.5 py-0.5 rounded-full text-xs font-bold">সূক্ষ্ম কাঠামোগত প্যাটার্ন</span>
+              <h2 class="text-xl font-bold">প্রথম অংশে ‘কুরআন’ ও ‘কিতাব’-এর সাথে ‘বাল’ (বরং) কাঠামো</h2>
+            </div>
+            <p class="text-base leading-relaxed" style="color: var(--text-muted);">
+              প্রথম অংশের ভেতরেও দুটি সমান্তরাল বিবৃতি একই ব্যাকরণিক ছাঁচে গঠিত হয়েছে—উভয় ক্ষেত্রেই আল্লাহর কিতাবের উল্লেখ করেই <span class="phrase-gold">বাল</span> (বরং) শব্দ দিয়ে মানুষের অহংকারী প্রতিক্রিয়া তুলে ধরা হয়েছে:
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="surface-input rounded-xl p-4 space-y-1.5">
+                <span class="badge-cyan px-2 py-0.5 rounded-full text-xs font-bold">প্রথম জোড়া • কুরআন বনাম বিস্ময়</span>
+                <p class="text-sm sm:text-base leading-relaxed">
+                  <span class="phrase-gold">ওয়াল কুরআনিল মাজিদ</span> → পরক্ষণেই <span class="phrase-gold">বাল আজিবু আন জাআহুম মুনজিরুম মিনহুম</span>। যে মর্যাদাময় কুরআন মানুষকে সম্মানিত করতে এসেছে, সেখান থেকে তারা সুসংবাদ এড়িয়ে কেবল সতর্কবাণীকে “আজব ব্যাপার” বলে আপত্তি তুলেছে।
+                </p>
+              </div>
+              <div class="surface-input rounded-xl p-4 space-y-1.5">
+                <span class="badge-emerald px-2 py-0.5 rounded-full text-xs font-bold">দ্বিতীয় জোড়া • কিতাব বনাম প্রত্যাখ্যান</span>
+                <p class="text-sm sm:text-base leading-relaxed">
+                  <span class="phrase-gold">ওয়া ইন্দানা কিতাবুন হাফিজ</span> (সবকিছু সংরক্ষিত কিতাবে লিপিবদ্ধ) → পরক্ষণেই <span class="phrase-gold">বাল কাজ্জাবু বিল হাক্কি লাম্মা জাআহুম</span>। সত্য আসার পরও তারা তা মিথ্যা প্রতিপন্ন করে বিভ্রান্তিতে নিপতিত হয়েছে।
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========================================
+           ধাপ ৪: তৃতীয় অধ্যায় · দ্বিতীয় ও চতুর্থ অংশের বিপরীত প্রতিফলন
+           ======================================== -->
+      <div class="step-slide w-full flex-1 gap-6" data-step="4" data-title="তৃতীয় অধ্যায়: সেকশন ২ ↔ ৪ প্রতিফলন">
+        <div class="surface-panel rounded-2xl p-6 sm:p-8 lg:p-10 w-full flex-1 flex flex-col gap-6">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-full text-xs sm:text-sm font-bold badge-emerald">ধাপ ৪ • তৃতীয় অধ্যায় · বিপরীত প্রতিফলন</span>
+            <span class="px-3 py-1 rounded-full text-xs sm:text-sm font-bold badge-violet">প্রকৃতি–ইতিহাস–প্রশ্ন ↔ ইতিহাস–প্রকৃতি–উত্তর</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl font-bold leading-[1.35] py-1">
+            <span class="grad-text-emerald">দ্বিতীয় অংশে যা প্রশ্ন ছিল,</span>
+            <span class="grad-text-violet">চতুর্থ অংশে ঠিক উল্টো ক্রমে তার উত্তর</span>
+          </h1>
+
+          <p class="text-base sm:text-lg leading-[1.88]" style="color: var(--text-muted);">
+            বিশ্বাসের ভিত্তি স্থাপনের জন্য আল্লাহ দ্বিতীয় ও চতুর্থ উভয় অংশেই দুটি যুক্তি দিয়েছেন—প্রাকৃতিক সৃষ্টি ও পূর্ববর্তী জাতিগুলোর ইতিহাস। কিন্তু লক্ষ্য করলে দেখা যায়, দ্বিতীয় অংশের ধারাটি চতুর্থ অংশে এসে ঠিক বিপরীত ক্রমে ঘুরে দাঁড়িয়েছে।
+          </p>
+
+          <!-- Chiasm Matrix Table -->
+          <div class="overflow-x-auto rounded-2xl border" style="border-color: var(--border-color);">
+            <table class="compare-table text-sm sm:text-base min-w-[600px]">
+              <thead>
+                <tr>
+                  <th>ধাপ</th>
+                  <th>দ্বিতীয় সেকশন (সূরা-কেন্দ্রের আগে)</th>
+                  <th>চতুর্থ সেকশন (সূরা-কেন্দ্রের পরে — উল্টো ক্রম)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="font-bold whitespace-nowrap">প্রথম বিষয়</td>
+                  <td>
+                    <strong>প্রকৃতি ও সৃষ্টি:</strong> মাথার ওপর ফাঁকফোকরহীন সুসজ্জিত আকাশ (<span class="phrase-gold">মা লাহা মিন ফুরুজ</span>), বিস্তৃত জমিন ও পাহাড়, এবং আকাশ থেকে বরকতময় বৃষ্টি (<span class="phrase-gold">মাআন মুবারাকান</span>) যার মাধ্যমে উদ্যান, শস্যক্ষেত (<span class="phrase-gold">হাব্বাল হাসিদ</span>) ও সারি বাঁধা খেজুর গাছ সৃষ্টি হয়।
+                  </td>
+                  <td>
+                    <strong>পূর্ববর্তী জাতিগুলোর ইতিহাস:</strong> <span class="phrase-emerald">ওয়া কাম আহলাকনা কাবলাহুম মিন কারনিন</span>—ইতিপূর্বে বহু শক্তিশালী জাতিকে ধ্বংস করা হয়েছে, যারা ক্ষমতার দাপটে এদের চেয়েও অনেক প্রবল ছিল।
+                  </td>
+                </tr>
+                <tr>
+                  <td class="font-bold whitespace-nowrap">দ্বিতীয় বিষয়</td>
+                  <td>
+                    <strong>ইতিহাস (৮ জাতি):</strong> কওমে নূহ, আসহাবুর রাস, সামুদসহ মোট আটটি জাতির ধ্বংসের বিবরণ দিয়ে সারসংক্ষেপ: <span class="phrase-gold">কুল্লুন কাজ্জাবার রুসুল ফাহাক্কা ওয়াঈদ</span>।
+                  </td>
+                  <td>
+                    <strong>প্রকৃতি ও সৃষ্টি:</strong> <span class="phrase-emerald">ওয়া লাকাদ খালাকনাস সামাওয়াতি ওয়াল আরদা ওয়া মা বাইনাহুমা ফি সিত্তাতি আইয়াম</span>—ছয় দিনে আসমান, জমিন ও এর মধ্যবর্তী সবকিছু সৃষ্টি।
+                  </td>
+                </tr>
+                <tr>
+                  <td class="font-bold whitespace-nowrap">চূড়ান্ত বিন্দু</td>
+                  <td>
+                    <strong>কঠিন প্রশ্ন:</strong> <span class="phrase-gold">আফা-আয়িনা বিল খালকিল আউয়াল</span> — “আমরা কি প্রথমবার সৃষ্টি করেই ক্লান্ত হয়ে গেছি?”
+                  </td>
+                  <td>
+                    <strong>সরাসরি উত্তর:</strong> <span class="phrase-emerald">ওয়া মা মাসসানা মিল্লুগুব</span> — “আর কোনো ক্লান্তিই আমাদের স্পর্শ করেনি!”
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- ইন্দ্রিয় ও হৃদয়ের সূক্ষ্ম পার্থক্য -->
+          <div class="surface-card rounded-2xl p-5 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="badge-emerald px-2.5 py-0.5 rounded-full text-xs font-bold">ইন্দ্রিয় ও হৃদয়ের সূক্ষ্ম পার্থক্য</span>
+              <h2 class="text-xl font-bold">প্রকৃতি দেখা যায়, ইতিহাস শোনা যায়—কিন্তু উভয়ের গন্তব্য ‘জিকির’</h2>
+            </div>
+            <p class="text-sm sm:text-base" style="color: var(--text-muted);">
+              সূরা বনি ইসরাঈলে যেমন শ্রবণশক্তি, দৃষ্টিশক্তি ও অন্তর—এই তিনটি ক্ষমতার কথা বলা হয়েছে, তেমনি এখানেও প্রকৃতি ও ইতিহাস থেকে উপদেশ নেওয়ার ভিন্ন দুটি প্রক্রিয়া তুলে ধরা হয়েছে। নিচের বোতাম চেপে দেখুন কোন অংশে কোন ইন্দ্রিয় সক্রিয় হয়:
+            </p>
+            <div class="flex flex-wrap gap-2" role="group" aria-label="ইন্দ্রিয়ের প্রক্রিয়া নির্বাচন করুন">
+              <button type="button" class="ctrl-btn ctrl-btn-emerald is-active px-4 py-2 rounded-full text-xs sm:text-sm cursor-pointer" id="fac-btn-both" aria-pressed="true" onclick="highlightFaculty('both')">উভয়ের সমন্বয়</button>
+              <button type="button" class="ctrl-btn ctrl-btn-emerald px-4 py-2 rounded-full text-xs sm:text-sm cursor-pointer" id="fac-btn-nature" aria-pressed="false" onclick="highlightFaculty('nature')">প্রকৃতি (দৃষ্টি → তাবসিরা)</button>
+              <button type="button" class="ctrl-btn ctrl-btn-emerald px-4 py-2 rounded-full text-xs sm:text-sm cursor-pointer" id="fac-btn-history" aria-pressed="false" onclick="highlightFaculty('history')">ইতিহাস (শ্রবণ → হৃদয়)</button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div id="fac-card-nature" class="tint-emerald accent-left-emerald rounded-2xl p-5 space-y-2 transition-opacity">
+                <span class="badge-emerald px-2.5 py-0.5 rounded-full text-xs font-bold">সেকশন ২ • প্রকৃতির নিদর্শন</span>
+                <h3 class="text-lg font-bold">তাবসিরাতান ওয়া জিকরা (দৃশ্য ও স্মরণ)</h3>
+                <p class="text-sm sm:text-base leading-relaxed">
+                  আকাশ, বৃষ্টি, বাগান ও ফসল আমরা সরাসরি <strong>চোখে দেখি</strong>। তাই ‘বাসার’ (দৃষ্টি) মূল থেকে এসেছে <span class="phrase-emerald">তাবসিরাতান</span>—মনোনিবেশ করে দেখার মতো দৃশ্য, যা <span class="phrase-emerald">আবদিন মুনিব</span> (আল্লাহর দিকে প্রত্যাবর্তনকারী বান্দা)-এর মাঝে স্মরণ (<span class="phrase-emerald">জিকরা</span>) জাগায়।
+                </p>
+              </div>
+              <div id="fac-card-history" class="tint-cyan accent-left-cyan rounded-2xl p-5 space-y-2 transition-opacity">
+                <span class="badge-cyan px-2.5 py-0.5 rounded-full text-xs font-bold">সেকশন ৪ • ইতিহাসের শিক্ষা</span>
+                <h3 class="text-lg font-bold">আলকাস সামআ ওয়া হুয়া শাহিদ (শ্রবণ ও হৃদয়)</h3>
+                <p class="text-sm sm:text-base leading-relaxed">
+                  ধ্বংসপ্রাপ্ত জাতিগুলো আজ আমাদের চোখের সামনে নেই—তাদের বিবরণ আমরা <strong>কানে শুনি</strong> (<span class="phrase-emerald">আলকাস সামআ</span>), মনে মনে কল্পনা করে ভিজ্যুয়ালাইজ করি এবং তা আমাদের <strong>কলব বা হৃদয়কে</strong> নাড়া দিয়ে জিকির বা স্মরণ তৈরি করে।
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <details class="solid-accordion rounded-2xl p-4 sm:p-5">
+            <summary class="flex items-center justify-between font-bold text-base sm:text-lg">
+              <span>দ্বিতীয় সেকশনের ভেতরের সমান্তরাল জোড়া: আসমান (সামা) ও জমিন (আরদ)</span>
+              <span class="chev transition-transform">▼</span>
+            </summary>
+            <div class="mt-3 space-y-2 text-sm sm:text-base leading-relaxed" style="color: var(--text-muted);">
+              <p>দ্বিতীয় সেকশনেই প্রকৃতির বর্ণনা দুটি সমান্তরাল স্তরে সাজানো হয়েছে—প্রতিটি স্তর শুরু হয়েছে ‘আসমান’ দিয়ে এবং নেমে এসেছে ‘জমিনে’:</p>
+              <ul class="list-disc pl-5 space-y-1">
+                <li><strong>প্রথম স্তর (সৌন্দর্য):</strong> আসমানের নির্মাণ ও সৌন্দর্য → জমিনের বিস্তৃতি ও পাহাড় → ফলাফল: <em>তাবসিরাতান ওয়া জিকরা</em> (বিনম্র বান্দার জন্য অন্তর্দৃষ্টি ও স্মরণ)।</li>
+                <li><strong>দ্বিতীয় স্তর (উদ্দেশ্য ও রিজিক):</strong> আসমান থেকে বরকতময় পানি বর্ষণ → জমিনে বাগান, শস্যক্ষেত ও খেজুর গাছ → ফলাফল: <em>রিজকাল লিল-ইবাদ</em> (বান্দাদের জন্য জীবনোপকরণ)।</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <!-- ========================================
+           ধাপ ৫: চতুর্থ অধ্যায় · সূরার কেন্দ্রীয় অংশ (আয়াত ১৬–৩৫)
+           ======================================== -->
+      <div class="step-slide w-full flex-1 gap-6" data-step="5" data-title="চতুর্থ অধ্যায়: কেন্দ্রীয় অংশ (১৬–৩৫)">
+        <div class="surface-panel rounded-2xl p-6 sm:p-8 lg:p-10 w-full flex-1 flex flex-col gap-6">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-full text-xs sm:text-sm font-bold badge-violet">ধাপ ৫ • চতুর্থ অধ্যায় · কেন্দ্রীয় অংশ</span>
+            <span class="px-3 py-1 rounded-full text-xs sm:text-sm font-bold badge-gold">আয়াত ১৬–৩৫</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl font-bold leading-[1.35] py-1">
+            <span class="grad-text-violet">আয়াত ১৬ থেকে ৩৫:</span>
+            <span class="grad-text-gold">অদৃশ্য রেকর্ড থেকে চূড়ান্ত বিচার ও জান্নাত</span>
+          </h1>
+
+          <p class="text-base sm:text-lg leading-[1.88]" style="color: var(--text-muted);">
+            প্রথম অংশে কাফেররা প্রশ্ন তুলেছিল—সতর্ককারী, মৃত্যু ও ফিরে আসা সবই নাকি ‘আজব ব্যাপার’। সূরার ঠিক মাঝখানে এই ২০টি আয়াতে তিনটি সুবিন্যস্ত পর্বে সেই প্রশ্নের পূর্ণাঙ্গ, একটানা বাস্তবতা তুলে ধরা হয়েছে।
+          </p>
+
+          <div class="flex flex-wrap gap-2" role="group" aria-label="কেন্দ্রীয় অংশের পর্ব নির্বাচন করুন">
+            <button type="button" class="ctrl-btn is-active px-4 py-2.5 rounded-full text-xs sm:text-sm cursor-pointer" id="stage-btn-3a" aria-pressed="true" onclick="selectCenterStage('3a')">পর্ব ৩-ক: আমলনামা, মৃত্যু ও পুনরুত্থান</button>
+            <button type="button" class="ctrl-btn ctrl-btn-gold px-4 py-2.5 rounded-full text-xs sm:text-sm cursor-pointer" id="stage-btn-3b" aria-pressed="false" onclick="selectCenterStage('3b')">পর্ব ৩-খ: বিচারের সংলাপ ও জাহান্নাম</button>
+            <button type="button" class="ctrl-btn ctrl-btn-emerald px-4 py-2.5 rounded-full text-xs sm:text-sm cursor-pointer" id="stage-btn-3c" aria-pressed="false" onclick="selectCenterStage('3c')">পর্ব ৩-গ: জান্নাত ও মুত্তাকীদের ৫ গুণ</button>
+          </div>
+
+          <div id="center-stage-container" class="w-full" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <!-- ========================================
+           ধাপ ৬: পঞ্চম অধ্যায় · মূল শিক্ষা ও ধারণা যাচাই কুইজ
+           ======================================== -->
+      <div class="step-slide w-full flex-1 gap-6" data-step="6" data-title="পঞ্চম অধ্যায়: মূল শিক্ষা ও কুইজ">
+        <div class="surface-panel rounded-2xl p-6 sm:p-8 lg:p-10 w-full flex-1 flex flex-col gap-6">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-full text-xs sm:text-sm font-bold badge-emerald">ধাপ ৬ • পঞ্চম অধ্যায়</span>
+            <span class="px-3 py-1 rounded-full text-xs sm:text-sm font-bold badge-cyan">স্থিরতা, সালাত ও কুরআন</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl font-bold leading-[1.35] py-1">
+            <span class="grad-text-emerald">অন্যদের সমালোচনায় বিচলিত না হয়ে</span>
+            <span class="grad-text-cyan">কুরআন ও সালাতে স্থির থাকা</span>
+          </h1>
+
+          <div class="tint-emerald accent-left-emerald rounded-2xl p-5 sm:p-6 text-base sm:text-lg leading-[1.9]">
+            পুরো সূরা ক্বাফের ৫টি স্তরের এই বিন্যাস আমাদের শেখায়—অবিশ্বাসীরা যাই বলুক বা যতই কটূক্তি করুক, তাতে মনোযোগ বিচ্ছিন্ন করা যাবে না। বরং পাঁচ ওয়াক্ত সালাতের মাধ্যমে আল্লাহর সাথে সংযোগ রাখা, কুরআন বারবার পড়া এবং যে ভয় করে তাকে কুরআনের মাধ্যমে স্মরণ করিয়ে যাওয়াই আমাদের মূল পথ।
+          </div>
+
+          <div class="space-y-4">
+            <div>
+              <h2 class="text-xl sm:text-2xl font-bold py-1"><span class="grad-text-gold">কাঠামো অনুধাবন যাচাই (৪টি প্রশ্ন)</span></h2>
+              <p class="text-sm sm:text-base" style="color: var(--text-muted);">নিচের ৪টি প্রশ্নে ক্লিক করে তাৎক্ষণিক ব্যাখ্যা মিলিয়ে নিন।</p>
+            </div>
+            <div id="quiz-list" class="grid gap-4"></div>
+          </div>
+
+          <div class="surface-card rounded-2xl p-4 sm:p-5 text-sm sm:text-base" style="color: var(--text-muted);">
+            <strong>উৎস:</strong> “সূরা ক্বাফ এর কাঠামোগত বিশ্লেষণ” (Albalaghulmubin) লেকচারের অনুলিপি অবলম্বনে নির্মিত। সূরা ক্বাফের ৪৫টি আয়াত ও ১৬–৩৫ নং আয়াতের কেন্দ্রীয় বিশ্লেষণ এই বিবরণীর মূল ভিত্তি।
+          </div>
+        </div>
+      </div>
+
+      <!-- ========================================
+           ধাপ ৭: ব্যক্তিগত নোটস ও আত্মমূল্যায়ন
+           ======================================== -->
+      <div class="step-slide w-full flex-1 gap-6" data-step="7" data-title="ব্যক্তিগত নোটস ও আত্মমূল্যায়ন">
+        <div class="surface-panel rounded-2xl p-6 sm:p-8 lg:p-10 w-full flex-1 flex flex-col gap-6">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span class="px-3 py-1 rounded-full text-xs sm:text-sm font-bold badge-emerald">ধাপ ৭ • ব্যক্তিগত অনুশীলন</span>
+              <h1 class="text-3xl sm:text-4xl font-bold leading-[1.35] py-1 mt-2">
+                <span class="grad-text-emerald">ব্যক্তিগত নোটস ও আত্মমূল্যায়ন</span>
+              </h1>
+            </div>
+            <span id="save-status" class="text-sm font-bold px-3.5 py-1.5 rounded-full badge-cyan">
+              স্বয়ংক্রিয় সংরক্ষণ চালু
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-6 surface-card rounded-2xl p-5 sm:p-6 space-y-4">
+              <h2 class="text-xl font-bold">পাঠ-পরবর্তী চেকলিস্ট</h2>
+              <div class="space-y-3" id="reflection-checklist">
+                <label class="flex items-start gap-3 p-3.5 rounded-xl surface-input cursor-pointer">
+                  <input type="checkbox" data-check="c1" class="mt-1.5 w-5 h-5 accent-emerald-600 cursor-pointer" />
+                  <span class="text-sm sm:text-base">আমি ১↔৫ ও ২↔৪ প্রতিসম বলয় কাঠামোটি বুঝেছি।</span>
+                </label>
+                <label class="flex items-start gap-3 p-3.5 rounded-xl surface-input cursor-pointer">
+                  <input type="checkbox" data-check="c2" class="mt-1.5 w-5 h-5 accent-emerald-600 cursor-pointer" />
+                  <span class="text-sm sm:text-base">‘বাঈদ’ বনাম ‘কারিব’ এবং ‘জাব্বার’ শব্দের প্রতিসাম্য যাচাই করেছি।</span>
+                </label>
+                <label class="flex items-start gap-3 p-3.5 rounded-xl surface-input cursor-pointer">
+                  <input type="checkbox" data-check="c3" class="mt-1.5 w-5 h-5 accent-emerald-600 cursor-pointer" />
+                  <span class="text-sm sm:text-base">আয়াত ৩৩-এ ‘আর-রহমান’ ও ‘খাশিয়া’ ব্যবহারের গভীরতা অনুধাবন করেছি।</span>
+                </label>
+                <label class="flex items-start gap-3 p-3.5 rounded-xl surface-input cursor-pointer">
+                  <input type="checkbox" data-check="c4" class="mt-1.5 w-5 h-5 accent-emerald-600 cursor-pointer" />
+                  <span class="text-sm sm:text-base">অন্যদের সমালোচনায় বিচলিত না হয়ে সালাত ও কুরআনে স্থির থাকার নিয়ত করেছি।</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 surface-card rounded-2xl p-5 sm:p-6 flex flex-col gap-4">
+              <div>
+                <label for="personal-note" class="font-bold text-base block mb-1.5">আপনার মূল উপলব্ধি ও নোট</label>
+                <textarea
+                  id="personal-note"
+                  rows="5"
+                  class="w-full rounded-xl p-4 surface-input text-base leading-relaxed resize-y"
+                  placeholder="সূরা ক্বাফের কোন প্রতিসম মিলটি আপনাকে সবচেয়ে বেশি বিস্মিত করেছে?"
+                ></textarea>
+              </div>
+
+              <div>
+                <label for="action-note" class="font-bold text-base block mb-1.5">ব্যক্তিগত অঙ্গীকার ও পরবর্তী আমল</label>
+                <textarea
+                  id="action-note"
+                  rows="3"
+                  class="w-full rounded-xl p-4 surface-input text-base leading-relaxed resize-y"
+                  placeholder="যেমন: প্রতি সপ্তাহে অর্থসহ সূরা ক্বাফ পুনরায় পড়া..."
+                ></textarea>
+              </div>
+
+              <div class="flex flex-wrap gap-3 pt-1">
+                <button
+                  type="button"
+                  id="copy-notes-btn"
+                  class="py-2.5 px-5 rounded-xl font-bold text-sm sm:text-base text-white cursor-pointer"
+                  style="background: linear-gradient(135deg, #047857, #0369a1);"
+                >
+                  নোট কপি করুন
+                </button>
+                <button
+                  type="button"
+                  id="clear-notes-btn"
+                  class="ctrl-btn py-2.5 px-5 rounded-xl font-bold text-sm sm:text-base cursor-pointer"
+                >
+                  নোট মুছুন
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- ============================================
+         STICKY FOOTER: পূর্ববর্তী / ডট ইন্ডিকেটর / পরবর্তী
+         ============================================ -->
+    <footer class="sticky bottom-0 z-30 w-full surface-bar border-t">
+      <div class="w-full px-4 sm:px-6 lg:px-10 py-3 flex items-center justify-between gap-3">
+        <button
+          id="prev-btn"
+          type="button"
+          class="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl surface-card font-bold text-sm sm:text-base cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+        >
+          <span>←</span>
+          <span class="hidden sm:inline">পূর্ববর্তী ধাপ</span>
+          <span class="sm:hidden">পূর্ব</span>
+        </button>
+
+        <div id="dots-container" class="flex items-center justify-center gap-1.5 sm:gap-2 flex-wrap" aria-label="স্লাইড ইন্ডিকেটর"></div>
+
+        <button
+          id="next-btn"
+          type="button"
+          class="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl font-bold text-sm sm:text-base text-white cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+          style="background: linear-gradient(135deg, #0369a1, #b45309);"
+        >
+          <span class="hidden sm:inline">পরবর্তী ধাপ</span>
+          <span class="sm:hidden">পরবর্তী</span>
+          <span>→</span>
+        </button>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- ============================================
+       সূচিপত্র ড্রয়ার (Table of Contents Drawer)
+       ============================================ -->
+  <div id="toc-overlay" class="fixed inset-0 z-40 drawer-overlay hidden" aria-hidden="true"></div>
+  <aside
+    id="toc-drawer"
+    class="fixed top-0 left-0 z-50 h-full w-80 max-w-[86vw] surface-bar border-r transform -translate-x-full transition-transform duration-200 flex flex-col"
+    aria-label="পাঠের সূচিপত্র"
+  >
+    <div class="p-4 sm:p-5 border-b flex items-center justify-between gap-2" style="border-color: var(--border-color);">
+      <div>
+        <h2 class="text-lg font-bold">পাঠের সূচিপত্র</h2>
+        <p class="text-xs" style="color: var(--text-muted);">যেকোনো ধাপে ক্লিক করে যান</p>
+      </div>
+      <button
+        id="toc-close-btn"
+        type="button"
+        aria-label="সূচিপত্র বন্ধ করুন"
+        class="p-2 rounded-xl surface-card cursor-pointer"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    <nav id="toc-list" class="flex-1 overflow-y-auto p-3 space-y-2"></nav>
+    <div class="p-4 border-t text-xs" style="border-color: var(--border-color); color: var(--text-muted);">
+      শর্টকাট: <kbd class="px-1.5 py-0.5 rounded surface-card">←</kbd> <kbd class="px-1.5 py-0.5 rounded surface-card">→</kbd> ধাপ বদল • <kbd class="px-1.5 py-0.5 rounded surface-card">Esc</kbd> ড্রয়ার বন্ধ
+    </div>
+  </aside>
+
+  <!-- কাস্টম টোস্ট নোটিফিকেশন -->
+  <div
+    id="toast-box"
+    role="status"
+    aria-live="polite"
+    class="hidden-toast fixed bottom-20 left-1/2 z-50 px-5 py-2.5 rounded-xl font-bold text-sm sm:text-base text-white shadow-lg"
+    style="background-color: #0f172a; border: 1px solid rgba(148,163,184,0.4);"
+  ></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // এই পাঠের জন্য সম্পূর্ণ ইউনিক localStorage প্রিফিক্স
+      const STORAGE_PREFIX = 'bdb_surah_qaf_ring_v1_';
+      const KEYS = {
+        step: STORAGE_PREFIX + 'step',
+        theme: STORAGE_PREFIX + 'theme',
+        note: STORAGE_PREFIX + 'note',
+        action: STORAGE_PREFIX + 'action',
+        checks: STORAGE_PREFIX + 'checks'
+      };
+
+      const bnDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+      function toBn(num) {
+        return String(num).replace(/\d/g, (d) => bnDigits[Number(d)]);
+      }
+
+      function safeGet(key, fallback) {
+        try {
+          const val = window.localStorage.getItem(key);
+          return val !== null ? val : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function safeSet(key, value) {
+        try {
+          window.localStorage.setItem(key, value);
+        } catch (e) {
+          // স্টোরেজ ব্লক থাকলেও অ্যাপ চালু থাকবে
+        }
+      }
+
+      const htmlEl = document.documentElement;
+      const slides = Array.from(document.querySelectorAll('.step-slide'));
+      const totalSteps = slides.length;
+      const stepBadge = document.getElementById('step-badge');
+      const progressBar = document.getElementById('lesson-progress-bar');
+      const prevBtn = document.getElementById('prev-btn');
+      const nextBtn = document.getElementById('next-btn');
+      const dotsContainer = document.getElementById('dots-container');
+      const roadmapGrid = document.getElementById('roadmap-grid');
+
+      const tocDrawer = document.getElementById('toc-drawer');
+      const tocOverlay = document.getElementById('toc-overlay');
+      const tocOpenBtn = document.getElementById('toc-open-btn');
+      const tocCloseBtn = document.getElementById('toc-close-btn');
+      const tocList = document.getElementById('toc-list');
+
+      const themeToggleBtn = document.getElementById('theme-toggle-btn');
+      const themeLabel = document.getElementById('theme-label');
+      const iconSun = document.getElementById('icon-sun');
+      const iconMoon = document.getElementById('icon-moon');
+
+      const noteInput = document.getElementById('personal-note');
+      const actionInput = document.getElementById('action-note');
+      const saveStatus = document.getElementById('save-status');
+      const copyNotesBtn = document.getElementById('copy-notes-btn');
+      const clearNotesBtn = document.getElementById('clear-notes-btn');
+      const checklistInputs = Array.from(document.querySelectorAll('#reflection-checklist input[type="checkbox"]'));
+      const toastBox = document.getElementById('toast-box');
+
+      let currentStep = 1;
+      let toastTimer = null;
+
+      function showToast(msg) {
+        if (!toastBox) return;
+        toastBox.textContent = msg;
+        toastBox.classList.remove('hidden-toast');
+        toastBox.classList.add('show-toast');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastBox.classList.remove('show-toast');
+          toastBox.classList.add('hidden-toast');
+        }, 2500);
+      }
+
+      function applyTheme(theme) {
+        const valid = theme === 'dark' ? 'dark' : 'light';
+        htmlEl.setAttribute('data-theme', valid);
+        safeSet(KEYS.theme, valid);
+        if (valid === 'dark') {
+          iconSun.classList.remove('hidden');
+          iconMoon.classList.add('hidden');
+          if (themeLabel) themeLabel.textContent = 'লাইট মোড';
+        } else {
+          iconSun.classList.add('hidden');
+          iconMoon.classList.remove('hidden');
+          if (themeLabel) themeLabel.textContent = 'ডার্ক মোড';
+        }
+      }
+
+      const roadmapStyles = [
+        { badge: 'badge-cyan', tint: 'tint-cyan' },
+        { badge: 'badge-gold', tint: 'tint-gold' },
+        { badge: 'badge-rose', tint: 'tint-rose' },
+        { badge: 'badge-emerald', tint: 'tint-emerald' },
+        { badge: 'badge-violet', tint: 'tint-violet' },
+        { badge: 'badge-emerald', tint: 'tint-emerald' },
+        { badge: 'badge-cyan', tint: 'tint-cyan' }
+      ];
+
+      function buildNavigationUI() {
+        dotsContainer.innerHTML = '';
+        tocList.innerHTML = '';
+        if (roadmapGrid) roadmapGrid.innerHTML = '';
+
+        slides.forEach((slide, idx) => {
+          const stepNum = idx + 1;
+          const title = slide.getAttribute('data-title') || `ধাপ ${toBn(stepNum)}`;
+
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = 'nav-dot';
+          dot.setAttribute('aria-label', `ধাপ ${toBn(stepNum)}: ${title}`);
+          dot.addEventListener('click', () => goToStep(stepNum));
+          dotsContainer.appendChild(dot);
+
+          const tocBtn = document.createElement('button');
+          tocBtn.type = 'button';
+          tocBtn.className = 'toc-item w-full text-left px-3.5 py-2.5 rounded-xl surface-card flex items-center gap-3 text-sm sm:text-base cursor-pointer';
+          tocBtn.setAttribute('data-toc-step', String(stepNum));
+          tocBtn.innerHTML = `
+            <span class="shrink-0 w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold badge-gold">${toBn(stepNum)}</span>
+            <span class="leading-snug">${title}</span>
+          `;
+          tocBtn.addEventListener('click', () => {
+            goToStep(stepNum);
+            closeDrawer();
+          });
+          tocList.appendChild(tocBtn);
+
+          if (roadmapGrid && stepNum >= 2) {
+            const st = roadmapStyles[(stepNum - 1) % roadmapStyles.length];
+            const card = document.createElement('button');
+            card.type = 'button';
+            card.className = `roadmap-card text-left rounded-2xl p-4 ${st.tint} flex flex-col gap-2 cursor-pointer`;
+            card.innerHTML = `
+              <span class="self-start px-2.5 py-0.5 rounded-full text-xs font-bold ${st.badge}">ধাপ ${toBn(stepNum)}</span>
+              <span class="font-bold text-base leading-snug">${title}</span>
+            `;
+            card.addEventListener('click', () => goToStep(stepNum));
+            roadmapGrid.appendChild(card);
+          }
+        });
+      }
+
+      function goToStep(stepNum) {
+        const clamped = Math.max(1, Math.min(totalSteps, Number(stepNum) || 1));
+        currentStep = clamped;
+
+        slides.forEach((slide, idx) => {
+          slide.classList.toggle('active', idx + 1 === currentStep);
+        });
+
+        stepBadge.textContent = `ধাপ ${toBn(currentStep)} / ${toBn(totalSteps)}`;
+
+        const percent = Math.round((currentStep / totalSteps) * 100);
+        progressBar.style.width = percent + '%';
+        progressBar.setAttribute('aria-valuenow', String(percent));
+
+        prevBtn.disabled = currentStep <= 1;
+        nextBtn.disabled = currentStep >= totalSteps;
+
+        dotsContainer.querySelectorAll('.nav-dot').forEach((d, idx) => {
+          d.classList.toggle('active', idx + 1 === currentStep);
+        });
+
+        tocList.querySelectorAll('.toc-item').forEach((item) => {
+          item.classList.toggle('active', Number(item.getAttribute('data-toc-step')) === currentStep);
+        });
+
+        safeSet(KEYS.step, String(currentStep));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      window.goToStep = goToStep;
+
+      function openDrawer() {
+        tocOverlay.classList.remove('hidden');
+        tocDrawer.classList.remove('-translate-x-full');
+      }
+
+      function closeDrawer() {
+        tocOverlay.classList.add('hidden');
+        tocDrawer.classList.add('-translate-x-full');
+      }
+
+      // নোট ও চেকলিস্ট
+      function loadNotes() {
+        if (noteInput) noteInput.value = safeGet(KEYS.note, '');
+        if (actionInput) actionInput.value = safeGet(KEYS.action, '');
+        let checksObj = {};
+        try {
+          checksObj = JSON.parse(safeGet(KEYS.checks, '{}')) || {};
+        } catch (e) {
+          checksObj = {};
+        }
+        checklistInputs.forEach((cb) => {
+          const id = cb.getAttribute('data-check');
+          cb.checked = Boolean(checksObj[id]);
+        });
+      }
+
+      function saveNotes() {
+        if (noteInput) safeSet(KEYS.note, noteInput.value);
+        if (actionInput) safeSet(KEYS.action, actionInput.value);
+        if (saveStatus) saveStatus.textContent = 'সংরক্ষিত ✓';
+      }
+
+      function saveChecklist() {
+        const obj = {};
+        checklistInputs.forEach((cb) => {
+          obj[cb.getAttribute('data-check')] = cb.checked;
+        });
+        safeSet(KEYS.checks, JSON.stringify(obj));
+      }
+
+      function copyNotes() {
+        const text =
+          'সূরা ক্বাফ-এর কাঠামোগত বিশ্লেষণ — ব্যক্তিগত নোটস\n' +
+          '==============================================\n' +
+          '১. মূল উপলব্ধি:\n' + (noteInput.value.trim() || '(কোনো নোট লেখা হয়নি)') + '\n\n' +
+          '২. পরবর্তী আমল:\n' + (actionInput.value.trim() || '(কোনো নোট লেখা হয়নি)');
+
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        temp.style.position = 'fixed';
+        temp.style.left = '-9999px';
+        document.body.appendChild(temp);
+        temp.select();
+        try {
+          document.execCommand('copy');
+          showToast('নোট ক্লিপবোর্ডে কপি হয়েছে ✓');
+        } catch (e) {
+          showToast('কপি করা সম্ভব হয়নি');
+        }
+        document.body.removeChild(temp);
+      }
+
+      // ============================================
+      // ইন্টারেক্টিভ ডেটা (সূরা ক্বাফ কাঠামোগত বিশ্লেষণ)
+      // ============================================
+      const ringPairsData = {
+        '15': {
+          badge: 'বাইরের প্রতিসম স্তর • সেকশন ১ ↔ সেকশন ৫',
+          title: 'কুরআন ও আপত্তির বিপরীতে ধৈর্য, সালাত এবং কুরআন',
+          blocks: [
+            {
+              tint: 'tint-gold accent-left-gold',
+              tag: 'সেকশন ১: সূচনা ও কাফেরদের অবস্থান',
+              text: 'শুরু হয়েছে <strong>ওয়াল কুরআনিল মাজিদ</strong> দিয়ে। এরপর কাফেরদের দুটি মূল বক্তব্য এসেছে: (১) নিজেদের মধ্য থেকে সতর্ককারী আসায় বিস্ময় (<em>হাদা শাইউন আজিব</em>), এবং (২) মাটিতে মিশে যাওয়ার পর পুনরুত্থান অসম্ভব বা বহু দূরের ব্যাপার (<em>রজউন বাঈদ</em>)। শেষে তারা সত্যকে মিথ্যা বলেছে (<em>কাজ্জাবু বিল হাক্ক</em>)।'
+            },
+            {
+              tint: 'tint-emerald accent-left-emerald',
+              tag: 'সেকশন ৫: প্রত্যুত্তর ও করণীয় (বিপরীত ক্রমে)',
+              text: 'নবী ﷺ-কে বলা হয়েছে তাদের কথায় ধৈর্য ধরতে (<em>ফাসবির আলা মা ইয়াকুলুন</em>), ভাঙা হাড় জুড়ে দেওয়ার দায়িত্ব তাঁর নয় (<em>মা আনতা আলাইহিম বিজাব্বার</em>), বরং সূর্যোদয় ও সূর্যাস্তের আগে সালাত-তাসবিহ করতে। দূরের (<em>বাঈদ</em>) দাবির জবাবে বলা হয়েছে, সেদিন অতি নিকট (<em>মাকানিন কারিব</em>) থেকে ডাক আসবে। আর সূরা শেষ হয়েছে <strong>ফাজাক্কির বিল কুরআন</strong> দিয়ে।'
+            }
+          ]
+        },
+        '24': {
+          badge: 'যুক্তির প্রতিসম স্তর • সেকশন ২ ↔ সেকশন ৪',
+          title: 'প্রকৃতি ও ইতিহাসের যুক্তি এবং সৃষ্টি-ক্লান্তির প্রশ্নোত্তর',
+          blocks: [
+            {
+              tint: 'tint-emerald accent-left-emerald',
+              tag: 'সেকশন ২: প্রকৃতি → ইতিহাস → কঠিন প্রশ্ন',
+              text: 'প্রথমে আকাশ, জমিন, বৃষ্টি ও ফসলের সৌন্দর্য (চোখে দেখার নিদর্শন <em>তাবসিরাতান ওয়া জিকরা</em>)। এরপর ৮টি পূর্ববর্তী জাতির রাসূল প্রত্যাখ্যানের ইতিহাস। শেষে প্রশ্ন: <strong>“আমরা কি প্রথমবার সৃষ্টি করেই ক্লান্ত হয়ে গেছি?”</strong> (<em>আফা-আয়িনা বিল খালকিল আউয়াল</em>)।'
+            },
+            {
+              tint: 'tint-gold accent-left-gold',
+              tag: 'সেকশন ৪: ইতিহাস → প্রকৃতি → সরাসরি উত্তর',
+              text: 'ঠিক উল্টো ক্রমে প্রথমে শক্তিশালী পূর্ববর্তী জাতিগুলোর ধ্বংসের ইতিহাস (যা কানে শুনে <em>আলকাস সামআ</em> হৃদয়ে ধারণ করা হয়)। এরপর ৬ দিনে আসমান ও জমিন সৃষ্টির কথা। আর শেষে সেকশন ২-এর প্রশ্নের স্পষ্ট উত্তর: <strong>“আর কোনো ক্লান্তিই আমাদের স্পর্শ করেনি!”</strong> (<em>ওয়া মা মাসসানা মিল্লুগুব</em>)।'
+            }
+          ]
+        },
+        '3': {
+          badge: 'সূরার কেন্দ্রীয় হৃদয় • সেকশন ৩ (আয়াত ১৬–৩৫)',
+          title: 'অদৃশ্য আমলনামা থেকে মৃত্যু, পুনরুত্থান, বিচার ও চূড়ান্ত পরিণতি',
+          blocks: [
+            {
+              tint: 'tint-cyan accent-left-cyan',
+              tag: 'কেন এই অংশটি সূরার ঠিক মাঝখানে?',
+              text: 'প্রথম অংশে কাফেররা যে পুনরুত্থান ও সতর্কবার্তাকে অবিশ্বাস করেছিল, মাঝখানের ২০টি আয়াতে (১৬–৩৫) একনাগাড়ে তার পুরো বাস্তবতা তুলে ধরা হয়েছে।'
+            },
+            {
+              tint: 'tint-violet accent-left-violet',
+              tag: 'তিনটি অন্তর্নিহিত পর্ব',
+              text: '<strong>৩-ক:</strong> ঘাড়ের ধমনী থেকেও নিকটবর্তী আল্লাহ, দুই ফেরেশতার আমলনামা লিখন, মৃত্যুর যন্ত্রণা (<em>সাকরাতুল মাউত</em>) ও শিঙায় ফুঁৎকার।<br><strong>৩-খ:</strong> বিচারের দিনে সঙ্গী ফেরেশতা ও শয়তানের সংলাপ (<em>ক্বালা ক্বারীনুহু</em>) এবং বিদ্রোহী অবিশ্বাসীদের জাহান্নামের রায়।<br><strong>৩-গ:</strong> মুত্তাকীদের কাছে জান্নাত নিয়ে আসা, গায়েবে <em>আর-রহমান</em>-কে সমীহ করা ও প্রশান্তির পুরস্কার।'
+            }
+          ]
+        }
+      };
+
+      function selectRingPair(pairKey) {
+        const data = ringPairsData[pairKey];
+        const panel = document.getElementById('ring-detail-panel');
+        if (!data || !panel) return;
+
+        const btnMap = { '15': 'ring-btn-15', '24': 'ring-btn-24', '3': 'ring-btn-3' };
+        Object.keys(btnMap).forEach((k) => {
+          const b = document.getElementById(btnMap[k]);
+          if (b) {
+            const active = k === pairKey;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          }
+        });
+
+        const arc15 = document.getElementById('arc-15');
+        const arc24 = document.getElementById('arc-24');
+        if (arc15) {
+          arc15.setAttribute('opacity', pairKey === '15' ? '1' : '0.28');
+          arc15.setAttribute('stroke-width', pairKey === '15' ? '4' : '2');
+        }
+        if (arc24) {
+          arc24.setAttribute('opacity', pairKey === '24' ? '1' : '0.28');
+          arc24.setAttribute('stroke-width', pairKey === '24' ? '3.5' : '2');
+          arc24.setAttribute('stroke-dasharray', pairKey === '24' ? 'none' : '6 4');
+        }
+
+        [
+          { id: 'node-1', group: '15' },
+          { id: 'node-5', group: '15' },
+          { id: 'node-2', group: '24' },
+          { id: 'node-4', group: '24' },
+          { id: 'node-3', group: '3' }
+        ].forEach((item) => {
+          const g = document.getElementById(item.id);
+          if (g) g.setAttribute('opacity', item.group === pairKey ? '1' : '0.45');
+        });
+
+        const blocksHtml = data.blocks.map((blk) => `
+          <div class="${blk.tint} rounded-xl p-4 space-y-1.5">
+            <span class="text-xs font-bold block" style="color: var(--text-muted);">${blk.tag}</span>
+            <div class="text-sm sm:text-base leading-relaxed">${blk.text}</div>
+          </div>
+        `).join('');
+
+        panel.innerHTML = `
+          <div class="space-y-2 pb-3 border-b" style="border-color: var(--border-color);">
+            <span class="badge-emerald px-2.5 py-0.5 rounded-full text-xs font-bold inline-flex">${data.badge}</span>
+            <h2 class="text-xl font-bold leading-snug">${data.title}</h2>
+          </div>
+          <div class="space-y-3">${blocksHtml}</div>
+        `;
+      }
+      window.selectRingPair = selectRingPair;
+
+      const mirrorPairsData = [
+        {
+          category: 'action',
+          title: '১. মর্যাদাপূর্ণ কুরআন দিয়ে শুরু ↔ কুরআন দিয়ে স্মরণ ও সমাপ্তি',
+          badge: 'সূচনা ও সমাপনী',
+          leftTag: 'সেকশন ১ • কুরআনের শপথ',
+          leftText: '<span class="phrase-gold">ওয়াল কুরআনিল মাজিদ</span> — সম্মানিত ও মর্যাদাপূর্ণ কুরআন এসেছে মানুষকে মর্যাদাবান করতে, অপমানিত করতে নয়।',
+          rightTag: 'সেকশন ৫ • কুরআনের মাধ্যমে সতর্কীকরণ',
+          rightText: '<span class="phrase-emerald">ফাজাক্কির বিল কুরআন মাই ইয়াখাফু ওয়াঈদ</span> — যারা সতর্কবাণীকে ভয় করে, তাদেরকে এই কুরআন দিয়েই স্মরণ করাতে থাকুন।'
+        },
+        {
+          category: 'action',
+          title: '২. কাফেরদের কথার জবাবে ধৈর্য ও আল্লাহর সর্বজ্ঞতা',
+          badge: 'বক্তব্য ও সান্ত্বনা',
+          leftTag: 'সেকশন ১ • কাফেরদের উক্তি',
+          leftText: '<span class="phrase-gold">ফাক্বালাল কাফিরুনা হাদা শাইউন আজিব</span> — অবিশ্বাসীরা বলে উঠল, “এ তো এক আজব ব্যাপার!” এবং তারা নানা কটূক্তি করতে থাকল।',
+          rightTag: 'সেকশন ৫ • দুইবার ‘তারা যা বলে’-এর উল্লেখ',
+          rightText: '<span class="phrase-emerald">ফাসবির আলা মা ইয়াকুলুন</span> এবং শেষে <span class="phrase-emerald">নাহনু আ\'লামু বিমা ইয়াকুলুন</span> — তারা যা বলে তাতে ধৈর্য ধরুন, আমরা তা ভালোমতোই জানি।'
+        },
+        {
+          category: 'word',
+          title: '৩. মাটি ও বিচূর্ণ হাড় বনাম ‘জাব্বার’ শব্দের প্রকৃত অর্থ',
+          badge: 'শব্দ-প্রতিসাম্য',
+          leftTag: 'সেকশন ১ • মৃতদেহ মাটিতে মিশে যাওয়া',
+          leftText: '<span class="phrase-gold">আ-ইজা মিতনা ওয়া কুণ্না তুরাবা</span> — “আমরা যখন মরে যাব এবং আমাদের হাড়গোড় সব মাটিতে পরিণত হয়ে যাবে, তখন আবার কীভাবে ফিরে আসব?”',
+          rightTag: 'সেকশন ৫ • হাড় সোজা করা আল্লাহর কাজ',
+          rightText: '<span class="phrase-emerald">ওয়া মা আনতা আলাইহিম বিজাব্বার</span> — ‘জাব্বার’ শব্দের অর্থ ভাঙা হাড় সোজা করে জোড়া লাগানো। অর্থাৎ সেই বিচূর্ণ হাড় পুনর্গঠন করা আপনার কাজ নয়, আল্লাহর।'
+        },
+        {
+          category: 'action',
+          title: '৪. সত্যকে মিথ্যা বলা বনাম সূর্যোদয় ও সূর্যাস্তের পূর্বে সালাত',
+          badge: 'সূরা কিয়ামাহর সূত্র',
+          leftTag: 'সেকশন ১ • সতর্কবার্তা প্রত্যাখ্যান',
+          leftText: '<span class="phrase-gold">কাজ্জাবু বিল হাক্কি লাম্মা জাআহুম</span> — সত্য ও সতর্কবার্তা আসার পর তারা সেটিকে মিথ্যা প্রতিপন্ন করল।',
+          rightTag: 'সেকশন ৫ • মিথ্যা বলার বিপরীত কর্ম: সালাত',
+          rightText: '<span class="phrase-emerald">সাব্বিহ বিহামদি রাব্বিকা কাবলা তুলুয়িশ শামসি ওয়া কাবলাল গুরূব</span> — সূরা কিয়ামাহ অনুযায়ী (<em>লা সাদ্দাকা ওয়া লা সাল্লা ওয়া লাকিন কাজ্জাবা</em>) সালাত না পড়াই মিথ্যা প্রতিপন্ন করার সমতুল্য; তাই এর বিপরীত প্রতিক্রিয়া হলো নিয়মিত সালাত।'
+        },
+        {
+          category: 'word',
+          title: '৫. মাটিতে ছড়িয়ে-ছিটিয়ে যাওয়া বনাম সহজ ‘হাশর’',
+          badge: 'শক্তি ও পুনরুত্থান',
+          leftTag: 'সেকশন ১ • ছড়িয়ে পড়ার যুক্তি',
+          leftText: 'মৃত্যুর পর দেহ মাটিতে মিশে চারদিকে ছড়িয়ে-ছিটিয়ে যাবে—সেখান থেকে কীভাবে আবার একত্রিত করা হবে?',
+          rightTag: 'সেকশন ৫ • দ্রুত জমিন বিদীর্ণ হওয়া',
+          rightText: '<span class="phrase-emerald">তাশাক্কাকুল আরদু আনহুম সিরা\'আ, জালিকা হাশরুন আলাইনা ইয়াসির</span> — সেদিন জমিন দ্রুত বিদীর্ণ হয়ে যাবে এবং তাদের তাড়িয়ে সমবেত (হাশর) করা আল্লাহর জন্য অতি সহজ।'
+        },
+        {
+          category: 'word',
+          title: '৬. সুদূরপরাহত ধারণা (বাঈদ) বনাম অতি নিকট (কারিব)',
+          badge: 'বিপরীত শব্দ-বৈপরীত্য',
+          leftTag: 'সেকশন ১ • ‘বাঈদ’ (দূরবর্তী)',
+          leftText: '<span class="phrase-gold">জালিকা রজউন বাঈদ</span> — তারা বলেছিল, মৃত্যুর পর আবার ফিরে আসা এক <strong>অনেক দূরের</strong> ব্যাপার।',
+          rightTag: 'সেকশন ৫ • ‘কারিব’ (নিকটবর্তী)',
+          rightText: '<span class="phrase-emerald">ওয়াস্তামি ইয়াওমা ইউনাদিল মুনাদি মিম মাকানিন কারিব</span> — শুনুন, সেদিন এক আহ্বানকারী খুব <strong>নিকটবর্তী</strong> স্থান থেকেই ডাক দেবেন।'
+        }
+      ];
+
+      function filterMirrors(category) {
+        const container = document.getElementById('mirror-list');
+        if (!container) return;
+
+        const btnMap = { 'all': 'filter-all', 'word': 'filter-word', 'action': 'filter-action' };
+        Object.keys(btnMap).forEach((k) => {
+          const b = document.getElementById(btnMap[k]);
+          if (b) {
+            const active = k === category;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          }
+        });
+
+        const items = mirrorPairsData.filter((item) => category === 'all' || item.category === category);
+        container.innerHTML = items.map((item) => `
+          <div class="surface-card rounded-2xl p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b" style="border-color: var(--border-color);">
+              <h3 class="text-base sm:text-lg font-bold">${item.title}</h3>
+              <span class="badge-gold px-2.5 py-0.5 rounded-full text-xs font-bold">${item.badge}</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-11 gap-3 items-stretch">
+              <div class="md:col-span-5 tint-rose rounded-xl p-4 space-y-1.5">
+                <span class="text-xs font-bold badge-rose px-2 py-0.5 rounded-full inline-flex">${item.leftTag}</span>
+                <p class="text-sm sm:text-base leading-relaxed">${item.leftText}</p>
+              </div>
+              <div class="md:col-span-1 flex items-center justify-center font-bold text-xl" style="color: var(--text-muted);" aria-hidden="true">↔</div>
+              <div class="md:col-span-5 tint-emerald rounded-xl p-4 space-y-1.5">
+                <span class="text-xs font-bold badge-emerald px-2 py-0.5 rounded-full inline-flex">${item.rightTag}</span>
+                <p class="text-sm sm:text-base leading-relaxed">${item.rightText}</p>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+      window.filterMirrors = filterMirrors;
+
+      function highlightFaculty(mode) {
+        const btnMap = { 'both': 'fac-btn-both', 'nature': 'fac-btn-nature', 'history': 'fac-btn-history' };
+        Object.keys(btnMap).forEach((k) => {
+          const b = document.getElementById(btnMap[k]);
+          if (b) {
+            const active = k === mode;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          }
+        });
+
+        const cNature = document.getElementById('fac-card-nature');
+        const cHistory = document.getElementById('fac-card-history');
+        if (cNature) cNature.style.opacity = (mode === 'both' || mode === 'nature') ? '1' : '0.4';
+        if (cHistory) cHistory.style.opacity = (mode === 'both' || mode === 'history') ? '1' : '0.4';
+      }
+      window.highlightFaculty = highlightFaculty;
+
+      const centerStagesData = {
+        '3a': {
+          badge: 'পর্ব ৩-ক • অদৃশ্য রেকর্ড থেকে দৃশ্যমান পুনরুত্থান',
+          title: 'আমলনামা লিপিবদ্ধকরণ, মৃত্যু এবং শিঙায় ফুঁৎকার',
+          summary: 'এই অংশে দেখানো হয়েছে কীভাবে মানুষের প্রতিটি কথা নীরবে সংরক্ষিত হচ্ছে, যা সে এখন অনুভব না করলেও মৃত্যুর সময় এবং শিঙায় ফুঁৎকারের দিন প্রত্যক্ষ করবে।',
+          cards: [
+            { step: '১. ওয়াসওয়াসা ও হাবলিল ওয়ারিদ', body: 'মানুষের নফস তাকে ভেতরে ভেতরে কী কুমন্ত্রণা (<em>ওয়াসওয়াসা</em>) দেয়, আল্লাহ তা জানেন—কারণ তিনি মানুষের কণ্ঠস্থ ধমনী (<span class="phrase-gold">হাবলিল ওয়ারিদ</span>)-এর চেয়েও নিকটতর। এই নফসের ওয়াসওয়াসার কারণেই মানুষ আখিরাতের ব্যাপারে উদাসীন বা গাফেল থাকে (<span class="phrase-gold">গাফলাতিন মিন হাদা</span>)।' },
+            { step: '২. দুই ফেরেশতা ও নীরব আমলনামা', body: 'মানুষের ডানে ও বামে দুইজন গ্রহণকারী (<span class="phrase-gold">রাক্বীবুন আতিদ</span>) তৎপর বসে আছেন। মানুষ এমন কোনো কথা উচ্চারণ করে না, যা তাঁরা সংরক্ষণ করেন না। এখন এই রেকর্ড নীরবে হচ্ছে বলে মানুষ তা টের পাচ্ছে না।' },
+            { step: '৩. সাকরাতুল মাউত ও শিঙার ধ্বনি', body: 'অনিবার্য মৃত্যুর যন্ত্রণা (<span class="phrase-emerald">সাকরাতুল মাউত বিল হাক্ক</span>) এসে এই অদৃশ্য বাস্তবতাকে সামনে দাঁড় করাবে। এরপর শিঙায় ফুঁ দেওয়া হবে (<span class="phrase-emerald">নুফিখা ফিস সুর</span>)—যে আওয়াজ সবাই শুনতে পাবে।' },
+            { step: '৪. সাঈক (চালক) ও শাহীদ (সাক্ষী)', body: 'সেদিন প্রতিটি নাফসের সাথে দুইজন থাকবেন—একজন চালক (<em>সাঈক</em>) ও একজন সাক্ষী (<em>শাহীদ</em>)। তাফসির অনুযায়ী, ডান ও বাম পাশে থাকা সেই দুই ফেরেশতাই—একজন তাড়িয়ে আনবেন এবং অন্যজন সাক্ষ্য দেবেন।' }
+          ]
+        },
+        '3b': {
+          badge: 'পর্ব ৩-খ • বিচারের সংলাপ ও জাহান্নামের রায়',
+          title: '‘ক্বালা ক্বারীনুহু’ কাঠামোয় বিচার ও অপরাধের ৫টি স্তর',
+          summary: 'বিচারের দৃশ্যটি শুরু ও শেষ হয়েছে “ক্বালা ক্বারীনুহু” (তার সঙ্গী বলবে) বাক্য দিয়ে, এবং মাঝখানে রয়েছে দুই ফেরেশতার প্রতি দ্বৈত নির্দেশ: “আলক্বিয়া” (তোমরা দুইজন ছুড়ে মারো)।',
+          cards: [
+            { step: 'শুরুর ‘ক্বারীন’ (ফেরেশতা)', body: 'প্রথম সঙ্গী (ফেরেশতা) বলবেন: <span class="phrase-gold">হাদা মা লাদাইয়া আতীদ</span> — “এই যে আমার কাছে তার আমলনামা প্রস্তুত।” এরপরই আদেশ আসবে: <span class="phrase-gold">আলক্বিয়া ফি জাহান্নামা কুল্লা কাফফারিন আনিদ</span> (প্রত্যেক বিদ্রোহী অবিশ্বাসীকে জাহান্নামে নিক্ষেপ করো)।' },
+            { step: 'মাঝখানে অপরাধের ৪ লক্ষণ ও মূল কারণ', body: 'কেন সে জাহান্নামী হলো? (১) কল্যাণকাজে বাধাদানকারী (<span class="phrase-gold">মান্নাঈন লিল খাইর</span>), (২) সীমালঙ্ঘনকারী (<em>মু\'তাদ</em>), (৩) সন্দেহপোষণকারী (<em>মুরীব</em>), এবং (৪) মূল কারণ—আল্লাহর সাথে অন্য ইলাহ সাব্যস্ত করা (<span class="phrase-gold">ইলাহান আখার</span> / শিরক)।' },
+            { step: 'দ্বিতীয় আদেশ ও শেষের ‘ক্বারীন’ (শয়তান)', body: 'এরপর আবার আদেশ আসবে: <span class="phrase-gold">ফা-আলক্বিহু ফিল আজাবিশ শাদীদ</span> (তাকে কঠিন শাস্তিতে নিক্ষেপ করো)। আর শেষে শয়তান-সঙ্গী বলবে: “হে রব, আমি তাকে পথভ্রষ্ট করিনি, সে নিজেই গভীর ভ্রষ্টতায় ছিল।”' }
+          ]
+        },
+        '3c': {
+          badge: 'পর্ব ৩-গ • জান্নাত ও মুত্তাকীদের ৫টি বৈশিষ্ট্য',
+          title: 'আত্মসংযম থেকে চিরন্তন প্রশান্তি এবং ‘আর-রহমান’-কে সমীহ',
+          summary: 'জান্নাতের এই বর্ণনায় ৫টি সুসংবদ্ধ বিষয় রয়েছে, যেখানে দুনিয়ার প্রতিটি আত্মসংযমের সাথে আখিরাতের পুরস্কারকে নিখুঁতভাবে মেলানো হয়েছে—আর ঠিক মাঝখানে রয়েছে গায়েবে আর-রহমানকে ভয় করার অনন্য শিক্ষা।',
+          isMuttaqi: true,
+          rows: [
+            { left: '<strong>১. নিকটবর্তী জান্নাত:</strong> কাফেররা পুনরুত্থানকে বহু দূরের (<em>বাঈদ</em>) মনে করেছিল', right: '<span class="phrase-emerald">উজলিফাতিল জান্নাতু লিল-মুত্তাকিনা গাইরা বাঈদ</span> — মুত্তাকীদের জন্য জান্নাত দূরে নয়, অতি নিকটেই নিয়ে আসা হবে।', isPivot: false },
+            { left: '<strong>২. দুনিয়ায় নিজেকে সংরক্ষণ:</strong> <span class="phrase-gold">আউওয়াবিন হাফিজ</span> — যে নিজের গুনাহ ও সীমা থেকে নিজেকে হেফাজত করেছে', right: '<span class="phrase-emerald">উদখুলুহা বি-সালাম</span> — নিজেকে সংরক্ষণের পুরস্কার হিসেবে তারা শান্তির সাথে জান্নাতে প্রবেশ করবে।', isPivot: false },
+            { left: '<strong>৩. কেন্দ্রীয় বিন্দু — না দেখে ‘আর-রহমান’-কে সমীহ:</strong> মানুষের স্বভাব হলো বেশি অনুগ্রহ ও দয়া পেলে তা স্বাভাবিক বা “গ্রান্টেড” ধরে নিয়ে উদাসীন হওয়া। এখানে ‘খওফ’ নয় বরং ‘খাশিয়া’ এবং ‘আল্লাহ’ নয় বরং ‘আর-রহমান’ ব্যবহার করা হয়েছে।', right: '<span class="phrase-emerald">মান খাশিয়ার রাহমানা বিল গাইবি ওয়া জা\'আ বি-কালবিন মুনিব</span> — অসীম দয়ালু আর-রহমানের রহমত পেয়েও যে না দেখে তাঁর মর্যাদার প্রতি সমীহ করে বিনয়ী হৃদয় নিয়ে ফিরে এসেছে।', isPivot: true },
+            { left: '<strong>৪. দুনিয়ায় নফসের সব চাহিদা দমন:</strong> মুত্তাকী নফসের প্রতিটি ওয়াসওয়াসা বা ইচ্ছা দুনিয়ায় পূরণ করেনি', right: '<span class="phrase-emerald">লাহুম মা ইয়াশাউনা ফীহা ওয়া লাদাইনা মাজীদ</span> — জান্নাতে তারা যা চাইবে তাই পাবে, এবং আল্লাহর কাছে আরও বাড়তি নেয়ামত রয়েছে।', isPivot: false }
+          ]
+        }
+      };
+
+      function selectCenterStage(stageKey) {
+        const data = centerStagesData[stageKey];
+        const container = document.getElementById('center-stage-container');
+        if (!data || !container) return;
+
+        const btnMap = { '3a': 'stage-btn-3a', '3b': 'stage-btn-3b', '3c': 'stage-btn-3c' };
+        Object.keys(btnMap).forEach((k) => {
+          const b = document.getElementById(btnMap[k]);
+          if (b) {
+            const active = k === stageKey;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          }
+        });
+
+        if (data.isMuttaqi) {
+          const rowsHtml = data.rows.map((r) => `
+            <div class="${r.isPivot ? 'tint-emerald accent-left-emerald' : 'surface-input'} rounded-xl p-4 grid grid-cols-1 md:grid-cols-11 gap-3 items-center">
+              <div class="md:col-span-5 text-sm sm:text-base leading-relaxed">${r.left}</div>
+              <div class="md:col-span-1 text-center font-bold text-lg" style="color: var(--text-muted);" aria-hidden="true">→</div>
+              <div class="md:col-span-5 text-sm sm:text-base leading-relaxed">${r.right}</div>
+            </div>
+          `).join('');
+          container.innerHTML = `
+            <div class="surface-card rounded-2xl p-5 sm:p-6 space-y-4">
+              <div class="space-y-1.5">
+                <span class="badge-emerald px-3 py-0.5 rounded-full text-xs font-bold inline-flex">${data.badge}</span>
+                <h2 class="text-xl sm:text-2xl font-bold">${data.title}</h2>
+                <p class="text-sm sm:text-base" style="color: var(--text-muted);">${data.summary}</p>
+              </div>
+              <div class="space-y-3">${rowsHtml}</div>
+            </div>
+          `;
+        } else {
+          const cardsHtml = data.cards.map((c) => `
+            <div class="surface-input rounded-xl p-4 space-y-1.5">
+              <span class="badge-gold px-2.5 py-0.5 rounded-full text-xs font-bold inline-flex">${c.step}</span>
+              <p class="text-sm sm:text-base leading-relaxed pt-1">${c.body}</p>
+            </div>
+          `).join('');
+          container.innerHTML = `
+            <div class="surface-card rounded-2xl p-5 sm:p-6 space-y-4">
+              <div class="space-y-1.5">
+                <span class="badge-violet px-3 py-0.5 rounded-full text-xs font-bold inline-flex">${data.badge}</span>
+                <h2 class="text-xl sm:text-2xl font-bold">${data.title}</h2>
+                <p class="text-sm sm:text-base" style="color: var(--text-muted);">${data.summary}</p>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">${cardsHtml}</div>
+            </div>
+          `;
+        }
+      }
+      window.selectCenterStage = selectCenterStage;
+
+      const quizQuestions = [
+        {
+          id: 'q1',
+          question: '১. প্রথম অংশের “জালিকা রজউন বাঈদ” (ফিরে আসা দূরের ব্যাপার)-এর বিপরীতে পঞ্চম অংশে কোন শব্দটি এসেছে?',
+          options: [
+            { text: 'মাকানিন কারিব (খুব নিকটবর্তী স্থান)', correct: true },
+            { text: 'হাব্বাল হাসিদ (ফসলের ক্ষেত)', correct: false },
+            { text: 'সাকরাতুল মাউত (মৃত্যুর যন্ত্রণা)', correct: false }
+          ],
+          explanation: 'সঠিক! প্রথম অংশে কাফেররা পুনরুত্থানকে “বাঈদ” (দূরবর্তী) বলেছিল; পঞ্চম অংশে আল্লাহ “কারিব” (নিকটবর্তী) শব্দটি ব্যবহার করে বলেছেন যে খুব কাছ থেকেই আহ্বানকারী ডাক দেবেন।'
+        },
+        {
+          id: 'q2',
+          question: '২. পঞ্চম অংশে “ওয়া মা আনতা আলাইহিম বিজাব্বার” আয়াতে ‘জাব্বার’ শব্দের ব্যুৎপত্তিগত তাৎপর্য লেকচারে কীভাবে ব্যাখ্যা করা হয়েছে?',
+          options: [
+            { text: 'কঠোর শাসক বা জোর-জবরদস্তিকারী', correct: false },
+            { text: 'ভাঙা হাড়কে সোজা করে জোড়া লাগানো', correct: true },
+            { text: 'দূরবর্তী স্থানে যাত্রাকারী', correct: false }
+          ],
+          explanation: 'সঠিক! প্রথম অংশে কাফেররা প্রশ্ন করেছিল হাড়গোড় মাটিতে মিশে গেলে কীভাবে পুনরুত্থান হবে। ‘জাব্বার’ অর্থ ভাঙা হাড় সোজা করা—অর্থাৎ নবী ﷺ-কে বলা হচ্ছে, বিচূর্ণ হাড় পুনর্গঠন করা আপনার কাজ নয়, তা আল্লাহর দায়িত্ব।'
+        },
+        {
+          id: 'q3',
+          question: '৩. দ্বিতীয় অংশের “তাবসিরাতান” এবং চতুর্থ অংশের “আলকাস সামআ”—এই দুইয়ের মধ্যে মূল পার্থক্য কী?',
+          options: [
+            { text: 'প্রথমটি প্রকৃতি চোখে দেখার মাধ্যমে এবং দ্বিতীয়টি ইতিহাস কানে শোনার মাধ্যমে স্মরণ জাগায়', correct: true },
+            { text: 'উভয়টিই কেবল রাতের আকাশ পর্যবেক্ষণের নির্দেশ দেয়', correct: false },
+            { text: 'একটি জান্নাতীদের জন্য এবং অন্যটি ফেরেশতাদের জন্য', correct: false }
+          ],
+          explanation: 'সঠিক! প্রকৃতির সৌন্দর্য আমরা সরাসরি চোখে দেখি তাই ‘তাবসিরাতান’ (দৃশ্য), আর অতীত জাতির ইতিহাস আমরা কানে শুনি তাই ‘আলকাস সামআ’ (শ্রবণ)—উভয় প্রক্রিয়া হৃদয়কে স্পর্শ করে ‘জিকির’ বা স্মরণ তৈরি করে।'
+        },
+        {
+          id: 'q4',
+          question: '৪. আয়াত ৩৩-এ মুত্তাকীদের বর্ণনায় “মান খাশিয়ার রাহমানা বিল গাইব”-এ ‘আর-রহমান’ ও ‘খাশিয়া’ ব্যবহারের কারণ কী?',
+          options: [
+            { text: 'অসীম দয়ালুর রহমত পেয়েও তা অবহেলা না করে মর্যাদাবোধ থেকে সমীহ করে চলা', correct: true },
+            { text: 'কেবল শাস্তির ভয়ে পলায়ন করা', correct: false },
+            { text: 'দুনিয়ার সব কাজ ত্যাগ করে জঙ্গলে চলে যাওয়া', correct: false }
+          ],
+          explanation: 'সঠিক! মানুষ সাধারণত বেশি আদর বা দয়া পেলে তা “গ্রান্টেড” ধরে নেয়। কিন্তু প্রকৃত মুত্তাকী আর-রহমানের অসীম অনুগ্রহ ভোগ করেও না দেখে তাঁর মর্যাদার প্রতি সমীহ (খাশিয়া) বজায় রাখে।'
+        }
+      ];
+
+      function renderQuiz() {
+        const quizList = document.getElementById('quiz-list');
+        if (!quizList) return;
+        quizList.innerHTML = quizQuestions.map((q) => {
+          const optsHtml = q.options.map((opt, idx) => `
+            <button type="button" class="quiz-opt w-full rounded-xl px-4 py-3 text-left text-sm sm:text-base cursor-pointer" id="${q.id}-opt-${idx}" onclick="answerQuiz('${q.id}', ${idx})">${opt.text}</button>
+          `).join('');
+          return `
+            <div class="surface-card rounded-2xl p-5 space-y-3">
+              <p class="font-bold text-base sm:text-lg">${q.question}</p>
+              <div class="grid gap-2">${optsHtml}</div>
+              <div class="hidden rounded-xl p-3.5 text-sm sm:text-base tint-emerald accent-left-emerald" id="${q.id}-feedback" aria-live="polite"></div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function answerQuiz(qId, optIdx) {
+        const qObj = quizQuestions.find((q) => q.id === qId);
+        if (!qObj) return;
+        qObj.options.forEach((opt, idx) => {
+          const btn = document.getElementById(`${qId}-opt-${idx}`);
+          if (!btn) return;
+          btn.classList.remove('is-correct', 'is-wrong');
+          if (idx === optIdx) btn.classList.add(opt.correct ? 'is-correct' : 'is-wrong');
+          else if (opt.correct) btn.classList.add('is-correct');
+        });
+        const fb = document.getElementById(`${qId}-feedback`);
+        if (fb) {
+          const picked = qObj.options[optIdx];
+          fb.textContent = (picked && picked.correct ? 'সঠিক উত্তর — ' : 'সংশোধন — ') + qObj.explanation;
+          fb.classList.remove('hidden');
+        }
+      }
+      window.answerQuiz = answerQuiz;
+
+      function setupKeyboardSvgNodes() {
+        const mapKey = { 'node-1': '15', 'node-5': '15', 'node-2': '24', 'node-4': '24', 'node-3': '3' };
+        Object.keys(mapKey).forEach((id) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.addEventListener('keydown', (ev) => {
+            if (ev.key === 'Enter' || ev.key === ' ') {
+              ev.preventDefault();
+              selectRingPair(mapKey[id]);
+            }
+          });
+        });
+      }
+
+      // ইভেন্ট লিসেনার
+      prevBtn.addEventListener('click', () => goToStep(currentStep - 1));
+      nextBtn.addEventListener('click', () => goToStep(currentStep + 1));
+      tocOpenBtn.addEventListener('click', openDrawer);
+      tocCloseBtn.addEventListener('click', closeDrawer);
+      tocOverlay.addEventListener('click', closeDrawer);
+
+      themeToggleBtn.addEventListener('click', () => {
+        applyTheme(htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+      });
+
+      if (noteInput) noteInput.addEventListener('input', saveNotes);
+      if (actionInput) actionInput.addEventListener('input', saveNotes);
+      checklistInputs.forEach((cb) => cb.addEventListener('change', saveChecklist));
+
+      if (copyNotesBtn) copyNotesBtn.addEventListener('click', copyNotes);
+      if (clearNotesBtn) {
+        clearNotesBtn.addEventListener('click', () => {
+          if (noteInput) noteInput.value = '';
+          if (actionInput) actionInput.value = '';
+          saveNotes();
+          showToast('নোট মুছে ফেলা হয়েছে');
+        });
+      }
+
+      document.addEventListener('keydown', (e) => {
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+        const isTyping = tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable);
+
+        if (e.key === 'Escape') {
+          closeDrawer();
+          return;
+        }
+        if (isTyping) return;
+
+        if (e.key === 'ArrowRight') {
+          goToStep(currentStep + 1);
+        } else if (e.key === 'ArrowLeft') {
+          goToStep(currentStep - 1);
+        }
+      });
+
+      // শুরুতে সবকিছু চালু করা
+      applyTheme(safeGet(KEYS.theme, 'light'));
+      buildNavigationUI();
+      loadNotes();
+      selectRingPair('15');
+      filterMirrors('all');
+      highlightFaculty('both');
+      selectCenterStage('3a');
+      renderQuiz();
+      setupKeyboardSvgNodes();
+
+      const savedStep = parseInt(safeGet(KEYS.step, '1'), 10);
+      goToStep(Number.isFinite(savedStep) ? savedStep : 1);
+    })();
+  </script>
+</body>
+</html>
