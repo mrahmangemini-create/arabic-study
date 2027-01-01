@@ -43,6 +43,68 @@
   {
     "menuId": "menu-unassigned",
     "menuTitle": "নতুন যুক্ত পাঠসমূহ",
-    "lessons": []
+    "lessons": [
+      {
+        "id": "surah-jariat-03",
+        "title": "সূরা আয-যারিয়াত: আধুনিক মানসিক আসক্তি, বিভ্রান্তিকর তর্ক এবং শেষ বিচারের অপ্রিয় সত্য",
+        "file": "tadabbur/surah%20jariat-03.html"
+      },
+      {
+        "id": "surah-jariat-01",
+        "title": "কোরআনের সূরা বিন্যাস ও শপথের রহস্য: সূরা আয-যারিয়াতের ৪টি বৈপ্লবিক শিক্ষা",
+        "file": "tadabbur/surah-jariat-01.html"
+      },
+      {
+        "id": "surah-jariat-02",
+        "title": "বায়ুর অদৃশ্য ক্ষমতা ও সূরা আয-যারিয়াতের ঐশ্বরিক শপথ: বায়ুমণ্ডলের মহাজাগতিক রহস্য",
+        "file": "tadabbur/surah-jariat-02.html"
+      },
+      {
+        "id": "surah-jariat-04",
+        "title": "আত্মচিন্তা ও জীবনের গতিপথ: সূরা আয-যারিয়াত (১৫-২৩ আয়াত) থেকে ৫টি প্রভাবশালী শিক্ষা",
+        "file": "tadabbur/surah-jariat-04.html"
+      }
+    ]
+  },
+  {
+    "menuId": "menu-1798779795282",
+    "menuTitle": "৫০।সুরা ক্বাফ",
+    "lessons": [
+      {
+        "id": "surah-kaf-01",
+        "title": "সূরা ক্বাফের সূচনা: তথ্য থেকে আত্মিক রূপান্তরের কুরআনিক কাঠামো",
+        "file": "tadabbur/surah-kaf-01.html"
+      },
+      {
+        "id": "surah-kaf-02",
+        "title": "সূরা ক্বাফ (আয়াত ০১–০৫): অদৃশ্য বিশ্বাসের যুক্তি ও মানুষের অন্তর্দ্বন্দ্ব",
+        "file": "tadabbur/surah-kaf-02.html"
+      },
+      {
+        "id": "surah-kaf-03",
+        "title": "সুরা ক্বাফ (আয়াত ০৬–১১): আকাশ, জমিন ও পুনরুত্থানের জীবন্ত প্রমাণ",
+        "file": "tadabbur/surah-kaf-03.html"
+      },
+      {
+        "id": "surah-kaf-04",
+        "title": "সূরা ক্বাফ (আয়াত ১২–১৫): ইতিহাসের আট সাক্ষ্য ও পুনরুত্থানের চূড়ান্ত প্রশ্ন",
+        "file": "tadabbur/surah-kaf-04.html"
+      },
+      {
+        "id": "surah-kaf-05",
+        "title": "অদৃশ্য জগতের মানচিত্র: সূরা ক্বাফ (আয়াত ১৬–৩৫)",
+        "file": "tadabbur/surah-kaf-05.html"
+      },
+      {
+        "id": "surah-kaf-06",
+        "title": "সূরা ক্বাফ, আয়াত ৩৬–৪৫: ইতিহাস থেকে পুনরুত্থান ও দাওয়াতের সীমারেখা",
+        "file": "tadabbur/surah-kaf-06.html"
+      },
+      {
+        "id": "surah-kaf-07",
+        "title": "সূরা ক্বাফ-এর কাঠামোগত বিশ্লেষণ — প্রতিসম বলয় ও অন্তর্নিহিত ছন্দ",
+        "file": "tadabbur/surah-kaf-07.html"
+      }
+    ]
   }
 ]
