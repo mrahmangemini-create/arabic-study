@@ -657,12 +657,18 @@
     }
 
     /* Main Content Area */
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
     .main {
       flex: 1;
       display: flex;
       flex-direction: column;
       height: 100%;
       min-width: 0;
+      max-width: 100%;
+      overflow-x: hidden;
     }
 
     .topbar {
@@ -854,6 +860,28 @@
       opacity: 0.35;
       cursor: not-allowed;
     }
+    @media (max-width: 1024px) and (min-width: 769px) {
+      .sidebar {
+        width: 260px;
+      }
+      .topbar {
+        height: auto;
+        min-height: 54px;
+        padding: 8px 12px;
+        gap: 8px;
+      }
+      .nav-controls {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+        max-width: 62vw;
+        -webkit-overflow-scrolling: touch;
+      }
+      .nav-controls::-webkit-scrollbar {
+        display: none;
+      }
+    }
+
     @media (max-width: 768px) {
       .lesson-tabs-bar { padding: 5px 8px; gap: 6px; }
       .lesson-sec-tab { min-height: 34px; padding: 5px 11px; font-size: 12px; }
@@ -3145,6 +3173,32 @@
       return maxPct;
     }
 
+    function injectLessonResponsiveGuard(doc) {
+      if (!doc || !doc.documentElement) return;
+      if (doc.getElementById("portal-responsive-guard") || doc.getElementById("auto-lesson-responsive-guard")) return;
+      try {
+        const style = doc.createElement("style");
+        style.id = "portal-responsive-guard";
+        style.textContent = `
+          html, body { max-width: 100%; overflow-x: hidden; }
+          *, *::before, *::after { box-sizing: border-box; }
+          img, video, canvas, iframe { max-width: 100%; height: auto; }
+          svg { max-width: 100%; }
+          p, li, h1, h2, h3, h4, blockquote, summary { overflow-wrap: break-word; }
+          [lang="ar"], [dir="rtl"], .font-arabic, .arabic { overflow-wrap: normal; word-break: normal; }
+          pre, code, .table-wrap, .table-responsive, .overflow-x-auto { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+          #toastBox, #toast-box { pointer-events: none; max-width: calc(100vw - 24px); }
+          #toastBox.show, #toast-box.show-toast { pointer-events: auto; }
+          @media (max-width: 1024px) {
+            header, footer, main, section, .container, .step-slide { max-width: 100%; }
+            table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+            button, a.btn, .nav-btn { touch-action: manipulation; }
+          }
+        `;
+        (doc.head || doc.documentElement).appendChild(style);
+      } catch (_) {}
+    }
+
     function attachProgressBridge(lessonId, attachObservers = false) {
       try {
         const win = viewerEl.contentWindow;
@@ -3738,6 +3792,7 @@
         loaderEl.style.display = "none";
         try {
           if (viewerEl.contentDocument) {
+            injectLessonResponsiveGuard(viewerEl.contentDocument);
             const usesPortalTheme = Boolean(viewerEl.contentDocument.querySelector('link[href*="lesson-theme.css"]'));
             document.body.classList.toggle("is-custom-page-theme", !usesPortalTheme);
             viewerEl.contentDocument.addEventListener("keydown", handleLessonKeyboardNav);
