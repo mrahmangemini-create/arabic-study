@@ -356,6 +356,16 @@
         <!-- ডান অংশ: থিম টগল -->
         <div class="flex items-center gap-2 shrink-0">
           <button
+            id="lesson-reset-btn"
+            type="button"
+            aria-label="পাঠ রিসেট করে প্রথম থেকে শুরু করুন"
+            title="রিসেট করুন"
+            class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl surface-card text-sm font-semibold cursor-pointer"
+          >
+            <span aria-hidden="true">↺</span>
+            <span class="hidden sm:inline">রিসেট</span>
+          </button>
+          <button
             id="theme-toggle-btn"
             type="button"
             aria-label="লাইট বা ডার্ক থিম পরিবর্তন করুন"
@@ -1244,7 +1254,25 @@
       tocCloseBtn.addEventListener('click', closeDrawer);
       tocOverlay.addEventListener('click', closeDrawer);
 
-      themeToggleBtn.addEventListener('click', () => {
+            const lessonResetBtn = document.getElementById('lesson-reset-btn');
+      if (lessonResetBtn) {
+        lessonResetBtn.addEventListener('click', () => {
+          try {
+            Object.entries(KEYS).forEach(([k, storageKey]) => {
+              if (k !== 'theme') window.localStorage.removeItem(storageKey);
+            });
+          } catch (e) {}
+          if (noteInput) noteInput.value = '';
+          if (actionInput) actionInput.value = '';
+          checklistInputs.forEach((cb) => { cb.checked = false; });
+          document.querySelectorAll('[data-quiz]').forEach((q) => {
+            q.querySelectorAll('button').forEach((b) => b.classList.remove('ring-2', 'ring-emerald-500', 'ring-rose-500'));
+          });
+          goToStep(1);
+          showToast('পাঠটি রিসেট হয়েছে — প্রথম ধাপ থেকে শুরু করুন।');
+        });
+      }
+      if (themeToggleBtn) themeToggleBtn.addEventListener('click', () => {
         applyTheme(htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
       });
 
