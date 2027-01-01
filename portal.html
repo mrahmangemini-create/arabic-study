@@ -2947,8 +2947,11 @@
         const prefixes = new Set();
         scripts.forEach((sc) => {
           const txt = sc.textContent || "";
-          const m = txt.match(/STORAGE_PREFIX\s*=\s*['"]([^'"]+)['"]/);
-          if (m && m[1]) prefixes.add(m[1]);
+          const matches = txt.match(/(?:STORAGE_PREFIX|KEY_PREFIX|LS_PREFIX|PREFIX)\s*=\s*['"]([^'"]+)['"]/g) || [];
+          matches.forEach((m) => {
+            const val = m.replace(/^[^'"]+['"]/, "").replace(/['"]$/, "");
+            if (val) prefixes.add(val);
+          });
         });
         if (prefixes.size > 0) {
           const toRemove = [];

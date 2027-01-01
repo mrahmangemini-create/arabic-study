@@ -6,6 +6,7 @@ on:
       - 'lessons/**'
       - 'tadabbur/**'
       - '.github/workflows/update-lessons.yml'
+      - '.github/scripts/auto-inject-reset.js'
   workflow_dispatch:
 
 permissions:
@@ -17,6 +18,9 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Auto-inject reset option into new lesson pages
+        run: node .github/scripts/auto-inject-reset.js
 
       - name: Generate lessons.json and tadabbur-lessons.json
         run: |
@@ -59,6 +63,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add lessons.json tadabbur-lessons.json
+          git add lessons.json tadabbur-lessons.json lessons/ tadabbur/
           git diff --staged --quiet || git commit -m "Auto-update lessons and tadabbur lists"
           git push
