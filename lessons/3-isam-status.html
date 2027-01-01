@@ -1032,6 +1032,61 @@
   <link rel="stylesheet" href="../lesson-theme.css?v=20261227-royal1" />
   <script>try{var t=localStorage.getItem("bdb-theme");if(t==="dark"||t==="light"){document.documentElement.dataset.theme=t;}}catch(_){}</script>
   <script src="../theme.js?v=20261226-1" defer></script>
+
+<style id="auto-lesson-responsive-guard" data-auto-responsive="true">
+  html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+  img, video, canvas, iframe {
+    max-width: 100%;
+    height: auto;
+  }
+  svg {
+    max-width: 100%;
+  }
+  p, li, h1, h2, h3, h4, blockquote, summary {
+    overflow-wrap: break-word;
+  }
+  [lang="ar"], [dir="rtl"], .font-arabic, .arabic {
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+  pre, code {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  .table-wrap, .table-responsive, .overflow-x-auto {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  #toastBox, #toast-box {
+    pointer-events: none;
+    max-width: calc(100vw - 24px);
+  }
+  #toastBox.show, #toast-box.show-toast {
+    pointer-events: auto;
+  }
+  @media (max-width: 1024px) {
+    header, footer, main, section, .container, .step-slide {
+      max-width: 100%;
+    }
+    table {
+      display: block;
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    button, a.btn, .nav-btn {
+      touch-action: manipulation;
+    }
+  }
+</style>
+
 </head>
 <body>
   <main class="page-grid">

@@ -7,6 +7,7 @@ on:
       - 'tadabbur/**'
       - '.github/workflows/update-lessons.yml'
       - '.github/scripts/auto-inject-reset.js'
+      - '.github/scripts/auto-enhance-lesson.js'
   workflow_dispatch:
 
 permissions:
@@ -19,8 +20,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Auto-inject reset option into new lesson pages
-        run: node .github/scripts/auto-inject-reset.js
+      - name: Auto-inject reset option & responsive guard into new lesson pages
+        run: |
+          node .github/scripts/auto-inject-reset.js
+          node .github/scripts/auto-enhance-lesson.js
 
       - name: Generate lessons.json and tadabbur-lessons.json
         run: |
