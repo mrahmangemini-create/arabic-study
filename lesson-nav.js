@@ -277,10 +277,100 @@
         return;
       }
       if (!win || !doc || !doc.body) return;
-      if (doc.querySelector('[data-custom-nav="true"]') || doc.documentElement.dataset.customNav === "true") {
-        barEl.hidden = true;
+      const isCustomNav = Boolean(doc.querySelector('[data-custom-nav="true"]') || doc.documentElement.dataset.customNav === "true");
+      if (isCustomNav) {
+        const stepSlides = Array.from(doc.querySelectorAll(".step-slide"));
+        if (stepSlides.length < 2) {
+          barEl.hidden = true;
+          return;
+        }
+        if (modeBtnEl) modeBtnEl.hidden = true;
+
+        const getActiveStepIdx = () => {
+          const i = stepSlides.findIndex((s) => s.classList.contains("active"));
+          return i >= 0 ? i : 0;
+        };
+
+        const jumpToStep = (idx) => {
+          const dots = Array.from(doc.querySelectorAll("#dots-container button, #dotIndicators button"));
+          if (dots[idx]) {
+            dots[idx].click();
+            return;
+          }
+          if (typeof win.goToStep === "function") {
+            const firstStep = Number(stepSlides[0].dataset.step || 0);
+            win.goToStep(firstStep === 1 ? idx + 1 : idx);
+          }
+        };
+
+        scrollerEl.classList.remove("more-start", "more-end");
+        scrollerEl.innerHTML = "";
+        scrollerEl.setAttribute("role", "tablist");
+
+        const stepBtns = stepSlides.map((slide, idx) => {
+          const rawTitle = cleanText(slide.dataset.title || (slide.querySelector("h1, h2, h3") || {}).textContent || `ধাপ ${toBn(idx + 1)}`);
+          const hasNum = /^[০-৯0-9]+[\.\:\)]\s*/.test(rawTitle);
+          const displayLabel = truncateLabel(hasNum ? rawTitle : `${toBn(idx + 1)}. ${rawTitle}`, 30);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.role = "tab";
+          btn.className = "lesson-sec-tab";
+          btn.textContent = displayLabel;
+          btn.title = rawTitle;
+          btn.setAttribute("aria-selected", "false");
+          btn.addEventListener("click", () => jumpToStep(idx));
+          scrollerEl.appendChild(btn);
+          return btn;
+        });
+
+        const syncStepTabs = () => {
+          const active = getActiveStepIdx();
+          stepBtns.forEach((btn, i) => {
+            const match = i === active;
+            btn.classList.toggle("is-active", match);
+            btn.setAttribute("aria-selected", String(match));
+            if (match) {
+              try { btn.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "nearest" }); } catch (e) {}
+            }
+          });
+          if (prevTabBtnEl) prevTabBtnEl.disabled = active <= 0;
+          if (nextTabBtnEl) nextTabBtnEl.disabled = active >= stepSlides.length - 1;
+        };
+
+        if (prevTabBtnEl) {
+          prevTabBtnEl.onclick = () => {
+            const cur = getActiveStepIdx();
+            if (cur > 0) jumpToStep(cur - 1);
+          };
+        }
+        if (nextTabBtnEl) {
+          nextTabBtnEl.onclick = () => {
+            const cur = getActiveStepIdx();
+            if (cur < stepSlides.length - 1) jumpToStep(cur + 1);
+          };
+        }
+
+        const stepObs = typeof MutationObserver !== "undefined"
+          ? new MutationObserver(() => syncStepTabs())
+          : null;
+        if (stepObs) {
+          stepSlides.forEach((s) => stepObs.observe(s, { attributes: true, attributeFilter: ["class"] }));
+        }
+
+        const fadeCleanupCustom = setupFadeFallback(scrollerEl);
+        barEl.hidden = false;
+        syncStepTabs();
+
+        activeCleanup = () => {
+          if (stepObs) stepObs.disconnect();
+          if (prevTabBtnEl) prevTabBtnEl.onclick = null;
+          if (nextTabBtnEl) nextTabBtnEl.onclick = null;
+          if (modeBtnEl) modeBtnEl.hidden = false;
+          if (fadeCleanupCustom) fadeCleanupCustom();
+        };
         return;
       }
+      if (modeBtnEl) modeBtnEl.hidden = false;
 
       try {
         doc.documentElement.classList.add("in-study-portal");

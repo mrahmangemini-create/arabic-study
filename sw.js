@@ -5,7 +5,7 @@
    - Offline / poor network: serves cached shell, lessons, and JSON manifests.
    ========================================================================== */
 
-const CACHE_NAME = "bdb-pwa-v27";
+const CACHE_NAME = "bdb-pwa-v28";
 const CORE_SHELL = [
   "/",
   "/index.html",
