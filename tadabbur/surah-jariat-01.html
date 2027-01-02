@@ -1,0 +1,2037 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="charter">
+  <title>সূচনা: সূরা আয-যারিয়াত — কুরআনের আন্তঃসূরা সংযোগ ও কাঠামোগত বিশ্লেষণ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    @font-face {
+      font-family: 'Noore Hidayat';
+      src: url('/fonts/noorehidayat%20Regular.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root,
+    html[data-theme="light"] {
+      color-scheme: light;
+      --font-bn: 'Tiro Bangla', Georgia, serif;
+      --font-ar: 'Noore Hidayat', 'Amiri', serif;
+      --font-ui: 'Inter', 'Tiro Bangla', sans-serif;
+
+      /* Required Solid Portal Tokens */
+      --bg-page: #f8fafc;
+      --bg-panel: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --bg-elevated: #e2e8f0;
+      --text-main: #0f172a;
+      --text-muted: #334155;
+      --text-soft: #475569;
+      --border-hairline: #cbd5e1;
+      --border-strong: #94a3b8;
+
+      /* Charter Hero & Accent Tokens */
+      --hero-bg: #14213d;
+      --hero-text: #f8fafc;
+      --hero-muted: #cbd5e1;
+      --hero-rule: #b08d57;
+      --primary-action: #14213d;
+      --primary-action-text: #ffffff;
+      --focus-ring: #b08d57;
+
+      /* Semantic Tokens */
+      --positive: #047857;
+      --warning: #b45309;
+      --error: #be123c;
+
+      /* 5 Color Schemes - Light */
+      --gold-bg: #fefce8;
+      --gold-border: #eab308;
+      --gold-accent: #ca8a04;
+      --gold-text: #713f12;
+      --gold-badge-bg: #fef08a;
+      --gold-grad-start: #b45309;
+      --gold-grad-end: #d97706;
+
+      --cyan-bg: #ecfeff;
+      --cyan-border: #06b6d4;
+      --cyan-accent: #0891b2;
+      --cyan-text: #164e63;
+      --cyan-badge-bg: #cffafe;
+      --cyan-grad-start: #0e7490;
+      --cyan-grad-end: #0284c7;
+
+      --emerald-bg: #ecfdf5;
+      --emerald-border: #10b981;
+      --emerald-accent: #059669;
+      --emerald-text: #064e3b;
+      --emerald-badge-bg: #d1fae5;
+      --emerald-grad-start: #047857;
+      --emerald-grad-end: #0d9488;
+
+      --violet-bg: #f5f3ff;
+      --violet-border: #8b5cf6;
+      --violet-accent: #7c3aed;
+      --violet-text: #4c1d95;
+      --violet-badge-bg: #ede9fe;
+      --violet-grad-start: #6d28d9;
+      --violet-grad-end: #7c3aed;
+
+      --rose-bg: #fff1f2;
+      --rose-border: #f43f5e;
+      --rose-accent: #e11d48;
+      --rose-text: #881337;
+      --rose-badge-bg: #ffe4e6;
+      --rose-grad-start: #be123c;
+      --rose-grad-end: #e11d48;
+
+      /* Type Scale */
+      --display-size: clamp(1.75rem, 1.35rem + 1.8vw, 2.5rem);
+      --headline-size: clamp(1.375rem, 1.15rem + 1vw, 1.875rem);
+      --subhead-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.35rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.25vw, 1.15rem);
+      --label-size: 0.8125rem;
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-short: 200ms;
+      --dur-micro: 120ms;
+      --dur-long: 400ms;
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg-page: #0b1120;
+      --bg-panel: #131c2e;
+      --bg-subtle: #19243a;
+      --bg-elevated: #1e293b;
+      --text-main: #f1f5f9;
+      --text-muted: #cbd5e1;
+      --text-soft: #94a3b8;
+      --border-hairline: #28354f;
+      --border-strong: #475569;
+
+      --hero-bg: #131c2e;
+      --hero-text: #f1f5f9;
+      --hero-muted: #cbd5e1;
+      --hero-rule: #d4af37;
+      --primary-action: #c2cbe0;
+      --primary-action-text: #0b1120;
+      --focus-ring: #facc15;
+
+      --positive: #34d399;
+      --warning: #fbbf24;
+      --error: #fb7185;
+
+      /* 5 Color Schemes - Dark */
+      --gold-bg: #1c1910;
+      --gold-border: #ca8a04;
+      --gold-accent: #facc15;
+      --gold-text: #fef08a;
+      --gold-badge-bg: #422006;
+      --gold-grad-start: #fbbf24;
+      --gold-grad-end: #f59e0b;
+
+      --cyan-bg: #0c1f29;
+      --cyan-border: #0891b2;
+      --cyan-accent: #22d3ee;
+      --cyan-text: #cffafe;
+      --cyan-badge-bg: #164e63;
+      --cyan-grad-start: #22d3ee;
+      --cyan-grad-end: #38bdf8;
+
+      --emerald-bg: #0a201a;
+      --emerald-border: #059669;
+      --emerald-accent: #34d399;
+      --emerald-text: #d1fae5;
+      --emerald-badge-bg: #064e3b;
+      --emerald-grad-start: #34d399;
+      --emerald-grad-end: #2dd4bf;
+
+      --violet-bg: #19132e;
+      --violet-border: #7c3aed;
+      --violet-accent: #a78bfa;
+      --violet-text: #ede9fe;
+      --violet-badge-bg: #3b0764;
+      --violet-grad-start: #a78bfa;
+      --violet-grad-end: #c084fc;
+
+      --rose-bg: #261019;
+      --rose-border: #e11d48;
+      --rose-accent: #fb7185;
+      --rose-text: #ffe4e6;
+      --rose-badge-bg: #881337;
+      --rose-grad-start: #fb7185;
+      --rose-grad-end: #f472b6;
+    }
+
+    /* Base Reset & Mobile Guardrails */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: var(--font-bn);
+      font-size: var(--body-size);
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      position: static !important;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    /* Focus Ring Accessibility */
+    :focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    /* Arabic Typography */
+    .font-arabic,
+    [lang="ar"] {
+      font-family: 'Noore Hidayat', 'Amiri', serif;
+      direction: rtl;
+      unicode-bidi: isolate;
+      line-height: 2.15;
+    }
+
+    .font-ui {
+      font-family: var(--font-ui);
+    }
+
+    /* Inline Phrase Highlight */
+    .phrase-gold {
+      display: inline-block;
+      background-color: var(--gold-bg);
+      color: var(--gold-text);
+      border: 1px solid var(--gold-border);
+      border-radius: 0.375rem;
+      padding: 0.1em 0.5em;
+      margin: 0.1em 0.15em;
+      font-weight: 600;
+    }
+
+    .phrase-cyan {
+      display: inline-block;
+      background-color: var(--cyan-bg);
+      color: var(--cyan-text);
+      border: 1px solid var(--cyan-border);
+      border-radius: 0.375rem;
+      padding: 0.1em 0.5em;
+      margin: 0.1em 0.15em;
+      font-weight: 600;
+    }
+
+    /* 5 Color Schemes */
+    .tint-gold {
+      background-color: var(--gold-bg);
+      border: 1px solid var(--gold-border);
+      color: var(--text-main);
+    }
+    .accent-left-gold {
+      border-left: 5px solid var(--gold-accent);
+    }
+    .badge-gold {
+      background-color: var(--gold-badge-bg);
+      color: var(--gold-text);
+      border: 1px solid var(--gold-border);
+    }
+    .grad-text-gold {
+      background: linear-gradient(135deg, var(--gold-grad-start), var(--gold-grad-end));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      display: inline-block;
+      padding-top: 0.3em;
+      padding-bottom: 0.16em;
+      margin-top: -0.3em;
+      margin-bottom: -0.16em;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+    }
+
+    .tint-cyan {
+      background-color: var(--cyan-bg);
+      border: 1px solid var(--cyan-border);
+      color: var(--text-main);
+    }
+    .accent-left-cyan {
+      border-left: 5px solid var(--cyan-accent);
+    }
+    .badge-cyan {
+      background-color: var(--cyan-badge-bg);
+      color: var(--cyan-text);
+      border: 1px solid var(--cyan-border);
+    }
+    .grad-text-cyan {
+      background: linear-gradient(135deg, var(--cyan-grad-start), var(--cyan-grad-end));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      display: inline-block;
+      padding-top: 0.3em;
+      padding-bottom: 0.16em;
+      margin-top: -0.3em;
+      margin-bottom: -0.16em;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+    }
+
+    .tint-emerald {
+      background-color: var(--emerald-bg);
+      border: 1px solid var(--emerald-border);
+      color: var(--text-main);
+    }
+    .accent-left-emerald {
+      border-left: 5px solid var(--emerald-accent);
+    }
+    .badge-emerald {
+      background-color: var(--emerald-badge-bg);
+      color: var(--emerald-text);
+      border: 1px solid var(--emerald-border);
+    }
+    .grad-text-emerald {
+      background: linear-gradient(135deg, var(--emerald-grad-start), var(--emerald-grad-end));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      display: inline-block;
+      padding-top: 0.3em;
+      padding-bottom: 0.16em;
+      margin-top: -0.3em;
+      margin-bottom: -0.16em;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+    }
+
+    .tint-violet {
+      background-color: var(--violet-bg);
+      border: 1px solid var(--violet-border);
+      color: var(--text-main);
+    }
+    .accent-left-violet {
+      border-left: 5px solid var(--violet-accent);
+    }
+    .badge-violet {
+      background-color: var(--violet-badge-bg);
+      color: var(--violet-text);
+      border: 1px solid var(--violet-border);
+    }
+    .grad-text-violet {
+      background: linear-gradient(135deg, var(--violet-grad-start), var(--violet-grad-end));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      display: inline-block;
+      padding-top: 0.3em;
+      padding-bottom: 0.16em;
+      margin-top: -0.3em;
+      margin-bottom: -0.16em;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+    }
+
+    .tint-rose {
+      background-color: var(--rose-bg);
+      border: 1px solid var(--rose-border);
+      color: var(--text-main);
+    }
+    .accent-left-rose {
+      border-left: 5px solid var(--rose-accent);
+    }
+    .badge-rose {
+      background-color: var(--rose-badge-bg);
+      color: var(--rose-text);
+      border: 1px solid var(--rose-border);
+    }
+    .grad-text-rose {
+      background: linear-gradient(135deg, var(--rose-grad-start), var(--rose-grad-end));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      display: inline-block;
+      padding-top: 0.3em;
+      padding-bottom: 0.16em;
+      margin-top: -0.3em;
+      margin-bottom: -0.16em;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+    }
+
+    /* Charter Hero & Surface Rules */
+    .hero-band {
+      background-color: var(--hero-bg);
+      color: var(--hero-text);
+      border-bottom: 3px solid var(--hero-rule);
+    }
+
+    .panel-card {
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border-hairline);
+      border-radius: 0.75rem;
+    }
+
+    .panel-charter {
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border-hairline);
+      border-top: 3px solid var(--hero-rule);
+      border-radius: 0.5rem;
+    }
+
+    /* Progress Bar */
+    .qaf-progress-track {
+      width: 100%;
+      height: 6px;
+      background-color: var(--bg-elevated);
+      overflow: hidden;
+    }
+    #lesson-progress-bar {
+      height: 100%;
+      width: 16.66%;
+      background: linear-gradient(90deg, var(--emerald-accent), var(--cyan-accent), var(--gold-accent));
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Chapter Nav Pills */
+    .chapter-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .chapter-pill {
+      min-height: 40px;
+      padding: 0.45rem 0.9rem;
+      border-radius: 0.5rem;
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-panel);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .chapter-pill:hover {
+      background-color: var(--bg-subtle);
+      color: var(--text-main);
+    }
+    .chapter-pill.is-active {
+      background-color: var(--primary-action);
+      color: var(--primary-action-text);
+      border-color: var(--primary-action);
+      font-weight: 700;
+    }
+
+    /* Interactive Buttons */
+    .btn-control {
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0.5rem 0.95rem;
+      border-radius: 0.5rem;
+      touch-action: manipulation;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out), opacity var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn-control:active {
+      transform: translateY(1px);
+    }
+    .btn-control:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-hero {
+      background-color: var(--bg-panel);
+      color: var(--text-main);
+      border: 1px solid var(--border-strong);
+    }
+    .btn-hero:hover {
+      background-color: var(--bg-subtle);
+    }
+
+    .btn-next-grad {
+      background: linear-gradient(135deg, var(--emerald-grad-start), var(--cyan-grad-end));
+      color: var(--hero-text);
+      border: 1px solid transparent;
+    }
+    html[data-theme="dark"] .btn-next-grad {
+      color: var(--bg-page);
+      font-weight: 700;
+    }
+    .btn-next-grad:hover:not(:disabled) {
+      opacity: 0.92;
+    }
+
+    /* Step Slides */
+    .step-slide {
+      display: none;
+    }
+    .step-slide.is-visible {
+      display: block;
+      animation: slideFade var(--dur-short) var(--ease-out);
+    }
+    .show-all-steps .step-slide {
+      display: block;
+      margin-bottom: 2.5rem;
+      padding-bottom: 2rem;
+      border-bottom: 2px dashed var(--border-hairline);
+    }
+
+    @keyframes slideFade {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Interactive Diagram Tabs */
+    .diag-tab-btn {
+      min-height: 44px;
+      padding: 0.5rem 1rem;
+      border-radius: 0.5rem;
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-subtle);
+      color: var(--text-muted);
+      font-weight: 600;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .diag-tab-btn:hover {
+      color: var(--text-main);
+    }
+    .diag-tab-btn.is-selected {
+      background-color: var(--hero-bg);
+      color: var(--hero-text);
+      border-color: var(--hero-rule);
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border-hairline);
+      border-radius: 0.5rem;
+      background-color: var(--bg-panel);
+    }
+    .study-table {
+      width: 100%;
+      min-width: 640px;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    .study-table th {
+      background-color: var(--bg-subtle);
+      color: var(--text-main);
+      font-weight: 700;
+      padding: 0.85rem 1rem;
+      border-bottom: 2px solid var(--hero-rule);
+      font-size: 0.92rem;
+    }
+    .study-table td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border-hairline);
+      color: var(--text-muted);
+      vertical-align: top;
+      font-size: 0.95rem;
+    }
+    .study-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Details / Summary */
+    details.study-details {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      border-radius: 0.5rem;
+      padding: 0.75rem 1rem;
+    }
+    details.study-details summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--text-main);
+      min-height: 40px;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      list-style: none;
+    }
+    details.study-details summary::-webkit-details-marker {
+      display: none;
+    }
+    details.study-details[open] summary {
+      margin-bottom: 0.65rem;
+      border-bottom: 1px solid var(--border-hairline);
+      padding-bottom: 0.5rem;
+    }
+
+    /* Footer Navigation */
+    .sticky-footer {
+      background-color: var(--bg-panel);
+      border-top: 2px solid var(--border-hairline);
+    }
+
+    .dot-indicator {
+      width: 12px;
+      height: 12px;
+      border-radius: 9999px;
+      background-color: var(--border-strong);
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .dot-indicator.is-active {
+      background-color: var(--emerald-accent);
+      transform: scale(1.3);
+    }
+    .dot-hit {
+      min-width: 32px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    /* Toast Box */
+    #toast-box {
+      position: fixed;
+      bottom: 5.25rem;
+      right: 1rem;
+      z-index: 60;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+      max-width: min(360px, calc(100vw - 2rem));
+    }
+    #toast-box.toast-visible {
+      pointer-events: auto;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* TOC Drawer */
+    #toc-drawer {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      background-color: rgba(11, 17, 32, 0.72);
+    }
+    #toc-drawer.is-open {
+      display: flex;
+      justify-content: flex-end;
+    }
+    .toc-panel {
+      width: min(380px, 92vw);
+      height: 100%;
+      background-color: var(--bg-panel);
+      color: var(--text-main);
+      border-left: 3px solid var(--hero-rule);
+      padding: 1.5rem;
+      overflow-y: auto;
+    }
+
+    /* Quiz Options */
+    .quiz-option-btn {
+      width: 100%;
+      text-align: left;
+      min-height: 44px;
+      padding: 0.75rem 1rem;
+      border-radius: 0.5rem;
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-panel);
+      color: var(--text-main);
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option-btn:hover:not(:disabled) {
+      background-color: var(--bg-subtle);
+      border-color: var(--border-strong);
+    }
+    .quiz-option-btn.opt-correct {
+      background-color: var(--emerald-bg);
+      border-color: var(--emerald-border);
+      color: var(--emerald-text);
+      font-weight: 700;
+    }
+    .quiz-option-btn.opt-wrong {
+      background-color: var(--rose-bg);
+      border-color: var(--rose-border);
+      color: var(--rose-text);
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .chapter-nav {
+        gap: 0.375rem;
+      }
+      .chapter-pill {
+        font-size: 0.82rem;
+        padding: 0.4rem 0.7rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="lesson-app" data-custom-nav="true" class="w-full min-h-[100dvh] flex flex-col">
+
+    <!-- Header & Hero Bar (static per portal/foundation spec) -->
+    <header class="hero-band w-full">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-5 sm:py-7">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="step-badge" class="badge-gold px-3 py-1 rounded-md text-xs sm:text-sm font-bold font-ui">ধাপ ১ / ৬</span>
+            <span class="badge-cyan px-3 py-1 rounded-md text-xs sm:text-sm font-semibold">সূরা ৫১ • মাক্কী • ৬০ আয়াত</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="toc-open-btn" onclick="openTocDrawer()" class="btn-control btn-hero" aria-label="সূচিপত্র খুলুন">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="14" y2="18"/></svg>
+              <span>সূচিপত্র</span>
+            </button>
+            <button type="button" id="theme-toggle-btn" onclick="toggleTheme()" class="btn-control btn-hero" aria-label="থিম পরিবর্তন করুন">
+              <svg id="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+              <span id="theme-label">ডার্ক মোড</span>
+            </button>
+            <button type="button" id="lesson-reset-btn" onclick="handleResetClick(this)" class="btn-control btn-hero" aria-label="পাঠ রিসেট করুন">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+              <span id="reset-btn-text">↺ রিসেট</span>
+            </button>
+          </div>
+        </div>
+
+        <h1 class="text-2xl sm:text-4xl font-bold tracking-tight leading-snug mb-2" style="font-size: var(--display-size); color: var(--hero-text);">
+          সূচনা: সূরা আয-যারিয়াত (<span class="font-arabic" lang="ar" dir="rtl">سورة الذاريات</span>)
+        </h1>
+        <p class="text-base sm:text-lg max-w-3xl leading-relaxed" style="color: var(--hero-muted);">
+          কুরআন মাজিদের ৫১তম সূরার কাঠামোগত পরিচিতি: শপথের ভাষাশৈলী, পাঁচ সূরার আন্তঃসম্পর্ক, চারটি সমান্তরাল সূরার আয়না, তিনটি বৃহৎ শাখা ও সূরা আত-তূরের সাথে ১০-দফা মিল।
+        </p>
+      </div>
+
+      <!-- Progress Bar directly under header -->
+      <div class="qaf-progress-track">
+        <div id="lesson-progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="17" aria-label="পাঠের অগ্রগতি"></div>
+      </div>
+    </header>
+
+    <!-- Chapter Navigation Bar -->
+    <div class="w-full border-b" style="background-color: var(--bg-panel); border-color: var(--border-hairline);">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <nav aria-label="অধ্যায় ট্যাবসমূহ" class="chapter-nav" id="chapter-nav-list">
+          <button type="button" class="chapter-pill is-active" data-step-target="1" onclick="goToStep(1)">১. সূচনা ও শপথ</button>
+          <button type="button" class="chapter-pill" data-step-target="2" onclick="goToStep(2)">২. ৫ সূরার শৃঙ্খল</button>
+          <button type="button" class="chapter-pill" data-step-target="3" onclick="goToStep(3)">৩. ৩৭–৩৮ ও ৫০–৫১</button>
+          <button type="button" class="chapter-pill" data-step-target="4" onclick="goToStep(4)">৪. ৩ শাখা ও প্রতিসাম্য</button>
+          <button type="button" class="chapter-pill" data-step-target="5" onclick="goToStep(5)">৫. ৫১ বনাম ৫২ সূরা</button>
+          <button type="button" class="chapter-pill" data-step-target="6" onclick="goToStep(6)">৬. অনুশীলন ও কুইজ</button>
+        </nav>
+        <button type="button" id="all-steps-toggle-btn" onclick="toggleAllStepsMode()" class="btn-control btn-hero text-sm">
+          <span>সব অধ্যায় (স্ক্রল)</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Content Area (NO <section> tags inside <main>) -->
+    <main id="main-content" class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+      <!-- Universal Caution Box -->
+      <div class="tint-gold accent-left-gold rounded-lg p-4 sm:p-5 mb-7">
+        <p class="text-sm sm:text-base font-medium leading-relaxed m-0">
+          <strong>পাঠ নির্দেশনা:</strong> বাংলা উচ্চারণে আরবির সঠিক মাখরাজ ও তাজবিদ আসে না; তাই বাংলা উচ্চারণ শুধু বুঝে নেওয়ার সহায়ক রেফারেন্স হিসেবে দেওয়া হয়েছে—মূল তিলাওয়াতের সময় অবশ্যই আরবি পাঠ দেখে পড়ুন।
+        </p>
+      </div>
+
+      <!-- ==================== STEP 1 ==================== -->
+      <div class="step-slide is-visible" data-step="1" data-title="ভূমিকা ও শপথের দর্শন">
+        <div class="mb-6">
+          <span class="badge-emerald px-3 py-1 rounded-md text-xs font-bold uppercase tracking-wider font-ui">অধ্যায় ১ • প্রেক্ষাপট ও শপথের বিজ্ঞান</span>
+          <h2 class="text-2xl sm:text-3xl font-bold mt-3 mb-2">
+            <span class="grad-text-emerald">মাক্কী সূরার ধারা ও সূরা আয-যারিয়াতের শপথের ভাষাশৈলী</span>
+          </h2>
+          <p class="leading-relaxed" style="color: var(--text-muted);">
+            কুরআন মাজিদের ৫০ নম্বর সূরা (সূরা ক্বাফ) থেকে ৫৭ নম্বর সূরা (সূরা হাদীদ) পর্যন্ত একটি বিশেষ ধারাবাহিক সূরা-গুচ্ছ রয়েছে। সূরা আয-যারিয়াত এই গুচ্ছের ৫১তম সূরা—যা একটি মাক্কী সূরা এবং এর মূল সুর হলো <strong>ঈমানিয়াত</strong> (বিশ্বাসের মৌলিক স্তম্ভসমূহ)।
+          </p>
+        </div>
+
+        <!-- Three Sources of Quranic Argumentation -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-7">
+          <div class="panel-charter p-5">
+            <span class="badge-cyan px-2.5 py-0.5 rounded text-xs font-bold">যুক্তির উৎস ১</span>
+            <h3 class="text-lg font-bold mt-2 mb-1">অন্তর্জগৎ ও ফিতরাত</h3>
+            <p class="text-sm leading-relaxed" style="color: var(--text-muted);">
+              মানুষের নিজস্ব সত্তা (Inner Self) ও স্বভাবজাত বোধ (ফিতরাত) থেকেই তাওহীদ ও আখিরাতের সত্যতার প্রথম সাক্ষ্য উঠে আসে।
+            </p>
+          </div>
+          <div class="panel-charter p-5">
+            <span class="badge-gold px-2.5 py-0.5 rounded text-xs font-bold">যুক্তির উৎস ২</span>
+            <h3 class="text-lg font-bold mt-2 mb-1">পরিবেশ ও ইতিহাস</h3>
+            <p class="text-sm leading-relaxed" style="color: var(--text-muted);">
+              আমাদের চারপাশের ভৌত প্রকৃতি, সমাজ ও অতীত জাতিসমূহের উত্থান-পতনের ইতিহাস বিশ্বাসের পক্ষে সুস্পষ্ট প্রমাণ হাজির করে।
+            </p>
+          </div>
+          <div class="panel-charter p-5">
+            <span class="badge-violet px-2.5 py-0.5 rounded text-xs font-bold">যুক্তির উৎস ৩</span>
+            <h3 class="text-lg font-bold mt-2 mb-1">কুরআন স্বয়ং</h3>
+            <p class="text-sm leading-relaxed" style="color: var(--text-muted);">
+              একই ঈমানি বিষয়কে কুরআন বিভিন্ন সূরায় ভিন্ন ভিন্ন আলঙ্কারিক ভঙ্গি ও রিটোরিক্যাল কাঠামোতে উপস্থাপন করে একে অপরকে ব্যাখ্যা করে।
+            </p>
+          </div>
+        </div>
+
+        <!-- Why Oaths? Interactive Explainer -->
+        <div class="panel-card p-5 sm:p-6 mb-7">
+          <h3 class="text-xl font-bold mb-3">কুরআনে শপথ (কসম) ও তার জবাব (জওয়াবুল কসম)</h3>
+          <p class="mb-4 leading-relaxed" style="color: var(--text-muted);">
+            সাধারণ মানুষ কোনো বিষয়ে গুরুত্ব আকর্ষণ করতে, অবিশ্বাস দূর করতে কিংবা সতর্ক করতে শপথ নেয়। কিন্তু আল্লাহ তা‘আলা যখন কুরআনে শপথ করেন, তখন শপথকৃত বিষয়গুলো কেবল কথার অলঙ্কার নয়—বরং যে মূল দাবি বা <strong>জওয়াবুল কসম</strong>-কে সামনে আনা হয়, তার <strong>সাক্ষী (Witness)</strong> ও <strong>প্রমাণ (Evidence)</strong> হিসেবে কাজ করে।
+          </p>
+
+          <div class="tint-cyan accent-left-cyan rounded-lg p-4 sm:p-5 mb-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="badge-cyan px-2.5 py-1 rounded text-xs font-bold">উদাহরণ: সূরা আল-আসর • আয়াত ১–২</span>
+              <span class="text-xs font-semibold" style="color: var(--text-soft);">সাক্ষী ও প্রমাণ হিসেবে ‘সময়’</span>
+            </div>
+            <p class="font-arabic text-2xl sm:text-3xl font-bold text-right my-3" lang="ar" dir="rtl">
+              وَٱلْعَصْرِ ۝ إِنَّ ٱلْإِنسَٰنَ لَفِى خُسْرٍ
+            </p>
+            <p class="text-sm sm:text-base mb-1"><strong>বাংলা উচ্চারণ (রেফারেন্স):</strong> ওয়াল আস্‌র। ইন্নাল ইনসানা লাফী খুস্র।</p>
+            <p class="text-sm sm:text-base" style="color: var(--text-muted);"><strong>বাংলা অর্থ:</strong> সময়ের শপথ! নিশ্চয়ই মানুষ (সমূহ) ক্ষতির মধ্যে নিমজ্জিত।</p>
+          </div>
+
+          <!-- Interactive Oath Purpose Selector -->
+          <div class="border-t pt-4" style="border-color: var(--border-hairline);">
+            <p class="text-sm font-bold mb-2">শপথের দুইটি দিক যাচাই করুন (ক্লিক করুন):</p>
+            <div class="flex flex-wrap gap-2 mb-3">
+              <button type="button" class="diag-tab-btn is-selected" data-oath-tab="witness" onclick="selectOathAspect('witness', this)">১. সাক্ষী (Witness)</button>
+              <button type="button" class="diag-tab-btn" data-oath-tab="evidence" onclick="selectOathAspect('evidence', this)">২. প্রমাণ (Evidence)</button>
+              <button type="button" class="diag-tab-btn" data-oath-tab="jawab" onclick="selectOathAspect('jawab', this)">৩. জওয়াবুল কসম (Claim)</button>
+            </div>
+            <div id="oath-aspect-output" class="p-4 rounded-lg" style="background-color: var(--bg-subtle); border: 1px solid var(--border-hairline);">
+              <p class="font-bold mb-1">সাক্ষী (Witness) হিসেবে শপথকৃত বিষয়:</p>
+              <p class="text-sm leading-relaxed" style="color: var(--text-muted);">ইতিহাসের প্রতিটি প্রহর ও সময় নিজেই সাক্ষ্য দেয় যে, সঠিক পথ ছাড়া মানুষ কীভাবে ক্ষতির দিকে এগিয়ে যায়। সূরা আয-যারিয়াতে বায়ু, মেঘ, নৌযান ও বণ্টনকারী ফেরেশতাগণও আল্লাহর মহিমা ও পুনর্জাগরণের জীবন্ত সাক্ষী।</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Primary Ayah Card: Adh-Dhariyat 1-6 -->
+        <div class="tint-emerald accent-left-emerald rounded-lg p-5 sm:p-6 mb-7">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="badge-emerald px-3 py-1 rounded-md text-xs sm:text-sm font-bold">সূরা আয-যারিয়াত • আয়াত ১–৬</span>
+            <span class="text-xs font-semibold" style="color: var(--text-soft);">৪টি গুণবাচক শপথ ও ২টি জওয়াব</span>
+          </div>
+          <p class="font-arabic text-2xl sm:text-3xl font-bold text-right my-4 leading-loose" lang="ar" dir="rtl">
+            وَٱلذَّٰرِيَٰتِ ذَرْوًا ۝ فَٱلْحَٰمِلَٰتِ وِقْرًا ۝ فَٱلْجَٰرِيَٰتِ يُسْرًا ۝ فَٱلْمُقَسِّمَٰتِ أَمْرًا ۝ إِنَّمَا تُوعَدُونَ لَصَادِقٌ ۝ وَإِنَّ ٱلدِّينَ لَوَٰقِعٌ
+          </p>
+          <p class="text-sm sm:text-base mb-2 leading-relaxed">
+            <strong>বাংলা উচ্চারণ (রেফারেন্স):</strong> ওয়ায-যারিয়াতি যারওয়া, ফাল-হামিলাতি উইক্বরা, ফাল-জারিয়াতি ইউসরা, ফাল-মুক্বাসসিমাতি আম্‌রা। ইন্নামা তু‘আদুনা লাসাদিক্ব, ওয়া ইন্নাদ্-দীনা লাওয়াক্বি‘।
+          </p>
+          <p class="text-sm sm:text-base leading-relaxed" style="color: var(--text-muted);">
+            <strong>বাংলা অর্থ:</strong> শপথ (বায়ুপ্রবাহের) যা প্রবলভাবে বিক্ষিপ্ত করে, অতঃপর যা ভারী বোঝা (মেঘমালা) বহন করে, অতঃপর যা অনায়াসে প্রবাহিত হয়, অতঃপর যা (আল্লাহর) নির্দেশ অনুযায়ী বণ্টন করে—নিশ্চয়ই তোমাদেরকে যে প্রতিশ্রুতি দেওয়া হচ্ছে তা সত্য, এবং নিশ্চয়ই বিচারদিবস অবশ্যই সংঘটিত হবে।
+          </p>
+        </div>
+
+        <!-- Reflection Box -->
+        <div class="panel-card p-5 mb-4">
+          <label for="reflect-step-1" class="block font-bold mb-2">ভাবুন বা লিখুন: প্রকৃতির প্রাত্যহিক চক্র (বায়ু, মেঘ, বৃষ্টি ও প্রবাহ) কেন আখিরাতের পুনর্জাগরণের সাথে যুক্ত?</label>
+          <textarea id="reflect-step-1" rows="3" oninput="saveReflection('step1', this.value)" class="w-full p-3 rounded-lg border text-sm sm:text-base" style="background-color: var(--bg-subtle); border-color: var(--border-hairline); color: var(--text-main);" placeholder="আপনার ভাবনা এখানে লিখে রাখুন (স্বয়ংক্রিয়ভাবে সংরক্ষিত হবে)..."></textarea>
+          <details class="study-details mt-3">
+            <summary>ব্যাখ্যা ও মূল দৃষ্টিভঙ্গি দেখুন</summary>
+            <p class="text-sm leading-relaxed" style="color: var(--text-muted);">
+              প্রথম চারটি আয়াতে বিশেষ্য (Noun) সরাসরি না বলে কেবল গুণবাচক পদ বা সিফাত (<span class="phrase-gold">‘আতি’ প্যাটার্ন</span>) ব্যবহার করে ‘ফা’ (<span class="font-arabic" lang="ar" dir="rtl">فَ</span>) দ্বারা একে অপরকে যুক্ত করা হয়েছে। শুষ্ক মৃত ভূমিকে বায়ু, মেঘ ও বৃষ্টির মাধ্যমে যিনি জীবিত করতে পারেন, তাঁর জন্য মৃত্যুর পর মানুষকে পুনরুজ্জীবিত করা ও প্রতিশ্রুত বিচারদিবস কায়েম করাও সুনিশ্চিত সত্য।
+            </p>
+          </details>
+        </div>
+      </div>
+
+      <!-- ==================== STEP 2 ==================== -->
+      <div class="step-slide" data-step="2" data-title="পাঁচ সূরার ‘আতি’ শপথ-শৃঙ্খল">
+        <div class="mb-6">
+          <span class="badge-cyan px-3 py-1 rounded-md text-xs font-bold uppercase tracking-wider font-ui">অধ্যায় ২ • প্যারালাল কাঠামো (৩৭, ৫১, ৭৭, ৭৯, ১০০)</span>
+          <h2 class="text-2xl sm:text-3xl font-bold mt-3 mb-2">
+            <span class="grad-text-cyan">সিফাত-ভিত্তিক শপথে গাঁথা পাঁচটি সূরার অভিন্ন সূত্র</span>
+          </h2>
+          <p class="leading-relaxed" style="color: var(--text-muted);">
+            সমগ্র কুরআনে পাঁচটি সূরা—<strong>৩৭ (আস-সাফফাত), ৫১ (আয-যারিয়াত), ৭৭ (আল-মুরসালাত), ৭৯ (আন-নাযিআত)</strong> এবং <strong>১০০ (আল-আদিয়াত)</strong>—একটি অনন্য ব্যাকরণগত শৈলীতে শুরু হয়েছে। এখানে সরাসরি কোনো নাউন (বিশেষ্য) উল্লেখ না করে একাধিক গুণবাচক শব্দ (সিফাত বা Adjectives, যার শেষে ‘আতি’ আছে) দিয়ে শপথের সিরিজ তৈরি করে মূল দাবি বা <strong>জওয়াবুল কসম</strong> স্থাপন করা হয়েছে।
+          </p>
+        </div>
+
+        <!-- Interactive 5-Surah Switcher -->
+        <div class="panel-card p-5 sm:p-6 mb-7">
+          <p class="text-sm font-bold mb-3">যেকোনো একটি সূরা নির্বাচন করে তার শপথ ও জওয়াবুল কসম দেখুন:</p>
+          <div class="flex flex-wrap gap-2 mb-5">
+            <button type="button" class="diag-tab-btn is-selected" data-surah-key="37" onclick="selectFiveSurah('37', this)">৩৭. আস-সাফফাত</button>
+            <button type="button" class="diag-tab-btn" data-surah-key="51" onclick="selectFiveSurah('51', this)">৫১. আয-যারিয়াত</button>
+            <button type="button" class="diag-tab-btn" data-surah-key="77" onclick="selectFiveSurah('77', this)">৭৭. আল-মুরসালাত</button>
+            <button type="button" class="diag-tab-btn" data-surah-key="79" onclick="selectFiveSurah('79', this)">৭৯. আন-নাযিআত</button>
+            <button type="button" class="diag-tab-btn" data-surah-key="100" onclick="selectFiveSurah('100', this)">১০০. আল-আদিয়াত</button>
+          </div>
+
+          <div id="five-surah-panel" class="tint-emerald accent-left-emerald rounded-lg p-5">
+            <!-- Populated by JS on load and click -->
+          </div>
+        </div>
+
+        <!-- Macro Bridge Discovery: 37 vs 100 and 51-77-79 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-7">
+          <div class="tint-violet accent-left-violet rounded-lg p-5">
+            <span class="badge-violet px-2.5 py-0.5 rounded text-xs font-bold">বাইরের ফ্রেম: সূরা ৩৭ ↔ সূরা ১০০</span>
+            <h3 class="text-lg font-bold mt-2 mb-2">একমাত্র ইলাহ বনাম মানুষের অকৃতজ্ঞতা</h3>
+            <p class="text-sm leading-relaxed mb-2" style="color: var(--text-muted);">
+              প্রথম সূরাটিতে (৩৭:৪) ঘোষণা করা হয়েছে: <span class="phrase-gold"><span class="font-arabic" lang="ar" dir="rtl">إِنَّ إِلَٰهَكُمْ لَوَٰحِدٌ</span> (ইন্না ইলাহাকুম লাওয়াহিদ)</span> — তোমাদের ইলাহ কেবল একজনই।
+            </p>
+            <p class="text-sm leading-relaxed" style="color: var(--text-muted);">
+              আর শেষ সূরাটিতে (১০০:৬) সেই এক ইলাহের প্রতি মানুষের আচরণ তুলে ধরা হয়েছে: <span class="phrase-gold"><span class="font-arabic" lang="ar" dir="rtl">إِنَّ ٱلْإِنسَٰنَ لِرَبِّهِۦ لَكَنُودٌ</span> (ইন্নাল ইনসানা লিরাব্বিহি লাকানুদ)</span> — মানুষ তার রবের প্রতি বড়ই অকৃতজ্ঞ!
+            </p>
+          </div>
+
+          <div class="tint-cyan accent-left-cyan rounded-lg p-5">
+            <span class="badge-cyan px-2.5 py-0.5 rounded text-xs font-bold">অভ্যন্তরীণ ত্রয়ী: সূরা ৫১ • ৭৭ • ৭৯</span>
+            <h3 class="text-lg font-bold mt-2 mb-2">আক্ষরিক সেতুবন্ধন: ৫১:৫-৬ → ৭৭:৭</h3>
+            <p class="text-sm leading-relaxed mb-2" style="color: var(--text-muted);">
+              মানুষ যদি তার একমাত্র ইলাহের প্রতি যথাযথ কৃতজ্ঞ না হয়, তবে তার পরিণতি হবে বিচারদিবস। মাঝের তিনটি সূরাই (৫১, ৭৭, ৭৯) বিচারদিবসের বর্ণনা দেয়।
+            </p>
+            <p class="text-sm leading-relaxed" style="color: var(--text-muted);">
+              লক্ষ্যণীয় যে, ৫১:৫ (<span class="font-arabic" lang="ar" dir="rtl">إِنَّمَا تُوعَدُونَ لَصَادِقٌ</span>) ও ৫১:৬ (<span class="font-arabic" lang="ar" dir="rtl">وَإِنَّ ٱلدِّينَ لَوَٰقِعٌ</span>)-এর প্রথম ও শেষ অংশ একত্রে মিশে সূরা ৭৭:৭-এ গঠিত হয়েছে: <span class="phrase-cyan"><span class="font-arabic" lang="ar" dir="rtl">إِنَّمَا تُوعَدُونَ لَوَٰقِعٌ</span> (ইন্নামা তু‘আদুনা লাওয়াক্বি‘)</span>!
+            </p>
+          </div>
+        </div>
+
+        <!-- Comparative Table -->
+        <div class="table-wrap mb-6">
+          <table class="study-table">
+            <thead>
+              <tr>
+                <th>সূরা নম্বর ও নাম</th>
+                <th>শপথের আয়াত ও সংযোগক</th>
+                <th>জওয়াবুল কসম (মূল দাবি)</th>
+                <th>কেন্দ্রীয় বিষয়বস্তু</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>৩৭. আস-সাফফাত</strong></td>
+                <td>৩টি আয়াত (ও + ফা + ফা)</td>
+                <td><span class="font-arabic" lang="ar" dir="rtl">إِنَّ إِلَٰهَكُمْ لَوَٰحِدٌ</span></td>
+                <td>তাওহীদ (একমাত্র ইলাহ)</td>
+              </tr>
+              <tr>
+                <td><strong>৫১. আয-যারিয়াত</strong></td>
+                <td>৪টি আয়াত (ও + ফা + ফা + ফা)</td>
+                <td><span class="font-arabic" lang="ar" dir="rtl">إِنَّمَا تُوعَدُونَ لَصَادِقٌ ۝ وَإِنَّ ٱلدِّينَ لَوَٰقِعٌ</span></td>
+                <td>প্রতিশ্রুতি সত্য ও বিচারদিবস নিশ্চিত</td>
+              </tr>
+              <tr>
+                <td><strong>৭৭. আল-মুরসালাত</strong></td>
+                <td>৫টি আয়াত (ও + ফা + ও + ফা + ফা)</td>
+                <td><span class="font-arabic" lang="ar" dir="rtl">إِنَّمَا تُوعَدُونَ لَوَٰقِعٌ</span></td>
+                <td>বিচারদিবস অবশ্যম্ভাবী</td>
+              </tr>
+              <tr>
+                <td><strong>৭৯. আন-নাযিআত</strong></td>
+                <td>৫টি আয়াত (ও + ও + ও + ফা + ফা)</td>
+                <td><span class="font-arabic" lang="ar" dir="rtl">يَوْمَ تَرْجُفُ ٱلرَّاجِفَةُ</span></td>
+                <td>কিয়ামতের মহাপ্রকম্পন</td>
+              </tr>
+              <tr>
+                <td><strong>১০০. আল-আদিয়াত</strong></td>
+                <td>৫টি আয়াত (ও + ফা + ফা + ফা + ফা)</td>
+                <td><span class="font-arabic" lang="ar" dir="rtl">إِنَّ ٱلْإِنسَٰنَ لِرَبِّهِۦ لَكَنُودٌ</span></td>
+                <td>রবের প্রতি মানুষের অকৃতজ্ঞতা</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="panel-card p-5">
+          <label for="reflect-step-2" class="block font-bold mb-2">ভাবুন বা লিখুন: এই ৫টি সূরার জওয়াবুল কসমগুলো একসাথে পড়লে কোন পূর্ণাঙ্গ চিত্রটি ফুটে ওঠে?</label>
+          <textarea id="reflect-step-2" rows="2" oninput="saveReflection('step2', this.value)" class="w-full p-3 rounded-lg border text-sm sm:text-base" style="background-color: var(--bg-subtle); border-color: var(--border-hairline); color: var(--text-main);" placeholder="৩৭ থেকে ১০০ নম্বর সূরার সংযোগ সম্পর্কে আপনার পর্যবেক্ষণ লিখুন..."></textarea>
+        </div>
+      </div>
+
+      <!-- ==================== STEP 3 ==================== -->
+      <div class="step-slide" data-step="3" data-title="চতুর্মুখী আয়না ও সূরা গুচ্ছ">
+        <div class="mb-6">
+          <span class="badge-violet px-3 py-1 rounded-md text-xs font-bold uppercase tracking-wider font-ui">অধ্যায় ৩ • ক্রস-কানেকশন (৩৭–৩৮ ও ৫০–৫১) এবং ৪৭–৫৬ ম্যাপ</span>
+          <h2 class="text-2xl sm:text-3xl font-bold mt-3 mb-2">
+            <span class="grad-text-violet">দুই জোড়া সূরার প্রতিফলন এবং ৪৭–৫৬ ধারাবাহিকতা</span>
+          </h2>
+          <p class="leading-relaxed" style="color: var(--text-muted);">
+            কুরআনের এক অংশ আরেক অংশকে কীভাবে ব্যাখ্যা করে (তুলনা ও বৈপরীত্য বা Similarity &amp; Contrast-এর মাধ্যমে), তা দেখার সবচেয়ে চমৎকার উদাহরণ হলো পরপর দুই জোড়া সূরা: <strong>৩৭–৩৮</strong> এবং <strong>৫০–৫১</strong>।
+          </p>
+        </div>
+
+        <!-- Four-Surah Mirror Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-7">
+          <div class="panel-charter p-5">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="badge-gold px-2.5 py-0.5 rounded text-xs font-bold">জোড়া ১: ৩৭ ↔ ৫১ (সিফাত-শপথ)</span>
+              <span class="text-xs font-bold" style="color: var(--text-soft);">অভিন্ন শৈলী, ভিন্ন শিরোনাম</span>
+            </div>
+            <ul class="space-y-2 text-sm leading-relaxed pl-4 list-disc" style="color: var(--text-muted);">
+              <li><strong>সূরা ৩৭ (আস-সাফফাত):</strong> সিফাত দিয়ে শপথ করে মূল বিষয় আনা হয়েছে <strong>ইলাহ</strong> (<span class="font-arabic" lang="ar" dir="rtl">إِنَّ إِلَٰهَكُمْ لَوَٰحِدٌ</span>)।</li>
+              <li><strong>সূরা ৫১ (আয-যারিয়াত):</strong> একইভাবে সিফাত দিয়ে শপথ করে মূল বিষয় আনা হয়েছে <strong>ইয়াওমুল আখির</strong> বা পরকাল।</li>
+            </ul>
+          </div>
+
+          <div class="panel-charter p-5">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="badge-rose px-2.5 py-0.5 rounded text-xs font-bold">জোড়া ২: ৩৮ ↔ ৫০ (হুরুফে মুকাত্তাআত)</span>
+              <span class="text-xs font-bold" style="color: var(--text-soft);">একক হরফ + কুরআনের শপথ</span>
+            </div>
+            <ul class="space-y-2 text-sm leading-relaxed pl-4 list-disc" style="color: var(--text-muted);">
+              <li><strong>সূরা ৩৮ (সাদ):</strong> <span class="phrase-gold"><span class="font-arabic" lang="ar" dir="rtl">صٓ ۚ وَٱلْقُرْءَانِ ذِى ٱلذِّكْرِ</span> (সাদ, ওয়াল কুরআনি যিয-যিকর)</span> — বিষয়বস্তু: তাওহীদ (ইলাহ)।</li>
+              <li><strong>সূরা ৫০ (ক্বাফ):</strong> <span class="phrase-gold"><span class="font-arabic" lang="ar" dir="rtl">قٓ ۚ وَٱلْقُرْءَانِ ٱلْمَجِيدِ</span> (ক্বাফ, ওয়াল কুরআনিল মাজিদ)</span> — বিষয়বস্তু: পরকাল ও পুনরুত্থান।</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Two "Strange Thing" Ayahs Side by Side -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-7">
+          <div class="tint-rose accent-left-rose rounded-lg p-5">
+            <span class="badge-rose px-2.5 py-1 rounded text-xs font-bold">সূরা সাদ (৩৮) • আয়াত ৪–৫</span>
+            <p class="font-arabic text-xl sm:text-2xl font-bold text-right my-3 leading-loose" lang="ar" dir="rtl">
+              وَقَالَ ٱلْكَٰفِرُونَ هَٰذَا سَٰحِرٌ كَذَّابٌ ۝ أَجَعَلَ ٱلْءَالِهَةَ إِلَٰهًا وَٰحِدًا ۖ إِنَّ هَٰذَا لَشَىْءٌ عُجَابٌ
+            </p>
+            <p class="text-sm mb-1"><strong>বাংলা উচ্চারণ (রেফারেন্স):</strong> ওয়া ক্বালাল কাফিরুনা হাযা সাহিরুন কাযযাব। আজা‘আলাল আলিহাতা ইলাহান ওয়াহিদান, ইন্না হাযা লাশাঈউন উজাব।</p>
+            <p class="text-sm" style="color: var(--text-muted);"><strong>বাংলা অর্থ:</strong> কাফিররা বলল, এ তো এক মিথ্যাবাদী জাদুকর! সে কি সব উপাস্যকে এক ইলাহ বানিয়ে ফেলেছে? নিশ্চয়ই এ তো এক অতি আশ্চর্যজনক ব্যাপার!</p>
+            <p class="text-xs font-bold mt-2">বিদ্রূপের লক্ষ্য: বার্তাবাহক (সাহিরুন কাযযাব) ও তাওহীদ (<span class="font-arabic" lang="ar" dir="rtl">شَىْءٌ عُجَابٌ</span>)।</p>
+          </div>
+
+          <div class="tint-emerald accent-left-emerald rounded-lg p-5">
+            <span class="badge-emerald px-2.5 py-1 rounded text-xs font-bold">সূরা ক্বাফ (৫০) • আয়াত ২–৩</span>
+            <p class="font-arabic text-xl sm:text-2xl font-bold text-right my-3 leading-loose" lang="ar" dir="rtl">
+              بَلْ عَجِبُوٓا۟ أَن جَآءَهُم مُّنذِرٌ مِّنْهُمْ فَقَالَ ٱلْكَٰفِرُونَ هَٰذَا شَىْءٌ عَجِيبٌ ۝ أَءِذَا مِتْنَا وَكُنَّا تُرَابًا ۖ ذَٰلِكَ رَجْعٌۢ بَعِيدٌ
+            </p>
+            <p class="text-sm mb-1"><strong>বাংলা উচ্চারণ (রেফারেন্স):</strong> বাল আজিবু আন জাআহুম মুনযিরুম মিনহুম ফাক্বালাল কাফিরুনা হাযা শাঈউন আজীব। আইযা মিতনা ওয়া কুন্না তুরাবান, যালিকা রাজ‘উম বাঈদ।</p>
+            <p class="text-sm" style="color: var(--text-muted);"><strong>বাংলা অর্থ:</strong> বরং তারা বিস্মিত হলো যে তাদের মধ্য থেকেই একজন সতর্ককারী এসেছে; অতঃপর কাফিররা বলল, এ তো এক আজব ব্যাপার! আমরা যখন মরে যাব ও মাটিতে পরিণত হব (তখন পুনর্জীবন)? সে তো বহু দূরের প্রত্যাবর্তন!</p>
+            <p class="text-xs font-bold mt-2">বিদ্রূপের লক্ষ্য: সতর্কবার্তা ও বিচারদিবস (<span class="font-arabic" lang="ar" dir="rtl">شَىْءٌ عَجِيبٌ</span>)।</p>
+          </div>
+        </div>
+
+        <!-- Macro Block 47-49 vs 50-56 -->
+        <div class="panel-card p-5 sm:p-6 mb-5">
+          <h3 class="text-xl font-bold mb-3">বৃহত্তর সূরা-গুচ্ছের বিভাজন: সূরা ৪৭–৪৯ বনাম সূরা ৫০–৫৬</h3>
+          <p class="text-sm mb-4" style="color: var(--text-muted);">
+            ৪৭ থেকে ৫৬ পর্যন্ত দশটি সূরাকে দুইটি সুস্পষ্ট গুচ্ছে ভাগ করা যায়, যেখানে মুমিন ও অবিশ্বাসীর দুই বিপরীত চিত্র প্রতিফলিত হয়েছে:
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="tint-cyan accent-left-cyan rounded-lg p-4">
+              <span class="badge-cyan px-2.5 py-0.5 rounded text-xs font-bold">গুচ্ছ ক: সূরা ৪৭ • ৪৮ • ৪৯</span>
+              <h4 class="font-bold text-base mt-2 mb-1">মুহাম্মদ, আল-ফাতহ, আল-হুজুরাত</h4>
+              <ul class="text-sm space-y-1.5 pl-4 list-disc" style="color: var(--text-muted);">
+                <li><strong>কেন্দ্রবিন্দু:</strong> রাসূলুল্লাহ ﷺ-এর মর্যাদা ও তাঁর সাথে মুমিনের আচরণবিধি।</li>
+                <li><strong>সংগ্রাম:</strong> এই দুনিয়ার জীবনে বিশ্বাসীদের (Believers) ঈমানি সংগ্রাম ও ত্যাগের বিবরণ।</li>
+              </ul>
+            </div>
+            <div class="tint-gold accent-left-gold rounded-lg p-4">
+              <span class="badge-gold px-2.5 py-0.5 rounded text-xs font-bold">গুচ্ছ খ: সূরা ৫০ – ৫৬ (৭টি সূরা)</span>
+              <h4 class="font-bold text-base mt-2 mb-1">ক্বাফ থেকে আল-ওয়াকি‘আহ পর্যন্ত</h4>
+              <ul class="text-sm space-y-1.5 pl-4 list-disc" style="color: var(--text-muted);">
+                <li><strong>কেন্দ্রবিন্দু:</strong> বার্তা বা কুরআন মাজিদের মহত্ত্ব (Greatness of the Quran) বহু মাত্রায় উপস্থাপন।</li>
+                <li><strong>সংগ্রাম:</strong> পরকালে অবিশ্বাসীদের (Disbelievers) কঠিন পরিস্থিতি ও ভয়াবহ পরিণতির ধারাবাহিক বর্ণনা।</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== STEP 4 ==================== -->
+      <div class="step-slide" data-step="4" data-title="তিনটি বৃহৎ শাখা ও রিং স্ট্রাকচার">
+        <div class="mb-6">
+          <span class="badge-gold px-3 py-1 rounded-md text-xs font-bold uppercase tracking-wider font-ui">অধ্যায় ৪ • সূরার অভ্যন্তরীণ স্থাপত্য</span>
+          <h2 class="text-2xl sm:text-3xl font-bold mt-3 mb-2">
+            <span class="grad-text-gold">একটি বৃক্ষের তিনটি প্রধান শাখা ও ৬-জোড়া প্রতিসাম্য (রিং স্ট্রাকচার)</span>
+          </h2>
+          <p class="leading-relaxed" style="color: var(--text-muted);">
+            দূর থেকে একটি বৃহৎ গাছের দিকে তাকালে যেমন অসংখ্য পাতা ও উপশাখার মাঝে তিনটি প্রধান প্রকাণ্ড ডাল চোখে পড়ে, তেমনি সূরা আয-যারিয়াতকেও তিনটি সুস্পষ্ট বৃহৎ শাখায় ভাগ করা যায়:
+          </p>
+        </div>
+
+        <!-- 3 Branches Interactive Explorer -->
+        <div class="panel-card p-5 sm:p-6 mb-7">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4">
+            <button type="button" class="diag-tab-btn is-selected text-left" data-branch="1" onclick="selectTreeBranch('1', this)">
+              <span class="block text-xs opacity-80">শাখা ১ • আয়াত ১–২৩</span>
+              <span class="block font-bold">পারিপার্শ্বিক বাস্তবতা</span>
+            </button>
+            <button type="button" class="diag-tab-btn text-left" data-branch="2" onclick="selectTreeBranch('2', this)">
+              <span class="block text-xs opacity-80">শাখা ২ • আয়াত ২৪–৪৬</span>
+              <span class="block font-bold">ইতিহাসের শিক্ষা</span>
+            </button>
+            <button type="button" class="diag-tab-btn text-left" data-branch="3" onclick="selectTreeBranch('3', this)">
+              <span class="block text-xs opacity-80">শাখা ৩ • আয়াত ৪৭–৬০</span>
+              <span class="block font-bold">সমন্বয় ও উপসংহার</span>
+            </button>
+          </div>
+          <div id="tree-branch-output" class="tint-emerald accent-left-emerald rounded-lg p-5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Internal Ring Structure (A-F vs F'-A') -->
+        <div class="panel-card p-5 sm:p-6 mb-6">
+          <h3 class="text-xl font-bold mb-2">অভ্যন্তরীণ প্রতিসাম্য ডায়াগ্রাম: প্রথমার্ধ (A–F) বনাম দ্বিতীয়ার্ধ (F′–A′)</h3>
+          <p class="text-sm mb-4" style="color: var(--text-muted);">
+            সূরা আয-যারিয়াতের ১২টি অংশ আয়নার মতো একে অপরের মুখোমুখি প্রতিফলিত হয়। যেকোনো একটি জোড়ায় ক্লিক করে তাদের ভেতরের সম্পর্ক দেখুন:
+          </p>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 mb-5">
+            <button type="button" class="diag-tab-btn is-selected" data-ring="A" onclick="selectRingPair('A', this)">জোড়া A ↔ A′</button>
+            <button type="button" class="diag-tab-btn" data-ring="B" onclick="selectRingPair('B', this)">জোড়া B ↔ B′</button>
+            <button type="button" class="diag-tab-btn" data-ring="C" onclick="selectRingPair('C', this)">জোড়া C ↔ C′</button>
+            <button type="button" class="diag-tab-btn" data-ring="D" onclick="selectRingPair('D', this)">জোড়া D ↔ D′</button>
+            <button type="button" class="diag-tab-btn" data-ring="E" onclick="selectRingPair('E', this)">জোড়া E ↔ E′</button>
+            <button type="button" class="diag-tab-btn" data-ring="F" onclick="selectRingPair('F', this)">জোড়া F ↔ F′</button>
+          </div>
+
+          <div id="ring-pair-output" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <details class="study-details">
+          <summary>কেন একটি শিশুর জন্মের সংবাদের পরেই একাধিক জাতির ধ্বংসের বিবরণ এল?</summary>
+          <p class="text-sm leading-relaxed" style="color: var(--text-muted);">
+            এটি সূরা আয-যারিয়াতের অন্যতম গভীর বৈপরীত্য। বয়স্ক ও নিঃসন্তান অবস্থায় ইব্রাহিম (আ.)-কে ফেরেশতাদের মাধ্যমে পুত্র সন্তানের (ইসহাক আ.) সুসংবাদ দেওয়া ছিল <strong>আল্লাহর অসীম রহমতের প্রমাণ</strong>—যাঁর বংশধারায় অসংখ্য নবী এসেছেন। অন্যদিকে, ঠিক এর পরপরই সেই একই ফেরেশতারা লূত (আ.)-এর অবাধ্য জাতির ধ্বংসের বার্তা নিয়ে যান এবং সঙ্গে আসে ফিরাউন, আদ, সামূদ ও নূহ (আ.)-এর জাতির ধ্বংসের ইতিহাস—যা <strong>আল্লাহর শাস্তির প্রমাণ</strong>। এভাবেই রহমত ও আজাব পাশাপাশি দাঁড়িয়ে মানুষ ও জিনকে সতর্ক করে।
+          </p>
+        </details>
+      </div>
+
+      <!-- ==================== STEP 5 ==================== -->
+      <div class="step-slide" data-step="5" data-title="সূরা ৫১ বনাম সূরা ৫২ — ১০-দফা সমান্তরাল">
+        <div class="mb-6">
+          <span class="badge-rose px-3 py-1 rounded-md text-xs font-bold uppercase tracking-wider font-ui">অধ্যায় ৫ • পাশাপাশি দুই সূরার আয়না</span>
+          <h2 class="text-2xl sm:text-3xl font-bold mt-3 mb-2">
+            <span class="grad-text-rose">সূরা আয-যারিয়াত (৫১) ও সূরা আত-তূর (৫২)-এর ১০-দফা সমান্তরাল কাঠামো</span>
+          </h2>
+          <p class="leading-relaxed" style="color: var(--text-muted);">
+            সূরা ৫০ (ক্বাফ), ৫১ (আয-যারিয়াত), ৫২ (আত-তূর) এবং ৫৩ (আন-নাজম)—এই চারটি সূরার মধ্যে ৫১ এবং ৫২ নম্বর সূরা দুটি অত্যন্ত ঘনিষ্ঠভাবে আখিরাত-কেন্দ্রিক বিষয়বস্তু নিয়ে প্রবাহিত হয়েছে। উভয় সূরাতেই পরপর <strong>১০টি অভিন্ন ধাপ</strong> একই ক্রমে আবর্তিত হয়।
+          </p>
+        </div>
+
+        <!-- Central Ayahs Highlight (51:50 & 51:56) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-7">
+          <div class="tint-cyan accent-left-cyan rounded-lg p-5">
+            <span class="badge-cyan px-2.5 py-1 rounded text-xs font-bold">সূরা আয-যারিয়াত • আয়াত ৫০ (অংশ)</span>
+            <p class="font-arabic text-2xl sm:text-3xl font-bold text-right my-3" lang="ar" dir="rtl">
+              فَفِرُّوٓا۟ إِلَى ٱللَّهِ
+            </p>
+            <p class="text-sm mb-1"><strong>বাংলা উচ্চারণ (রেফারেন্স):</strong> ফাফির্রূ ইলাল্লাহ।</p>
+            <p class="text-sm" style="color: var(--text-muted);"><strong>বাংলা অর্থ:</strong> অতএব, তোমরা আল্লাহর দিকে ধাবিত হও (আশ্রয় নাও)।</p>
+          </div>
+
+          <div class="tint-emerald accent-left-emerald rounded-lg p-5">
+            <span class="badge-emerald px-2.5 py-1 rounded text-xs font-bold">সূরা আয-যারিয়াত • আয়াত ৫৬</span>
+            <p class="font-arabic text-2xl sm:text-3xl font-bold text-right my-3" lang="ar" dir="rtl">
+              وَمَا خَلَقْتُ ٱلْجِنَّ وَٱلْإِنسَ إِلَّا لِيَعْبُدُونِ
+            </p>
+            <p class="text-sm mb-1"><strong>বাংলা উচ্চারণ (রেফারেন্স):</strong> ওয়া মা খালাক্বতুল জিন্না ওয়াল ইনসা ইল্লা লিয়া‘বুদূন।</p>
+            <p class="text-sm" style="color: var(--text-muted);"><strong>বাংলা অর্থ:</strong> আমি জিন ও মানুষকে কেবল আমারই ইবাদত করার জন্য সৃষ্টি করেছি।</p>
+          </div>
+        </div>
+
+        <!-- 10-Point Parallel Table -->
+        <div class="table-wrap mb-6">
+          <table class="study-table">
+            <thead>
+              <tr>
+                <th>ক্রম</th>
+                <th>কেন্দ্রীয় বিষয় (Subject)</th>
+                <th>সূরা ৫১: আয-যারিয়াত</th>
+                <th>সূরা ৫২: আত-তূর</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>১</strong></td>
+                <td>শপথের মাধ্যমে সূচনা (Oaths)</td>
+                <td>আয়াত ১–৪ (বায়ু, মেঘ, প্রবাহ ও বণ্টন)</td>
+                <td>আয়াত ১–৬ (তূর পর্বত, কিতাব, বাইতুল মা‘মুর প্রভৃতি)</td>
+              </tr>
+              <tr>
+                <td><strong>২</strong></td>
+                <td>বিচারদিবসের আগমন (Judgment is coming)</td>
+                <td>প্রতিশ্রুত দিন সত্য ও আসন্ন</td>
+                <td>তোমার রবের শাস্তি অবশ্যই সংঘটিত হবে</td>
+              </tr>
+              <tr>
+                <td><strong>৩</strong></td>
+                <td>অবিশ্বাসীদের অবস্থা (Disbelievers)</td>
+                <td>বিভ্রান্তি ও ঔদ্ধত্যের বর্ণনা</td>
+                <td>সত্য প্রত্যাখ্যান ও বিদ্রূপের বিবরণ</td>
+              </tr>
+              <tr>
+                <td><strong>৪</strong></td>
+                <td>পুরস্কার অর্জন (Earning the reward)</td>
+                <td>মুত্তাকিদের রাত জেগে ক্ষমা প্রার্থনা ও দান</td>
+                <td>জান্নাতের চিরন্তন নিয়ামতের উপার্জন</td>
+              </tr>
+              <tr>
+                <td><strong>৫</strong></td>
+                <td>ন্যায্য প্রতিদান (Everyone gets what they deserve)</td>
+                <td>প্রত্যেকে নিজ আমল অনুযায়ী ফল পাবে</td>
+                <td>প্রত্যেক ব্যক্তি নিজ কৃতকর্মের দায়ে দায়বদ্ধ</td>
+              </tr>
+              <tr>
+                <td><strong>৬</strong></td>
+                <td>আল্লাহর দিকে প্রত্যাবর্তন (Go back to Allah)</td>
+                <td><span class="font-arabic" lang="ar" dir="rtl">فَفِرُّوٓا۟ إِلَى ٱللَّهِ</span> — আল্লাহর দিকে ধাবিত হওয়ার আহ্বান</td>
+                <td>আল্লাহর পবিত্রতা ঘোষণা ও রবের দিকে ফিরে যাওয়া</td>
+              </tr>
+              <tr>
+                <td><strong>৭</strong></td>
+                <td>বার্তাবাহকের ভূমিকা (Role of the Messenger)</td>
+                <td>রাসূলকে ﷺ-কে জাদুকর বা উন্মাদ বলার ইতিহাস</td>
+                <td>রাসূলের ওপর মিথ্যারোপ খণ্ডন ও দাওয়াতের দায়িত্ব</td>
+              </tr>
+              <tr>
+                <td><strong>৮</strong></td>
+                <td>সৃষ্টির উদ্দেশ্য (Why Allah created us)</td>
+                <td>ইবাদতের জন্যই মানুষ ও জিনের সৃষ্টি (৫১:৫৬)</td>
+                <td>রবের হুকুমের অপেক্ষা ও ইবাদত-তাসবিহে অটল থাকা</td>
+              </tr>
+              <tr>
+                <td><strong>৯</strong></td>
+                <td>আল্লাহর মহাশক্তি ও স্বয়ংসম্পূর্ণতা (Might &amp; Independence)</td>
+                <td>আল্লাহ রিযিকদাতা ও প্রবল শক্তির অধিকারী (৫১:৫৭–৫৮)</td>
+                <td>আল্লাহ সব অভাবমুক্ত, একচ্ছত্র ক্ষমতাবান স্রষ্টা</td>
+              </tr>
+              <tr>
+                <td><strong>১০</strong></td>
+                <td>অবিশ্বাসীদের প্রতি চূড়ান্ত সতর্কতা (Threat for disbelievers)</td>
+                <td>জালিমদের জন্য নির্ধারিত শাস্তির অংশ (৫১:৫৯–৬০)</td>
+                <td>অবাধ্যদের প্রাপ্য দিনের ভয়াবহ সতর্কবাণী</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="panel-card p-5">
+          <label for="reflect-step-5" class="block font-bold mb-2">ভাবুন বা লিখুন: এই ১০-দফা সমান্তরালতা কুরআন অধ্যয়নকে কীভাবে সহজ করে?</label>
+          <textarea id="reflect-step-5" rows="2" oninput="saveReflection('step5', this.value)" class="w-full p-3 rounded-lg border text-sm sm:text-base" style="background-color: var(--bg-subtle); border-color: var(--border-hairline); color: var(--text-main);" placeholder="পাশাপাশি দুটি সূরার মিল নিয়ে আপনার উপলব্ধি লিখুন..."></textarea>
+        </div>
+      </div>
+
+      <!-- ==================== STEP 6 ==================== -->
+      <div class="step-slide" data-step="6" data-title="অনুশীলন, কুইজ ও ব্যক্তিগত নোটস">
+        <div class="mb-6">
+          <span class="badge-emerald px-3 py-1 rounded-md text-xs font-bold uppercase tracking-wider font-ui">অধ্যায় ৬ • বাস্তব অনুশীলন ও মূল্যায়ন</span>
+          <h2 class="text-2xl sm:text-3xl font-bold mt-3 mb-2">
+            <span class="grad-text-emerald">কুরআনের সাথে জীবন্ত সম্পর্ক, মূল্যায়ন কুইজ ও নোটবুক</span>
+          </h2>
+          <p class="leading-relaxed" style="color: var(--text-muted);">
+            আগামী ৬ থেকে ৮ সপ্তাহ ধরে সূরা আয-যারিয়াতের তাফসীর ধারাবাহিকভাবে পড়ার পাশাপাশি ৬০টি ছোট আয়াতের এই সূরাটি প্রতিদিন নিয়মিত তিলাওয়াত তালিকায় যুক্ত করার আহ্বান জানানো হয়েছে—যাতে কুরআনের সাথে আমাদের সম্পর্ক কেবল তথ্যভিত্তিক না থেকে জীবন্ত (Live Relation) হয়ে ওঠে।
+          </p>
+        </div>
+
+        <!-- Daily/Weekly Recitation Habit Checklist -->
+        <div class="panel-charter p-5 sm:p-6 mb-7">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h3 class="text-lg font-bold">তিলাওয়াত ও ঈমানিয়াত অনুশীলন চেকলিস্ট</h3>
+            <span id="checklist-progress-badge" class="badge-cyan px-2.5 py-0.5 rounded text-xs font-bold">০ / ৪ সম্পন্ন</span>
+          </div>
+          <div class="space-y-2.5" id="habit-checklist">
+            <label class="flex items-start gap-3 p-3 rounded-lg border cursor-pointer" style="background-color: var(--bg-subtle); border-color: var(--border-hairline);">
+              <input type="checkbox" class="mt-1 w-5 h-5" data-check-id="habit_1" onchange="toggleChecklist('habit_1', this.checked)">
+              <span class="text-sm sm:text-base">প্রতি শুক্রবার নিয়মিত <strong>সূরা আল-কাহফ (১৮)</strong> তিলাওয়াত ও শিক্ষা স্মরণ রাখা।</span>
+            </label>
+            <label class="flex items-start gap-3 p-3 rounded-lg border cursor-pointer" style="background-color: var(--bg-subtle); border-color: var(--border-hairline);">
+              <input type="checkbox" class="mt-1 w-5 h-5" data-check-id="habit_2" onchange="toggleChecklist('habit_2', this.checked)">
+              <span class="text-sm sm:text-base">পূর্ববর্তী পাঠের ধারাবাহিকতা ধরে রাখতে <strong>সূরা ক্বাফ (৫০)</strong> তিলাওয়াতের তালিকায় চালু রাখা।</span>
+            </label>
+            <label class="flex items-start gap-3 p-3 rounded-lg border cursor-pointer" style="background-color: var(--bg-subtle); border-color: var(--border-hairline);">
+              <input type="checkbox" class="mt-1 w-5 h-5" data-check-id="habit_3" onchange="toggleChecklist('habit_3', this.checked)">
+              <span class="text-sm sm:text-base">আগামী ৬–৮ সপ্তাহ প্রতিদিন অন্তত একবার <strong>সূরা আয-যারিয়াতের (৫১)</strong> ৬০টি আয়াত বুঝে তিলাওয়াত করা।</span>
+            </label>
+            <label class="flex items-start gap-3 p-3 rounded-lg border cursor-pointer" style="background-color: var(--bg-subtle); border-color: var(--border-hairline);">
+              <input type="checkbox" class="mt-1 w-5 h-5" data-check-id="habit_4" onchange="toggleChecklist('habit_4', this.checked)">
+              <span class="text-sm sm:text-base">দুনিয়ার ব্যস্ততায় যেন ঈমান দুর্বল না হয়, সেজন্য প্রতিদিন অর্থসহ কমপক্ষে একটি অংশ চিন্তাভাবনা (তাদাব্বুর) করা।</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Interactive 6-Question Quiz -->
+        <div class="panel-card p-5 sm:p-6 mb-7">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <h3 class="text-xl font-bold">পাঠ মূল্যায়ন কুইজ (৬টি প্রশ্ন)</h3>
+            <span id="quiz-score-badge" class="badge-gold px-3 py-1 rounded text-sm font-bold font-ui">স্কোর: ০ / ৬</span>
+          </div>
+          <div id="quiz-container" class="space-y-6">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Personal Notes + Export -->
+        <div class="panel-card p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <label for="personal-notes-area" class="text-lg font-bold">ব্যক্তিগত নোটস ও সারসংক্ষেপ</label>
+            <button type="button" onclick="exportPersonalNotes()" class="btn-control btn-hero text-sm">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>নোট ডাউনলোড করুন</span>
+            </button>
+          </div>
+          <textarea id="personal-notes-area" rows="4" oninput="savePersonalNotes(this.value)" class="w-full p-3.5 rounded-lg border text-sm sm:text-base leading-relaxed" style="background-color: var(--bg-subtle); border-color: var(--border-hairline); color: var(--text-main);" placeholder="সূচনা ক্লাস থেকে শেখা গুরুত্বপূর্ণ পয়েন্ট, আরবি শব্দ বা আপনার নিজস্ব প্রশ্ন এখানে লিখে রাখুন..."></textarea>
+          <p class="text-xs mt-2" style="color: var(--text-soft);">আপনার সব নোট, প্রতিফলন ও কুইজের অগ্রগতি স্বয়ংক্রিয়ভাবে সংরক্ষিত হচ্ছে।</p>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Sticky Bottom Navigation Footer -->
+    <footer class="sticky-footer sticky bottom-0 z-30 w-full">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-2">
+        <button type="button" id="prev-step-btn" onclick="prevStep()" class="btn-control btn-hero" disabled>
+          <span>← পূর্ববর্তী ধাপ</span>
+        </button>
+
+        <div id="qaf-dots-container" class="flex items-center justify-center gap-1" aria-label="ধাপ নির্দেশক ডটসমূহ">
+          <!-- Dots generated by JS -->
+        </div>
+
+        <button type="button" id="next-step-btn" onclick="nextStep()" class="btn-control btn-next-grad">
+          <span>পরবর্তী ধাপ →</span>
+        </button>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Table of Contents Slide-Over Drawer -->
+  <div id="toc-drawer" role="dialog" aria-modal="true" aria-labelledby="toc-title" onclick="handleTocBackdropClick(event)">
+    <div class="toc-panel">
+      <div class="flex items-center justify-between gap-2 pb-3 mb-4 border-b" style="border-color: var(--border-hairline);">
+        <h2 id="toc-title" class="text-xl font-bold">পাঠের সূচিপত্র</h2>
+        <button type="button" onclick="closeTocDrawer()" class="btn-control btn-hero text-sm" aria-label="সূচিপত্র বন্ধ করুন">বন্ধ করুন</button>
+      </div>
+      <div id="toc-list" class="space-y-2">
+        <!-- Populated by JS -->
+      </div>
+      <div class="mt-6 pt-4 border-t text-xs leading-relaxed" style="border-color: var(--border-hairline); color: var(--text-soft);">
+        উৎস পরিচিতি: লেকচার “সূচনা - সূরা আয-যারিয়াত” (Albalaghulmubin) ও উসমানি পাঠ/অর্থ সূত্র quran.gtaf.org।
+      </div>
+    </div>
+  </div>
+
+  <!-- In-Page Toast Notification Box -->
+  <div id="toast-box" role="status" aria-live="polite" class="rounded-lg px-4 py-3 shadow-lg border" style="background-color: var(--hero-bg); color: var(--hero-text); border-color: var(--hero-rule);">
+    <p id="toast-message" class="text-sm font-medium m-0"></p>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    const STORAGE_PREFIX = `bdb_surah_adh_dhariyat_intro_v1_`;
+    const TOTAL_STEPS = 6;
+
+    const FIVE_SURAH_DATA = {
+      '37': {
+        badge: `সূরা আস-সাফফাত (৩৭) • আয়াত ১–৪`,
+        tag: `৩টি শপথ (ও + ফা + ফা) • বিষয়: একমাত্র ইলাহ`,
+        arabic: `وَٱلصَّٰٓفَّٰتِ صَفًّا ۝ فَٱلزَّٰجِرَٰتِ زَجْرًا ۝ فَٱلتَّٰلِيَٰتِ ذِكْرًا ۝ إِنَّ إِلَٰهَكُمْ لَوَٰحِدٌ`,
+        translit: `ওয়াস-সাফ্‌ফাতি সাফ্‌ফা, ফায-যাজিরাতি যাজরা, ফাত-তালিয়াতি যিকরা। ইন্না ইলাহাকুম লাওয়াহিদ।`,
+        meaning: `শপথ সারিবদ্ধভাবে দণ্ডায়মান ফেরেশতাগণের, অতঃপর মেঘমালা ও সৃষ্টিজগৎকে শাসনের মাধ্যমে পরিচালনাকারীগণের, অতঃপর জিকির (কুরআন) তিলাওয়াতকারীগণের—নিশ্চয়ই তোমাদের ইলাহ কেবল একজনই।`
+      },
+      '51': {
+        badge: `সূরা আয-যারিয়াত (৫১) • আয়াত ১–৬`,
+        tag: `৪টি শপথ (ও + ফা + ফা + ফা) • বিষয়: প্রতিশ্রুত বিচারদিবস`,
+        arabic: `وَٱلذَّٰرِيَٰتِ ذَرْوًا ۝ فَٱلْحَٰمِلَٰتِ وِقْرًا ۝ فَٱلْجَٰرِيَٰتِ يُسْرًا ۝ فَٱلْمُقَسِّمَٰتِ أَمْرًا ۝ إِنَّمَا تُوعَدُونَ لَصَادِقٌ ۝ وَإِنَّ ٱلدِّينَ لَوَٰقِعٌ`,
+        translit: `ওয়ায-যারিয়াতি যারওয়া, ফাল-হামিলাতি উইক্বরা, ফাল-জারিয়াতি ইউসরা, ফাল-মুক্বাসসিমাতি আম্‌রা। ইন্নামা তু‘আদুনা লাসাদিক্ব, ওয়া ইন্নাদ্-দীনা লাওয়াক্বি‘।`,
+        meaning: `শপথ প্রবলভাবে বিক্ষিপ্তকারী বায়ুর, অতঃপর ভারবাহী মেঘমালার, অতঃপর স্বাচ্ছন্দ্যে প্রবাহমানের, অতঃপর নির্দেশ বণ্টনকারীদের—নিশ্চয়ই তোমাদের প্রতিশ্রুতি সত্য এবং বিচারদিবস অবশ্যই সংঘটিত হবে।`
+      },
+      '77': {
+        badge: `সূরা আল-মুরসালাত (৭৭) • আয়াত ১–৫ ও ৭`,
+        tag: `৫টি শপথ (ও + ফা + ও + ফা + ফা) • বিষয়: প্রতিশ্রুতির বাস্তবায়ন`,
+        arabic: `وَٱلْمُرْسَلَٰتِ عُرْفًا ۝ فَٱلْعَٰصِفَٰتِ عَصْفًا ۝ وَٱلنَّٰشِرَٰتِ نَشْرًا ۝ فَٱلْفَٰرِقَٰتِ فَرْقًا ۝ فَٱلْمُلْقِيَٰتِ ذِكْرًا ... إِنَّمَا تُوعَدُونَ لَوَٰقِعٌ`,
+        translit: `ওয়াল-মুরসালাতি উরফা, ফাল-আসিফাতি আসফা, ওয়ান-নাশিরাতি নাশরা, ফাল-ফারিক্বাতি ফারক্বা, ফাল-মুলক্বিয়াতি যিকরা ... ইন্নামা তু‘আদুনা লাওয়াক্বি‘।`,
+        meaning: `শপথ কল্যাণসহ প্রেরিত বায়ু/ফেরেশতাগণের, অতঃপর প্রচণ্ড বেগে প্রবাহিত, অতঃপর বিস্তারকারী, অতঃপর সত্য-মিথ্যার পার্থক্যকারী, অতঃপর উপদেশ পৌঁছানোকারীগণের—নিশ্চয়ই তোমাদেরকে যে প্রতিশ্রুতি দেওয়া হয়েছে তা অবশ্যই ঘটবে।`
+      },
+      '79': {
+        badge: `সূরা আন-নাযিআত (৭৯) • আয়াত ১–৬`,
+        tag: `৫টি শপথ (ও + ও + ও + ফা + ফা) • বিষয়: কিয়ামতের প্রকম্পন`,
+        arabic: `وَٱلنَّٰزِعَٰتِ غَرْقًا ۝ وَٱلنَّٰشِطَٰتِ نَشْطًا ۝ وَٱلسَّٰبِحَٰتِ سَبْحًا ۝ فَٱلسَّٰبِقَٰتِ سَبْقًا ۝ فَٱلْمُدَبِّرَٰتِ أَمْرًا ۝ يَوْمَ تَرْجُفُ ٱلرَّاجِفَةُ`,
+        translit: `ওয়ান-নাযিআতি গারক্বা, ওয়ান-নাশিতাতি নাশতা, ওয়াস-সাবিহাতি সাবহা, ফাস-সাবিক্বাতি সাবক্বা, ফাল-মুদাব্বিরাতি আমরা। ইয়াওমা তারজুফুর রাজিফাহ।`,
+        meaning: `শপথ কঠিনভাবে প্রাণ আকর্ষণকারী, অতঃপর মৃদুভাবে বন্ধন মুক্তকারী, অতঃপর দ্রুতগতিতে সন্তরণকারী, অতঃপর অগ্রগামী ও নির্দেশ পরিচালনাকারী ফেরেশতাগণের—সেদিন প্রকম্পিতকারী (কিয়ামত) প্রবলভাবে প্রকম্পিত হবে।`
+      },
+      '100': {
+        badge: `সূরা আল-আদিয়াত (১০০) • আয়াত ১–৬`,
+        tag: `৫টি শপথ (ও + ফা + ফা + ফা + ফা) • বিষয়: মানুষের অকৃতজ্ঞতা`,
+        arabic: `وَٱلْعَٰدِيَٰتِ ضَبْحًا ۝ فَٱلْمُورِيَٰتِ قَدْحًا ۝ فَٱلْمُغِيرَٰتِ صُبْحًا ۝ فَأَثَرْنَ بِهِۦ نَقْعًا ۝ فَوَسَطْنَ بِهِۦ جَمْعًا ۝ إِنَّ ٱلْإِنسَٰنَ لِرَبِّهِۦ لَكَنُودٌ`,
+        translit: `ওয়াল-আদিয়াতি দাবহা, ফাল-মুরিয়াতি ক্বাদহা, ফাল-মুগীরাতি সুবহা, ফাআছারনা বিহি নাক্ব‘আ, ফাওয়াসাত্বনা বিহি জাম‘আ। ইন্নাল ইনসানা লিরাব্বিহি লাকানুদ।`,
+        meaning: `শপথ ঊর্ধ্বশ্বাসে ধাবমান অশ্বরাজির, অতঃপর ক্ষুরাঘাতে অগ্নিস্ফুলিঙ্গ বিচ্ছুরণকারীর, অতঃপর প্রভাতকালে আক্রমণকারীর, অতঃপর ধূলি উড়িয়ে শত্রুদলের মাঝখানে প্রবেশকারীর—নিশ্চয়ই মানুষ তার প্রতিপালকের প্রতি বড়ই অকৃতজ্ঞ।`
+      }
+    };
+
+    const TREE_BRANCH_DATA = {
+      '1': {
+        title: `শাখা ১: পারিপার্শ্বিক বাস্তবতা (Surrounding Reality — আয়াত ১–২৩)`,
+        desc: `প্রথম অংশে মানুষের চারপাশের ভৌত ও সামাজিক বাস্তবতা থেকে তাওহীদ ও বিচারদিবসের প্রমাণ তুলে ধরা হয়েছে। বায়ুপ্রবাহ, মেঘমালা, আকাশের সুদৃঢ় বুনন, মুত্তাকিদের রাতের ইবাদত ও অভাবগ্রস্তের অধিকার—সবকিছু মিলে বাস্তব জগৎকেই আল্লাহর প্রতিশ্রুতির সাক্ষী করা হয়েছে।`
+      },
+      '2': {
+        title: `শাখা ২: ইতিহাসের শিক্ষা (History Part — আয়াত ২৪–৪৬)`,
+        desc: `হঠাৎ করেই প্রকৃতির বর্ণনা ছেড়ে সূরাটি ইতিহাসের পাতায় চলে যায়। বৃদ্ধ বয়সে ইব্রাহিম (আ.)-এর গৃহে তিন ফেরেশতার আগমন ও পুত্রসন্তানের সুসংবাদের পরপরই লূত (আ.)-এর জাতি, ফিরাউন ও মূসা (আ.), আদ, সামূদ ও নূহ (আ.)-এর জাতির ধ্বংসের বিবরণ এসেছে—একদিকে নতুন প্রাণের সুসংবাদ, অন্যদিকে অবাধ্য জাতিসমূহের ধ্বংস!`
+      },
+      '3': {
+        title: `শাখা ৩: সমন্বয় ও উপসংহার (Synthesis & Conclusion — আয়াত ৪৭–৬০)`,
+        desc: `তৃতীয় অংশে প্রথম শাখার ‘পারিপার্শ্বিক বাস্তবতা’ এবং দ্বিতীয় শাখার ‘ইতিহাস’-কে একত্র করে চূড়ান্ত উপসংহার টানা হয়েছে: আসমান ও জমিন আল্লাহর সৃষ্টি, অতএব আল্লাহর দিকেই ধাবিত হও (৫১:৫০), আর জিন ও মানুষকে সৃষ্টি করা হয়েছে কেবল তাঁরই ইবাদতের জন্য (৫১:৫৬)।`
+      }
+    };
+
+    const RING_PAIR_DATA = {
+      'A': {
+        leftTitle: `A: প্রতিশ্রুতি সত্য (The Promise is True)`,
+        leftBody: `শুরুতেই জোরালো শপথের পর বলা হয়েছে—তোমাদেরকে যে বিচারদিবসের প্রতিশ্রুতি দেওয়া হয়েছে তা অবশ্যই সত্য (আয়াত ৫–৬)।`,
+        rightTitle: `A′: প্রতিশ্রুত দিন সম্পর্কে সতর্কতা (Beware of the Promised Day)`,
+        rightBody: `সূরার একেবারে শেষ প্রান্তে অবিশ্বাসীদেরকে সেই প্রতিশ্রুত শাস্তির দিন সম্পর্কে চূড়ান্ত সতর্কবার্তা দেওয়া হয়েছে (আয়াত ৫৯–৬০)।`
+      },
+      'B': {
+        leftTitle: `B: হিসাব-নিকাশ আসছে (Accounting is Coming)`,
+        leftBody: `মানুষের কর্মফল ও বিচার যে আসন্ন এবং তা থেকে পালানোর কোনো পথ নেই—সেই ঘোষণা দেওয়া হয়েছে।`,
+        rightTitle: `B′: হিসাব-নিকাশের দৃষ্টান্ত (Example of Accounting)`,
+        rightBody: `বিচার কীভাবে হয় ও ইতিহাসজুড়ে অবাধ্যরা কীভাবে নিজ কর্মের হিসাব পেয়েছে, তার দৃষ্টান্ত ও প্রমাণ তুলে ধরা হয়েছে।`
+      },
+      'C': {
+        leftTitle: `C: অবিশ্বাসীদের বিভ্রান্তি ও ঔদ্ধত্য (Delusion & Arrogance)`,
+        leftBody: `অবিশ্বাসীরা বাস্তবতা বিবর্জিত নানা কল্পনা ও বিভ্রান্তিতে ডুবে আছে এবং ঔদ্ধত্য প্রদর্শন করছে।`,
+        rightTitle: `C′: জীবনের প্রকৃত উদ্দেশ্য (Our Purpose of Life)`,
+        rightBody: `বিভ্রান্তির বিপরীতে জীবনের আসল লক্ষ্য ঘোষণা করা হয়েছে: জিন ও মানুষের সৃষ্টি কেবল আল্লাহর ইবাদতের জন্য (আয়াত ৫৬)।`
+      },
+      'D': {
+        leftTitle: `D: মুত্তাকিদের অবস্থান ও প্রতিদান (God-conscious & Action)`,
+        leftBody: `আল্লাহ-সচেতন মুত্তাকিরা কীভাবে রাতে সামান্য ঘুমাত, ভোরবেলা ক্ষমা চাইত এবং সম্পদে অভাবীর হক রাখত।`,
+        rightTitle: `D′: আল্লাহর দিকে ধাবিত হওয়া (Worship & Flee to Allah)`,
+        rightBody: `অতএব সব মিথ্যা উপাস্য ছেড়ে এক আল্লাহর দিকে ছুটে যাওয়ার ও তাঁর ইবাদতে নিবেদিত হওয়ার নির্দেশ (আয়াত ৫০–৫১)।`
+      },
+      'E': {
+        leftTitle: `E: পৃথিবী ও নিজ সত্তায় নিদর্শন (Earth & Self Signs)`,
+        leftBody: `নিশ্চিত বিশ্বাসীদের জন্য পৃথিবীতে এবং তোমাদের নিজ সত্তার ভেতরেই রয়েছে অসংখ্য নিদর্শন (আয়াত ২০–২১)।`,
+        rightTitle: `E′: আসমান ও জমিনের বিস্তৃতি (Heaven & Earth Power)`,
+        rightBody: `আল্লাহ কীভাবে মহাশক্তি দ্বারা আসমান নির্মাণ করেছেন ও ক্রমাগত সম্প্রসারণ করছেন এবং জমিন বিছিয়েছেন (আয়াত ৪৭–৪৮)।`
+      },
+      'F': {
+        leftTitle: `F: আল্লাহর রহমতের প্রমাণ (Evidence of Allah's Mercy)`,
+        leftBody: `বার্ধক্য ও বন্ধ্যত্ব সত্ত্বেও ইব্রাহিম (আ.)-এর স্ত্রীকে নবী ইসহাক (আ.)-এর সুসংবাদ দেওয়া—যাঁর বংশে সর্বাধিক নবী এসেছেন (আয়াত ২৪–৩০)।`,
+        rightTitle: `F′: আল্লাহর শাস্তির প্রমাণ (Evidence of Allah's Punishment)`,
+        rightBody: `রহমত প্রত্যাখ্যান করলে কী ঘটে, তার প্রমাণ হিসেবে লূত (আ.)-এর জাতি, ফিরাউন, আদ, সামূদ ও নূহ (আ.)-এর জাতির ধ্বংস (আয়াত ৩১–৪৬)।`
+      }
+    };
+
+    const QUIZ_QUESTIONS = [
+      {
+        id: `q1`,
+        q: `১. সূরা আয-যারিয়াতের প্রথম চারটি আয়াতে যে শব্দগুলো দিয়ে শপথ করা হয়েছে, ব্যাকরণগতভাবে সেগুলো কী?`,
+        options: [
+          `ক) সরাসরি বস্তুবাচক বিশেষ্য (Noun)`,
+          `খ) গুণবাচক শব্দ বা সিফাত (Adjective) — ‘আতি’ প্যাটার্ন`,
+          `গ) অতীতকালের ক্রিয়াপদ (Past Tense Verb)`,
+          `ঘ) প্রশ্নবোধক অব্যয়`
+        ],
+        correct: 1,
+        explain: `প্রথম চারটি আয়াতে মূল নাউন (যেমন বায়ু বা মেঘ) সরাসরি না বলে তাদের গুণবাচক পদ বা সিফাত (যারিয়াত, হামিলাত, জারিয়াত, মুক্বাসসিমাত) দিয়ে শপথ করা হয়েছে।`
+      },
+      {
+        id: `q2`,
+        q: `২. কুরআনে আল্লাহ তা‘আলা যখন কোনো বিষয়ের শপথ করেন, তখন শপথকৃত বিষয়টি মূলত কী হিসেবে আসে?`,
+        options: [
+          `ক) কেবল কবিতার ছন্দ মিলানোর জন্য`,
+          `খ) জওয়াবুল কসম বা মূল দাবির সাক্ষী (Witness) ও প্রমাণ (Evidence) হিসেবে`,
+          `গ) শুধু আরবদের প্রাচীন প্রথা স্মরণের জন্য`,
+          `ঘ) গল্পের সূচনা করার জন্য`
+        ],
+        correct: 1,
+        explain: `সূরা আসরের উদাহরণে দেখা যায়, সময় নিজেই মানুষের ক্ষতির সাক্ষী ও প্রমাণ। একইভাবে সূরা আয-যারিয়াতের শপথগুলো জওয়াবুল কসমের এভিডেন্স হিসেবে এসেছে।`
+      },
+      {
+        id: `q3`,
+        q: `৩. ‘সিফাত-শপথ’ শৈলীর পাঁচটি সূরার (৩৭, ৫১, ৭৭, ৭৯, ১০০) মধ্যে কোন দুটি সূরার জওয়াবুল কসম আক্ষরিকভাবে মিশে এক হয়ে যায়?`,
+        options: [
+          `ক) সূরা ৩৭ ও সূরা ১০০`,
+          `খ) সূরা ৫১ (আয-যারিয়াত) ও সূরা ৭৭ (আল-মুরসালাত)`,
+          `গ) সূরা ৭৯ ও সূরা ১০০`,
+          `ঘ) সূরা ৩৭ ও সূরা ৭৯`
+        ],
+        correct: 1,
+        explain: `সূরা ৫১:৫-৬ (ইন্নামা তু‘আদুনা লাসাদিক্ব + ওয়া ইন্নাদ্-দীনা লাওয়াক্বি‘)-এর অংশদ্বয় যুক্ত হয়ে সূরা ৭৭:৭ (ইন্নামা তু‘আদুনা লাওয়াক্বি‘) গঠিত হয়েছে।`
+      },
+      {
+        id: `q4`,
+        q: `৪. সূরা সাদ (৩৮) ও সূরা ক্বাফ (৫০)-এ কাফিররা কোন দুটি বিষয়কে ‘আজব ব্যাপার’ বলে কটাক্ষ করেছিল?`,
+        options: [
+          `ক) ৩৮-এ নামাজ এবং ৫০-এ রোজাকে`,
+          `খ) ৩৮-এ এক ইলাহ বা তাওহীদকে (শাইউন উজাব) এবং ৫০-এ পুনরুত্থান ও সতর্কবার্তাকে (শাইউন আজীব)`,
+          `গ) ৩৮-এ জাকাত এবং ৫০-এ হজ্জকে`,
+          `ঘ) উভয় সূরাতেই কেবল বাণিজ্যকে`
+        ],
+        correct: 1,
+        explain: `সূরা সাদে সব উপাস্য বাদ দিয়ে একজন ইলাহ মানাকে তারা ‘শাইউন উজাব’ বলেছে, আর সূরা ক্বাফে মাটিতে মিশে যাওয়ার পর পুনর্জীবনকে ‘শাইউন আজীব’ বলে বিদ্রূপ করেছে।`
+      },
+      {
+        id: `q5`,
+        q: `৫. সূরা আয-যারিয়াতের তিনটি বৃহৎ শাখার মধ্যে দ্বিতীয় শাখায় (ইতিহাস অংশে) কোন দুটি বিপরীত ঘটনাকে পাশাপাশি আনা হয়েছে?`,
+        options: [
+          `ক) মক্কা বিজয় ও বদরের যুদ্ধ`,
+          `খ) বার্ধক্যে ইব্রাহিম (আ.)-এর পুত্র লাভ (রহমত) এবং লূত (আ.) ও পূর্ববর্তী জাতিসমূহের ধ্বংস (শাস্তি)`,
+          `গ) ইউসুফ (আ.)-এর স্বপ্ন ও সুলাইমান (আ.)-এর সিংহাসন`,
+          `ঘ) হিজরত ও মদিনা সনদ`
+        ],
+        correct: 1,
+        explain: `ফেরেশতাদের মাধ্যমে ইব্রাহিম (আ.)-এর ঘরে নবজাতকের সুসংবাদ আল্লাহর রহমতের প্রমাণ, আর তার পরেই একাধিক অবাধ্য জাতির ধ্বংসের বর্ণনা আল্লাহর শাস্তির প্রমাণ।`
+      },
+      {
+        id: `q6`,
+        q: `৬. সূরা আয-যারিয়াত (৫১) ও সূরা আত-তূর (৫২)-এর মধ্যে কয়টি বিষয়বস্তু একই ক্রমে সমান্তরালভাবে প্রবাহিত হয়েছে?`,
+        options: [
+          `ক) ৩টি`,
+          `খ) ৫টি`,
+          `গ) ১০টি`,
+          `ঘ) ১২টি`
+        ],
+        correct: 2,
+        explain: `শপথের সূচনা থেকে শুরু করে বিচারদিবস, অবিশ্বাসীদের বর্ণনা, পুরস্কার অর্জন, আল্লাহর দিকে প্রত্যাবর্তন ও সৃষ্টির উদ্দেশ্যসহ প্রায় ১০টি পয়েন্ট এই দুটি সূরায় সমান্তরালভাবে এসেছে।`
+      }
+    ];
+
+    let appState = {
+      currentStep: 1,
+      allStepsMode: false,
+      theme: `light`,
+      reflections: {},
+      checklist: {},
+      quizAnswers: {},
+      personalNotes: ``
+    };
+
+    let toastTimer = null;
+
+    function getStatePayload() {
+      const payload = {};
+      payload[STORAGE_PREFIX + `currentStep`] = appState.currentStep;
+      payload[STORAGE_PREFIX + `allStepsMode`] = appState.allStepsMode;
+      payload[STORAGE_PREFIX + `theme`] = appState.theme;
+      payload[STORAGE_PREFIX + `reflections`] = appState.reflections;
+      payload[STORAGE_PREFIX + `checklist`] = appState.checklist;
+      payload[STORAGE_PREFIX + `quizAnswers`] = appState.quizAnswers;
+      payload[STORAGE_PREFIX + `personalNotes`] = appState.personalNotes;
+      return payload;
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(getStatePayload());
+        }
+      } catch (err) {
+        // Safe non-blocking fallback in preview mode
+      }
+    }
+
+    async function loadSavedState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (typeof saved[STORAGE_PREFIX + `currentStep`] === `number`) {
+              appState.currentStep = Math.min(Math.max(1, saved[STORAGE_PREFIX + `currentStep`]), TOTAL_STEPS);
+            }
+            if (typeof saved[STORAGE_PREFIX + `allStepsMode`] === `boolean`) {
+              appState.allStepsMode = saved[STORAGE_PREFIX + `allStepsMode`];
+            }
+            if (saved[STORAGE_PREFIX + `theme`] === `dark` || saved[STORAGE_PREFIX + `theme`] === `light`) {
+              appState.theme = saved[STORAGE_PREFIX + `theme`];
+            }
+            if (saved[STORAGE_PREFIX + `reflections`] && typeof saved[STORAGE_PREFIX + `reflections`] === `object`) {
+              appState.reflections = saved[STORAGE_PREFIX + `reflections`];
+            }
+            if (saved[STORAGE_PREFIX + `checklist`] && typeof saved[STORAGE_PREFIX + `checklist`] === `object`) {
+              appState.checklist = saved[STORAGE_PREFIX + `checklist`];
+            }
+            if (saved[STORAGE_PREFIX + `quizAnswers`] && typeof saved[STORAGE_PREFIX + `quizAnswers`] === `object`) {
+              appState.quizAnswers = saved[STORAGE_PREFIX + `quizAnswers`];
+            }
+            if (typeof saved[STORAGE_PREFIX + `personalNotes`] === `string`) {
+              appState.personalNotes = saved[STORAGE_PREFIX + `personalNotes`];
+            }
+          }
+        }
+      } catch (err) {
+        // Keep defaults
+      }
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById(`toast-box`);
+      const textEl = document.getElementById(`toast-message`);
+      if (!box || !textEl) return;
+      textEl.textContent = msg;
+      box.classList.add(`toast-visible`);
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        box.classList.remove(`toast-visible`);
+      }, 3200);
+    }
+
+    function applyTheme(themeName) {
+      const htmlEl = document.documentElement;
+      const labelEl = document.getElementById(`theme-label`);
+      if (htmlEl) htmlEl.setAttribute(`data-theme`, themeName);
+      if (labelEl) labelEl.textContent = themeName === `dark` ? `লাইট মোড` : `ডার্ক মোড`;
+    }
+
+    function toggleTheme() {
+      appState.theme = appState.theme === `light` ? `dark` : `light`;
+      applyTheme(appState.theme);
+      persistState();
+      showToast(appState.theme === `dark` ? `ডার্ক মোড চালু করা হয়েছে।` : `লাইট মোড চালু করা হয়েছে।`);
+    }
+
+    function updateStepUI() {
+      const mainEl = document.getElementById(`main-content`);
+      const slides = document.querySelectorAll(`.step-slide`);
+      const pills = document.querySelectorAll(`.chapter-pill`);
+      const stepBadge = document.getElementById(`step-badge`);
+      const progressBar = document.getElementById(`lesson-progress-bar`);
+      const prevBtn = document.getElementById(`prev-step-btn`);
+      const nextBtn = document.getElementById(`next-step-btn`);
+      const allBtn = document.getElementById(`all-steps-toggle-btn`);
+
+      if (mainEl) {
+        if (appState.allStepsMode) {
+          mainEl.classList.add(`show-all-steps`);
+        } else {
+          mainEl.classList.remove(`show-all-steps`);
+        }
+      }
+
+      if (allBtn) {
+        const span = allBtn.querySelector(`span`);
+        if (span) span.textContent = appState.allStepsMode ? `ধাপ-ভিত্তিক দৃশ্য` : `সব অধ্যায় (স্ক্রল)`;
+      }
+
+      slides.forEach(function (slide) {
+        const stepNum = Number(slide.getAttribute(`data-step`));
+        if (!appState.allStepsMode && stepNum === appState.currentStep) {
+          slide.classList.add(`is-visible`);
+        } else {
+          slide.classList.remove(`is-visible`);
+        }
+      });
+
+      pills.forEach(function (pill) {
+        const target = Number(pill.getAttribute(`data-step-target`));
+        if (target === appState.currentStep) {
+          pill.classList.add(`is-active`);
+        } else {
+          pill.classList.remove(`is-active`);
+        }
+      });
+
+      const bnNums = [`০`, `১`, `২`, `৩`, `৪`, `৫`, `৬`];
+      if (stepBadge) {
+        stepBadge.textContent = appState.allStepsMode
+          ? `সব অধ্যায় (১–৬)`
+          : `ধাপ ${bnNums[appState.currentStep]} / ${bnNums[TOTAL_STEPS]}`;
+      }
+
+      const pct = Math.round((appState.currentStep / TOTAL_STEPS) * 100);
+      if (progressBar) {
+        progressBar.style.width = `${pct}%`;
+        progressBar.setAttribute(`aria-valuenow`, String(pct));
+      }
+
+      if (prevBtn) prevBtn.disabled = appState.allStepsMode || appState.currentStep <= 1;
+      if (nextBtn) nextBtn.disabled = appState.allStepsMode || appState.currentStep >= TOTAL_STEPS;
+
+      renderDots();
+      renderTocList();
+    }
+
+    function goToStep(stepNum) {
+      if (stepNum < 1 || stepNum > TOTAL_STEPS) return;
+      appState.allStepsMode = false;
+      appState.currentStep = stepNum;
+      updateStepUI();
+      persistState();
+      window.scrollTo({ top: 0, behavior: `smooth` });
+    }
+
+    function prevStep() {
+      if (appState.currentStep > 1) {
+        goToStep(appState.currentStep - 1);
+      }
+    }
+
+    function nextStep() {
+      if (appState.currentStep < TOTAL_STEPS) {
+        goToStep(appState.currentStep + 1);
+      }
+    }
+
+    function toggleAllStepsMode() {
+      appState.allStepsMode = !appState.allStepsMode;
+      updateStepUI();
+      persistState();
+      showToast(appState.allStepsMode ? `সব অধ্যায় একসাথে স্ক্রল দৃশ্যে দেখানো হচ্ছে।` : `ধাপ-ভিত্তিক দৃশ্যে ফিরে আসা হয়েছে।`);
+    }
+
+    function renderDots() {
+      const container = document.getElementById(`qaf-dots-container`);
+      if (!container) return;
+      let html = ``;
+      for (let i = 1; i <= TOTAL_STEPS; i++) {
+        const activeClass = i === appState.currentStep ? `is-active` : ``;
+        html += `<button type="button" class="dot-hit" onclick="goToStep(${i})" aria-label="ধাপ ${i}-এ যান"><span class="dot-indicator ${activeClass}"></span></button>`;
+      }
+      container.innerHTML = html;
+    }
+
+    function renderTocList() {
+      const list = document.getElementById(`toc-list`);
+      if (!list) return;
+      const slides = document.querySelectorAll(`.step-slide`);
+      let html = ``;
+      slides.forEach(function (slide) {
+        const sNum = Number(slide.getAttribute(`data-step`));
+        const title = slide.getAttribute(`data-title`) || ``;
+        const active = sNum === appState.currentStep;
+        html += `<button type="button" onclick="selectTocItem(${sNum})" class="w-full text-left p-3 rounded-lg border flex items-center justify-between gap-2 ${active ? `tint-emerald accent-left-emerald font-bold` : ``}" style="${active ? `` : `background-color: var(--bg-subtle); border-color: var(--border-hairline);`}"><span>${sNum}. ${title}</span>${active ? `<span class="text-xs">বর্তমান</span>` : ``}</button>`;
+      });
+      list.innerHTML = html;
+    }
+
+    function openTocDrawer() {
+      const drawer = document.getElementById(`toc-drawer`);
+      if (drawer) drawer.classList.add(`is-open`);
+    }
+
+    function closeTocDrawer() {
+      const drawer = document.getElementById(`toc-drawer`);
+      if (drawer) drawer.classList.remove(`is-open`);
+    }
+
+    function handleTocBackdropClick(e) {
+      if (e && e.target && e.target.id === `toc-drawer`) {
+        closeTocDrawer();
+      }
+    }
+
+    function selectTocItem(stepNum) {
+      closeTocDrawer();
+      goToStep(stepNum);
+    }
+
+    function handleResetClick(btn) {
+      if (!btn) return;
+      const textEl = document.getElementById(`reset-btn-text`);
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        if (textEl) textEl.textContent = `নিশ্চিত করুন`;
+        showToast(`রিসেট নিশ্চিত করতে আবার ক্লিক করুন (থিম ছাড়া সব নোট ও অগ্রগতি মুছে যাবে)।`);
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            if (textEl) textEl.textContent = `↺ রিসেট`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      if (textEl) textEl.textContent = `↺ রিসেট`;
+
+      const keptTheme = appState.theme;
+      appState = {
+        currentStep: 1,
+        allStepsMode: false,
+        theme: keptTheme,
+        reflections: {},
+        checklist: {},
+        quizAnswers: {},
+        personalNotes: ``
+      };
+      restoreInputsAndWidgets();
+      updateStepUI();
+      persistState();
+      window.scrollTo({ top: 0, behavior: `smooth` });
+      showToast(`পাঠের সব অগ্রগতি ও নোট রিসেট করে ধাপ ১-এ ফেরা হয়েছে।`);
+    }
+
+    /* Step 1 Interactive Oath Aspect */
+    function selectOathAspect(mode, btn) {
+      const buttons = document.querySelectorAll(`[data-oath-tab]`);
+      buttons.forEach(function (b) { b.classList.remove(`is-selected`); });
+      if (btn) btn.classList.add(`is-selected`);
+
+      const out = document.getElementById(`oath-aspect-output`);
+      if (!out) return;
+      if (mode === `witness`) {
+        out.innerHTML = `<p class="font-bold mb-1">সাক্ষী (Witness) হিসেবে শপথকৃত বিষয়:</p><p class="text-sm leading-relaxed" style="color: var(--text-muted);">ইতিহাসের প্রতিটি প্রহর ও সময় নিজেই সাক্ষ্য দেয় যে, সঠিক পথ ছাড়া মানুষ কীভাবে ক্ষতির দিকে এগিয়ে যায়। সূরা আয-যারিয়াতে বায়ু, মেঘ, নৌযান ও বণ্টনকারী ফেরেশতাগণও আল্লাহর মহিমা ও পুনর্জাগরণের জীবন্ত সাক্ষী।</p>`;
+      } else if (mode === `evidence`) {
+        out.innerHTML = `<p class="font-bold mb-1">প্রমাণ (Evidence) হিসেবে শপথকৃত বিষয়:</p><p class="text-sm leading-relaxed" style="color: var(--text-muted);">বাতাস যেমন ধূলিকণা উড়িয়ে নিয়ে ভারী মেঘমালা জড়ো করে এবং সুশৃঙ্খলভাবে বৃষ্টির মাধ্যমে মৃত জমিনকে জীবিত করে, ঠিক তেমনি স্রষ্টা মৃত্যুর পরও মানুষ ও সৃষ্টিকে পুনরুজ্জীবিত করার পরিপূর্ণ ক্ষমতা রাখেন।</p>`;
+      } else {
+        out.innerHTML = `<p class="font-bold mb-1">জওয়াবুল কসম (শপথের মূল দাবি):</p><p class="text-sm leading-relaxed" style="color: var(--text-muted);">শপথের এই চারটি ধাপের পর আল্লাহ যে চূড়ান্ত সত্যটি ঘোষণা করেন তা হলো: <span class="phrase-gold"><span class="font-arabic" lang="ar" dir="rtl">إِنَّمَا تُوعَدُونَ لَصَادِقٌ ۝ وَإِنَّ ٱلدِّينَ لَوَٰقِعٌ</span></span> — তোমাদের দেওয়া প্রতিশ্রুতি সত্য এবং বিচারদিবস অবশ্যই সংঘটিত হবে।</p>`;
+      }
+    }
+
+    /* Step 2 Five Surah Explorer */
+    function selectFiveSurah(key, btn) {
+      const buttons = document.querySelectorAll(`[data-surah-key]`);
+      buttons.forEach(function (b) { b.classList.remove(`is-selected`); });
+      if (btn) btn.classList.add(`is-selected`);
+
+      const data = FIVE_SURAH_DATA[key];
+      const panel = document.getElementById(`five-surah-panel`);
+      if (!data || !panel) return;
+      panel.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span class="badge-emerald px-3 py-1 rounded text-xs sm:text-sm font-bold">${data.badge}</span>
+          <span class="text-xs font-semibold" style="color: var(--text-soft);">${data.tag}</span>
+        </div>
+        <p class="font-arabic text-2xl sm:text-3xl font-bold text-right my-4 leading-loose" lang="ar" dir="rtl">${data.arabic}</p>
+        <p class="text-sm sm:text-base mb-2 leading-relaxed"><strong>বাংলা উচ্চারণ (রেফারেন্স):</strong> ${data.translit}</p>
+        <p class="text-sm sm:text-base leading-relaxed" style="color: var(--text-muted);"><strong>বাংলা অর্থ:</strong> ${data.meaning}</p>
+      `;
+    }
+
+    /* Step 4 Tree Branches & Ring Pairs */
+    function selectTreeBranch(branchId, btn) {
+      const buttons = document.querySelectorAll(`[data-branch]`);
+      buttons.forEach(function (b) { b.classList.remove(`is-selected`); });
+      if (btn) btn.classList.add(`is-selected`);
+
+      const data = TREE_BRANCH_DATA[branchId];
+      const out = document.getElementById(`tree-branch-output`);
+      if (!data || !out) return;
+      out.innerHTML = `<h4 class="text-lg font-bold mb-2">${data.title}</h4><p class="text-sm sm:text-base leading-relaxed" style="color: var(--text-muted);">${data.desc}</p>`;
+    }
+
+    function selectRingPair(pairKey, btn) {
+      const buttons = document.querySelectorAll(`[data-ring]`);
+      buttons.forEach(function (b) { b.classList.remove(`is-selected`); });
+      if (btn) btn.classList.add(`is-selected`);
+
+      const data = RING_PAIR_DATA[pairKey];
+      const out = document.getElementById(`ring-pair-output`);
+      if (!data || !out) return;
+      out.innerHTML = `
+        <div class="tint-cyan accent-left-cyan rounded-lg p-4">
+          <span class="badge-cyan px-2 py-0.5 rounded text-xs font-bold">প্রথমার্ধ (সূরার শুরু থেকে)</span>
+          <h4 class="font-bold text-base mt-2 mb-1">${data.leftTitle}</h4>
+          <p class="text-sm leading-relaxed" style="color: var(--text-muted);">${data.leftBody}</p>
+        </div>
+        <div class="tint-gold accent-left-gold rounded-lg p-4">
+          <span class="badge-gold px-2 py-0.5 rounded text-xs font-bold">দ্বিতীয়ার্ধ (প্রতিফলিত অংশ)</span>
+          <h4 class="font-bold text-base mt-2 mb-1">${data.rightTitle}</h4>
+          <p class="text-sm leading-relaxed" style="color: var(--text-muted);">${data.rightBody}</p>
+        </div>
+      `;
+    }
+
+    /* Reflections, Checklist & Notes */
+    function saveReflection(key, val) {
+      appState.reflections[key] = val;
+      persistState();
+    }
+
+    function toggleChecklist(id, checked) {
+      appState.checklist[id] = Boolean(checked);
+      updateChecklistBadge();
+      persistState();
+    }
+
+    function updateChecklistBadge() {
+      const badge = document.getElementById(`checklist-progress-badge`);
+      if (!badge) return;
+      let count = 0;
+      [`habit_1`, `habit_2`, `habit_3`, `habit_4`].forEach(function (k) {
+        if (appState.checklist[k]) count++;
+      });
+      const bnDigits = [`০`, `১`, `২`, `৩`, `৪`];
+      badge.textContent = `${bnDigits[count]} / ৪ সম্পন্ন`;
+    }
+
+    function savePersonalNotes(val) {
+      appState.personalNotes = val;
+      persistState();
+    }
+
+    function exportPersonalNotes() {
+      const lines = [
+        `সূচনা: সূরা আয-যারিয়াত — ব্যক্তিগত পাঠ নোটস`,
+        `===========================================`,
+        ``,
+        `১. প্রথম অধ্যায়ের ভাবনা:`,
+        appState.reflections.step1 || `(খালি)`,
+        ``,
+        `২. দ্বিতীয় অধ্যায়ের ভাবনা (৫ সূরার শৃঙ্খল):`,
+        appState.reflections.step2 || `(খালি)`,
+        ``,
+        `৩. পঞ্চম অধ্যায়ের ভাবনা (৫১ বনাম ৫২ সমান্তরালতা):`,
+        appState.reflections.step5 || `(খালি)`,
+        ``,
+        `৪. ব্যক্তিগত নোটস ও সারসংক্ষেপ:`,
+        appState.personalNotes || `(খালি)`
+      ].join(`\n`);
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+          window.notebookAppApi.triggerFileDownload({
+            content: lines,
+            contentType: `text/plain`,
+            encoding: `UTF-8`,
+            filename: `surah-adh-dhariyat-intro-notes.txt`
+          });
+          showToast(`আপনার নোটস ফাইল হিসেবে ডাউনলোড শুরু হয়েছে।`);
+          return;
+        }
+      } catch (err) {
+        // Fallback below
+      }
+
+      const blob = new Blob([lines], { type: `text/plain;charset=utf-8` });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement(`a`);
+      a.href = url;
+      a.download = `surah-adh-dhariyat-intro-notes.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`আপনার নোটস ডাউনলোড করা হয়েছে।`);
+    }
+
+    /* Quiz Rendering & Handling */
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      if (!container) return;
+      let html = ``;
+      QUIZ_QUESTIONS.forEach(function (item) {
+        const chosen = appState.quizAnswers[item.id];
+        const hasAnswered = typeof chosen === `number`;
+        html += `<div class="p-4 rounded-lg border" style="background-color: var(--bg-subtle); border-color: var(--border-hairline);">`;
+        html += `<p class="font-bold text-base mb-3">${item.q}</p>`;
+        html += `<div class="space-y-2">`;
+        item.options.forEach(function (optText, idx) {
+          let extraClass = ``;
+          if (hasAnswered) {
+            if (idx === item.correct) extraClass = `opt-correct`;
+            else if (idx === chosen) extraClass = `opt-wrong`;
+          }
+          html += `<button type="button" class="quiz-option-btn ${extraClass}" ${hasAnswered ? `disabled` : ``} onclick="answerQuiz('${item.id}', ${idx})">${optText}</button>`;
+        });
+        html += `</div>`;
+        if (hasAnswered) {
+          const isRight = chosen === item.correct;
+          html += `<div class="mt-3 p-3 rounded text-sm ${isRight ? `tint-emerald accent-left-emerald` : `tint-rose accent-left-rose`}"><strong>${isRight ? `সঠিক উত্তর!` : `সঠিক উত্তর নয়।`}</strong> ${item.explain}</div>`;
+        }
+        html += `</div>`;
+      });
+      container.innerHTML = html;
+      updateQuizScore();
+    }
+
+    function answerQuiz(qId, optIndex) {
+      appState.quizAnswers[qId] = optIndex;
+      renderQuiz();
+      persistState();
+    }
+
+    function updateQuizScore() {
+      const badge = document.getElementById(`quiz-score-badge`);
+      if (!badge) return;
+      let score = 0;
+      QUIZ_QUESTIONS.forEach(function (q) {
+        if (appState.quizAnswers[q.id] === q.correct) score++;
+      });
+      const bnDigits = [`০`, `১`, `২`, `৩`, `৪`, `৫`, `৬`];
+      badge.textContent = `স্কোর: ${bnDigits[score]} / ৬`;
+    }
+
+    function restoreInputsAndWidgets() {
+      const r1 = document.getElementById(`reflect-step-1`);
+      const r2 = document.getElementById(`reflect-step-2`);
+      const r5 = document.getElementById(`reflect-step-5`);
+      const pn = document.getElementById(`personal-notes-area`);
+
+      if (r1) r1.value = appState.reflections.step1 || ``;
+      if (r2) r2.value = appState.reflections.step2 || ``;
+      if (r5) r5.value = appState.reflections.step5 || ``;
+      if (pn) pn.value = appState.personalNotes || ``;
+
+      [`habit_1`, `habit_2`, `habit_3`, `habit_4`].forEach(function (id) {
+        const cb = document.querySelector(`input[data-check-id="${id}"]`);
+        if (cb) cb.checked = Boolean(appState.checklist[id]);
+      });
+
+      updateChecklistBadge();
+      renderQuiz();
+    }
+
+    async function initApp() {
+      await loadSavedState();
+      applyTheme(appState.theme);
+      selectFiveSurah(`37`, document.querySelector(`[data-surah-key="37"]`));
+      selectTreeBranch(`1`, document.querySelector(`[data-branch="1"]`));
+      selectRingPair(`A`, document.querySelector(`[data-ring="A"]`));
+      restoreInputsAndWidgets();
+      updateStepUI();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
