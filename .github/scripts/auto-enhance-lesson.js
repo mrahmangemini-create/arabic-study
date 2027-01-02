@@ -14,6 +14,13 @@ const VIEWPORT_RE = /<meta\b[^>]*name=["']viewport["'][^>]*>/i;
 
 const RESPONSIVE_STYLE = `
 <style id="auto-lesson-responsive-guard" data-auto-responsive="true">
+  @font-face {
+    font-family: 'Noore Hidayat';
+    src: url('/fonts/noorehidayat%20Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
   html, body {
     max-width: 100%;
     overflow-x: hidden;
@@ -32,6 +39,7 @@ const RESPONSIVE_STYLE = `
     overflow-wrap: break-word;
   }
   [lang="ar"], [dir="rtl"], .font-arabic, .arabic {
+    font-family: 'Noore Hidayat', 'Amiri', serif;
     overflow-wrap: normal;
     word-break: normal;
   }
