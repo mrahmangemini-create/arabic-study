@@ -726,6 +726,69 @@
       }
     }
   </style>
+
+<style id="auto-lesson-responsive-guard" data-auto-responsive="true">
+  @font-face {
+    font-family: 'Noore Hidayat';
+    src: url('/fonts/noorehidayat%20Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+  img, video, canvas, iframe {
+    max-width: 100%;
+    height: auto;
+  }
+  svg {
+    max-width: 100%;
+  }
+  p, li, h1, h2, h3, h4, blockquote, summary {
+    overflow-wrap: break-word;
+  }
+  [lang="ar"], [dir="rtl"], .font-arabic, .arabic {
+    font-family: 'Noore Hidayat', 'Amiri', serif;
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+  pre, code {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  .table-wrap, .table-responsive, .overflow-x-auto {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  #toastBox, #toast-box {
+    pointer-events: none;
+    max-width: calc(100vw - 24px);
+  }
+  #toastBox.show, #toast-box.show-toast {
+    pointer-events: auto;
+  }
+  @media (max-width: 1024px) {
+    header, footer, main, section, .container, .step-slide {
+      max-width: 100%;
+    }
+    table {
+      display: block;
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    button, a.btn, .nav-btn {
+      touch-action: manipulation;
+    }
+  }
+</style>
+
 </head>
 <body>
   <div id="lesson-app" data-custom-nav="true" class="w-full min-h-[100dvh] flex flex-col">
