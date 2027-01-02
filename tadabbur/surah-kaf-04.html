@@ -375,7 +375,14 @@
     #toast-box.show-toast { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); }
   </style>
 
-<style id="auto-lesson-responsive-guard" data-auto-responsive="true">
+<style id="auto-lesson-responsive-guard" data-auto-responsive="true" data-guard-version="2">
+  @font-face {
+    font-family: 'Noore Hidayat';
+    src: url('/fonts/noorehidayat%20Regular.ttf') format('truetype');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+  }
   html, body {
     max-width: 100%;
     overflow-x: hidden;
@@ -393,7 +400,12 @@
   p, li, h1, h2, h3, h4, blockquote, summary {
     overflow-wrap: break-word;
   }
-  [lang="ar"], [dir="rtl"], .font-arabic, .arabic {
+  [lang="ar"], [dir="rtl"], .font-arabic, .arabic, .ayah-arabic, .arabic-verse, .arabic-ayah, .ar, .ar-lg {
+    font-family: 'Noore Hidayat', 'Amiri', serif !important;
+    font-weight: 400 !important;
+    font-synthesis: none;
+    -webkit-font-smoothing: antialiased;
+    letter-spacing: 0;
     overflow-wrap: normal;
     word-break: normal;
   }

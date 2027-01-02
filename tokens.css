@@ -6,16 +6,25 @@
 @font-face {
   font-family: 'Noore Hidayat';
   src: url('/fonts/noorehidayat%20Regular.ttf') format('truetype');
-  font-weight: 400;
+  font-weight: 100 900;
   font-style: normal;
   font-display: swap;
 }
 
 .font-arabic,
 .arabic,
+.ayah-arabic,
+.arabic-verse,
+.arabic-ayah,
+.ar,
+.ar-lg,
 [lang="ar"],
 [dir="rtl"] {
   font-family: 'Noore Hidayat', 'Amiri', serif !important;
+  font-weight: 400 !important;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: 0;
 }
 
 :root {
